@@ -12,7 +12,8 @@
 <meta property="og:image" content="https://bustacell.github.io/assets/img/og.jpg">
 <meta property="og:url" content="https://bustacell.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -24,7 +25,7 @@
 
 <header class="nav" id="top">
   <a class="brand" href="#top" aria-label="UT99 AI Toolkit, back to top">
-    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 11v6.5a6 6 0 0 0 12 0V11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <img class="brand-mark" src="assets/img/logo-96.png" alt="" width="34" height="34">
     <span>UT99 <b>AI Toolkit</b></span>
   </a>
   <nav aria-label="Sections">
@@ -82,7 +83,7 @@
 
   <div class="modules">
     <article class="module reveal" style="--accent: var(--gold)">
-      <div class="module-img"><img src="assets/img/film-one-take.jpg" alt="ONE TAKE: a highlight filmed as one continuous camera move, zero cuts" loading="lazy" width="960" height="540"></div>
+      <a class="module-img yt" href="https://www.youtube.com/watch?v=cGU7SHQWTK8" target="_blank" rel="noopener" aria-label="Watch ONE TAKE on YouTube (opens in a new tab)"><img src="assets/img/film-one-take.jpg" alt="ONE TAKE: a highlight filmed as one continuous camera move, zero cuts" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ Watch on YouTube</span></a>
       <div class="module-body">
         <p class="module-tag">01 · Demo Director</p>
         <h3>Frag movies from your demos</h3>
@@ -97,7 +98,7 @@
     </article>
 
     <article class="module reveal" style="--accent: var(--cyan)">
-      <div class="module-img"><img src="assets/img/film-cleaner.jpg" alt="THE CLEANER: an animated Blender short with a UT character mopping a combo burn off a wall" loading="lazy" width="960" height="540"></div>
+      <a class="module-img yt" href="https://www.youtube.com/watch?v=pKKiVRNFYP4" target="_blank" rel="noopener" aria-label="Watch The Cleaner on YouTube (opens in a new tab)"><img src="assets/img/film-cleaner.jpg" alt="THE CLEANER: an animated Blender short with a UT character mopping a combo burn off a wall" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ Watch on YouTube</span></a>
       <div class="module-body">
         <p class="module-tag">02 · Blender studio</p>
         <h3>Films from the game's own assets</h3>
@@ -112,7 +113,7 @@
     </article>
 
     <article class="module reveal" style="--accent: var(--red)">
-      <div class="module-img"><img src="assets/img/film-lumen.jpg" alt="Lumen: a domed CTF map generated from Python code" loading="lazy" width="960" height="540"></div>
+      <a class="module-img yt" href="https://www.youtube.com/watch?v=xW-zzuxrJZA" target="_blank" rel="noopener" aria-label="Watch the Lumen map film on YouTube (opens in a new tab)"><img src="assets/img/film-lumen.jpg" alt="Lumen: a domed CTF map generated from Python code" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ Watch on YouTube</span></a>
       <div class="module-body">
         <p class="module-tag">03 · Map generation</p>
         <h3>Maps from code</h3>
@@ -163,15 +164,17 @@
     <p class="kicker">Made with it</p>
     <h2 id="films-title">Real films, made by the toolkit</h2>
     <p class="sub">Every one of these came out of a conversation with the agent, from demo scans, map files and the game's own assets. So did <em>ONE TAKE</em>, <em>The Cleaner</em> and <em>Lumen</em> above.</p>
+    <p class="yt-note"><span class="yt-dot" aria-hidden="true">▶</span> Each film opens on <b>YouTube</b> in a new tab.</p>
   </header>
   <ul class="films">
-    <li class="film reveal" data-mod="Blender studio"><img src="assets/img/film-toast.jpg" alt="Toast Edition fake trailer: Cryss holding a giant slice of toast" loading="lazy" width="960" height="540"><div><b>Toast Edition</b><span>A fake trailer built from community voice bites</span></div></li>
-    <li class="film reveal" data-mod="Blender studio"><img src="assets/img/film-ghost-arenas.jpg" alt="Ghost Arenas: maps rebuilt as glowing holograms" loading="lazy" width="960" height="540"><div><b>Ghost Arenas</b><span>Ten maps as holograms, one combo replayed in each</span></div></li>
-    <li class="film reveal" data-mod="Blender studio"><img src="assets/img/film-miniatures.jpg" alt="Miniatures: CTF-LavaGiant as a lit museum model" loading="lazy" width="960" height="540"><div><b>Miniatures</b><span>Stock maps as museum models, one take, no cuts</span></div></li>
-    <li class="film reveal" data-mod="Demo Director"><img src="assets/img/film-slomo0.jpg" alt="slomo 0: the game is paused, the camera isn't" loading="lazy" width="960" height="540"><div><b>slomo 0</b><span>Time stops in-engine while the camera keeps flying</span></div></li>
-    <li class="film reveal" data-mod="Demo Director"><img src="assets/img/film-headshot.jpg" alt="HEAD SHOT: a sniper bullet in bullet time" loading="lazy" width="960" height="540"><div><b>HEAD SHOT</b><span>Sniper headshots in bullet time, 1999 announcer</span></div></li>
-    <li class="film reveal" data-mod="Demo Director + Blender"><img src="assets/img/film-makingof.jpg" alt="Making-of: the AI works while the player sleeps" loading="lazy" width="960" height="540"><div><b>The Making-of</b><span>A 4K documentary about one overnight AI run</span></div></li>
+    <li class="film reveal" data-mod="Demo Director + Blender"><a class="film-in yt" href="https://www.youtube.com/watch?v=E7gZROo5vC8" target="_blank" rel="noopener" aria-label="The Making-of: watch on YouTube (opens in a new tab)"><img src="assets/img/film-makingof.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>The Making-of</b><span>"I typed /frag-movie and went to bed": one overnight AI run</span></span></a></li>
+    <li class="film reveal" data-mod="Blender studio"><a class="film-in yt" href="https://www.youtube.com/watch?v=VeCLbVU9kgs" target="_blank" rel="noopener" aria-label="Ghost Arenas: watch on YouTube (opens in a new tab)"><img src="assets/img/film-ghost-arenas.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>Ghost Arenas</b><span>Old demos turned into holograms, one combo replayed per map</span></span></a></li>
+    <li class="film reveal" data-mod="Demo Director"><a class="film-in yt" href="https://www.youtube.com/watch?v=CD8UzX_4SW4" target="_blank" rel="noopener" aria-label="slomo 0: watch on YouTube (opens in a new tab)"><img src="assets/img/film-slomo0.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>slomo 0</b><span>Frags frozen in time in-engine while the camera keeps flying</span></span></a></li>
+    <li class="film reveal" data-mod="Demo Director"><a class="film-in yt" href="https://www.youtube.com/watch?v=w7oxTWLyjRQ" target="_blank" rel="noopener" aria-label="HEAD SHOT: watch on YouTube (opens in a new tab)"><img src="assets/img/film-headshot.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>HEAD SHOT</b><span>The UT99 sniper finally fires a real bullet, in bullet time</span></span></a></li>
+    <li class="film reveal" data-mod="Blender studio"><div class="film-in"><img src="assets/img/film-miniatures.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge soon" aria-hidden="true">Coming to YouTube</span><span class="film-cap"><b>Miniatures</b><span>Stock maps as museum models, one take, no cuts</span></span></div></li>
+    <li class="film reveal" data-mod="Blender studio"><div class="film-in"><img src="assets/img/film-toast.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge soon" aria-hidden="true">Coming to YouTube</span><span class="film-cap"><b>Toast Edition</b><span>A fake trailer built from community voice bites</span></span></div></li>
   </ul>
+  <p class="more reveal"><a class="btn btn-ghost" href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener"><span class="yt-dot" aria-hidden="true">▶</span> More films on the YouTube channel <span class="ext" aria-hidden="true">↗</span></a></p>
 </section>
 
 <!-- RELEASES -->
@@ -228,7 +231,7 @@
 
 <footer class="foot">
   <div class="foot-inner">
-    <p class="foot-brand">UT99 <b>AI Toolkit</b></p>
+    <p class="foot-brand"><img src="assets/img/logo-96.png" alt="" width="28" height="28" class="foot-logo">UT99 <b>AI Toolkit</b></p>
     <p>Made by <a href="https://github.com/bustacell">bustacell</a> · code under the MIT license · <a data-repo-link href="https://github.com/bustacell/ut99-ai-toolkit">source on GitHub</a></p>
     <p class="fine">Unreal and Unreal Tournament are trademarks of Epic Games, Inc. Claude and Claude Code are products of Anthropic. Fan project, not affiliated with or endorsed by either.</p>
   </div>

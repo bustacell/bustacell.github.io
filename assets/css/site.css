@@ -50,7 +50,7 @@ em { font-style: normal; color: #fff; }
 .nav.scrolled { background: rgba(7, 8, 11, .72); backdrop-filter: blur(14px) saturate(140%); border-bottom-color: var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 600 17px/1 var(--display); letter-spacing: .02em; }
 .brand b { color: var(--gold); font-weight: 700; }
-.brand-mark { width: 26px; height: 26px; color: var(--gold); }
+.brand-mark { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 4px 14px -4px rgba(225,37,27,.6); }
 .nav nav { display: flex; gap: 4px; margin-left: auto; }
 .nav nav a { color: var(--muted); font: 500 14px/1 var(--body); padding: 9px 12px; border-radius: 8px; transition: color .2s, background .2s; }
 .nav nav a:hover, .nav nav a.active { color: var(--text); background: rgba(255,255,255,.05); }
@@ -136,7 +136,7 @@ h3 { margin: 0; font: 600 23px/1.2 var(--display); letter-spacing: .005em; }
   border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; transition: transform .4s var(--ease), border-color .3s, box-shadow .4s var(--ease); }
 .module::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .8; z-index: 1; }
 .module:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--accent) 40%, transparent); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--accent) 45%, transparent); }
-.module-img { aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.module-img { aspect-ratio: 16 / 9; overflow: hidden; background: #000; display: block; }
 .module-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .module:hover .module-img img { transform: scale(1.05); }
 .module-body { padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
@@ -179,16 +179,29 @@ h3 { margin: 0; font: 600 23px/1.2 var(--display); letter-spacing: .005em; }
 /* ---------- films ---------- */
 .films { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .film { position: relative; border-radius: var(--radius); overflow: hidden; background: #000; border: 1px solid var(--line); aspect-ratio: 16 / 9; }
+.film-in { position: absolute; inset: 0; display: block; color: var(--text); }
 .film img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease), filter .5s; filter: saturate(.92); }
-.film > div { position: absolute; inset: auto 0 0; padding: 40px 18px 16px; background: linear-gradient(0deg, rgba(0,0,0,.92), rgba(0,0,0,.55) 60%, transparent);
+.film-cap { position: absolute; inset: auto 0 0; padding: 40px 18px 16px; background: linear-gradient(0deg, rgba(0,0,0,.92), rgba(0,0,0,.55) 60%, transparent);
   display: grid; gap: 2px; transform: translateY(28%); opacity: 0; transition: all .45s var(--ease); }
-.film b { font: 600 18px/1.2 var(--display); }
-.film span { font-size: 14px; color: #c3c9d4; }
+.film-cap b { font: 600 18px/1.2 var(--display); }
+.film-cap span { font-size: 14px; color: #c3c9d4; }
 .film::after { content: attr(data-mod); position: absolute; top: 12px; left: 12px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
-  color: #fff; background: rgba(0,0,0,.6); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.15); padding: 6px 9px; border-radius: 999px; opacity: 0; transition: opacity .3s; }
+  color: #fff; background: rgba(0,0,0,.6); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.15); padding: 6px 9px; border-radius: 999px; opacity: 0; transition: opacity .3s; pointer-events: none; }
 .film:hover img, .film:focus-within img { transform: scale(1.06); filter: saturate(1.1); }
-.film:hover > div, .film:hover::after, .film:focus-within > div { transform: none; opacity: 1; }
-@media (hover: none) { .film > div, .film::after { transform: none; opacity: 1; } }
+.film:hover .film-cap, .film:hover::after, .film:focus-within .film-cap { transform: none; opacity: 1; }
+@media (hover: none) { .film-cap, .film::after { transform: none; opacity: 1; } }
+a.film-in:hover { color: var(--text); }
+
+/* YouTube links: always-visible badge, so it's clear a click leaves for YouTube */
+.yt { position: relative; display: block; }
+.yt-badge { position: absolute; top: 12px; right: 12px; z-index: 2; font: 600 12px/1 var(--body); letter-spacing: .02em; color: #fff;
+  background: #e1251b; padding: 7px 10px 7px 9px; border-radius: 7px; box-shadow: 0 6px 18px -6px rgba(225,37,27,.7); transition: transform .25s var(--ease); }
+.yt-badge.soon { background: rgba(0,0,0,.62); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.18); box-shadow: none; color: #d3d8e2; font-weight: 500; }
+.yt:hover .yt-badge, .yt:focus-visible .yt-badge { transform: scale(1.06); }
+.yt-note { margin: 18px 0 0; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); }
+.yt-dot { display: inline-grid; place-items: center; width: 22px; height: 16px; border-radius: 5px; background: #e1251b; color: #fff; font-size: 9px; line-height: 1; }
+.more { margin: 28px 0 0; }
+.more .ext { color: var(--dim); }
 
 /* ---------- releases ---------- */
 .releases { display: grid; gap: 12px; }
@@ -244,6 +257,8 @@ details p { margin: 0; padding: 0 22px 22px; color: var(--muted); }
 .foot-inner p { margin: 0; }
 .foot-brand { font: 600 20px/1 var(--display); color: var(--text); margin-bottom: 10px !important; }
 .foot-brand b { color: var(--gold); }
+.foot-brand { display: flex; align-items: center; gap: 10px; }
+.foot-logo { width: 28px; height: 28px; border-radius: 50%; }
 
 /* ---------- reveal ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
