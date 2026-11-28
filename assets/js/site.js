@@ -174,7 +174,7 @@
       return `<article class="rel${i === 0 ? ' latest' : ''}">
         <span class="rel-badge">${i === 0 ? 'Latest' : 'Earlier'}</span>
         <div class="rel-main"><b>${esc(r.name || r.tag_name)}</b><span>${esc(r.tag_name)} · ${fmtDate(r.published_at)}${size}</span>${
-          news(r.body).map((n) => `<em class="rel-new">${esc(n)}</em>`).join('')}</div>
+          news(r.body).map((n) => `<em class="rel-new">${esc(n).replace(/`([^`]+)`/g, '<code>$1</code>')}</em>`).join('')}</div>
         <a class="btn ${i === 0 ? 'btn-primary' : 'btn-ghost'} btn-sm" href="${esc(href)}">${zip ? 'Download ZIP' : 'View'}</a>
       </article>`;
     }).join('') + `<p class="fine"><a href="${REPO_URL}/releases">All releases on GitHub →</a></p>`;
