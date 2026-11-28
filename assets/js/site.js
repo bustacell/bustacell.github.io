@@ -60,7 +60,7 @@
       ['ok', '✓ gravity.mp4 · 2:44 · cut on the beat · −14 LUFS'],
     ],
     [
-      ['u', '> A silent short on DM-Deck16][: a janitor mops a combo burn off the wall'],
+      ['u', '> /blender-studio a silent short on DM-Deck16][: a janitor mops a combo burn off the wall'],
       ['s', '● Extracting the map, the Commando mesh, animations and sounds from your UT'],
       ['s', '● Blocking the shots · measuring every grip so hands really hold the mop'],
       ['p', '? Style frames ready, take a look before the long render'],
@@ -70,7 +70,7 @@
       ['ok', '✓ the-cleaner_2160p.mp4 · 3 thumbnails · title, description, tags'],
     ],
     [
-      ['u', '> Build me an indoor CTF map for ComboGib, a domed atrium in the middle'],
+      ['u', '> /mapgen an indoor CTF map for ComboGib, a domed atrium in the middle'],
       ['s', '● Writing the map as Python: brushes, lights, paths, flags'],
       ['s', '● Distances tuned with your demos: typical flag runs and shot lengths'],
       ['s', '● ucc build → CTF-MyMap.unr (no UnrealEd)'],
@@ -144,6 +144,12 @@
   const dl = $('#dl-latest');
   const fmtSize = (b) => (b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB');
   const fmtDate = (s) => new Date(s).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' });
+  // "What's new" bullets of a release body (written by the export: one line per change), without PR numbers
+  const news = (body) => {
+    const m = /###\s*What's new\s*\n([\s\S]*?)(?:\n###|$)/i.exec((body || '').replace(/\r/g, ''));
+    return m ? m[1].split('\n').map((l) => l.replace(/^\s*[-*]\s+/, '').replace(/\s*\(#\d+\)\s*$/, '').trim())
+      .filter(Boolean).slice(0, 3) : [];
+  };
 
   function preview() {
     list.innerHTML = `<div class="rel-empty"><b>Private preview</b>The toolkit is being polished in private.
@@ -167,7 +173,8 @@
       const size = zip ? ' · ' + fmtSize(zip.size) : '';
       return `<article class="rel${i === 0 ? ' latest' : ''}">
         <span class="rel-badge">${i === 0 ? 'Latest' : 'Earlier'}</span>
-        <div class="rel-main"><b>${esc(r.name || r.tag_name)}</b><span>${esc(r.tag_name)} · ${fmtDate(r.published_at)}${size}</span></div>
+        <div class="rel-main"><b>${esc(r.name || r.tag_name)}</b><span>${esc(r.tag_name)} · ${fmtDate(r.published_at)}${size}</span>${
+          news(r.body).map((n) => `<em class="rel-new">${esc(n)}</em>`).join('')}</div>
         <a class="btn ${i === 0 ? 'btn-primary' : 'btn-ghost'} btn-sm" href="${esc(href)}">${zip ? 'Download ZIP' : 'View'}</a>
       </article>`;
     }).join('') + `<p class="fine"><a href="${REPO_URL}/releases">All releases on GitHub →</a></p>`;

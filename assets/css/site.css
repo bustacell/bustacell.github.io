@@ -212,6 +212,8 @@ a.film-in:hover { color: var(--text); }
 .rel.latest .rel-badge { color: #120c00; background: var(--gold); border-color: var(--gold); }
 .rel-main b { display: block; font: 600 18px/1.3 var(--display); }
 .rel-main span { font: 400 13px/1.5 var(--mono); color: var(--dim); }
+.rel-new { display: block; margin-top: 6px; font: 400 14px/1.45 var(--body, inherit); font-style: normal; color: var(--muted); }
+.rel-new::before { content: "+ "; color: var(--gold); font-weight: 600; }
 .rel-skeleton { height: 82px; background: linear-gradient(90deg, var(--bg-2), var(--panel-2), var(--bg-2)); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 .rel-empty { padding: 34px; border: 1px dashed var(--line-2); border-radius: var(--radius); text-align: center; color: var(--muted); }
