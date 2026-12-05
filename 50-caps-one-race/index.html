@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>50 Caps, One Race — 150 Verified UT99 Flag Captures</title>
+  <meta name="description" content="150 real Unreal Tournament (1999) Capture the Flag runs normalized to t = 0.000 s across CTF-w00tabulousFixed, CTF-Bolt_HE, and CTF-DukuCB3(nw). Interactive 3D telemetry replay & complete 150-cap archive.">
+  <meta property="og:title" content="50 Caps, One Race — 150 Verified UT99 Flag Captures">
+  <meta property="og:description" content="Interactive 3D telemetry replay & full 150-capture record archive across w00tabulous, Bolt_HE, and DukuCB3.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://bustacell.github.io/50-caps-one-race/img/hero-w00t.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070c'/%3E%3Cpath d='M10 44 Q32 8 54 44' fill='none' stroke='%2338e2ff' stroke-width='3' opacity='.55'/%3E%3Cpath d='M10 46 Q32 16 54 42' fill='none' stroke='%23ffbe3b' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='54' cy='42' r='4.5' fill='%23ffbe3b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="50 Caps, One Race">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <span class="brand-title">50 CAPS <span class="brand-sep">/</span> ONE RACE</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#observatory">Telemetry Replay</a>
+        <a href="#ledger">All 150 Caps</a>
+        <a href="#ironmen">Cross-Arena</a>
+        <a href="#film">4K Film</a>
+      </nav>
+      <a class="btn btn-gold btn-sm" href="https://youtu.be/TXgNVBIFwrQ" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Watch 4K Film
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img src="img/hero-w00t.jpg" alt="" class="hero-bg-img">
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+        <div class="hero-scrim"></div>
+        <div class="hero-grid-overlay"></div>
+      </div>
+
+      <div class="wrap hero-content">
+        <div class="hero-eyebrow">
+          <span class="pill-live">UT99 COMBOGIB CTF</span>
+          <span class="eyebrow-text">VERIFIED DEMO TELEMETRY · 150 SYNCHRONIZED FLAG RUNS</span>
+        </div>
+
+        <h1 class="hero-title">
+          50 CAPS,<br>
+          <span class="title-accent">ONE RACE.</span>
+        </h1>
+
+        <p class="hero-lead">
+          One hundred fifty verified community flag captures across three classic Unreal Tournament (1999) arenas — aligned to the exact millisecond the flag is grabbed and raced head-to-head in real 3D space.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-gold btn-lg" href="https://youtu.be/TXgNVBIFwrQ" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Watch the 4K Film
+          </a>
+          <a class="btn btn-glass btn-lg" href="#observatory">
+            Launch 3D Replay
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#ledger">
+            Explore All 150 Caps
+          </a>
+        </div>
+
+        <div class="hero-stats" aria-label="Race summary statistics">
+          <div class="stat-tile">
+            <div class="stat-label">Verified Captures</div>
+            <div class="stat-val" id="heroStatCaps">150</div>
+            <div class="stat-sub">50 unique cappers × 3 arenas</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Community Players</div>
+            <div class="stat-val" id="heroStatPlayers">126</div>
+            <div class="stat-sub">21 multi-arena · 3 ironmen</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Closest Photo Finish</div>
+            <div class="stat-val stat-gold">0.016 <span class="unit">s</span></div>
+            <div class="stat-sub">CTF-DukuCB3(nw) · #1 vs #2</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Fastest Cap Overall</div>
+            <div class="stat-val stat-cyan">6.432 <span class="unit">s</span></div>
+            <div class="stat-sub">Ooper · CTF-w00tabulousFixed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: LIVE TELEMETRY OBSERVATORY -->
+    <section class="section" id="observatory">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">01 · INTERACTIVE TELEMETRY OBSERVATORY</div>
+            <h2 class="section-title">Watch All 50 Real Paths Race Simultaneously</h2>
+          </div>
+          <p class="section-note">
+            Every ribbon below is reconstructed directly from raw UT99 demo coordinates. Drag the 3D stage to orbit, switch between Top-Down and Side Elevation, or click any runner to isolate their flight telemetry against the leader.
+          </p>
+        </div>
+
+        <!-- ARENA SELECTOR CARDS -->
+        <div class="arena-tabs" id="arenaTabs" role="tablist" aria-label="Select arena"></div>
+
+        <!-- REPLAY CONSOLE -->
+        <div class="observatory-grid">
+          <div class="stage-shell">
+            <!-- Stage Top Bar -->
+            <div class="stage-hud-top">
+              <div class="stage-arena-id">
+                <span class="heat-badge" id="stageHeat">HEAT 01</span>
+                <div>
+                  <div class="stage-map-name" id="stageMapName">CTF-w00tabulousFixed</div>
+                  <div class="stage-map-sub" id="stageMapSub">Red → Blue · 84.0 m direct</div>
+                </div>
+              </div>
+
+              <div class="stage-view-switch" role="group" aria-label="Camera projection">
+                <button class="seg-btn active" data-view="3d" type="button">3D Orbit</button>
+                <button class="seg-btn" data-view="top" type="button">Top-Down</button>
+                <button class="seg-btn" data-view="side" type="button">Side Elevation</button>
+              </div>
+
+              <div class="stage-clock-box">
+                <div class="clock-label">RACE CLOCK</div>
+                <div class="clock-val" id="clockVal">00.000 s</div>
+                <div class="clock-fin"><span id="clockFin">00</span> / 50 FINISHED</div>
+              </div>
+            </div>
+
+            <!-- Interactive Canvas -->
+            <div class="canvas-wrap" id="canvasWrap">
+              <canvas id="raceCanvas" aria-label="Interactive 50-capture telemetry replay"></canvas>
+
+              <!-- Floating Focus Runner Comparison Card -->
+              <div class="focus-hud" id="focusHud" hidden>
+                <div class="focus-hud-head">
+                  <span class="focus-dot"></span>
+                  <span class="focus-rank" id="focusRank">#02</span>
+                  <span class="focus-name" id="focusName">Atlantis</span>
+                  <button class="focus-clear" id="focusClear" type="button" title="Clear spotlight" aria-label="Clear spotlight">×</button>
+                </div>
+                <div class="focus-metrics">
+                  <div><span class="fm-k">CAP TIME</span><span class="fm-v" id="focusDur">6.532 s</span></div>
+                  <div><span class="fm-k">VS #1</span><span class="fm-v" id="focusGap">+0.100 s</span></div>
+                  <div><span class="fm-k">LIVE SPD</span><span class="fm-v" id="focusSpd">18.4 m/s</span></div>
+                  <div><span class="fm-k">ALTITUDE</span><span class="fm-v" id="focusAlt">+14.2 m</span></div>
+                </div>
+              </div>
+
+              <div class="canvas-hint" id="canvasHint">Drag to orbit 3D · Double-click to reset · Click any runner in the tower to spotlight</div>
+            </div>
+
+            <!-- Transport & Scrubber Deck -->
+            <div class="transport-deck">
+              <div class="scrubber-row">
+                <div class="scrubber-track" id="scrubberTrack" role="slider" tabindex="0" aria-label="Race timeline scrubber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="scrubber-ticks" id="scrubberTicks"></div>
+                  <div class="scrubber-fill" id="scrubberFill"></div>
+                  <div class="scrubber-thumb" id="scrubberThumb"></div>
+                </div>
+                <div class="scrubber-bounds">
+                  <span>0.00 s</span>
+                  <span class="scrubber-mid" id="scrubberLeadMark">#1 finishes @ 6.432 s</span>
+                  <span id="scrubberEnd">17.98 s</span>
+                </div>
+              </div>
+
+              <div class="controls-row">
+                <div class="ctrl-group">
+                  <button class="ctrl-btn ctrl-play" id="btnPlay" type="button" aria-label="Play or pause replay">
+                    <svg id="iconPlay" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" hidden><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="iconPause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                    <span id="btnPlayText">Pause</span>
+                  </button>
+                  <button class="ctrl-btn" id="btnRestart" type="button" title="Restart heat (R)">↺ Restart</button>
+                  <button class="ctrl-btn" id="btnResetCam" type="button" title="Reset camera angle">◎ Reset View</button>
+                </div>
+
+                <div class="ctrl-group">
+                  <span class="ctrl-label">SPEED</span>
+                  <div class="pill-group" id="speedGroup">
+                    <button class="pill-btn" data-speed="0.25" type="button">0.25×</button>
+                    <button class="pill-btn" data-speed="0.5" type="button">0.5×</button>
+                    <button class="pill-btn active" data-speed="1" type="button">1×</button>
+                    <button class="pill-btn" data-speed="2" type="button">2×</button>
+                  </div>
+                </div>
+
+                <div class="ctrl-group">
+                  <span class="ctrl-label">TRAILS</span>
+                  <div class="pill-group" id="trailGroup">
+                    <button class="pill-btn active" data-trail="live" type="button">Live</button>
+                    <button class="pill-btn" data-trail="full" type="button">All 50 Ghost</button>
+                    <button class="pill-btn" data-trail="top10" type="button">Top 10</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LIVE TIMING TOWER -->
+          <aside class="timing-tower" aria-label="Live race timing tower">
+            <div class="tower-head">
+              <div>
+                <div class="tower-title">LIVE TIMING TOWER</div>
+                <div class="tower-sub">Click any runner to spotlight path</div>
+              </div>
+              <span class="tower-count" id="towerCount">50 RUNNERS</span>
+            </div>
+            <div class="tower-list" id="towerList"></div>
+          </aside>
+        </div>
+
+        <!-- ARENA DISTRIBUTION & RECORDS STRIP -->
+        <div class="telemetry-strip">
+          <div class="dist-card">
+            <div class="dist-head">
+              <div>
+                <div class="card-kicker">FINISH TIME DISTRIBUTION</div>
+                <div class="dist-sub" id="distSub">Every dot marks one verified capture along the arena timeline · Click to spotlight</div>
+              </div>
+              <div class="dist-legend">
+                <span><i class="dot-gold"></i> #1 Winner</span>
+                <span><i class="dot-cyan"></i> Field (#2–#50)</span>
+                <span><i class="dot-rose"></i> Spotlight</span>
+              </div>
+            </div>
+            <div class="dist-svg-wrap" id="distSvgWrap"></div>
+          </div>
+
+          <div class="records-grid" id="arenaRecords"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: COMPLETE 150-CAP ARCHIVE LEDGER -->
+    <section class="section section-alt" id="ledger">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">02 · COMPLETE 150-CAPTURE TELEMETRY ARCHIVE</div>
+            <h2 class="section-title">Every Capper. Every Millisecond.</h2>
+          </div>
+          <p class="section-note">
+            Browse all 150 verified flag runs. Sort by time, distance, speed, altitude, or route efficiency — click any row to open full speed &amp; elevation sparklines or spotlight the exact path on the 3D stage.
+          </p>
+        </div>
+
+        <!-- Ledger Controls -->
+        <div class="ledger-toolbar">
+          <div class="scope-tabs" id="ledgerScopeTabs" role="tablist" aria-label="Filter captures by arena">
+            <button class="scope-btn active" data-scope="w00t" type="button">w00tabulous <span>50</span></button>
+            <button class="scope-btn" data-scope="bolt" type="button">Bolt_HE <span>50</span></button>
+            <button class="scope-btn" data-scope="duku" type="button">DukuCB3 <span>50</span></button>
+            <button class="scope-btn" data-scope="all" type="button">All 150 <span>150</span></button>
+          </div>
+
+          <div class="ledger-filters">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="ledgerSearch" placeholder="Search player (126 unique)…" autocomplete="off">
+              <button class="search-clear" id="searchClear" type="button" hidden aria-label="Clear search">×</button>
+            </div>
+
+            <div class="quick-pills" id="ledgerQuickFilters">
+              <button class="qpill active" data-filter="all" type="button">All</button>
+              <button class="qpill" data-filter="podium" type="button">Podium Top 3</button>
+              <button class="qpill" data-filter="multi" type="button">Multi-Arena (2×/3×)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ledger-meta-bar">
+          <span id="ledgerResultCount">Showing 50 of 50 captures</span>
+          <span class="ledger-tip">Click any row for speed &amp; altitude telemetry profile</span>
+        </div>
+
+        <div class="table-shell">
+          <table class="ledger-table" id="ledgerTable">
+            <thead>
+              <tr>
+                <th class="col-rank sortable active-sort" data-sort="rank">Rank <i class="sort-ic">▲</i></th>
+                <th class="col-arena" id="thArena" hidden>Arena</th>
+                <th class="col-player sortable" data-sort="player">Player <i class="sort-ic"></i></th>
+                <th class="col-dur sortable" data-sort="dur">Cap Time <i class="sort-ic"></i></th>
+                <th class="col-gap sortable" data-sort="gap">Gap <i class="sort-ic"></i></th>
+                <th class="col-dist sortable" data-sort="dist">3D Dist <i class="sort-ic"></i></th>
+                <th class="col-spd sortable" data-sort="avgSpd">Avg Spd <i class="sort-ic"></i></th>
+                <th class="col-pkspd sortable" data-sort="peakSpd">Peak Spd <i class="sort-ic"></i></th>
+                <th class="col-alt sortable" data-sort="peakAlt">Peak Alt <i class="sort-ic"></i></th>
+                <th class="col-eff sortable" data-sort="eff">Direct % <i class="sort-ic"></i></th>
+                <th class="col-route">Line</th>
+                <th class="col-act"></th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CROSS-ARENA IRONMEN -->
+    <section class="section" id="ironmen">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">03 · CROSS-ARENA ROSTER</div>
+            <h2 class="section-title">The Triple-Arena Ironmen</h2>
+          </div>
+          <p class="section-note">
+            Out of 126 unique community players represented across the three 50-cap heats, only three made the verified cut on every single arena — alongside 18 dual-arena specialists.
+          </p>
+        </div>
+
+        <div class="ironmen-grid" id="ironmenGrid"></div>
+
+        <div class="dual-box">
+          <div class="dual-head">
+            <span class="card-kicker">18 DUAL-ARENA SPECIALISTS</span>
+            <span class="dual-hint">Click any handle to filter all of their captures in the ledger above</span>
+          </div>
+          <div class="dual-chips" id="dualChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THE 4K FILM & ARENA STILLS -->
+    <section class="section section-alt" id="film">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">04 · THE 4K VISUALIZATION FILM</div>
+            <h2 class="section-title">Watch All Three Heats in Native 4K</h2>
+          </div>
+          <p class="section-note">
+            Every silhouette and luminous path in the film is rendered natively in 3840×2160 from the same 150 trajectories explored on this page.
+          </p>
+        </div>
+
+        <div class="film-stage">
+          <div class="video-facade" id="videoFacade">
+            <img src="img/hero-w00t.jpg" alt="50 Caps, One Race — 4K YouTube film preview" class="facade-img">
+            <div class="facade-scrim"></div>
+            <button class="play-orb" id="playYoutubeBtn" type="button" aria-label="Play 50 Caps, One Race 4K YouTube video">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="facade-caption">
+              <span class="facade-badge">4K · 30 FPS · 02:58</span>
+              <span class="facade-title">50 Caps, One Race — CTF-w00tabulousFixed · CTF-Bolt_HE · CTF-DukuCB3(nw)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stills-grid" id="stillsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <div class="footer-brand">50 CAPS, ONE RACE</div>
+        <p class="footer-copy">
+          150 verified Unreal Tournament (1999) ComboGib CTF flag captures · Synchronized base-to-base demo telemetry. Unreal Tournament (1999) is copyright Epic Games and Digital Extremes. Unofficial fan project.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-gold btn-sm" href="https://youtu.be/TXgNVBIFwrQ" target="_blank" rel="noopener">
+          Watch on YouTube ↗
+        </a>
+        <a class="btn btn-ghost btn-sm" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
