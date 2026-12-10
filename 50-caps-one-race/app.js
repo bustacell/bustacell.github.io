@@ -1292,6 +1292,32 @@
       obs.observe($(".hero"));
     }
 
+    // Copy Server IP buttons
+    $$("[data-copy-ip]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const ip = btn.dataset.copyIp;
+        const orig = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(ip);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = ip;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        btn.textContent = "Copied ✓";
+        btn.classList.add("is-copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("is-copied");
+        }, 1800);
+      });
+    });
+
     window.addEventListener("resize", () => {
       resizeHeroCanvas();
       resizeRaceCanvas();
