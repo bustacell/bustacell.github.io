@@ -1296,7 +1296,6 @@
     $$("[data-copy-ip]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const ip = btn.dataset.copyIp;
-        const orig = btn.textContent;
         try {
           await navigator.clipboard.writeText(ip);
         } catch {
@@ -1309,10 +1308,13 @@
           document.execCommand("copy");
           ta.remove();
         }
-        btn.textContent = "Copied ✓";
+        const label = btn.querySelector("[data-copy-label]") || btn;
+        const prev = label.textContent;
+        label.textContent = "Copied ✓";
         btn.classList.add("is-copied");
-        setTimeout(() => {
-          btn.textContent = orig;
+        clearTimeout(btn._copyT);
+        btn._copyT = setTimeout(() => {
+          label.textContent = prev;
           btn.classList.remove("is-copied");
         }, 1800);
       });
