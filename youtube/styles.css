@@ -1,30 +1,9 @@
+/* YouTube Channel Telemetry — base tokens live in ../assets/css/tokens.css */
 :root {
-  --bg: #05070c;
-  --bg-2: #0a0e16;
-  --panel: #0e131d;
-  --panel-2: #131a27;
-  --line: rgba(255, 255, 255, .08);
-  --line-2: rgba(255, 255, 255, .15);
-  --text: #eef1f7;
-  --muted: #98a3b8;
-  --dim: #667085;
-
-  --gold: #f4b740;
-  --gold-2: #ffd97d;
-  --cyan: #52d3ff;
   --yt: #ff4e45;
   --yt-2: #ff7b74;
-  --violet: #a78bfa;
-  --green: #3ddc97;
   --danger: #ff5a6b;
-
-  --radius: 14px;
-  --radius-sm: 10px;
   --wrap: 1320px;
-  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
-  --body: "Inter", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", Consolas, monospace;
-  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

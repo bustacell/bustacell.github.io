@@ -9,18 +9,22 @@
   <meta property="og:description" content="Explore and export SVG/PNG floor plans for all 54 UT99 stock maps plus the Top 10 most played arenas on EatSleepUT.com London.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bustacell.github.io/map-atlas/">
+  <meta property="og:image" content="https://bustacell.github.io/map-atlas/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://bustacell.github.io/map-atlas/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070c'/%3E%3Cpolygon points='32,10 54,22 32,34 10,22' fill='%2338e2ff' fill-opacity='.22' stroke='%2338e2ff' stroke-width='2.5'/%3E%3Cpolygon points='32,22 54,34 32,46 10,34' fill='%23ffbe3b' fill-opacity='.24' stroke='%23ffbe3b' stroke-width='2.5'/%3E%3Cpolygon points='32,34 54,46 32,58 10,46' fill='none' stroke='%2393a0b8' stroke-width='2' stroke-opacity='.55'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#top">Skip to content</a>
   <header class="topbar" id="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="UT99 Stock Map Atlas">
+      <a class="brand" href="#top" aria-label="UT99 Map Atlas">
         <span class="brand-pulse" aria-hidden="true"></span>
         <span class="brand-title">UT99 <span class="brand-sep">/</span> MAP ATLAS</span>
       </a>
@@ -32,12 +36,9 @@
         <a href="#toolkit">Video &amp; Toolkit</a>
       </nav>
       <div class="topbar-actions">
-        <button class="btn btn-glass btn-sm" id="btnOpenExportTop" type="button" title="Export maps as SVG, PNG, or batch ZIP">⬇ Export</button>
-        <button class="btn btn-ghost btn-sm" id="btnSurpriseTop" type="button" title="Load a random stock map">✦ Random</button>
-        <a class="btn btn-gold btn-sm" href="../">
-          UT99 AI Toolkit
-          <span aria-hidden="true">↗</span>
-        </a>
+        <a class="btn btn-ghost btn-sm" href="../">← UT99 AI Toolkit</a>
+        <button class="btn btn-ghost btn-sm" id="btnSurpriseTop" type="button" title="Load a random map">✦ Random</button>
+        <button class="btn btn-gold btn-sm" id="btnOpenExportTop" type="button" title="Export maps as SVG, PNG, or batch ZIP">⬇ Export</button>
       </div>
     </div>
   </header>
@@ -394,7 +395,7 @@
               <input type="search" id="gallerySearch" placeholder="Search map, author, weapon, song…" autocomplete="off">
               <button class="search-clear" id="gallerySearchClear" type="button" hidden aria-label="Clear search">×</button>
             </div>
-            <button class="btn btn-glass btn-sm" id="btnExportGallery" type="button" title="Batch export filtered or all 54 stock maps as SVG / PNG ZIP">⬇ Export Maps (ZIP)</button>
+            <button class="btn btn-glass btn-sm" id="btnExportGallery" type="button" title="Batch export filtered or all 64 maps as SVG / PNG ZIP">⬇ Export Maps (ZIP)</button>
           </div>
         </div>
 
@@ -409,7 +410,7 @@
             <button class="qpill" data-trait="jumppad" type="button">Jump Pads</button>
             <button class="qpill" data-trait="lift" type="button">Lifts</button>
           </div>
-          <span class="gallery-count" id="galleryCount">Showing 54 of 54 arenas</span>
+          <span class="gallery-count" id="galleryCount">Showing 64 of 64 arenas</span>
         </div>
 
         <div class="blueprint-grid" id="blueprintGrid"></div>
@@ -469,7 +470,7 @@
             <div class="ticket-links">
               <a href="unreal://139.162.235.20:7777">unreal://139.162.235.20:7777</a>
               <a href="https://eatsleeput.com" target="_blank" rel="noopener">EatSleepUT.com ↗</a>
-              <a href="../50-caps-one-race/">50 Caps, One Race ↗</a>
+              <a href="../50-caps-one-race/">50 Caps, One Race →</a>
             </div>
           </aside>
         </div>
@@ -576,7 +577,7 @@
               <a class="btn btn-glass btn-lg" href="https://github.com/bustacell/ut99-ai-toolkit/blob/main/docs/MAPATLAS.md" target="_blank" rel="noopener">
                 MAPATLAS Docs ↗
               </a>
-              <a class="btn btn-ghost btn-lg" href="../">UT99 AI Toolkit Home ↗</a>
+              <a class="btn btn-ghost btn-lg" href="../">← UT99 AI Toolkit</a>
             </div>
           </div>
 
@@ -609,8 +610,8 @@
             <div class="ticket-links">
               <a href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">GitHub Repo ↗</a>
               <a href="https://youtu.be/DHQ3SvJ3xsE" target="_blank" rel="noopener">YouTube Video ↗</a>
-              <a href="../50-caps-one-race/">50 Caps, One Race ↗</a>
-              <a href="../">Toolkit Homepage ↗</a>
+              <a href="../50-caps-one-race/">50 Caps, One Race →</a>
+              <a href="../">← Toolkit Homepage</a>
             </div>
           </aside>
         </div>
@@ -621,14 +622,18 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div class="footer-left">
-        <div class="footer-brand">UT99 STOCK MAP ATLAS</div>
+        <div class="footer-brand">UT99 MAP ATLAS</div>
         <p class="footer-copy">
-          Architectural floor plans and downloadable SVGs for all 54 Unreal Tournament (1999) stock maps, built with
-          <a class="inline-link" href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">ut99-ai-toolkit</a>.
+          Architectural floor plans and downloadable SVGs for all 54 Unreal Tournament (1999) stock maps plus the
+          <a class="inline-link" href="https://eatsleeput.com" target="_blank" rel="noopener">EatSleepUT.com</a> Top 10, built with
+          <a class="inline-link" href="../">UT99 AI Toolkit</a>.
+          Also explore <a class="inline-link" href="../50-caps-one-race/">50 Caps, One Race</a>.
           Unreal Tournament (1999) is copyright Epic Games and Digital Extremes. Unofficial fan project.
         </p>
       </div>
       <div class="footer-right">
+        <a class="btn btn-ghost btn-sm" href="../">← UT99 AI Toolkit</a>
+        <a class="btn btn-ghost btn-sm" href="../50-caps-one-race/">50 Caps, One Race</a>
         <a class="btn btn-gold btn-sm" href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="btn btn-ghost btn-sm" href="#top">Back to top ↑</a>
       </div>
@@ -718,7 +723,7 @@
         </div>
 
         <div class="exp-summary" id="expSummary">
-          Ready to package <strong>54 SVG files</strong> into a single downloadable <code>.zip</code> archive.
+          Ready to package <strong>64 SVG files</strong> into a single downloadable <code>.zip</code> archive.
         </div>
 
         <div class="exp-progress" id="expProgressWrap" hidden>

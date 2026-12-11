@@ -1,33 +1,10 @@
-/* UT99 Stock Map Atlas — Architectural Blueprint Observatory Stylesheet */
+/* UT99 Map Atlas — Architectural Blueprint Observatory Stylesheet (base tokens in ../assets/css/tokens.css) */
 :root {
-  --bg: #05070c;
-  --bg-alt: #080c14;
-  --surface: #0c111c;
-  --surface-2: #121a2a;
-  --surface-glass: rgba(11, 16, 28, 0.8);
-  --line: rgba(255, 255, 255, 0.08);
-  --line-2: rgba(255, 255, 255, 0.15);
-  --text: #eef2f9;
-  --muted: #93a0b8;
-  --dim: #626e85;
-  --gold: #ffbe3b;
-  --gold-2: #ffe08a;
-  --gold-glow: rgba(255, 190, 59, 0.28);
-  --cyan: #38e2ff;
-  --cyan-2: #9bf2ff;
-  --cyan-glow: rgba(56, 226, 255, 0.24);
   --mint: #3ee6a8;
   --mint-2: #a7f5d6;
   --mint-glow: rgba(62, 230, 168, 0.35);
-  --rose: #ff4f79;
   --purple: #d86dff;
-  --red: #ff5263;
-  --blue: #4a8cff;
-  --radius: 14px;
   --radius-sm: 9px;
-  --display: "Chakra Petch", system-ui, sans-serif;
-  --body: "Inter", system-ui, -apple-system, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

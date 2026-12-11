@@ -10,9 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <div class="brand-group">
@@ -77,14 +79,14 @@
     </div>
   </header>
 
-  <main class="wrap main-grid">
+  <main id="main" class="wrap main-grid">
     <!-- CONNECT BANNER (shown when no token is configured and not in demo mode) -->
     <section class="connect-banner" id="connectBanner" hidden>
       <div class="connect-left">
-        <div class="kicker">UNLISTED TELEMETRY · LOCAL-ONLY AUTH</div>
+        <div class="kicker">UNLISTED TELEMETRY · LOCAL OVERRIDE AUTH</div>
         <h2>Connect your GoatCounter API key to unlock live visitor stats</h2>
         <p>
-          Your API token stays <strong>strictly inside this browser's <code>localStorage</code></strong> and is never stored in GitHub.
+          Any custom override token you enter stays <strong>strictly inside this browser's <code>localStorage</code></strong>.
           Create a read-only token at
           <a href="https://bustacell.goatcounter.com/user/api" target="_blank" rel="noopener" style="white-space:nowrap">bustacell.goatcounter.com/user/api&nbsp;↗</a>
           (check <strong>Read statistics</strong> only), then paste it below — or explore the dashboard right now with Demo Data.
@@ -101,7 +103,7 @@
           <span class="badge-ok">✓</span>
           <div>
             <strong>Stealth Mode Active</strong>
-            <span>Unlinked from homepage · <code>noindex</code> · zero self-tracking</span>
+            <span>Unlinked from public pages · <code>noindex</code> · self-tracked in Insights</span>
           </div>
         </div>
         <div class="mini-check">

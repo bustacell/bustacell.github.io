@@ -1,26 +1,6 @@
-/* UT99 AI Toolkit: landing page. Dark only (the game's world is dark); tokens on :root. */
+/* UT99 AI Toolkit: landing page. Dark only (the game's world is dark); base tokens live in tokens.css. */
 :root {
-  --bg: #07080b;
-  --bg-2: #0c0f15;
-  --panel: #10141c;
-  --panel-2: #151a24;
-  --line: rgba(255, 255, 255, .08);
-  --line-2: rgba(255, 255, 255, .14);
-  --text: #e9ecf2;
-  --muted: #9aa3b5;
-  --dim: #6c7487;
-  --gold: #f4b740;
-  --gold-2: #ffd77a;
-  --cyan: #52d3ff;
-  --red: #ff5a48;
-  --radius: 14px;
-  --radius-lg: 22px;
   --wrap: 1180px;
-  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
-  --body: "Inter", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", Consolas, monospace;
-  --ease: cubic-bezier(.2, .7, .1, 1);
-  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -36,9 +16,6 @@ a:hover { color: #fff; }
 code { font-family: var(--mono); font-size: .88em; background: rgba(255,255,255,.06); border: 1px solid var(--line);
   padding: .08em .4em; border-radius: 6px; color: #f3f5fa; overflow-wrap: anywhere; }
 em { font-style: normal; color: #fff; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
-.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--gold); color: #000; padding: 8px 14px; border-radius: 8px; }
-.skip:focus { left: 16px; }
 
 /* ---------- nav ---------- */
 .nav {
@@ -47,7 +24,7 @@ em { font-style: normal; color: #fff; }
   transition: background .3s var(--ease), border-color .3s var(--ease), backdrop-filter .3s;
   border-bottom: 1px solid transparent;
 }
-.nav.scrolled { background: rgba(7, 8, 11, .72); backdrop-filter: blur(14px) saturate(140%); border-bottom-color: var(--line); }
+.nav.scrolled { background: rgba(5, 7, 12, .76); backdrop-filter: blur(14px) saturate(140%); border-bottom-color: var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 600 17px/1 var(--display); letter-spacing: .02em; }
 .brand b { color: var(--gold); font-weight: 700; }
 .brand-mark { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 4px 14px -4px rgba(225,37,27,.6); }
@@ -83,8 +60,8 @@ em { font-style: normal; color: #fff; }
 .hero::before { /* legibility gradient + vignette */
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
-    radial-gradient(120% 90% at 78% 70%, transparent 30%, rgba(7,8,11,.55) 70%, var(--bg) 100%),
-    linear-gradient(90deg, rgba(7,8,11,.96) 0%, rgba(7,8,11,.82) 32%, rgba(7,8,11,.25) 62%, transparent 80%),
+    radial-gradient(120% 90% at 78% 70%, transparent 30%, rgba(5,7,12,.55) 70%, var(--bg) 100%),
+    linear-gradient(90deg, rgba(5,7,12,.96) 0%, rgba(5,7,12,.82) 32%, rgba(5,7,12,.25) 62%, transparent 80%),
     linear-gradient(0deg, var(--bg) 0%, transparent 22%);
 }
 .hero::after { /* fine scanlines, a nod to CRT era */
@@ -288,7 +265,7 @@ details p { margin: 0; padding: 0 22px 22px; color: var(--muted); }
   .rel { grid-template-columns: 1fr; gap: 12px; }
   .rel .btn { justify-self: start; }
   .hero-credit { display: none; }
-  .hero::before { background: linear-gradient(0deg, var(--bg) 0%, rgba(7,8,11,.7) 45%, rgba(7,8,11,.88) 100%); }
+  .hero::before { background: linear-gradient(0deg, var(--bg) 0%, rgba(5,7,12,.7) 45%, rgba(5,7,12,.88) 100%); }
   .howto li { grid-template-columns: minmax(0, 1fr); }
   .term-body { font-size: 13px; padding: 20px; }
   .btn { height: 50px; }

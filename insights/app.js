@@ -24,7 +24,7 @@
     { name: 'Main Page (UT99 AI Toolkit)', path: '/',                  url: '../',                  expectTracked: true },
     { name: '50 Caps, One Race',           path: '/50-caps-one-race/', url: '../50-caps-one-race/', expectTracked: true },
     { name: 'UT99 Map Atlas',              path: '/map-atlas/',        url: '../map-atlas/',        expectTracked: true },
-    { name: 'YouTube Telemetry',           path: '/youtube/',          url: '../youtube/',          expectTracked: true },
+    { name: 'YouTube Telemetry',           path: '/youtube/',          url: '../youtube/',          expectTracked: true, expectNoIndex: true },
     { name: 'Stealth Insights (this page)',path: '/insights/',         url: './',                   expectTracked: true, expectNoIndex: true },
   ];
 
