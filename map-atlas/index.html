@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UT99 Stock Map Atlas — All 54 Floor Plans, 3D Stacks &amp; Bot Paths</title>
-  <meta name="description" content="Interactive architectural floor plans, downloadable SVGs, 3D exploded floor stacks, elevation cutaways, item locators, and real bot navigation meshes for all 54 Unreal Tournament (1999) stock maps.">
-  <meta property="og:title" content="UT99 Stock Map Atlas — All 54 Floor Plans &amp; Vector SVGs">
-  <meta property="og:description" content="Explore every floor, weapon, power-up, lift, teleporter, and bot path across all 54 Unreal Tournament (1999) stock maps. Generated from compiled .unr files by ut99-ai-toolkit.">
+  <title>UT99 Map Atlas — All 54 Stock Maps + EatSleepUT Top 10 Floor Plans</title>
+  <meta name="description" content="Interactive architectural floor plans, downloadable SVGs &amp; PNGs, 3D exploded floor stacks, elevation cutaways, and bot navigation meshes for all 54 Unreal Tournament (1999) stock maps plus the Top 10 EatSleepUT.com community arenas.">
+  <meta property="og:title" content="UT99 Map Atlas — 54 Stock Maps + EatSleepUT Top 10 Floor Plans">
+  <meta property="og:description" content="Explore and export SVG/PNG floor plans for all 54 UT99 stock maps plus the Top 10 most played arenas on EatSleepUT.com London.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bustacell.github.io/map-atlas/">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,13 +26,14 @@
       </a>
       <nav class="nav-links" aria-label="Page sections">
         <a href="#observatory">Observatory</a>
-        <a href="#gallery">All 54 Maps</a>
-        <a href="#ledger">Atlas Ledger</a>
-        <a href="#records">Records &amp; Authors</a>
-        <a href="#toolkit">Toolkit</a>
+        <a href="#gallery">All 64 Maps</a>
+        <a href="#eatsleeput">EatSleepUT Top 10</a>
+        <a href="#ledger">Ledger</a>
+        <a href="#toolkit">Video &amp; Toolkit</a>
       </nav>
       <div class="topbar-actions">
-        <button class="btn btn-glass btn-sm" id="btnSurpriseTop" type="button" title="Load a random stock map">✦ Random Map</button>
+        <button class="btn btn-glass btn-sm" id="btnOpenExportTop" type="button" title="Export maps as SVG, PNG, or batch ZIP">⬇ Export</button>
+        <button class="btn btn-ghost btn-sm" id="btnSurpriseTop" type="button" title="Load a random stock map">✦ Random</button>
         <a class="btn btn-gold btn-sm" href="../">
           UT99 AI Toolkit
           <span aria-hidden="true">↗</span>
@@ -58,7 +59,7 @@
       <div class="wrap hero-content">
         <div class="hero-eyebrow">
           <span class="pill-live">UT99 MAP ATLAS · v1.6</span>
-          <span class="eyebrow-text">ALL 54 STOCK ARENAS · COMPILED BSP TO VECTOR FLOORPLANS</span>
+          <span class="eyebrow-text">54 STOCK ARENAS + EATSLEEPUT.COM TOP 10 · VECTOR FLOORPLANS</span>
         </div>
 
         <h1 class="hero-title">
@@ -67,7 +68,7 @@
         </h1>
 
         <p class="hero-lead">
-          Architectural top-down floor plans, downloadable vector SVGs, interactive 3D exploded floor stacks, and real Unreal Engine bot navigation meshes — extracted directly from all 54 original Unreal Tournament (1999) stock <code>.unr</code> maps.
+          Architectural top-down floor plans, batch SVG &amp; PNG exports, interactive 3D exploded floor stacks, and real Unreal Engine bot navigation meshes — extracted directly from all 54 original Unreal Tournament (1999) stock <code>.unr</code> maps plus the Top 10 most played arenas on <a class="inline-link" href="#eatsleeput">EatSleepUT.com London</a>.
         </p>
 
         <div class="hero-actions">
@@ -75,10 +76,13 @@
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 22 7.5 12 13 2 7.5 12 2"/><polyline points="2 12.5 12 18 22 12.5"/><polyline points="2 17.5 12 23 22 17.5"/></svg>
             Launch Blueprint Observatory
           </a>
-          <a class="btn btn-glass btn-lg" href="#gallery">
-            Browse All 54 Maps
-            <span aria-hidden="true">↓</span>
+          <a class="btn btn-glass btn-lg" href="https://youtu.be/DHQ3SvJ3xsE" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Watch the Video
           </a>
+          <button class="btn btn-ghost btn-lg" id="btnExportHero" type="button">
+            ⬇ Export All (SVG / PNG)
+          </button>
           <button class="btn btn-ghost btn-lg" id="btnSurpriseHero" type="button">
             Surprise Me ✦
           </button>
@@ -87,9 +91,9 @@
         <div class="hero-panel">
           <div class="hero-stats" aria-label="Atlas summary statistics">
             <div class="stat-tile">
-              <div class="stat-label">Stock UT99 Arenas</div>
-              <div class="stat-val" id="heroStatMaps">54</div>
-              <div class="stat-sub">27 DM · 10 CTF · 10 DOM · 7 AS</div>
+              <div class="stat-label">UT99 Arenas Mapped</div>
+              <div class="stat-val" id="heroStatMaps">64</div>
+              <div class="stat-sub">54 Stock + 10 EatSleepUT Top Maps</div>
             </div>
             <div class="stat-tile">
               <div class="stat-label">Vector SVG Sheets</div>
@@ -146,8 +150,8 @@
         <div class="obs-picker-bar">
           <div class="featured-tabs" id="featuredTabs" role="tablist" aria-label="Featured classic arenas"></div>
           <div class="quick-select-wrap">
-            <label for="quickMapSelect" class="qs-label">JUMP TO ANY OF 54 MAPS</label>
-            <select id="quickMapSelect" class="qs-select" aria-label="Jump to any UT99 stock map"></select>
+            <label for="quickMapSelect" class="qs-label">JUMP TO ANY OF 64 MAPS</label>
+            <select id="quickMapSelect" class="qs-select" aria-label="Jump to any UT99 map"></select>
           </div>
         </div>
 
@@ -212,6 +216,7 @@
                 <button class="float-tool" id="btnZoomIn" type="button" title="Zoom in (+)">+</button>
                 <button class="float-tool" id="btnZoomOut" type="button" title="Zoom out (-)">−</button>
                 <button class="float-tool" id="btnResetView" type="button" title="Reset camera / fit view (R)">◎</button>
+                <button class="float-tool" id="btnSnapshotPng" type="button" title="Download current viewport as PNG">⬇</button>
                 <button class="float-tool" id="btnFullscreen" type="button" title="Toggle fullscreen">⛶</button>
               </div>
 
@@ -280,8 +285,9 @@
                     <div class="pill-group" id="svgSheetPills"></div>
                   </div>
                   <div class="ctrl-group">
-                    <a class="ctrl-btn ctrl-play" id="btnDownloadSvgBar" href="#" download>⬇ Download .SVG</a>
-                    <a class="ctrl-btn" id="btnOpenRawSvg" href="#" target="_blank" rel="noopener">Open Raw SVG ↗</a>
+                    <a class="ctrl-btn ctrl-play" id="btnDownloadSvgBar" href="#" download>⬇ SVG</a>
+                    <button class="ctrl-btn" id="btnDownloadSvgAsPngBar" type="button">⬇ PNG (2K)</button>
+                    <a class="ctrl-btn" id="btnOpenRawSvg" href="#" target="_blank" rel="noopener">Raw ↗</a>
                   </div>
                 </div>
               </div>
@@ -342,7 +348,14 @@
 
               <!-- Official Toolkit SVG Export Box -->
               <div class="insp-block insp-svg-box">
-                <div class="insp-kicker"><span>OFFICIAL TOOLKIT SVGS</span><span class="insp-meta">ut99-ai-toolkit</span></div>
+                <div class="insp-kicker">
+                  <span>EXPORT · SVG &amp; PNG</span>
+                  <button class="insp-export-link" id="btnExportMapQuick" type="button">Batch Export…</button>
+                </div>
+                <div class="insp-quick-exports">
+                  <button class="exp-pill-btn" id="btnExportCanvasPng" type="button" title="Save current Observatory view (2D/3D/X-Ray) as PNG">⬇ Current View PNG</button>
+                  <button class="exp-pill-btn gold" id="btnExportAllQuick" type="button" title="Open Export All (ZIP) dialog">⬇ Export All (ZIP)</button>
+                </div>
                 <div class="svg-dl-list" id="svgDlList"></div>
               </div>
             </div>
@@ -351,26 +364,28 @@
       </div>
     </section>
 
-    <!-- SECTION 2: COMPLETE 54-MAP VISUAL GALLERY -->
+    <!-- SECTION 2: COMPLETE 64-MAP VISUAL GALLERY -->
     <section class="section section-alt" id="gallery">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="kicker">02 · COMPLETE 54-MAP BLUEPRINT GALLERY</div>
-            <h2 class="section-title">Every UT99 Stock Arena at a Glance</h2>
+            <div class="kicker">02 · COMPLETE 64-MAP BLUEPRINT GALLERY</div>
+            <h2 class="section-title">All 54 Stock Maps + EatSleepUT Top 10</h2>
           </div>
           <p class="section-note">
-            Every silhouette below is drawn from the real walkable BSP geometry of the original 1999 maps. Filter by game mode, weapon, author, or architectural feature — click any blueprint to open it in the Observatory or download its SVG.
+            Every silhouette below is drawn from the real walkable BSP geometry of the compiled <code>.unr</code> maps. Filter by collection, game mode, weapon, author, or architectural feature — click any blueprint to open it in the Observatory or export SVG / PNG.
           </p>
         </div>
 
         <div class="ledger-toolbar">
-          <div class="scope-tabs" id="galleryModeTabs" role="tablist" aria-label="Filter maps by game mode">
-            <button class="scope-btn active" data-mode="ALL" type="button">All Stock <span>54</span></button>
-            <button class="scope-btn" data-mode="DM" type="button">Deathmatch <span>27</span></button>
-            <button class="scope-btn" data-mode="CTF" type="button">CTF <span>10</span></button>
-            <button class="scope-btn" data-mode="DOM" type="button">Domination <span>10</span></button>
-            <button class="scope-btn" data-mode="AS" type="button">Assault <span>7</span></button>
+          <div class="scope-tabs" id="galleryModeTabs" role="tablist" aria-label="Filter maps by game mode or collection">
+            <button class="scope-btn active" data-mode="ALL" type="button">All <span>64</span></button>
+            <button class="scope-btn" data-mode="STOCK" type="button">Stock <span>54</span></button>
+            <button class="scope-btn scope-esut" data-mode="ESUT" type="button">EatSleepUT Top 10 <span>10</span></button>
+            <button class="scope-btn" data-mode="DM" type="button">DM <span>27</span></button>
+            <button class="scope-btn" data-mode="CTF" type="button">CTF <span>20</span></button>
+            <button class="scope-btn" data-mode="DOM" type="button">DOM <span>10</span></button>
+            <button class="scope-btn" data-mode="AS" type="button">AS <span>7</span></button>
           </div>
 
           <div class="ledger-filters">
@@ -379,6 +394,7 @@
               <input type="search" id="gallerySearch" placeholder="Search map, author, weapon, song…" autocomplete="off">
               <button class="search-clear" id="gallerySearchClear" type="button" hidden aria-label="Clear search">×</button>
             </div>
+            <button class="btn btn-glass btn-sm" id="btnExportGallery" type="button" title="Batch export filtered or all 54 stock maps as SVG / PNG ZIP">⬇ Export Maps (ZIP)</button>
           </div>
         </div>
 
@@ -400,21 +416,83 @@
       </div>
     </section>
 
+    <!-- SECTION 2.5: EATSLEEPUT.COM LONDON TOP 10 SHOUTOUT -->
+    <section class="section venue-section esut-showcase" id="eatsleeput">
+      <div class="venue-glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="venue-grid">
+          <div class="venue-copy">
+            <div class="kicker">03 · COMMUNITY SERVER SPOTLIGHT · EATSLEEPUT.COM</div>
+            <h2 class="venue-title">Top 10 Most Played on<br><span>EatSleepUT London.</span></h2>
+            <p class="venue-desc">
+              UT99 is still alive every night on <a class="inline-link" href="https://eatsleeput.com" target="_blank" rel="noopener">EatSleepUT.com</a>'s London ComboGib CTF server. Alongside all 54 stock maps, we extracted floor plans, multi-level stacks, and full bot path networks for the <strong>Top 10 most played custom arenas</strong> ranked across <strong>4,683 recorded server matches</strong>.
+            </p>
+
+            <div class="venue-ctas">
+              <a class="btn btn-gold btn-lg" href="unreal://139.162.235.20:7777">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                Join EatSleepUT London
+              </a>
+              <button class="btn btn-glass btn-lg" id="btnExportEsutZip" type="button">
+                ⬇ Export Top 10 (ZIP)
+              </button>
+              <a class="btn btn-ghost btn-lg" href="https://eatsleeput.com" target="_blank" rel="noopener">EatSleepUT.com ↗</a>
+            </div>
+          </div>
+
+          <aside class="ticket" aria-label="EatSleepUT London server details">
+            <div class="ticket-radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+
+            <div class="ticket-head">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>LONDON · UNITED KINGDOM</span>
+            </div>
+
+            <div class="ticket-brand">EatSleepUT<em>.com</em></div>
+            <div class="ticket-mode">ComboGib CTF · Grapple · Active Community Rotation</div>
+
+            <div class="ticket-ip-k">Server address</div>
+            <div class="ticket-ip">
+              <code>139.162.235.20<span>:7777</span></code>
+              <button class="ticket-copy" type="button" data-copy="139.162.235.20:7777">
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+
+            <div class="ub" role="region" aria-label="Server as listed in UT99">
+              <div class="ub-bar"><span>UT SERVER BROWSER</span><span>LIVE</span></div>
+              <div class="ub-row">
+                <span class="ub-name">--- ComboGib CTF (Grapple) -- London --- EatSleepUT.com</span>
+              </div>
+            </div>
+
+            <div class="ticket-links">
+              <a href="unreal://139.162.235.20:7777">unreal://139.162.235.20:7777</a>
+              <a href="https://eatsleeput.com" target="_blank" rel="noopener">EatSleepUT.com ↗</a>
+              <a href="../50-caps-one-race/">50 Caps, One Race ↗</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="esut-rank-grid" id="esutRankGrid"></div>
+      </div>
+    </section>
+
     <!-- SECTION 3: ARCHITECTURAL LEDGER -->
-    <section class="section" id="ledger">
+    <section class="section section-alt" id="ledger">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="kicker">03 · COMPLETE ARCHITECTURAL LEDGER</div>
+            <div class="kicker">04 · COMPLETE ARCHITECTURAL LEDGER</div>
             <h2 class="section-title">Compare Dimensions, Verticality &amp; Bot Meshes</h2>
           </div>
           <p class="section-note">
-            Sort all 54 stock maps by floor area, vertical elevation span, multi-level stack depth, arsenal count, or Unreal bot path complexity. Click any row to expand its architectural summary or jump straight to its floor plan.
+            Sort all 64 maps (54 stock + 10 EatSleepUT favorites) by floor area, vertical elevation span, multi-level stack depth, arsenal count, or Unreal bot path complexity.
           </p>
         </div>
 
         <div class="ledger-meta-bar">
-          <span id="ledgerCount">54 stock UT99 maps</span>
+          <span id="ledgerCount">64 UT99 maps (54 stock + 10 EatSleepUT)</span>
           <span class="ledger-tip">Scale: 52.5 Unreal Units ≈ 1 meter · Click any column header to sort</span>
         </div>
 
@@ -442,15 +520,15 @@
     </section>
 
     <!-- SECTION 4: ARCHITECTURAL RECORDS & DESIGNERS -->
-    <section class="section section-alt" id="records">
+    <section class="section" id="records">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="kicker">04 · ARCHITECTURAL RECORDS &amp; DESIGNERS</div>
-            <h2 class="section-title">Extremes of the 1999 Stock Rotation</h2>
+            <div class="kicker">05 · ARCHITECTURAL RECORDS &amp; DESIGNERS</div>
+            <h2 class="section-title">Extremes of the UT99 Atlas</h2>
           </div>
           <p class="section-note">
-            From sky-scraping low-gravity towers to labyrinthine gothic cathedrals — click any record card to inspect the champion arena, or click any original UT99 designer to filter their portfolio.
+            From sky-scraping low-gravity towers to labyrinthine gothic cathedrals — click any record card to inspect the champion arena, or click any designer to filter their maps.
           </p>
         </div>
 
@@ -458,7 +536,7 @@
 
         <div class="dual-box">
           <div class="dual-head">
-            <span class="card-kicker">ORIGINAL UT99 LEVEL DESIGNERS</span>
+            <span class="card-kicker">UT99 LEVEL DESIGNERS</span>
             <span class="dual-hint">Click any designer to filter the blueprint gallery above</span>
           </div>
           <div class="dual-chips" id="authorChips"></div>
@@ -466,66 +544,76 @@
       </div>
     </section>
 
-    <!-- SECTION 5: POWERED BY UT99 AI TOOLKIT -->
-    <section class="section venue-section" id="toolkit">
+    <!-- SECTION 5: VIDEO & POWERED BY UT99 AI TOOLKIT -->
+    <section class="section section-alt venue-section" id="toolkit">
       <div class="venue-glow" aria-hidden="true"></div>
-      <div class="wrap venue-grid">
-        <div class="venue-copy">
-          <div class="kicker">05 · HOW THESE BLUEPRINTS WERE MADE</div>
-          <h2 class="venue-title">Zero UnrealEd.<br><span>Pure .unr BSP Parsing.</span></h2>
-          <p class="venue-desc">
-            Every floor plan, SVG sheet, item coordinate, lift platform, and bot navigation link on this site was extracted directly from compiled Unreal Tournament (1999) map packages using <code>tools/mapatlas/map_atlas.py</code> from the open-source <strong>UT99 AI Toolkit</strong>. Run it on your own custom maps, cache files, or demo trails.
-          </p>
+      <div class="wrap">
+        <div class="venue-grid">
+          <div class="venue-copy">
+            <div class="kicker">06 · VIDEO &amp; HOW THESE BLUEPRINTS WERE MADE</div>
+            <h2 class="venue-title">Zero UnrealEd.<br><span>Pure .unr BSP Parsing.</span></h2>
+            <p class="venue-desc">
+              Every floor plan, SVG sheet, item coordinate, lift platform, and bot navigation link on this site was extracted directly from compiled Unreal Tournament (1999) map packages using <code>tools/mapatlas/map_atlas.py</code> from the open-source <strong>UT99 AI Toolkit</strong>. Watch the companion video or run it on your own maps.
+            </p>
 
-          <div class="venue-maps">
-            <span class="vm-k">What map_atlas.py reads</span>
-            <span class="vm-chip">Level BSP Floors</span>
-            <span class="vm-chip">Auto Level Cuts</span>
-            <span class="vm-chip">Mover Brushes</span>
-            <span class="vm-chip">ReachSpec Bot Graph</span>
-            <span class="vm-chip">PNG + SVG + JSON</span>
-          </div>
-
-          <div class="venue-ctas">
-            <a class="btn btn-gold btn-lg" href="https://github.com/bustacell/ut99-ai-toolkit/blob/main/docs/MAPATLAS.md" target="_blank" rel="noopener">
-              Read MAPATLAS Docs ↗
+            <a class="yt-card" href="https://youtu.be/DHQ3SvJ3xsE" target="_blank" rel="noopener">
+              <div class="yt-thumb">
+                <img src="https://i.ytimg.com/vi/DHQ3SvJ3xsE/hqdefault.jpg" alt="You Asked: Floor Plans of Every UT99 Map — YouTube video" loading="lazy">
+                <span class="yt-play-btn" aria-hidden="true">▶</span>
+              </div>
+              <div class="yt-meta">
+                <span class="yt-kicker">YOUTUBE · BUSTACELL</span>
+                <strong>You Asked: Floor Plans of Every UT99 Map</strong>
+                <span>Watch the behind-the-scenes breakdown &amp; map atlas showcase ↗</span>
+              </div>
             </a>
-            <a class="btn btn-ghost btn-lg" href="../">UT99 AI Toolkit Home ↗</a>
-          </div>
-        </div>
 
-        <aside class="ticket" aria-label="UT99 AI Toolkit map atlas commands">
-          <div class="ticket-radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-
-          <div class="ticket-head">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>OPEN SOURCE · MIT LICENSE · PYTHON</span>
-          </div>
-
-          <div class="ticket-brand">ut99-ai-toolkit<em> · mapatlas</em></div>
-          <div class="ticket-mode">Generate PNG + SVG + JSON floor plans for any UT99 map</div>
-
-          <div class="ticket-ip-k">Generate one map with bot paths</div>
-          <div class="ticket-ip">
-            <code>map_atlas.py CTF-Face <span>--paths</span></code>
-            <button class="ticket-copy" type="button" data-copy="python tools\mapatlas\map_atlas.py CTF-Face --paths">
-              <span data-copy-label>Copy</span>
-            </button>
-          </div>
-
-          <div class="ub" role="region" aria-label="Batch generation command">
-            <div class="ub-bar"><span>POWERSHELL · BATCH MODE</span><span>PNG + SVG + JSON</span></div>
-            <div class="ub-row">
-              <span class="ub-name">python tools\mapatlas\map_atlas.py --all --prefix CTF- --paths</span>
+            <div class="venue-ctas">
+              <a class="btn btn-gold btn-lg" href="https://youtu.be/DHQ3SvJ3xsE" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                Watch on YouTube ↗
+              </a>
+              <a class="btn btn-glass btn-lg" href="https://github.com/bustacell/ut99-ai-toolkit/blob/main/docs/MAPATLAS.md" target="_blank" rel="noopener">
+                MAPATLAS Docs ↗
+              </a>
+              <a class="btn btn-ghost btn-lg" href="../">UT99 AI Toolkit Home ↗</a>
             </div>
           </div>
 
-          <div class="ticket-links">
-            <a href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">GitHub Repo ↗</a>
-            <a href="../50-caps-one-race/">50 Caps, One Race ↗</a>
-            <a href="../">Toolkit Homepage ↗</a>
-          </div>
-        </aside>
+          <aside class="ticket" aria-label="UT99 AI Toolkit map atlas commands">
+            <div class="ticket-radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+
+            <div class="ticket-head">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>OPEN SOURCE · MIT LICENSE · PYTHON</span>
+            </div>
+
+            <div class="ticket-brand">ut99-ai-toolkit<em> · mapatlas</em></div>
+            <div class="ticket-mode">Generate PNG + SVG + JSON floor plans for any UT99 map</div>
+
+            <div class="ticket-ip-k">Generate one map with bot paths</div>
+            <div class="ticket-ip">
+              <code>map_atlas.py CTF-Face <span>--paths</span></code>
+              <button class="ticket-copy" type="button" data-copy="python tools\mapatlas\map_atlas.py CTF-Face --paths">
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+
+            <div class="ub" role="region" aria-label="Batch generation command">
+              <div class="ub-bar"><span>POWERSHELL · BATCH MODE</span><span>PNG + SVG + JSON</span></div>
+              <div class="ub-row">
+                <span class="ub-name">python tools\mapatlas\map_atlas.py --all --prefix CTF- --paths</span>
+              </div>
+            </div>
+
+            <div class="ticket-links">
+              <a href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">GitHub Repo ↗</a>
+              <a href="https://youtu.be/DHQ3SvJ3xsE" target="_blank" rel="noopener">YouTube Video ↗</a>
+              <a href="../50-caps-one-race/">50 Caps, One Race ↗</a>
+              <a href="../">Toolkit Homepage ↗</a>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -546,6 +634,111 @@
       </div>
     </div>
   </footer>
+
+  <!-- EXPORT & BATCH DOWNLOAD MODAL -->
+  <div class="modal-backdrop" id="exportModal" hidden role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">UT99 MAP ATLAS · EXPORT ENGINE</div>
+          <h3 class="modal-title" id="exportModalTitle">Export Floor Plans (SVG &amp; PNG)</h3>
+        </div>
+        <button class="modal-close" id="btnCloseExport" type="button" aria-label="Close export modal">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="exp-field">
+          <label class="exp-label">1. WHICH MAPS TO EXPORT</label>
+          <div class="exp-seg" id="expScopeGroup">
+            <button class="exp-opt" data-scope="current" type="button">
+              <strong id="expScopeCurName">Current Map</strong>
+              <span id="expScopeCurSub">Active arena</span>
+            </button>
+            <button class="exp-opt" data-scope="filtered" type="button">
+              <strong>Filtered View</strong>
+              <span id="expScopeFiltSub">64 maps</span>
+            </button>
+            <button class="exp-opt" data-scope="esut" type="button">
+              <strong>EatSleepUT Top 10</strong>
+              <span>10 community maps</span>
+            </button>
+            <button class="exp-opt active" data-scope="all" type="button">
+              <strong>All 64 Maps</strong>
+              <span>54 Stock + 10 ESU</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="exp-row-2">
+          <div class="exp-field">
+            <label class="exp-label">2. FILE FORMAT</label>
+            <div class="exp-seg" id="expFormatGroup">
+              <button class="exp-opt active" data-format="svg" type="button">
+                <strong>SVG</strong>
+                <span>Crisp vector</span>
+              </button>
+              <button class="exp-opt" data-format="png" type="button">
+                <strong>PNG</strong>
+                <span>Raster image</span>
+              </button>
+              <button class="exp-opt" data-format="both" type="button">
+                <strong>SVG + PNG</strong>
+                <span>Both formats</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="exp-field">
+            <label class="exp-label">3. FLOOR SHEETS</label>
+            <div class="exp-seg" id="expSheetsGroup">
+              <button class="exp-opt active" data-sheets="overview" type="button">
+                <strong>1 per Map</strong>
+                <span>Overview sheet</span>
+              </button>
+              <button class="exp-opt" data-sheets="all" type="button">
+                <strong>All Levels</strong>
+                <span>Every L1..Ln + all</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-field" id="expResField" hidden>
+          <label class="exp-label">PNG RESOLUTION</label>
+          <div class="exp-seg" id="expResGroup">
+            <button class="exp-opt active" data-res="2048" type="button">
+              <strong>2048 × 1152</strong>
+              <span>2K crisp (faster)</span>
+            </button>
+            <button class="exp-opt" data-res="3840" type="button">
+              <strong>3840 × 2160</strong>
+              <span>4K Ultra HD</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="exp-summary" id="expSummary">
+          Ready to package <strong>54 SVG files</strong> into a single downloadable <code>.zip</code> archive.
+        </div>
+
+        <div class="exp-progress" id="expProgressWrap" hidden>
+          <div class="exp-prog-top">
+            <span id="expProgText">Preparing archive…</span>
+            <span id="expProgPct">0%</span>
+          </div>
+          <div class="exp-prog-track"><div class="exp-prog-fill" id="expProgFill"></div></div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-ghost btn-sm" id="btnExpSingleViewPng" type="button">⬇ Snapshot Current Viewport (PNG)</button>
+        <div class="modal-foot-right">
+          <button class="btn btn-ghost btn-sm" id="btnCancelExport" type="button" hidden>Cancel</button>
+          <button class="btn btn-gold btn-sm" id="btnStartExport" type="button">⬇ Download .ZIP Archive</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"

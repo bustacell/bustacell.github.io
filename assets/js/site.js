@@ -21,7 +21,7 @@
         if (e.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    links.forEach((a) => { const t = $(a.getAttribute('href')); if (t) spy.observe(t); });
+    links.forEach((a) => { const h = a.getAttribute('href'); const t = h && h.startsWith('#') ? $(h) : null; if (t) spy.observe(t); });
   }
 
   /* ---- reveal on scroll ---- */

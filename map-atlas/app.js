@@ -1662,7 +1662,8 @@
           <div><span>${esc(sv.label)}</span><small>${Math.round(sv.bytes / 1024)} KB</small></div>
           <div class="svg-dl-acts">
             <button class="svg-mini-btn" data-open-svg="${idx}" type="button">View</button>
-            <a class="svg-mini-btn dl" href="${esc(sv.file)}" download="${esc(sv.download)}">⬇ SVG</a>
+            <a class="svg-mini-btn dl" href="${esc(sv.file)}" download="${esc(sv.download)}">SVG</a>
+            <button class="svg-mini-btn png" data-dl-png="${idx}" type="button" title="Download high-res PNG">PNG</button>
           </div>
         </div>`
       )
@@ -1707,17 +1708,18 @@
       })
       .join("");
 
-    // Populate quick select dropdown grouped by mode
-    const groups = ["DM", "CTF", "DOM", "AS"];
-    $("#quickMapSelect").innerHTML = groups
-      .map((mode) => {
-        const list = state.catalog.maps.filter((m) => m.mode === mode);
-        const opts = list
-          .map((m) => `<option value="${m.id}" ${m.id === state.activeId ? "selected" : ""}>${esc(m.name)} — ${esc(m.title)}${m.levels > 1 ? ` (${m.levels}L)` : ""}</option>`)
-          .join("");
-        return `<optgroup label="${MODE_META[mode].label} (${list.length})">${opts}</optgroup>`;
-      })
-      .join("");
+    // Populate quick select dropdown grouped by mode + EatSleepUT Top 10
+    const esutList = state.catalog.maps.filter((m) => m.collection === "esut").sort((a, b) => (a.esutRank || 99) - (b.esutRank || 99));
+    const stockGroups = ["DM", "CTF", "DOM", "AS"];
+    const optHtml = [];
+    if (esutList.length) {
+      optHtml.push(`<optgroup label="EatSleepUT Top 10 (${esutList.length})">${esutList.map((m) => `<option value="${m.id}" ${m.id === state.activeId ? "selected" : ""}>#${m.esutRank} ${esc(m.name)} (${m.esutMatches} matches)</option>`).join("")}</optgroup>`);
+    }
+    for (const mode of stockGroups) {
+      const list = state.catalog.maps.filter((m) => m.collection !== "esut" && m.mode === mode);
+      optHtml.push(`<optgroup label="Stock ${MODE_META[mode].label} (${list.length})">${list.map((m) => `<option value="${m.id}" ${m.id === state.activeId ? "selected" : ""}>${esc(m.name)} — ${esc(m.title)}${m.levels > 1 ? ` (${m.levels}L)` : ""}</option>`).join("")}</optgroup>`);
+    }
+    $("#quickMapSelect").innerHTML = optHtml.join("");
   }
 
   function syncSelectionsUI() {
@@ -1731,11 +1733,13 @@
     $$(".bp-card").forEach((el) => el.classList.toggle("is-selected", el.dataset.mapId === state.activeId));
   }
 
-  // ==================== 54-MAP GALLERY ====================
+  // ==================== 64-MAP GALLERY & EATSLEEPUT TOP 10 ====================
   function getFilteredMaps() {
     const q = state.gallerySearch.trim().toLowerCase();
     return state.catalog.maps.filter((m) => {
-      if (state.galleryMode !== "ALL" && m.mode !== state.galleryMode) return false;
+      if (state.galleryMode === "STOCK" && m.collection !== "stock") return false;
+      else if (state.galleryMode === "ESUT" && m.collection !== "esut") return false;
+      else if (state.galleryMode !== "ALL" && state.galleryMode !== "STOCK" && state.galleryMode !== "ESUT" && m.mode !== state.galleryMode) return false;
       if (state.galleryTrait === "multi" && m.levels < 2) return false;
       if (state.galleryTrait === "redeemer" && !m.hasRedeemer) return false;
       if (state.galleryTrait === "udamage" && !m.hasUDamage) return false;
@@ -1744,7 +1748,7 @@
       if (state.galleryTrait === "jumppad" && m.jumppads < 1) return false;
       if (state.galleryTrait === "lift" && m.lifts < 1) return false;
       if (q) {
-        const hay = `${m.name} ${m.title} ${m.author} ${m.song} ${m.weaponList.join(" ")} ${m.powerupList.join(" ")}`.toLowerCase();
+        const hay = `${m.name} ${m.title} ${m.author} ${m.song} ${m.collection === "esut" ? "eatsleeput esu community" : "stock"} ${m.weaponList.join(" ")} ${m.powerupList.join(" ")}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1753,10 +1757,10 @@
 
   function renderGallery() {
     const list = getFilteredMaps();
-    $("#galleryCount").textContent = `Showing ${list.length} of ${state.catalog.maps.length} stock arenas`;
+    $("#galleryCount").textContent = `Showing ${list.length} of ${state.catalog.maps.length} UT99 arenas`;
 
     if (!list.length) {
-      $("#blueprintGrid").innerHTML = `<div style="grid-column:1/-1;padding:42px;text-align:center;color:var(--muted);border:1px dashed var(--line-2);border-radius:14px;">No stock maps match that filter. Try clearing the search or trait filter.</div>`;
+      $("#blueprintGrid").innerHTML = `<div style="grid-column:1/-1;padding:42px;text-align:center;color:var(--muted);border:1px dashed var(--line-2);border-radius:14px;">No maps match that filter. Try clearing the search or trait filter.</div>`;
       return;
     }
 
@@ -1765,6 +1769,7 @@
         const mm = MODE_META[m.mode] || MODE_META.DM;
         const primarySvg = m.svgs[0];
         const tags = [];
+        if (m.collection === "esut") tags.push(`<span class="bp-tag mint">EatSleepUT #${m.esutRank}</span>`);
         if (m.hasRedeemer) tags.push(`<span class="bp-tag gold">Redeemer</span>`);
         if (m.hasUDamage) tags.push(`<span class="bp-tag purple">Damage Amp</span>`);
         if (m.hasBelt) tags.push(`<span class="bp-tag gold">Shield Belt</span>`);
@@ -1780,7 +1785,7 @@
                 <span class="mode-badge ${mm.cls}">${m.mode}</span>
                 <span class="bp-lev-pill ${m.levels > 1 ? "is-multi" : ""}">${m.levels > 1 ? `${m.levels} LEVELS` : "1 FLOOR"} · ${m.svgs.length} SVG${m.svgs.length > 1 ? "s" : ""}</span>
               </div>
-              ${buildThumbSvg(m, mm.color)}
+              ${buildThumbSvg(m, m.collection === "esut" ? "#3ee6a8" : mm.color)}
             </div>
             <div class="bp-body">
               <div class="bp-head">
@@ -1793,8 +1798,43 @@
                 <span class="bp-author">${esc(m.author)}</span>
                 <div class="bp-acts">
                   <button class="row-btn" data-inspect="${m.id}" type="button">Inspect</button>
-                  ${primarySvg ? `<a class="row-btn gold" href="${esc(primarySvg.file)}" download="${esc(primarySvg.download)}" data-stop-prop>⬇ SVG</a>` : ""}
+                  ${primarySvg ? `<a class="row-btn gold" href="${esc(primarySvg.file)}" download="${esc(primarySvg.download)}" data-stop-prop>SVG</a>` : ""}
+                  ${primarySvg ? `<button class="row-btn mint" data-card-png="${m.id}" data-stop-prop type="button" title="Download 2K PNG">PNG</button>` : ""}
                 </div>
+              </div>
+            </div>
+          </article>`;
+      })
+      .join("");
+  }
+
+  function renderEsutShowcase() {
+    const grid = $("#esutRankGrid");
+    if (!grid) return;
+    const list = state.catalog.maps
+      .filter((m) => m.collection === "esut")
+      .sort((a, b) => (a.esutRank || 99) - (b.esutRank || 99));
+
+    grid.innerHTML = list
+      .map((m) => {
+        const primarySvg = m.svgs[0];
+        return `
+          <article class="esut-card" data-map-id="${m.id}">
+            <div class="esut-prev">
+              <span class="esut-rank-pill">#${m.esutRank}</span>
+              <span class="esut-matches-pill">${m.esutMatches} games</span>
+              ${buildThumbSvg(m, "#3ee6a8")}
+            </div>
+            <div class="esut-body">
+              <div class="esut-name" title="${esc(m.name)}">${esc(m.name)}</div>
+              <div class="esut-meta">
+                <span>${m.levels > 1 ? `${m.levels} levels` : "1 floor"}</span>
+                <span>${fmtInt(m.areaM2)} m²</span>
+              </div>
+              <div class="esut-acts">
+                <button class="row-btn" data-inspect="${m.id}" type="button">Inspect</button>
+                ${primarySvg ? `<a class="row-btn gold" href="${esc(primarySvg.file)}" download="${esc(primarySvg.download)}" data-stop-prop>SVG</a>` : ""}
+                ${primarySvg ? `<button class="row-btn mint" data-card-png="${m.id}" data-stop-prop type="button">PNG</button>` : ""}
               </div>
             </div>
           </article>`;
@@ -2230,12 +2270,90 @@
       if (state.detail) renderManifest(state.detail);
     });
 
-    // Inspector SVG quick view
+    // Inspector SVG quick view & PNG export
     $("#svgDlList").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-open-svg]");
-      if (!btn || !state.detail) return;
-      state.svgSheetIdx = Number(btn.dataset.openSvg);
-      setViewMode("svg");
+      const viewBtn = e.target.closest("[data-open-svg]");
+      if (viewBtn && state.detail) {
+        state.svgSheetIdx = Number(viewBtn.dataset.openSvg);
+        setViewMode("svg");
+        return;
+      }
+      const pngBtn = e.target.closest("[data-dl-png]");
+      if (pngBtn && state.detail) {
+        const sv = state.detail.svgs[Number(pngBtn.dataset.dlPng)];
+        if (sv) downloadSvgSheetAsPng(sv, 2048, pngBtn);
+      }
+    });
+
+    // Export triggers
+    $("#btnOpenExportTop")?.addEventListener("click", () => openExportModal("all"));
+    $("#btnExportHero")?.addEventListener("click", () => openExportModal("all"));
+    $("#btnExportAllQuick")?.addEventListener("click", () => openExportModal("all"));
+    $("#btnExportMapQuick")?.addEventListener("click", () => openExportModal("current"));
+    $("#btnExportEsutZip")?.addEventListener("click", () => openExportModal("esut"));
+    $("#btnExportGallery")?.addEventListener("click", () => {
+      const filt = getFilteredMaps();
+      openExportModal(filt.length < state.catalog.maps.length ? "filtered" : "all");
+    });
+
+    // EatSleepUT Top 10 grid interactions
+    $("#esutRankGrid")?.addEventListener("click", (e) => {
+      const pngBtn = e.target.closest("[data-card-png]");
+      if (pngBtn) {
+        const m = state.mapsById.get(pngBtn.dataset.cardPng);
+        if (m && m.svgs[0]) downloadSvgSheetAsPng(m.svgs[0], 2048, pngBtn);
+        return;
+      }
+      if (e.target.closest("[data-stop-prop]")) return;
+      const btn = e.target.closest("[data-inspect]");
+      const card = e.target.closest(".esut-card");
+      const id = btn?.dataset.inspect || card?.dataset.mapId;
+      if (id) loadMapDetail(id, true);
+    });
+    $("#btnExportCanvasPng")?.addEventListener("click", exportCurrentViewportPng);
+    $("#btnSnapshotPng")?.addEventListener("click", exportCurrentViewportPng);
+    $("#btnExpSingleViewPng")?.addEventListener("click", () => {
+      exportCurrentViewportPng();
+      closeExportModal();
+    });
+    $("#btnDownloadSvgAsPngBar")?.addEventListener("click", (e) => {
+      if (!state.detail) return;
+      const sv = state.detail.svgs[state.svgSheetIdx] || state.detail.svgs[0];
+      if (sv) downloadSvgSheetAsPng(sv, 2048, e.currentTarget);
+    });
+
+    // Modal controls
+    $("#btnCloseExport")?.addEventListener("click", closeExportModal);
+    $("#exportModal")?.addEventListener("click", (e) => {
+      if (e.target === $("#exportModal") && !expState.running) closeExportModal();
+    });
+    $("#expScopeGroup")?.addEventListener("click", (e) => {
+      const b = e.target.closest(".exp-opt");
+      if (!b || expState.running) return;
+      expState.scope = b.dataset.scope;
+      syncExportModalUI();
+    });
+    $("#expFormatGroup")?.addEventListener("click", (e) => {
+      const b = e.target.closest(".exp-opt");
+      if (!b || expState.running) return;
+      expState.format = b.dataset.format;
+      syncExportModalUI();
+    });
+    $("#expSheetsGroup")?.addEventListener("click", (e) => {
+      const b = e.target.closest(".exp-opt");
+      if (!b || expState.running) return;
+      expState.sheets = b.dataset.sheets;
+      syncExportModalUI();
+    });
+    $("#expResGroup")?.addEventListener("click", (e) => {
+      const b = e.target.closest(".exp-opt");
+      if (!b || expState.running) return;
+      expState.res = Number(b.dataset.res);
+      syncExportModalUI();
+    });
+    $("#btnStartExport")?.addEventListener("click", runBatchExport);
+    $("#btnCancelExport")?.addEventListener("click", () => {
+      expState.cancelled = true;
     });
 
     // Gallery filters
@@ -2271,6 +2389,12 @@
 
     // Gallery card click
     $("#blueprintGrid").addEventListener("click", (e) => {
+      const pngBtn = e.target.closest("[data-card-png]");
+      if (pngBtn) {
+        const m = state.mapsById.get(pngBtn.dataset.cardPng);
+        if (m && m.svgs[0]) downloadSvgSheetAsPng(m.svgs[0], 2048, pngBtn);
+        return;
+      }
       if (e.target.closest("[data-stop-prop]")) return;
       const btn = e.target.closest("[data-inspect]");
       const card = e.target.closest(".bp-card");
@@ -2337,11 +2461,330 @@
 
     // Keyboard shortcuts
     window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !$("#exportModal").hidden && !expState.running) {
+        closeExportModal();
+        return;
+      }
       if (e.target.matches("input, select, textarea")) return;
       if (e.key === "r" || e.key === "R") resetViewCamera();
       if (e.key === "+" || e.key === "=") zoomBy(1.25);
       if (e.key === "-") zoomBy(0.8);
     });
+  }
+
+  // ==================== EXPORT ENGINE (PNG, SVG & ZERO-DEP ZIP) ====================
+  const expState = {
+    scope: "all",     // "current" | "filtered" | "all"
+    format: "svg",    // "svg" | "png" | "both"
+    sheets: "overview", // "overview" | "all"
+    res: 2048,
+    running: false,
+    cancelled: false,
+  };
+
+  const CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  function buildZipBlob(entries) {
+    // Standard PKZIP 2.0 store-mode archive (zero external dependencies)
+    const enc = new TextEncoder();
+    const parts = [];
+    const central = [];
+    let offset = 0;
+
+    for (const { name, data } of entries) {
+      const nameBytes = enc.encode(name);
+      const crc = crc32(data);
+      const sz = data.length;
+
+      const local = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+      lv.setUint16(8, 0, true);      // store
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0x5421, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, sz, true);
+      lv.setUint32(22, sz, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      local.set(nameBytes, 30);
+      parts.push(local, data);
+
+      const cd = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0x5421, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, sz, true);
+      cv.setUint32(24, sz, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      cd.set(nameBytes, 46);
+      central.push(cd);
+
+      offset += local.length + sz;
+    }
+
+    let cdSize = 0;
+    for (const c of central) { parts.push(c); cdSize += c.length; }
+
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+    parts.push(eocd);
+
+    return new Blob(parts, { type: "application/zip" });
+  }
+
+  function triggerBlobDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  async function svgTextToPngBytes(svgText, width = 2048) {
+    const height = Math.round((width * 9) / 16);
+    const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => reject(new Error("SVG image decode failed"));
+        im.src = url;
+      });
+      const off = document.createElement("canvas");
+      off.width = width;
+      off.height = height;
+      const octx = off.getContext("2d");
+      octx.fillStyle = "#090e18";
+      octx.fillRect(0, 0, width, height);
+      octx.drawImage(img, 0, 0, width, height);
+      const pngBlob = await new Promise((res) => off.toBlob(res, "image/png"));
+      return new Uint8Array(await pngBlob.arrayBuffer());
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function downloadSvgSheetAsPng(sv, width = 2048, btnEl = null) {
+    const orig = btnEl ? btnEl.textContent : "";
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = "…"; }
+    try {
+      const res = await fetch(sv.file);
+      const svgText = await res.text();
+      const bytes = await svgTextToPngBytes(svgText, width);
+      const pngName = sv.download.replace(/\.svg$/i, "") + ".png";
+      triggerBlobDownload(new Blob([bytes], { type: "image/png" }), pngName);
+    } catch (err) {
+      console.error("PNG export failed:", err);
+    } finally {
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = orig; }
+    }
+  }
+
+  async function exportCurrentViewportPng() {
+    if (!state.detail) return;
+    if (state.view === "svg") {
+      const sv = state.detail.svgs[state.svgSheetIdx] || state.detail.svgs[0];
+      if (sv) await downloadSvgSheetAsPng(sv, 2048);
+      return;
+    }
+    const out = document.createElement("canvas");
+    out.width = stageCanvas.width;
+    out.height = stageCanvas.height;
+    const octx = out.getContext("2d");
+    const grad = octx.createRadialGradient(
+      out.width * 0.5, out.height * 0.48, 20,
+      out.width * 0.5, out.height * 0.48, out.width * 0.65
+    );
+    grad.addColorStop(0, "#0d1628");
+    grad.addColorStop(1, "#060a13");
+    octx.fillStyle = grad;
+    octx.fillRect(0, 0, out.width, out.height);
+    octx.drawImage(stageCanvas, 0, 0);
+    const pngBlob = await new Promise((res) => out.toBlob(res, "image/png"));
+    const lvTag = state.activeLevel >= 0 ? `_L${state.activeLevel + 1}` : "";
+    triggerBlobDownload(pngBlob, `${state.detail.name}${lvTag}_${state.view}.png`);
+  }
+
+  function getExportTargets() {
+    if (!state.catalog) return { maps: [], sheets: [] };
+    let maps = [];
+    if (expState.scope === "current") {
+      const cur = state.mapsById.get(state.activeId);
+      if (cur) maps = [cur];
+    } else if (expState.scope === "esut") {
+      maps = state.catalog.maps.filter((m) => m.collection === "esut");
+    } else if (expState.scope === "filtered") {
+      maps = getFilteredMaps();
+    } else {
+      maps = state.catalog.maps;
+    }
+    const sheets = [];
+    for (const m of maps) {
+      if (expState.sheets === "overview") {
+        if (m.svgs[0]) sheets.push({ map: m, sv: m.svgs[0] });
+      } else {
+        for (const sv of m.svgs) sheets.push({ map: m, sv });
+      }
+    }
+    return { maps, sheets };
+  }
+
+  function openExportModal(defaultScope = "all") {
+    if (!state.catalog) return;
+    expState.scope = defaultScope;
+    const cur = state.mapsById.get(state.activeId);
+    if (cur) {
+      $("#expScopeCurName").textContent = cur.name;
+      $("#expScopeCurSub").textContent = `${cur.svgs.length} sheet${cur.svgs.length > 1 ? "s" : ""}`;
+    }
+    const filt = getFilteredMaps();
+    $("#expScopeFiltSub").textContent = `${filt.length} map${filt.length === 1 ? "" : "s"}`;
+    $("#expProgressWrap").hidden = true;
+    $("#btnCancelExport").hidden = true;
+    $("#btnStartExport").disabled = false;
+    syncExportModalUI();
+    $("#exportModal").hidden = false;
+  }
+
+  function closeExportModal() {
+    $("#exportModal").hidden = true;
+  }
+
+  function syncExportModalUI() {
+    $$("#expScopeGroup .exp-opt").forEach((b) => b.classList.toggle("active", b.dataset.scope === expState.scope));
+    $$("#expFormatGroup .exp-opt").forEach((b) => b.classList.toggle("active", b.dataset.format === expState.format));
+    $$("#expSheetsGroup .exp-opt").forEach((b) => b.classList.toggle("active", b.dataset.sheets === expState.sheets));
+    $$("#expResGroup .exp-opt").forEach((b) => b.classList.toggle("active", Number(b.dataset.res) === expState.res));
+    $("#expResField").hidden = expState.format === "svg";
+
+    const { maps, sheets } = getExportTargets();
+    const mult = expState.format === "both" ? 2 : 1;
+    const totalFiles = sheets.length * mult;
+    const fmtText = expState.format === "both"
+      ? `SVG + ${expState.res === 3840 ? "4K" : "2K"} PNG`
+      : expState.format === "png"
+      ? `${expState.res === 3840 ? "4K" : "2K"} PNG`
+      : "Official SVG";
+
+    if (totalFiles === 1 && expState.format !== "both") {
+      $("#expSummary").innerHTML = `Ready to download <strong>1 ${fmtText} file</strong> directly for <strong>${esc(maps[0]?.name || "")}</strong>.`;
+      $("#btnStartExport").textContent = `⬇ Download ${expState.format.toUpperCase()}`;
+    } else {
+      $("#expSummary").innerHTML = `Ready to package <strong>${totalFiles} ${fmtText} file${totalFiles === 1 ? "" : "s"}</strong> across <strong>${maps.length} map${maps.length === 1 ? "" : "s"}</strong> into one <code>.zip</code> archive.`;
+      $("#btnStartExport").textContent = "⬇ Download .ZIP Archive";
+    }
+  }
+
+  async function runBatchExport() {
+    const { maps, sheets } = getExportTargets();
+    if (!sheets.length || expState.running) return;
+
+    // Single file direct download shortcut
+    if (sheets.length === 1 && expState.format !== "both") {
+      const sv = sheets[0].sv;
+      if (expState.format === "svg") {
+        const res = await fetch(sv.file);
+        const blob = await res.blob();
+        triggerBlobDownload(blob, sv.download);
+      } else {
+        await downloadSvgSheetAsPng(sv, expState.res, $("#btnStartExport"));
+      }
+      return;
+    }
+
+    expState.running = true;
+    expState.cancelled = false;
+    $("#expProgressWrap").hidden = false;
+    $("#btnCancelExport").hidden = false;
+    $("#btnStartExport").disabled = true;
+
+    const wantSvg = expState.format === "svg" || expState.format === "both";
+    const wantPng = expState.format === "png" || expState.format === "both";
+    const entries = [];
+    const enc = new TextEncoder();
+
+    try {
+      for (let i = 0; i < sheets.length; i++) {
+        if (expState.cancelled) break;
+        const { sv } = sheets[i];
+        const pct = Math.round(((i + 1) / sheets.length) * 100);
+        $("#expProgText").textContent = `${wantPng ? "Rendering" : "Fetching"} ${i + 1} / ${sheets.length} · ${sv.download}`;
+        $("#expProgPct").textContent = `${pct}%`;
+        $("#expProgFill").style.width = `${pct}%`;
+
+        const res = await fetch(sv.file);
+        const svgText = await res.text();
+        if (wantSvg) {
+          const prefix = expState.format === "both" ? "svg/" : "";
+          entries.push({ name: `${prefix}${sv.download}`, data: enc.encode(svgText) });
+        }
+        if (wantPng) {
+          const pngBytes = await svgTextToPngBytes(svgText, expState.res);
+          const pngName = sv.download.replace(/\.svg$/i, "") + ".png";
+          const prefix = expState.format === "both" ? "png/" : "";
+          entries.push({ name: `${prefix}${pngName}`, data: pngBytes });
+        }
+      }
+
+      if (!expState.cancelled && entries.length) {
+        $("#expProgText").textContent = `Packing ${entries.length} files into ZIP…`;
+        const zipBlob = buildZipBlob(entries);
+        const scopeTag = expState.scope === "current" ? (maps[0]?.name || "map") : expState.scope === "esut" ? "eatsleeput-top10" : expState.scope === "filtered" ? `filtered-${maps.length}maps` : `all-${maps.length}maps`;
+        const fmtTag = expState.format === "both" ? "svg-png" : expState.format;
+        triggerBlobDownload(zipBlob, `UT99-Map-Atlas_${scopeTag}_${fmtTag}.zip`);
+        $("#expProgText").textContent = `Done! Downloaded ${entries.length} files.`;
+      } else {
+        $("#expProgText").textContent = "Export cancelled.";
+      }
+    } catch (err) {
+      console.error("Batch export failed:", err);
+      $("#expProgText").textContent = `Export error: ${err.message}`;
+    } finally {
+      expState.running = false;
+      $("#btnCancelExport").hidden = true;
+      $("#btnStartExport").disabled = false;
+    }
   }
 
   // ==================== BOOT ====================
@@ -2369,6 +2812,7 @@
 
     renderFeaturedTabs();
     renderGallery();
+    renderEsutShowcase();
     renderLedger();
     renderRecordsAndAuthors();
 
