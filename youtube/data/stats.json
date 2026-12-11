@@ -16,7 +16,7 @@
     "eraStart": "2020-05-16"
   },
   "meta": {
-    "updatedAt": "2026-12-11T18:07:40.370Z",
+    "updatedAt": "2026-12-11T18:14:12.759Z",
     "sources": {
       "studioImportAt": "2026-12-11T18:07:40.369Z",
       "studioRange": {
@@ -24,7 +24,7 @@
         "to": "2026-12-10"
       },
       "apiUpdatedAt": null,
-      "rssUpdatedAt": "2026-12-11T18:07:38.364Z"
+      "rssUpdatedAt": "2026-12-11T18:14:12.756Z"
     }
   },
   "history": [
@@ -2431,7 +2431,7 @@
   ],
   "videos": [
     {"id":"_0Twe6Lm8lQ","title":"#unrealtournament #ut99 #ai","publishedAt":"2026-12-11T10:18:24+00:00","url":"https://www.youtube.com/shorts/_0Twe6Lm8lQ","thumbnail":"https://i4.ytimg.com/vi/_0Twe6Lm8lQ/hqdefault.jpg","isShort":true,"views":66},
-    {"id":"RVXOkfPsVSM","title":"UT99 AI Toolkit: What It Is and What It Can Do","publishedAt":"2026-12-10T18:28:10+00:00","url":"https://www.youtube.com/watch?v=RVXOkfPsVSM","thumbnail":"https://i3.ytimg.com/vi/RVXOkfPsVSM/hqdefault.jpg","isShort":false,"views":649},
+    {"id":"RVXOkfPsVSM","title":"UT99 AI Toolkit: What It Is and What It Can Do","publishedAt":"2026-12-10T18:28:10+00:00","url":"https://www.youtube.com/watch?v=RVXOkfPsVSM","thumbnail":"https://i3.ytimg.com/vi/RVXOkfPsVSM/hqdefault.jpg","isShort":false,"views":652},
     {"id":"6ziZP4Y_U1M","title":"Well,,","publishedAt":"2026-12-09T17:51:21+00:00","url":"https://www.youtube.com/shorts/6ziZP4Y_U1M","thumbnail":"https://i3.ytimg.com/vi/6ziZP4Y_U1M/hqdefault.jpg","isShort":true,"views":624,"durationSec":9,"watchHours":0.63,"subsGained":0,"impressions":117,"ctr":8.55},
     {"id":"TXgNVBIFwrQ","title":"What 50 UT Flag Runs Look Like Starting Together","publishedAt":"2026-12-08T17:25:51+00:00","url":"https://www.youtube.com/watch?v=TXgNVBIFwrQ","thumbnail":"https://i1.ytimg.com/vi/TXgNVBIFwrQ/hqdefault.jpg","isShort":false,"views":731,"durationSec":178,"watchHours":3.17,"subsGained":0,"impressions":2654,"ctr":2.6},
     {"id":"EpPYrVocMkk","title":"Unreal Tournament Taunts, Taken Literally | Literal Voice Pack Vol. 3","publishedAt":"2026-12-06T18:50:52+00:00","url":"https://www.youtube.com/watch?v=EpPYrVocMkk","thumbnail":"https://i2.ytimg.com/vi/EpPYrVocMkk/hqdefault.jpg","isShort":false,"views":419},
