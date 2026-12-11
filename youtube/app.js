@@ -1,23 +1,21 @@
 /* bustacell YouTube Channel Telemetry (/youtube/)
- * Zero dependencies · Static JSON (YouTube Studio export + GitHub Actions daily snapshot) · Custom SVG charts
+ * Zero dependencies · Static JSON auto-updated daily via YouTube Data API v3 · Custom SVG charts
  */
 (() => {
   'use strict';
 
   const DATA_URL = 'data/stats.json';
   const PAGE_SIZE = 18;
+  const SUB_MILESTONES = [100, 250, 500, 1000, 1500, 2000, 5000, 10000];
 
   const state = {
-    repoData: null,        // loaded from data/stats.json
-    importedData: null,    // optional in-browser preview from dropped Studio CSVs
-    demo: false,
-    demoData: null,
+    data: null,
     range: 'all',          // '30d' | '90d' | '1y' | '3y' | 'all'
     metric: 'subsTotal',   // 'subsTotal' | 'views' | 'subsDelta' | 'watchHours'
     gran: 'auto',          // 'auto' | 'daily' | 'weekly' | 'monthly'
     yearlyMetric: 'views', // 'views' | 'subsDelta' | 'watchHours'
     videoType: 'all',      // 'all' | 'long' | 'short'
-    videoSort: 'views',    // 'views' | 'newest' | 'subs'
+    videoSort: 'views',    // 'views' | 'newest' | 'likes' | 'comments' | 'subs'
     videoSearch: '',
     videoLimit: PAGE_SIZE,
   };
@@ -71,120 +69,23 @@
     return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
   }
 
-  function activeData() {
-    if (state.demo) {
-      if (!state.demoData) state.demoData = buildDemoData(state.repoData);
-      return state.demoData;
-    }
-    return state.importedData || state.repoData;
+  function daysBetween(a, b) {
+    const t1 = Date.parse(a + 'T00:00:00Z');
+    const t2 = Date.parse(b + 'T00:00:00Z');
+    if (Number.isNaN(t1) || Number.isNaN(t2)) return null;
+    return Math.max(0, Math.round((t2 - t1) / 86400000));
   }
 
   function setStatus(mode, text) {
-    const pulse = $('#statusPulse');
-    pulse.className = 'brand-pulse' + (mode ? ' ' + mode : '');
+    $('#statusPulse').className = 'brand-pulse' + (mode ? ' ' + mode : '');
     $('#statusLabel').textContent = text;
   }
 
-  function showNotice(html, kind = 'info') {
+  function showNotice(html) {
     const el = $('#noticeBar');
     if (!html) { el.hidden = true; return; }
-    el.className = 'notice-bar' + (kind === 'info' ? ' info' : '');
     el.innerHTML = html;
     el.hidden = false;
-  }
-
-  /* =========================================================================
-   * REALISTIC 6-YEAR DEMO GENERATOR (so layout & charts can be previewed)
-   * ========================================================================= */
-  function buildDemoData(realRepo) {
-    const realVideos = Array.isArray(realRepo?.videos) ? realRepo.videos : [];
-    const end = new Date();
-    const endUtc = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth(), end.getUTCDate()));
-    const days = 365 * 6 + 1;
-    const startUtc = new Date(endUtc.getTime() - (days - 1) * 86400000);
-
-    // Deterministic PRNG for repeatable demo curves
-    let seed = 1999099;
-    const rand = () => {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
-
-    // Viral UT99 release bursts over 6 years
-    const spikes = [
-      { idx: 180, amp: 900, decay: 18 },
-      { idx: 520, amp: 1650, decay: 22 },
-      { idx: 940, amp: 2400, decay: 26 },
-      { idx: 1380, amp: 3200, decay: 30 },
-      { idx: 1790, amp: 4600, decay: 28 },
-      { idx: days - 45, amp: 6100, decay: 25 },
-    ];
-
-    const history = [];
-    let subsTotal = 420;
-    let totalViews = 48000;
-    let watchTotal = 0;
-
-    for (let i = 0; i < days; i++) {
-      const d = new Date(startUtc.getTime() + i * 86400000);
-      const iso = d.toISOString().slice(0, 10);
-      const t = i / days;
-      const baseViews = 45 + 240 * Math.pow(t, 1.7);
-      let burst = 0;
-      for (const sp of spikes) {
-        if (i >= sp.idx) {
-          burst += sp.amp * Math.exp(-(i - sp.idx) / sp.decay);
-        }
-      }
-      const dow = d.getUTCDay();
-      const weekendBoost = (dow === 0 || dow === 6) ? 1.18 : 1.0;
-      const views = Math.max(8, Math.round((baseViews + burst) * weekendBoost * (0.78 + rand() * 0.48)));
-      const gained = Math.max(0, Math.round((views / 115) * (0.55 + rand() * 0.9)));
-      const lost = rand() < 0.38 ? Math.floor(rand() * 3) : 0;
-      const subsDelta = gained - lost;
-      const watchHours = Math.round(((views * (2.2 + rand() * 1.4)) / 60) * 100) / 100;
-
-      subsTotal = Math.max(0, subsTotal + subsDelta);
-      totalViews += views;
-      watchTotal += watchHours;
-
-      history.push({
-        date: iso,
-        views,
-        subsDelta,
-        subsGained: gained,
-        subsLost: lost,
-        subsTotal,
-        watchHours,
-        totalViews,
-        source: 'demo',
-      });
-    }
-
-    return {
-      schemaVersion: 1,
-      channel: {
-        id: 'UC4-L5hYz8TsFAzuUN4xvjNg',
-        handle: '@bustacell',
-        title: 'bustacell',
-        url: 'https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg',
-        publishedAt: '2006-09-02T08:29:16+00:00',
-        subscribers: subsTotal,
-        totalViews,
-        videoCount: Math.max(86, realVideos.length),
-        watchHours: Math.round(watchTotal),
-      },
-      meta: {
-        updatedAt: new Date().toISOString(),
-        sources: {
-          studioImportAt: new Date().toISOString(),
-          studioRange: { from: history[0].date, to: history[history.length - 1].date },
-          apiUpdatedAt: new Date().toISOString(),
-        },
-      },
-      history,
-      videos: realVideos.length ? realVideos : [],
-    };
   }
 
   /* =========================================================================
@@ -195,7 +96,7 @@
     if (rangeKey === 'all') return history;
 
     const lastDate = new Date(history[history.length - 1].date + 'T00:00:00Z');
-    const daysMap = { '30d': 30, '90d': 90, '1y': 365, '3y': 365 * 3, '6y': 365 * 6 };
+    const daysMap = { '30d': 30, '90d': 90, '1y': 365, '3y': 365 * 3 };
     const span = daysMap[rangeKey] || 365 * 6;
     const cutoff = new Date(lastDate.getTime() - (span - 1) * 86400000).toISOString().slice(0, 10);
     return history.filter((r) => r.date >= cutoff);
@@ -211,22 +112,18 @@
   function isoWeekKey(dateStr) {
     const d = new Date(dateStr + 'T00:00:00Z');
     const day = d.getUTCDay() || 7;
-    d.setUTCDate(d.getUTCDate() - day + 1); // Monday
+    d.setUTCDate(d.getUTCDate() - day + 1);
     return d.toISOString().slice(0, 10);
   }
 
   function aggregateSeries(rows, gran, videos) {
     const uploadsByBucket = new Map();
-    const addUpload = (key, v) => {
-      if (!uploadsByBucket.has(key)) uploadsByBucket.set(key, []);
-      uploadsByBucket.get(key).push(v);
-    };
-
     for (const v of videos || []) {
       const d = v.publishedAt ? v.publishedAt.slice(0, 10) : null;
       if (!d) continue;
       const key = gran === 'monthly' ? d.slice(0, 7) : gran === 'weekly' ? isoWeekKey(d) : d;
-      addUpload(key, v);
+      if (!uploadsByBucket.has(key)) uploadsByBucket.set(key, []);
+      uploadsByBucket.get(key).push(v);
     }
 
     if (gran === 'daily') {
@@ -275,55 +172,35 @@
   }
 
   /* =========================================================================
-   * RENDER: META, BANNER & KPI STRIP
+   * RENDER: HEADER & 6-CARD KPI STRIP
    * ========================================================================= */
   function renderHeaderAndKpis(data, rangedRows) {
     const ch = data.channel || {};
-    const src = data.meta?.sources || {};
     const videos = data.videos || [];
+    const history = data.history || [];
 
+    if (ch.avatar) {
+      const img = $('#channelAvatar');
+      img.src = ch.avatar;
+      img.alt = ch.title || 'bustacell';
+      img.hidden = false;
+    }
     $('#metaHandle').textContent = ch.handle || '@bustacell';
     $('#metaCreated').textContent = ch.eraStart
       ? fmtMonth(ch.eraStart.slice(0, 7))
-      : (ch.publishedAt ? ch.publishedAt.slice(0, 4) : 'May 2020');
+      : 'May 2020';
     if (ch.url) $('#channelLink').href = ch.url;
 
-    const hasHistory = (data.history || []).length > 0;
-    $('#setupBanner').hidden = state.demo || hasHistory;
-
-    if (state.demo) {
-      setStatus('demo', 'DEMO MODE · 6-YEAR SYNTHETIC PREVIEW');
-      $('#metaSource').textContent = 'Synthetic Demo';
-    } else if (state.importedData) {
-      setStatus('live', 'PREVIEWING IMPORTED STUDIO CSV');
-      $('#metaSource').textContent = 'Browser CSV Import';
-    } else if (hasHistory && src.apiUpdatedAt) {
-      setStatus('live', 'LIVE · STUDIO HISTORY + DAILY API');
-      $('#metaSource').textContent = 'Studio + Data API v3';
-    } else if (hasHistory) {
-      setStatus('live', 'STUDIO HISTORY LOADED');
-      $('#metaSource').textContent = 'YouTube Studio CSV';
-    } else if (src.apiUpdatedAt) {
-      setStatus('live', 'LIVE · YOUTUBE DATA API V3');
-      $('#metaSource').textContent = 'YouTube Data API v3';
-    } else {
-      setStatus('rss', 'RSS CATALOG · READY FOR 6Y CSV IMPORT');
-      $('#metaSource').textContent = 'Official RSS Feed';
+    setStatus('live', 'LIVE · AUTO-UPDATED DAILY VIA YOUTUBE API');
+    if (history.length) {
+      const first = history[0].date;
+      const last = history[history.length - 1].date;
+      $('#metaSpan').textContent = `${first} → ${last} (${history.length.toLocaleString('en-US')}d)`;
     }
-
-    if (hasHistory) {
-      const first = data.history[0].date;
-      const last = data.history[data.history.length - 1].date;
-      $('#metaSpan').textContent = `${first} → ${last} (${data.history.length.toLocaleString('en-US')}d)`;
-    } else {
-      $('#metaSpan').textContent = 'Awaiting Studio CSV';
-    }
-
     $('#metaUpdated').textContent = data.meta?.updatedAt
-      ? `Updated ${fmtDateShort(data.meta.updatedAt)}`
+      ? `Synced ${fmtDateShort(data.meta.updatedAt)}`
       : '—';
 
-    // Range calculations
     const rangeLabelMap = { '30d': '30D', '90d': '90D', '1y': '1Y', '3y': '3Y', 'all': 'UT ERA' };
     const rTag = rangeLabelMap[state.range] || 'UT ERA';
     const sinceLabel = ch.eraStart ? `SINCE ${fmtMonth(ch.eraStart.slice(0, 7)).toUpperCase()}` : 'ALL TIME';
@@ -339,51 +216,49 @@
     const totalSubs = ch.subscribers ?? lastSubs;
     $('#kpiSubsValue').textContent = totalSubs != null ? fmtNum(totalSubs) : '—';
     const subsDeltaEl = $('#kpiSubsDelta');
-    if (rangedRows.length) {
-      subsDeltaEl.textContent = `${fmtSigned(rangeSubsDelta)} (${rTag})`;
-      subsDeltaEl.className = 'delta-badge ' + (rangeSubsDelta > 0 ? 'up' : rangeSubsDelta < 0 ? 'down' : '');
-      $('#kpiSubsSub').textContent = `Avg ${(rangeSubsDelta / dayCount).toFixed(1)} net subs/day in ${rTag}`;
-    } else {
-      subsDeltaEl.textContent = 'API / CSV';
-      subsDeltaEl.className = 'delta-badge';
-      $('#kpiSubsSub').textContent = 'Connect API key or import Studio CSV';
-    }
+    subsDeltaEl.textContent = `${fmtSigned(rangeSubsDelta)} (${rTag})`;
+    subsDeltaEl.className = 'delta-badge ' + (rangeSubsDelta > 0 ? 'up' : rangeSubsDelta < 0 ? 'down' : '');
+    $('#kpiSubsSub').textContent = `Avg ${(rangeSubsDelta / dayCount).toFixed(2)} net subs/day in ${rTag}`;
 
     // KPI 2: Views
-    const catalogViews = videos.reduce((s, v) => s + (v.views || 0), 0);
-    const displayViews = rangedRows.length ? rangeViews : (ch.totalViews ?? (catalogViews || null));
-    $('#kpiViewsValue').textContent = displayViews != null ? fmtCompact(displayViews) : '—';
+    $('#kpiViewsValue').textContent = fmtCompact(rangeViews);
     const viewsDeltaEl = $('#kpiViewsDelta');
-    if (rangedRows.length) {
-      viewsDeltaEl.textContent = rTag;
-      viewsDeltaEl.className = 'delta-badge up';
-      $('#kpiViewsSub').textContent = `${fmtNum(rangeViews / dayCount)} views/day avg · ${fmtNum(rangeViews)} total`;
-    } else {
-      viewsDeltaEl.textContent = `${videos.length} latest`;
-      viewsDeltaEl.className = 'delta-badge';
-      $('#kpiViewsSub').textContent = catalogViews ? `${fmtNum(catalogViews)} across latest RSS uploads` : 'Awaiting stats';
-    }
+    viewsDeltaEl.textContent = rTag;
+    viewsDeltaEl.className = 'delta-badge up';
+    $('#kpiViewsSub').textContent = `${fmtNum(rangeViews / dayCount)} views/day · ${fmtNum(rangeViews)} total`;
 
-    // KPI 3: Watch time
+    // KPI 3: Watch Time
     if (rangeWatch > 0) {
       $('#kpiWatchValue').textContent = `${fmtCompact(rangeWatch)} h`;
       $('#kpiWatchTag').textContent = rTag;
       $('#kpiWatchSub').textContent = `${(rangeWatch / dayCount).toFixed(1)} hrs/day · ${(rangeWatch / 24).toFixed(0)} days watched`;
     } else {
       $('#kpiWatchValue').textContent = '—';
-      $('#kpiWatchTag').textContent = 'STUDIO';
-      $('#kpiWatchSub').textContent = 'Unlocked by YouTube Studio CSV';
+      $('#kpiWatchTag').textContent = 'ARCHIVE';
+      $('#kpiWatchSub').textContent = 'Historical watch time archive';
     }
 
-    // KPI 4: Videos
-    const totalVids = ch.videoCount ?? videos.length;
+    // KPI 4: Videos & Runtime
+    const totalDurHours = videos.reduce((s, v) => s + (v.durationSec || 0), 0) / 3600;
     const shortsCount = videos.filter((v) => v.isShort).length;
     const longCount = videos.length - shortsCount;
-    $('#kpiVideosValue').textContent = totalVids ? fmtNum(totalVids) : '—';
-    $('#kpiVideosTag').textContent = `${videos.length} LISTED`;
-    $('#kpiVideosSub').textContent = `${longCount} videos · ${shortsCount} shorts in catalog`;
+    $('#kpiVideosValue').textContent = fmtNum(videos.length);
+    $('#kpiVideosTag').textContent = `${totalDurHours.toFixed(1)}h FOOTAGE`;
+    $('#kpiVideosSub').textContent = `${longCount} videos · ${shortsCount} shorts`;
 
-    // KPI 5: Peak day
+    // KPI 5: Community Engagement (Likes & Comments)
+    const sumLikes = videos.reduce((s, v) => s + (v.likes || 0), 0);
+    const sumComments = videos.reduce((s, v) => s + (v.comments || 0), 0);
+    $('#kpiEngageValue').textContent = fmtCompact(sumLikes);
+    $('#kpiEngageTag').textContent = `${fmtCompact(sumComments)} CMTS`;
+    const likedVideos = videos.filter((v) => v.likes != null);
+    const likesViews = likedVideos.reduce((s, v) => s + (v.views || 0), 0);
+    const likeRate = likesViews > 0 ? ((sumLikes / likesViews) * 100).toFixed(1) : null;
+    $('#kpiEngageSub').textContent = likeRate
+      ? `${fmtNum(sumLikes)} likes · ${likeRate}% like/view rate`
+      : `${fmtNum(sumLikes)} likes · ${fmtNum(sumComments)} comments`;
+
+    // KPI 6: Peak Day
     if (rangedRows.length) {
       let best = rangedRows[0];
       for (const r of rangedRows) {
@@ -393,14 +268,6 @@
       $('#kpiPeakTag').textContent = best.date;
       $('#kpiPeakSub').textContent = `Views on ${fmtDateShort(best.date)}` +
         (best.subsDelta ? ` (${fmtSigned(best.subsDelta)} subs)` : '');
-    } else if (videos.length) {
-      const top = [...videos].sort((a, b) => (b.views || 0) - (a.views || 0))[0];
-      $('#kpiPeakValue').textContent = fmtCompact(top.views || 0);
-      $('#kpiPeakTag').textContent = 'TOP VIDEO';
-      $('#kpiPeakSub').textContent = top.title || '—';
-    } else {
-      $('#kpiPeakValue').textContent = '—';
-      $('#kpiPeakSub').textContent = 'No data yet';
     }
   }
 
@@ -425,7 +292,6 @@
       svg.innerHTML = '';
       emptyEl.hidden = false;
       uploadLegend.hidden = true;
-      $('#chartSummary').textContent = 'No daily history in stats.json yet.';
       return;
     }
 
@@ -440,9 +306,6 @@
     if (!validValues.length || (state.metric === 'watchHours' && validValues.every((v) => v === 0))) {
       svg.innerHTML = '';
       emptyEl.hidden = false;
-      emptyEl.innerHTML = state.metric === 'watchHours'
-        ? 'No Watch Hours found in current dataset. Export <strong>Date</strong> table from YouTube Studio to include watch time.'
-        : 'No data available for this metric in the selected range.';
       uploadLegend.hidden = true;
       return;
     }
@@ -476,8 +339,7 @@
       }
     } else {
       minV = 0;
-      if (maxV === 0) maxV = 10;
-      else maxV = maxV * 1.08;
+      maxV = maxV === 0 ? 10 : maxV * 1.08;
     }
 
     const xAt = (i) => points.length === 1
@@ -503,7 +365,6 @@
       </defs>
     `);
 
-    // Horizontal Y gridlines (5 steps)
     const ticks = 5;
     for (let t = 0; t <= ticks; t++) {
       const val = minV + ((maxV - minV) * t) / ticks;
@@ -516,16 +377,13 @@
       parts.push(`<line x1="${pad.left}" y1="${zeroY.toFixed(1)}" x2="${W - pad.right}" y2="${zeroY.toFixed(1)}" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>`);
     }
 
-    // X-axis date ticks (up to 7 evenly spaced)
     const xTickCount = Math.min(7, points.length);
     for (let t = 0; t < xTickCount; t++) {
       const idx = xTickCount === 1 ? 0 : Math.round((t / (xTickCount - 1)) * (points.length - 1));
       const x = xAt(idx);
-      const lbl = points[idx].shortLabel;
-      parts.push(`<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#8b96ab" font-family="JetBrains Mono, monospace" font-size="11">${esc(lbl)}</text>`);
+      parts.push(`<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#8b96ab" font-family="JetBrains Mono, monospace" font-size="11">${esc(points[idx].shortLabel)}</text>`);
     }
 
-    // Series geometry
     if (isBars) {
       const stepW = plotW / Math.max(1, points.length);
       const barW = Math.max(2, Math.min(24, stepW * 0.72));
@@ -556,7 +414,6 @@
       }
     }
 
-    // Upload milestone dots along bottom edge of plot
     let hasUploadMarkers = false;
     for (let i = 0; i < points.length; i++) {
       if (points[i].uploads.length > 0) {
@@ -569,21 +426,16 @@
     }
     uploadLegend.hidden = !hasUploadMarkers;
 
-    // Crosshair + focus dot (updated on mousemove)
     parts.push(`<line id="chartCross" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="rgba(255,255,255,0.28)" stroke-dasharray="3 3" visibility="hidden"/>`);
     parts.push(`<circle id="chartDot" cx="0" cy="0" r="4.5" fill="${palette.stroke}" stroke="#05070c" stroke-width="2" visibility="hidden"/>`);
     parts.push(`<rect id="chartHit" x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair"/>`);
 
     svg.innerHTML = parts.join('');
 
-    // Summary line
     const granNames = { daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly' };
-    const first = points[0];
-    const last = points[points.length - 1];
     $('#chartSummary').textContent =
-      `${granNames[gran]} buckets (${points.length}) · ${first.label} → ${last.label}`;
+      `${granNames[gran]} buckets (${points.length}) · ${points[0].label} → ${points[points.length - 1].label}`;
 
-    // Hover interactions
     const hit = $('#chartHit', svg);
     const cross = $('#chartCross', svg);
     const dot = $('#chartDot', svg);
@@ -643,9 +495,7 @@
     }
 
     hit.onmousemove = (e) => handleMove(e.clientX);
-    hit.ontouchmove = (e) => {
-      if (e.touches?.[0]) handleMove(e.touches[0].clientX);
-    };
+    hit.ontouchmove = (e) => { if (e.touches?.[0]) handleMove(e.touches[0].clientX); };
     hit.onmouseleave = () => {
       cross.setAttribute('visibility', 'hidden');
       dot.setAttribute('visibility', 'hidden');
@@ -654,14 +504,85 @@
   }
 
   /* =========================================================================
-   * RENDER: YEAR-BY-YEAR BREAKDOWN & CONTENT MIX
+   * RENDER: SUBSCRIBER MILESTONES ROADMAP
+   * ========================================================================= */
+  function renderSubMilestones(data) {
+    const history = data.history || [];
+    const currentSubs = data.channel?.subscribers ?? history.at(-1)?.subsTotal ?? 0;
+    const startDate = history[0]?.date;
+
+    const reached = [];
+    let nextTarget = null;
+    for (const m of SUB_MILESTONES) {
+      const hit = history.find((r) => (r.subsTotal || 0) >= m);
+      if (hit || currentSubs >= m) {
+        reached.push({ target: m, date: hit?.date || null });
+      } else if (nextTarget === null) {
+        nextTarget = m;
+        break;
+      }
+    }
+
+    // Show the last 4 reached milestones + the next upcoming goal (5 tiles total)
+    const displaySteps = reached.slice(-4).map((x) => ({ ...x, status: 'reached' }));
+    if (nextTarget !== null) {
+      displaySteps.push({ target: nextTarget, date: null, status: 'next' });
+    }
+
+    const prevMark = reached.length ? reached[reached.length - 1].target : 0;
+    if (nextTarget !== null) {
+      const remaining = Math.max(0, nextTarget - currentSubs);
+      const pct = Math.min(100, Math.round((currentSubs / nextTarget) * 100));
+      $('#nextGoalPill').textContent = `Next Goal: ${fmtNum(nextTarget)} subs · ${fmtNum(remaining)} to go (${pct}%)`;
+    } else {
+      $('#nextGoalPill').textContent = `${fmtNum(currentSubs)} subscribers reached`;
+    }
+
+    $('#subMilestoneTrack').innerHTML = displaySteps.map((st, idx) => {
+      if (st.status === 'reached') {
+        const days = (startDate && st.date) ? daysBetween(startDate, st.date) : null;
+        const prevDate = idx > 0 ? displaySteps[idx - 1].date : startDate;
+        const stepDays = (prevDate && st.date) ? daysBetween(prevDate, st.date) : null;
+        const subText = stepDays != null
+          ? (idx === 0 ? `${days}d from UT start` : `+${stepDays}d after prev`)
+          : 'Reached';
+        return `
+          <div class="ms-step reached">
+            <div class="ms-top">
+              <span class="ms-target">${fmtNum(st.target)}</span>
+              <span class="ms-badge">REACHED ✓</span>
+            </div>
+            <span class="ms-date">${esc(st.date ? fmtDateShort(st.date) : 'Achieved')}</span>
+            <span class="ms-sub">${esc(subText)}</span>
+          </div>
+        `;
+      }
+
+      const span = Math.max(1, st.target - prevMark);
+      const pct = Math.max(2, Math.min(100, Math.round(((currentSubs - prevMark) / span) * 100)));
+      return `
+        <div class="ms-step next">
+          <div class="ms-top">
+            <span class="ms-target">${fmtNum(st.target)}</span>
+            <span class="ms-badge">NEXT GOAL</span>
+          </div>
+          <span class="ms-date">${fmtNum(currentSubs)} / ${fmtNum(st.target)}</span>
+          <div class="ms-progress"><span style="width:${pct}%"></span></div>
+          <span class="ms-sub">${fmtNum(st.target - currentSubs)} subscribers to go</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* =========================================================================
+   * RENDER: YEAR-BY-YEAR, FORMAT SPLIT, WEEKLY CADENCE & QUICK FACTS
    * ========================================================================= */
   function renderYearlyAndMix(data, rangedRows) {
     const history = (rangedRows && rangedRows.length) ? rangedRows : (data.history || []);
     const videos = data.videos || [];
     const yearlyEl = $('#yearlyList');
 
-    // Group history + uploads by calendar year
+    // Year-by-year breakdown
     const byYear = new Map();
     for (const r of history) {
       const y = r.date.slice(0, 4);
@@ -679,40 +600,37 @@
     const years = [...byYear.values()]
       .filter((y) => y.views > 0 || y.subsDelta !== 0 || y.watchHours > 0 || y.uploads > 0)
       .sort((a, b) => b.year.localeCompare(a.year));
-    if (!years.length) {
-      yearlyEl.innerHTML = '<p class="empty-msg">Import YouTube Studio history (or toggle Demo) to compare annual growth.</p>';
-    } else {
-      const m = state.yearlyMetric;
-      const maxVal = Math.max(1, ...years.map((y) => Math.abs(y[m] || 0)));
-      const fillClass = m === 'subsDelta' ? ' subs' : m === 'watchHours' ? ' watch' : '';
 
-      yearlyEl.innerHTML = years.map((y) => {
-        const val = y[m] || 0;
-        const pct = Math.max(2, Math.round((Math.abs(val) / maxVal) * 100));
-        const valText = m === 'subsDelta'
-          ? fmtSigned(val)
-          : m === 'watchHours'
-            ? `${fmtCompact(val)} h`
-            : fmtCompact(val);
-        const subBits = [
-          `${fmtCompact(y.views)} views`,
-          `${fmtSigned(y.subsDelta)} subs`,
-        ];
-        if (y.watchHours > 0) subBits.push(`${fmtCompact(y.watchHours)} h`);
-        if (y.uploads > 0) subBits.push(`${y.uploads} uploads`);
+    const m = state.yearlyMetric;
+    const maxVal = Math.max(1, ...years.map((y) => Math.abs(y[m] || 0)));
+    const fillClass = m === 'subsDelta' ? ' subs' : m === 'watchHours' ? ' watch' : '';
 
-        return `
-          <div class="year-row">
-            <span class="year-label">${esc(y.year)}</span>
-            <div class="year-bar-wrap">
-              <div class="year-track"><div class="year-fill${fillClass}" style="width:${pct}%"></div></div>
-              <div class="year-sub">${esc(subBits.join(' · '))}</div>
-            </div>
-            <span class="year-val">${esc(valText)}</span>
+    yearlyEl.innerHTML = years.map((y) => {
+      const val = y[m] || 0;
+      const pct = Math.max(2, Math.round((Math.abs(val) / maxVal) * 100));
+      const valText = m === 'subsDelta'
+        ? fmtSigned(val)
+        : m === 'watchHours'
+          ? `${fmtCompact(val)} h`
+          : fmtCompact(val);
+      const subBits = [
+        `${fmtCompact(y.views)} views`,
+        `${fmtSigned(y.subsDelta)} subs`,
+      ];
+      if (y.watchHours > 0) subBits.push(`${fmtCompact(y.watchHours)} h`);
+      if (y.uploads > 0) subBits.push(`${y.uploads} uploads`);
+
+      return `
+        <div class="year-row">
+          <span class="year-label">${esc(y.year)}</span>
+          <div class="year-bar-wrap">
+            <div class="year-track"><div class="year-fill${fillClass}" style="width:${pct}%"></div></div>
+            <div class="year-sub">${esc(subBits.join(' · '))}</div>
           </div>
-        `;
-      }).join('');
-    }
+          <span class="year-val">${esc(valText)}</span>
+        </div>
+      `;
+    }).join('');
 
     // Format split (Long-form vs Shorts)
     const longVids = videos.filter((v) => !v.isShort);
@@ -727,38 +645,138 @@
     $('#mixLongMeta').textContent = `${longVids.length} · ${fmtCompact(longViews)} views (${longPct}%)`;
     $('#mixShortMeta').textContent = `${shortVids.length} · ${fmtCompact(shortViews)} views (${100 - longPct}%)`;
 
-    // Milestones
-    if (history.length) {
-      const monthly = aggregateSeries(history, 'monthly', []);
-      let bestViewsM = monthly[0];
-      let bestSubsM = monthly[0];
-      for (const m of monthly) {
-        if (m.views > bestViewsM.views) bestViewsM = m;
-        if (m.subsDelta > bestSubsM.subsDelta) bestSubsM = m;
-      }
-      $('#msBestMonth').textContent = fmtCompact(bestViewsM.views);
-      $('#msBestMonthSub').textContent = bestViewsM.label;
-      $('#msBestSubMonth').textContent = fmtSigned(bestSubsM.subsDelta);
-      $('#msBestSubMonthSub').textContent = bestSubsM.label;
-    } else {
-      $('#msBestMonth').textContent = '—';
-      $('#msBestMonthSub').textContent = 'Import Studio CSV';
-      $('#msBestSubMonth').textContent = '—';
-      $('#msBestSubMonthSub').textContent = 'Import Studio CSV';
+    // Day-of-week average views bar chart (Mon -> Sun)
+    const order = [1, 2, 3, 4, 5, 6, 0];
+    const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const sumDow = Array(7).fill(0);
+    const cntDow = Array(7).fill(0);
+    for (const r of history) {
+      const dow = new Date(r.date + 'T00:00:00Z').getUTCDay();
+      sumDow[dow] += r.views || 0;
+      cntDow[dow] += 1;
+    }
+    const dowStats = order.map((idx) => ({
+      name: names[idx],
+      avg: cntDow[idx] ? Math.round(sumDow[idx] / cntDow[idx]) : 0,
+    }));
+    const maxDow = Math.max(1, ...dowStats.map((x) => x.avg));
+    const peakDow = [...dowStats].sort((a, b) => b.avg - a.avg)[0];
+    $('#rhythmPeakLabel').textContent = `Peak: ${peakDow.name} (${fmtNum(peakDow.avg)}/day)`;
+
+    $('#dowBars').innerHTML = dowStats.map((d) => {
+      const pct = Math.max(10, Math.round((d.avg / maxDow) * 100));
+      const cls = d.name === peakDow.name ? 'dow-col peak' : 'dow-col';
+      return `
+        <div class="${cls}">
+          <span class="dow-val">${fmtCompact(d.avg)}</span>
+          <div class="dow-bar-track"><div class="dow-bar" style="height:${pct}%"></div></div>
+          <span class="dow-lbl">${d.name}</span>
+        </div>
+      `;
+    }).join('');
+
+    // Quick Facts Strip (Impressions/CTR, Best Month Views, Best Month Subs)
+    const monthly = aggregateSeries(history, 'monthly', []);
+    let bestViewsM = monthly[0];
+    let bestSubsM = monthly[0];
+    for (const mo of monthly) {
+      if (mo.views > bestViewsM.views) bestViewsM = mo;
+      if (mo.subsDelta > bestSubsM.subsDelta) bestSubsM = mo;
     }
 
-    if (videos.length) {
-      const avg = totalCatViews / videos.length;
-      $('#msAvgViews').textContent = fmtCompact(avg);
-      $('#msAvgViewsSub').textContent = `Across ${videos.length} tracked uploads`;
-      const top = [...videos].sort((a, b) => (b.views || 0) - (a.views || 0))[0];
-      $('#msTopVideo').textContent = fmtCompact(top.views || 0);
-      $('#msTopVideoSub').textContent = top.title || '—';
-    } else {
-      $('#msAvgViews').textContent = '—';
-      $('#msTopVideo').textContent = '—';
-      $('#msTopVideoSub').textContent = '—';
-    }
+    const withImpr = videos.filter((v) => (v.impressions || 0) > 0);
+    const totalImpr = withImpr.reduce((s, v) => s + v.impressions, 0);
+    const weightedClicks = withImpr.reduce((s, v) => s + (v.impressions * (v.ctr || 0) / 100), 0);
+    const avgCtr = totalImpr > 0 ? ((weightedClicks / totalImpr) * 100).toFixed(1) : null;
+
+    const facts = [
+      {
+        label: 'Best Month (Views)',
+        val: bestViewsM ? fmtCompact(bestViewsM.views) : '—',
+        sub: bestViewsM ? bestViewsM.label : '—',
+      },
+      {
+        label: 'Best Month (Subs)',
+        val: bestSubsM ? fmtSigned(bestSubsM.subsDelta) : '—',
+        sub: bestSubsM ? bestSubsM.label : '—',
+      },
+      {
+        label: 'Impressions · CTR',
+        val: totalImpr ? fmtCompact(totalImpr) : '—',
+        sub: avgCtr ? `${avgCtr}% avg CTR` : `${fmtCompact(totalCatViews / Math.max(1, videos.length))} avg/video`,
+      },
+    ];
+
+    $('#quickFactsStrip').innerHTML = facts.map((f) => `
+      <div class="fact-chip">
+        <span>${esc(f.label)}</span>
+        <strong>${esc(f.val)}</strong>
+        <small>${esc(f.sub)}</small>
+      </div>
+    `).join('');
+  }
+
+  /* =========================================================================
+   * RENDER: CHANNEL RECORDS & HALL OF FAME
+   * ========================================================================= */
+  function renderRecords(data) {
+    const videos = data.videos || [];
+    if (!videos.length) return;
+
+    const byViews = [...videos].sort((a, b) => (b.views || 0) - (a.views || 0))[0];
+    const bySubs = [...videos].filter((v) => v.subsGained != null).sort((a, b) => b.subsGained - a.subsGained)[0];
+    const byLikes = [...videos].filter((v) => v.likes != null).sort((a, b) => b.likes - a.likes)[0];
+    const byComments = [...videos].filter((v) => v.comments != null).sort((a, b) => b.comments - a.comments)[0];
+    const byCtr = [...videos].filter((v) => (v.impressions || 0) >= 1000 && v.ctr != null).sort((a, b) => b.ctr - a.ctr)[0];
+    const byDur = [...videos].filter((v) => (v.durationSec || 0) > 0).sort((a, b) => b.durationSec - a.durationSec)[0];
+
+    const records = [
+      byViews && {
+        kicker: 'Most Viewed Film',
+        stat: `${fmtNum(byViews.views)} views`,
+        video: byViews,
+      },
+      bySubs && {
+        kicker: 'Top Subscriber Magnet',
+        stat: `+${fmtNum(bySubs.subsGained)} subs`,
+        video: bySubs,
+      },
+      byLikes && {
+        kicker: 'Most Liked Upload',
+        stat: `♥ ${fmtNum(byLikes.likes)} likes`,
+        video: byLikes,
+      },
+      byComments && {
+        kicker: 'Most Discussed',
+        stat: `${fmtNum(byComments.comments)} comments`,
+        video: byComments,
+      },
+      byCtr && {
+        kicker: 'Highest CTR (1K+ Impr.)',
+        stat: `${byCtr.ctr.toFixed(1)}% CTR`,
+        video: byCtr,
+      },
+      byDur && {
+        kicker: 'Longest Production',
+        stat: fmtDuration(byDur.durationSec),
+        video: byDur,
+      },
+    ].filter(Boolean);
+
+    $('#recordsGrid').innerHTML = records.map((rec) => {
+      const v = rec.video;
+      const thumb = v.thumbnail || `https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg`;
+      return `
+        <a class="record-card" href="${esc(v.url || `https://www.youtube.com/watch?v=${v.id}`)}" target="_blank" rel="noopener">
+          <img class="record-thumb" src="${esc(thumb)}" alt="" loading="lazy">
+          <div class="record-body">
+            <span class="record-kicker">${esc(rec.kicker)}</span>
+            <strong class="record-stat">${esc(rec.stat)}</strong>
+            <span class="record-title" title="${esc(v.title)}">${esc(v.title)}</span>
+          </div>
+        </a>
+      `;
+    }).join('');
   }
 
   /* =========================================================================
@@ -776,12 +794,10 @@
     });
 
     filtered.sort((a, b) => {
-      if (state.videoSort === 'newest') {
-        return String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
-      }
-      if (state.videoSort === 'subs') {
-        return (b.subsGained ?? -1) - (a.subsGained ?? -1) || (b.views || 0) - (a.views || 0);
-      }
+      if (state.videoSort === 'newest') return String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
+      if (state.videoSort === 'likes') return (b.likes ?? -1) - (a.likes ?? -1) || (b.views || 0) - (a.views || 0);
+      if (state.videoSort === 'comments') return (b.comments ?? -1) - (a.comments ?? -1) || (b.views || 0) - (a.views || 0);
+      if (state.videoSort === 'subs') return (b.subsGained ?? -1) - (a.subsGained ?? -1) || (b.views || 0) - (a.views || 0);
       return (b.views || 0) - (a.views || 0);
     });
 
@@ -801,10 +817,13 @@
         ? '<span class="video-badge short">SHORTS</span>'
         : '<span class="video-badge">VIDEO</span>';
       const dur = v.durationSec ? `<span class="video-dur">${esc(fmtDuration(v.durationSec))}</span>` : '';
-      const metaRight = v.subsGained != null
-        ? `${fmtSigned(v.subsGained)} subs`
-        : (v.publishedAt ? fmtDateShort(v.publishedAt) : '');
+      const pub = v.publishedAt ? fmtDateShort(v.publishedAt) : '';
       const thumb = v.thumbnail || `https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg`;
+
+      const extras = [];
+      if (v.likes != null) extras.push(`♥ ${fmtCompact(v.likes)}`);
+      if (v.comments != null && v.comments > 0) extras.push(`💬 ${fmtCompact(v.comments)}`);
+      if (v.subsGained != null && v.subsGained > 0) extras.push(`${fmtSigned(v.subsGained)} subs`);
 
       return `
         <a class="video-card" href="${esc(v.url || `https://www.youtube.com/watch?v=${v.id}`)}" target="_blank" rel="noopener">
@@ -817,8 +836,9 @@
             <h3 class="video-title" title="${esc(v.title)}">${esc(v.title || '(Untitled)')}</h3>
             <div class="video-stats">
               <span class="video-views">${fmtCompact(v.views || 0)} views</span>
-              <span>${esc(metaRight)}</span>
+              <span>${esc(pub)}</span>
             </div>
+            ${extras.length ? `<div class="video-meta-row"><span>${esc(extras.join(' · '))}</span></div>` : ''}
           </div>
         </a>
       `;
@@ -833,218 +853,17 @@
   }
 
   /* =========================================================================
-   * IN-BROWSER YOUTUBE STUDIO CSV IMPORTER (English & German)
-   * ========================================================================= */
-  function parseCsvBrowser(raw) {
-    const text = (raw.charCodeAt(0) === 0xfeff ? raw.slice(1) : raw).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-    const firstLine = text.split('\n')[0] || '';
-    const delim = (firstLine.split(';').length > firstLine.split(',').length) ? ';' : ',';
-
-    const rows = [];
-    let row = [];
-    let field = '';
-    let inQ = false;
-    for (let i = 0; i < text.length; i++) {
-      const c = text[i];
-      if (inQ) {
-        if (c === '"') {
-          if (text[i + 1] === '"') { field += '"'; i++; }
-          else inQ = false;
-        } else field += c;
-      } else if (c === '"') inQ = true;
-      else if (c === delim) { row.push(field); field = ''; }
-      else if (c === '\n') {
-        row.push(field);
-        if (row.some((x) => x.trim() !== '')) rows.push(row);
-        row = []; field = '';
-      } else field += c;
-    }
-    if (field !== '' || row.length) {
-      row.push(field);
-      if (row.some((x) => x.trim() !== '')) rows.push(row);
-    }
-    if (rows.length < 2) return { headers: [], records: [] };
-    const headers = rows[0].map((h) => h.trim());
-    const records = rows.slice(1).map((cols) => {
-      const o = {};
-      headers.forEach((h, i) => { o[h] = (cols[i] ?? '').trim(); });
-      return o;
-    });
-    return { headers, records };
-  }
-
-  function findCol(headers, names) {
-    const norm = headers.map((h) => ({ raw: h, n: h.toLowerCase().replace(/\s+/g, ' ').trim() }));
-    for (const c of names) {
-      const hit = norm.find((x) => x.n === c || x.n.startsWith(c));
-      if (hit) return hit.raw;
-    }
-    return null;
-  }
-
-  function parseNumLocale(val) {
-    if (val == null) return null;
-    let s = String(val).trim();
-    if (!s || s === '-' || s === '—') return null;
-    s = s.replace(/%$/, '').replace(/\s+/g, '');
-    if (s.includes(',') && s.includes('.')) {
-      s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
-    } else if (s.includes(',')) {
-      const p = s.split(',');
-      s = (p.length === 2 && p[1].length !== 3) ? s.replace(',', '.') : s.replace(/,/g, '');
-    }
-    const n = Number(s);
-    return Number.isFinite(n) ? n : null;
-  }
-
-  function parseStudioDate(raw) {
-    const s = String(raw || '').trim();
-    let m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);
-    if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
-    m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
-    if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-    return null;
-  }
-
-  function recomputeTotalsBrowser(data) {
-    data.history.sort((a, b) => a.date.localeCompare(b.date));
-    const anchorSubs = typeof data.channel.subscribers === 'number' ? data.channel.subscribers : null;
-    if (anchorSubs !== null) {
-      let run = anchorSubs;
-      for (let i = data.history.length - 1; i >= 0; i--) {
-        data.history[i].subsTotal = Math.max(0, Math.round(run));
-        run -= (data.history[i].subsDelta || 0);
-      }
-    } else {
-      let run = 0;
-      for (const r of data.history) {
-        run += (r.subsDelta || 0);
-        r.subsTotal = Math.max(0, Math.round(run));
-      }
-    }
-    const anchorViews = typeof data.channel.totalViews === 'number' ? data.channel.totalViews : null;
-    if (anchorViews !== null) {
-      let run = anchorViews;
-      for (let i = data.history.length - 1; i >= 0; i--) {
-        data.history[i].totalViews = Math.max(0, Math.round(run));
-        run -= (data.history[i].views || 0);
-      }
-    }
-  }
-
-  async function handleCsvFiles(fileList) {
-    const files = [...(fileList || [])].filter((f) => f.name.toLowerCase().endsWith('.csv'));
-    const fb = $('#importFeedback');
-    if (!files.length) {
-      fb.className = 'import-feedback err';
-      fb.textContent = 'Please drop one or more extracted .csv files (or use the CLI script for .zip files).';
-      return;
-    }
-
-    const base = structuredClone(state.importedData || state.repoData || {
-      schemaVersion: 1,
-      channel: { id: 'UC4-L5hYz8TsFAzuUN4xvjNg', handle: '@bustacell', title: 'bustacell' },
-      meta: { sources: {} },
-      history: [],
-      videos: [],
-    });
-
-    const anchorSubsRaw = $('#inputAnchorSubs').value.trim();
-    const anchorViewsRaw = $('#inputAnchorViews').value.trim();
-    if (anchorSubsRaw !== '') base.channel.subscribers = Number(anchorSubsRaw);
-    if (anchorViewsRaw !== '') base.channel.totalViews = Number(anchorViewsRaw);
-
-    const histMap = new Map((base.history || []).map((r) => [r.date, { ...r }]));
-    const vidMap = new Map((base.videos || []).map((v) => [v.id, { ...v }]));
-
-    let addedDays = 0;
-    let addedVids = 0;
-
-    for (const file of files) {
-      const text = await file.text();
-      const { headers, records } = parseCsvBrowser(text);
-      const dateCol = findCol(headers, ['date', 'datum']);
-      const contentCol = findCol(headers, ['content', 'inhalt', 'videos', 'video']);
-      const titleCol = findCol(headers, ['video title', 'videotitel']);
-
-      if (dateCol && !contentCol) {
-        const cViews = findCol(headers, ['views', 'aufrufe']);
-        const cSubs = findCol(headers, ['subscribers', 'abonnenten']);
-        const cGain = findCol(headers, ['subscribers gained', 'gewonnene abonnenten']);
-        const cLost = findCol(headers, ['subscribers lost', 'verlorene abonnenten']);
-        const cWatch = findCol(headers, ['watch time (hours)', 'wiedergabezeit (stunden)']);
-
-        for (const rec of records) {
-          const d = parseStudioDate(rec[dateCol]);
-          if (!d) continue;
-          const cur = histMap.get(d) || { date: d, source: 'studio' };
-          const v = cViews ? parseNumLocale(rec[cViews]) : null;
-          const sNet = cSubs ? parseNumLocale(rec[cSubs]) : null;
-          const sGain = cGain ? parseNumLocale(rec[cGain]) : null;
-          const sLost = cLost ? parseNumLocale(rec[cLost]) : null;
-          const wh = cWatch ? parseNumLocale(rec[cWatch]) : null;
-          if (v !== null) cur.views = Math.round(v);
-          if (sGain !== null) cur.subsGained = Math.round(sGain);
-          if (sLost !== null) cur.subsLost = Math.round(sLost);
-          if (sNet !== null) cur.subsDelta = Math.round(sNet);
-          else if (sGain !== null && sLost !== null) cur.subsDelta = Math.round(sGain - sLost);
-          if (wh !== null) cur.watchHours = Math.round(wh * 100) / 100;
-          cur.source = 'studio';
-          histMap.set(d, cur);
-          addedDays++;
-        }
-      } else if (contentCol) {
-        const cViews = findCol(headers, ['views', 'aufrufe']);
-        const cWatch = findCol(headers, ['watch time (hours)', 'wiedergabezeit (stunden)']);
-        const cSubs = findCol(headers, ['subscribers', 'abonnenten']);
-        for (const rec of records) {
-          const id = rec[contentCol];
-          if (!id || /^(total|gesamt)$/i.test(id) || id.length < 8) continue;
-          const prev = vidMap.get(id) || { id, url: `https://www.youtube.com/watch?v=${id}`, thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` };
-          const v = cViews ? parseNumLocale(rec[cViews]) : null;
-          const wh = cWatch ? parseNumLocale(rec[cWatch]) : null;
-          const sg = cSubs ? parseNumLocale(rec[cSubs]) : null;
-          vidMap.set(id, {
-            ...prev,
-            title: (titleCol && rec[titleCol]) || prev.title || '',
-            views: v !== null ? Math.max(Math.round(v), prev.views || 0) : (prev.views || 0),
-            ...(wh !== null ? { watchHours: Math.round(wh * 100) / 100 } : {}),
-            ...(sg !== null ? { subsGained: Math.round(sg) } : {}),
-          });
-          addedVids++;
-        }
-      }
-    }
-
-    base.history = [...histMap.values()];
-    base.videos = [...vidMap.values()];
-    recomputeTotalsBrowser(base);
-    base.meta = base.meta || { sources: {} };
-    base.meta.updatedAt = new Date().toISOString();
-    base.meta.sources = { ...(base.meta.sources || {}), studioImportAt: new Date().toISOString() };
-
-    state.importedData = base;
-    state.demo = false;
-    $('#btnDemoToggle').classList.remove('active-toggle');
-    $('#btnDownloadJson').disabled = false;
-    $('#btnResetImported').hidden = false;
-
-    fb.className = 'import-feedback';
-    fb.textContent = `Loaded ${addedDays} daily rows & ${addedVids} video rows (${base.history.length} total days). Click "Download stats.json" and place it in youtube/data/stats.json.`;
-    renderAll();
-  }
-
-  /* =========================================================================
    * MAIN RENDER & EVENT WIRING
    * ========================================================================= */
   function renderAll() {
-    const data = activeData();
-    if (!data) return;
-    const rangedRows = filterHistoryByRange(data.history || [], state.range);
-    renderHeaderAndKpis(data, rangedRows);
-    renderMainChart(data, rangedRows);
-    renderYearlyAndMix(data, rangedRows);
-    renderVideos(data);
+    if (!state.data) return;
+    const rangedRows = filterHistoryByRange(state.data.history || [], state.range);
+    renderHeaderAndKpis(state.data, rangedRows);
+    renderMainChart(state.data, rangedRows);
+    renderSubMilestones(state.data);
+    renderYearlyAndMix(state.data, rangedRows);
+    renderRecords(state.data);
+    renderVideos(state.data);
   }
 
   function wireSegmented(selector, attr, onChange) {
@@ -1060,74 +879,24 @@
 
   function bindEvents() {
     wireSegmented('#rangeSeg', 'range', (v) => { state.range = v; renderAll(); });
-    wireSegmented('#metricSeg', 'metric', (v) => { state.metric = v; renderAll(); });
-    wireSegmented('#granSeg', 'gran', (v) => { state.gran = v; renderAll(); });
+    wireSegmented('#metricSeg', 'metric', (v) => { state.metric = v; renderMainChart(state.data, filterHistoryByRange(state.data.history || [], state.range)); });
+    wireSegmented('#granSeg', 'gran', (v) => { state.gran = v; renderMainChart(state.data, filterHistoryByRange(state.data.history || [], state.range)); });
     wireSegmented('#yearlyMetricSeg', 'ymetric', (v) => {
       state.yearlyMetric = v;
-      const d = activeData();
-      renderYearlyAndMix(d, filterHistoryByRange(d.history || [], state.range));
+      renderYearlyAndMix(state.data, filterHistoryByRange(state.data.history || [], state.range));
     });
-    wireSegmented('#videoTypeSeg', 'vtype', (v) => { state.videoType = v; state.videoLimit = PAGE_SIZE; renderVideos(activeData()); });
-    wireSegmented('#videoSortSeg', 'vsort', (v) => { state.videoSort = v; state.videoLimit = PAGE_SIZE; renderVideos(activeData()); });
+    wireSegmented('#videoTypeSeg', 'vtype', (v) => { state.videoType = v; state.videoLimit = PAGE_SIZE; renderVideos(state.data); });
+    wireSegmented('#videoSortSeg', 'vsort', (v) => { state.videoSort = v; state.videoLimit = PAGE_SIZE; renderVideos(state.data); });
 
     $('#videoSearch').addEventListener('input', (e) => {
       state.videoSearch = e.target.value;
       state.videoLimit = PAGE_SIZE;
-      renderVideos(activeData());
+      renderVideos(state.data);
     });
 
     $('#btnShowMoreVideos').addEventListener('click', () => {
       state.videoLimit += PAGE_SIZE;
-      renderVideos(activeData());
-    });
-
-    const toggleDemo = (force) => {
-      state.demo = typeof force === 'boolean' ? force : !state.demo;
-      $('#btnDemoToggle').classList.toggle('active-toggle', state.demo);
-      renderAll();
-    };
-    $('#btnDemoToggle').addEventListener('click', () => toggleDemo());
-    $('#btnBannerDemo').addEventListener('click', () => toggleDemo(true));
-
-    // Import modal
-    const modal = $('#importModal');
-    const openModal = () => { modal.hidden = false; };
-    const closeModal = () => { modal.hidden = true; };
-    $('#btnOpenImport').addEventListener('click', openModal);
-    $('#btnBannerImport').addEventListener('click', openModal);
-    $('#btnCloseImport').addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
-
-    const dropzone = $('#csvDropzone');
-    const fileInput = $('#csvFileInput');
-    $('#btnPickCsv').addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', (e) => handleCsvFiles(e.target.files));
-    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
-    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-    dropzone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropzone.classList.remove('dragover');
-      handleCsvFiles(e.dataTransfer?.files);
-    });
-
-    $('#btnDownloadJson').addEventListener('click', () => {
-      if (!state.importedData) return;
-      const blob = new Blob([JSON.stringify(state.importedData, null, 2) + '\n'], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'stats.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    $('#btnResetImported').addEventListener('click', () => {
-      state.importedData = null;
-      $('#btnDownloadJson').disabled = true;
-      $('#btnResetImported').hidden = true;
-      $('#importFeedback').textContent = 'Reset to repository stats.json.';
-      renderAll();
+      renderVideos(state.data);
     });
   }
 
@@ -1136,13 +905,11 @@
     try {
       const res = await fetch(DATA_URL, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      state.repoData = await res.json();
+      state.data = await res.json();
       renderAll();
     } catch (err) {
       setStatus('err', 'FAILED TO LOAD DATA/STATS.JSON');
-      showNotice(`Could not load <code>${DATA_URL}</code> (${esc(err.message)}). If viewing via <code>file://</code>, serve locally or click <strong>Demo</strong>.`);
-      state.repoData = { channel: { handle: '@bustacell', title: 'bustacell' }, meta: { sources: {} }, history: [], videos: [] };
-      renderAll();
+      showNotice(`Could not load <code>${DATA_URL}</code> (${esc(err.message)}).`);
     }
   }
 
