@@ -111,6 +111,13 @@ a { color: inherit; text-decoration: none; }
 }
 .nav-links a:hover { color: var(--text); }
 
+.topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 /* ==================== BUTTONS ==================== */
 .btn {
   display: inline-flex;
@@ -2127,6 +2134,9 @@ a { color: inherit; text-decoration: none; }
 .telemetry-strip > *, .records-grid > *, .dist-card { min-width: 0; }
 .dist-head { flex-wrap: wrap; }
 .brand { white-space: nowrap; }
+@media (max-width: 1060px) {
+  .topbar-toolkit { display: none; }
+}
 @media (max-width: 560px) {
   .dist-legend { flex-wrap: wrap; white-space: normal; }
   .brand { font-size: 13.5px; letter-spacing: 0.05em; }
