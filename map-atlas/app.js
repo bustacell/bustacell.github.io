@@ -1,0 +1,2384 @@
+/* UT99 Stock Map Atlas — Interactive Blueprint Observatory Engine */
+(() => {
+  "use strict";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  const UU_PER_M = 52.5;
+  const UT_RUN_SPEED = 400.0; // standard UT99 ground speed in uu/s
+
+  const esc = (s) =>
+    String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+  const fmtInt = (n) => Number(n || 0).toLocaleString("en-US");
+  const uuToM = (uu) => (uu / UU_PER_M).toFixed(1);
+
+  const MODE_META = {
+    DM:  { label: "Deathmatch", cls: "mode-dm",  color: "#ffbe3b" },
+    CTF: { label: "Capture the Flag", cls: "mode-ctf", color: "#38e2ff" },
+    DOM: { label: "Domination", cls: "mode-dom", color: "#d86dff" },
+    AS:  { label: "Assault", cls: "mode-as",  color: "#3ee6a8" },
+  };
+
+  const CAT_COL = {
+    weapon: "#f8fafc",
+    health: "#5cdc8c",
+    armor: "#fac446",
+    ammo: "#96aac8",
+    powerup: "#ec5cdc",
+    teleporter: "#6ce6ff",
+    jumppad: "#ff963c",
+    lift: "#9bb8ff",
+    flag: "#ff5263",
+    spawn: "#eb4840",
+    controlpoint: "#d86dff",
+    objective: "#3ee6a8",
+  };
+
+  const TEAM_COL = {
+    0: "#ef4840",
+    1: "#408cf5",
+    2: "#5ac878",
+    3: "#f0c83c",
+    255: "#c8ced8",
+  };
+
+  const PALETTES = {
+    atlas: [
+      [0.0, [22, 72, 92]],
+      [0.45, [52, 120, 134]],
+      [0.75, [150, 150, 128]],
+      [1.0, [214, 176, 112]],
+    ],
+    holo: [
+      [0.0, [10, 34, 62]],
+      [0.45, [18, 84, 128]],
+      [0.78, [34, 154, 198]],
+      [1.0, [118, 236, 255]],
+    ],
+    thermal: [
+      [0.0, [34, 24, 86]],
+      [0.38, [122, 34, 124]],
+      [0.72, [218, 86, 62]],
+      [1.0, [255, 214, 112]],
+    ],
+  };
+
+  function samplePalette(t, palName) {
+    const stops = PALETTES[palName] || PALETTES.atlas;
+    const clamped = Math.max(0, Math.min(1, t));
+    for (let i = 0; i < stops.length - 1; i++) {
+      const [t0, c0] = stops[i];
+      const [t1, c1] = stops[i + 1];
+      if (clamped <= t1) {
+        const k = (clamped - t0) / (t1 - t0 || 1);
+        const r = Math.round(c0[0] + (c1[0] - c0[0]) * k);
+        const g = Math.round(c0[1] + (c1[1] - c0[1]) * k);
+        const b = Math.round(c0[2] + (c1[2] - c0[2]) * k);
+        return `rgb(${r},${g},${b})`;
+      }
+    }
+    const last = stops[stops.length - 1][1];
+    return `rgb(${last[0]},${last[1]},${last[2]})`;
+  }
+
+  // ==================== APP STATE ====================
+  const state = {
+    catalog: null,
+    mapsById: new Map(),
+    detailCache: new Map(),
+    activeId: "ctf-face",
+    detail: null,
+    view: "blueprint", // "blueprint" | "3d" | "xray" | "svg"
+    activeLevel: -1,   // -1 = all levels, 0..N-1 = specific level
+    palette: "atlas",
+    xrayAxis: "x",
+    xrayPaths: true,
+    xrayArcs: true,
+    explode: 1.0,
+    autoOrbit: true,
+    radarSweep: false,
+    liveBots: true,
+    layers: {
+      floors: true,
+      paths: true,
+      weapons: true,
+      powerups: true,
+      armor: true,
+      health: true,
+      specials: true,
+      spawns: true,
+      ammo: false,
+      labels: true,
+    },
+    // 2D camera
+    zoom2d: 1.0,
+    panX: 0,
+    panY: 0,
+    // 3D camera
+    yaw: -0.52,
+    pitch: 0.62,
+    zoom3d: 1.0,
+    // SVG pan/zoom
+    svgZoom: 1.0,
+    svgPanX: 0,
+    svgPanY: 0,
+    svgSheetIdx: 0,
+    // Interaction
+    dragging: false,
+    dragMoved: false,
+    lastPtr: null,
+    hoverItem: null,
+    hoverScreen: null,
+    pingLabel: null,
+    // Bot route finder
+    routeMode: false,
+    routeStart: null,
+    routeEnd: null,
+    routePath: null, // { nodes: [], distUU, hops, dz }
+    // Live simulated bots
+    bots: [],
+    navAdj: [],
+    // Gallery & Ledger filters
+    galleryMode: "ALL",
+    galleryTrait: "all",
+    gallerySearch: "",
+    sortKey: "name",
+    sortDir: 1,
+    heroVisible: true,
+    animTime: 0,
+  };
+
+  const heroCanvas = $("#heroCanvas");
+  const heroCtx = heroCanvas.getContext("2d");
+  const stageCanvas = $("#stageCanvas");
+  const ctx = stageCanvas.getContext("2d");
+  const canvasWrap = $("#canvasWrap");
+
+  // ==================== CANVAS RESIZING ====================
+  function resizeHeroCanvas() {
+    const r = heroCanvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    heroCanvas.width = Math.max(1, Math.floor(r.width * dpr));
+    heroCanvas.height = Math.max(1, Math.floor(r.height * dpr));
+    heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function resizeStageCanvas() {
+    const r = canvasWrap.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    stageCanvas.width = Math.max(1, Math.floor(r.width * dpr));
+    stageCanvas.height = Math.max(1, Math.floor(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  // ==================== HERO AMBIENT BLUEPRINT SCANNER ====================
+  const heroFeatured = [];
+  let heroClock = 0;
+
+  function renderHero(dt) {
+    if (!state.heroVisible || !heroFeatured.length) return;
+    heroClock += dt;
+    const period = 7.5;
+    const idx = Math.floor(heroClock / period) % heroFeatured.length;
+    const localT = (heroClock % period) / period;
+    const map = heroFeatured[idx];
+
+    const scanEl = $("#heroScanText");
+    const desiredTag = `SCANNING · ${map.name.toUpperCase()} · ${map.title.toUpperCase()}`;
+    if (scanEl && scanEl.textContent !== desiredTag) scanEl.textContent = desiredTag;
+
+    const r = heroCanvas.parentElement.getBoundingClientRect();
+    const W = r.width, H = r.height;
+    heroCtx.clearRect(0, 0, W, H);
+
+    // Fade in / out smoothly at edges of period
+    let fade = 1.0;
+    if (localT < 0.08) fade = localT / 0.08;
+    else if (localT > 0.90) fade = (1 - localT) / 0.10;
+
+    // Place silhouette nicely on right side of hero (centered on small viewports)
+    const boxW = W > 860 ? W * 0.62 : W * 0.92;
+    const boxH = H * 0.68;
+    const bx = W > 860 ? W * 0.35 : W * 0.04;
+    const by = H * 0.14;
+    const scale = Math.min(boxW / 400, boxH / 240);
+    const ox = bx + (boxW - 400 * scale) * 0.5;
+    const oy = by + (boxH - 240 * scale) * 0.5;
+
+    // Gentle parallax drift
+    const driftX = Math.sin(heroClock * 0.35) * 10;
+    const driftY = Math.cos(heroClock * 0.28) * 7;
+
+    heroCtx.save();
+    heroCtx.globalAlpha = fade;
+    heroCtx.translate(ox + driftX, oy + driftY);
+    heroCtx.scale(scale, scale);
+
+    // Subtle blueprint floor silhouette
+    for (const d of map.thumb.paths) {
+      const p = new Path2D(d);
+      heroCtx.fillStyle = "rgba(38, 128, 158, 0.22)";
+      heroCtx.fill(p);
+      heroCtx.strokeStyle = "rgba(56, 226, 255, 0.52)";
+      heroCtx.lineWidth = 1.25 / scale;
+      heroCtx.stroke(p);
+    }
+
+    // Sweeping radar scan bar across the map (0 -> 400)
+    const scanX = localT * 460 - 30;
+    const grad = heroCtx.createLinearGradient(scanX - 55, 0, scanX + 4, 0);
+    grad.addColorStop(0, "rgba(56, 226, 255, 0)");
+    grad.addColorStop(0.85, "rgba(56, 226, 255, 0.16)");
+    grad.addColorStop(1, "rgba(255, 190, 59, 0.65)");
+    heroCtx.fillStyle = grad;
+    heroCtx.fillRect(scanX - 55, 0, 59, 240);
+
+    // Glowing highlight markers illuminated when scanner passes
+    for (const [mx, my, cat, tm] of map.thumb.marks) {
+      const dist = Math.abs(mx - scanX);
+      const pulse = Math.max(0, 1 - dist / 48);
+      const col = cat === "flag" ? (TEAM_COL[tm] || "#ff5263")
+        : cat === "powerup" ? "#ec5cdc"
+        : cat === "controlpoint" ? "#d86dff"
+        : cat === "objective" ? "#3ee6a8"
+        : "#ffbe3b";
+
+      heroCtx.beginPath();
+      heroCtx.arc(mx, my, (2.6 + pulse * 3.8) / scale * 1.4, 0, Math.PI * 2);
+      heroCtx.fillStyle = col;
+      heroCtx.fill();
+
+      if (pulse > 0.05) {
+        heroCtx.beginPath();
+        heroCtx.arc(mx, my, (6 + (1 - pulse) * 18) / scale * 1.3, 0, Math.PI * 2);
+        heroCtx.strokeStyle = col;
+        heroCtx.globalAlpha = fade * pulse * 0.8;
+        heroCtx.lineWidth = 1.4 / scale;
+        heroCtx.stroke();
+        heroCtx.globalAlpha = fade;
+      }
+    }
+
+    heroCtx.restore();
+  }
+
+  // ==================== DATA LOADING ====================
+  async function loadMapDetail(id, scrollToObs = false) {
+    const entry = state.mapsById.get(id);
+    if (!entry) return;
+    state.activeId = id;
+    state.activeLevel = -1;
+    state.pingLabel = null;
+    state.routeStart = null;
+    state.routeEnd = null;
+    state.routePath = null;
+    state.svgSheetIdx = 0;
+    resetViewCamera();
+
+    // Update URL hash cleanly without jumping
+    if (window.location.hash !== `#map=${id}`) {
+      history.replaceState(null, "", `#map=${id}`);
+    }
+
+    syncSelectionsUI();
+    $("#stageLoading").hidden = false;
+
+    try {
+      let detail = state.detailCache.get(id);
+      if (!detail) {
+        const res = await fetch(`data/maps/${id}.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        detail = await res.json();
+        state.detailCache.set(id, detail);
+      }
+      state.detail = detail;
+      buildNavGraph(detail);
+      spawnBots(detail);
+      updateObservatoryHeader(detail);
+      renderLevelStack(detail);
+      renderManifest(detail);
+      renderDossier(detail);
+      renderSvgDownloads(detail);
+      updateSvgViewer(detail);
+      updateRouteHud();
+    } catch (err) {
+      console.error("Failed to load map:", id, err);
+    } finally {
+      $("#stageLoading").hidden = true;
+    }
+
+    if (scrollToObs) {
+      $("#observatory").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function buildNavGraph(detail) {
+    const n = detail.nav.nodes.length;
+    const adj = Array.from({ length: n }, () => []);
+    for (const [a, b, dist] of detail.nav.edges) {
+      adj[a].push([b, dist]);
+      adj[b].push([a, dist]);
+    }
+    state.navAdj = adj;
+  }
+
+  function spawnBots(detail) {
+    state.bots = [];
+    const nodes = detail.nav.nodes;
+    const adj = state.navAdj;
+    if (!nodes.length) return;
+    const valid = [];
+    for (let i = 0; i < nodes.length; i++) {
+      if (adj[i].length > 0) valid.push(i);
+    }
+    if (!valid.length) return;
+
+    const botColors = ["#38e2ff", "#ffbe3b", "#3ee6a8", "#ff4f79", "#b78cff", "#38e2ff", "#ffbe3b", "#6ce6ff"];
+    const count = Math.min(8, Math.max(3, Math.floor(valid.length / 12)));
+    for (let i = 0; i < count; i++) {
+      const start = valid[Math.floor((i / count) * valid.length) % valid.length];
+      const nbrs = adj[start];
+      const next = nbrs[Math.floor(Math.random() * nbrs.length)][0];
+      state.bots.push({
+        from: start,
+        to: next,
+        prev: -1,
+        t: Math.random(),
+        speed: 360 + Math.random() * 140,
+        color: botColors[i % botColors.length],
+        trail: [],
+      });
+    }
+  }
+
+  function stepBots(dt) {
+    if (!state.detail || !state.liveBots || !state.bots.length) return;
+    const nodes = state.detail.nav.nodes;
+    const adj = state.navAdj;
+
+    for (const bot of state.bots) {
+      const pa = nodes[bot.from];
+      const pb = nodes[bot.to];
+      if (!pa || !pb) continue;
+      const segDist = Math.max(32, Math.hypot(pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]));
+      bot.t += (bot.speed * dt) / segDist;
+      if (bot.t >= 1) {
+        bot.t -= 1;
+        bot.prev = bot.from;
+        bot.from = bot.to;
+        const nbrs = adj[bot.from];
+        if (nbrs && nbrs.length) {
+          const choices = nbrs.length > 1 ? nbrs.filter(([id]) => id !== bot.prev) : nbrs;
+          bot.to = choices[Math.floor(Math.random() * choices.length)][0];
+        }
+      }
+      const na = nodes[bot.from];
+      const nb = nodes[bot.to];
+      const x = na[0] + (nb[0] - na[0]) * bot.t;
+      const y = na[1] + (nb[1] - na[1]) * bot.t;
+      const z = na[2] + (nb[2] - na[2]) * bot.t;
+      bot.pos = [x, y, z];
+      bot.trail.push([x, y, z]);
+      if (bot.trail.length > 26) bot.trail.shift();
+    }
+  }
+
+  // ==================== DIJKSTRA SHORTEST BOT ROUTE ====================
+  function findNearestNavNode(wx, wy) {
+    const nodes = state.detail.nav.nodes;
+    let best = -1, bestD = Infinity;
+    const lev = state.activeLevel >= 0 ? state.detail.levels[state.activeLevel] : null;
+    for (let i = 0; i < nodes.length; i++) {
+      if (!state.navAdj[i].length) continue;
+      const [nx, ny, nz] = nodes[i];
+      if (lev && !zInLevel(nz, lev)) continue;
+      const d = (nx - wx) ** 2 + (ny - wy) ** 2;
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    if (best === -1) {
+      for (let i = 0; i < nodes.length; i++) {
+        if (!state.navAdj[i].length) continue;
+        const [nx, ny] = nodes[i];
+        const d = (nx - wx) ** 2 + (ny - wy) ** 2;
+        if (d < bestD) { bestD = d; best = i; }
+      }
+    }
+    return best;
+  }
+
+  function computeShortestPath(startIdx, endIdx) {
+    const n = state.detail.nav.nodes.length;
+    const dist = new Float64Array(n).fill(Infinity);
+    const prev = new Int32Array(n).fill(-1);
+    const vis = new Uint8Array(n);
+    dist[startIdx] = 0;
+
+    for (let iter = 0; iter < n; iter++) {
+      let u = -1, best = Infinity;
+      for (let i = 0; i < n; i++) {
+        if (!vis[i] && dist[i] < best) { best = dist[i]; u = i; }
+      }
+      if (u === -1 || u === endIdx) break;
+      vis[u] = 1;
+      for (const [v, w] of state.navAdj[u]) {
+        const alt = dist[u] + w;
+        if (alt < dist[v]) {
+          dist[v] = alt;
+          prev[v] = u;
+        }
+      }
+    }
+
+    if (!isFinite(dist[endIdx])) return null;
+    const path = [];
+    for (let cur = endIdx; cur !== -1; cur = prev[cur]) path.push(cur);
+    path.reverse();
+    const nodes = state.detail.nav.nodes;
+    const dz = Math.abs(nodes[endIdx][2] - nodes[startIdx][2]);
+    return { nodes: path, distUU: Math.round(dist[endIdx]), hops: path.length - 1, dz: Math.round(dz) };
+  }
+
+  function updateRouteHud() {
+    const hud = $("#routeHud");
+    if (!state.routeMode) {
+      hud.hidden = true;
+      return;
+    }
+    hud.hidden = false;
+    if (state.routeStart === null) {
+      $("#routeTag").textContent = "STEP 1 / 2";
+      $("#routeTitle").textContent = "Click a start location on the map";
+      $("#routeMetrics").innerHTML = `
+        <div><span class="fm-k">GRAPH</span><span class="fm-v">${state.detail ? fmtInt(state.detail.nav.nodes.length) : 0} nodes</span></div>
+        <div><span class="fm-k">REACH SPECS</span><span class="fm-v">${state.detail ? fmtInt(state.detail.nav.edges.length) : 0} links</span></div>
+      `;
+    } else if (state.routeEnd === null) {
+      $("#routeTag").textContent = "STEP 2 / 2";
+      $("#routeTitle").textContent = "Click destination to trace path";
+      $("#routeMetrics").innerHTML = `
+        <div><span class="fm-k">START NODE</span><span class="fm-v">#${state.routeStart}</span></div>
+        <div><span class="fm-k">STATUS</span><span class="fm-v">Awaiting target…</span></div>
+      `;
+    } else if (!state.routePath) {
+      $("#routeTag").textContent = "NO PATH";
+      $("#routeTitle").textContent = "Disconnected nav islands";
+      $("#routeMetrics").innerHTML = `
+        <div><span class="fm-k">HINT</span><span class="fm-v">Click to pick new start</span></div>
+      `;
+    } else {
+      const rp = state.routePath;
+      const runSec = (rp.distUU / UT_RUN_SPEED).toFixed(2);
+      $("#routeTag").textContent = "OPTIMAL BOT ROUTE";
+      $("#routeTitle").textContent = `${uuToM(rp.distUU)} m (${fmtInt(rp.distUU)} UU)`;
+      $("#routeMetrics").innerHTML = `
+        <div><span class="fm-k">EST. RUN TIME</span><span class="fm-v">${runSec} s</span></div>
+        <div><span class="fm-k">WAYPOINTS</span><span class="fm-v">${rp.hops} hops</span></div>
+        <div><span class="fm-k">ELEVATION ΔZ</span><span class="fm-v">${rp.dz} UU (${uuToM(rp.dz)} m)</span></div>
+        <div><span class="fm-k">ACTION</span><span class="fm-v">Click to trace new</span></div>
+      `;
+    }
+  }
+
+  // ==================== LEVEL HELPERS ====================
+  function zInLevel(z, lev, lift = 48) {
+    if (!lev) return true;
+    return z - lift >= lev.cut0 && z - lift < lev.cut1;
+  }
+
+  function floorInLevel(z, lev) {
+    if (!lev) return true;
+    return z >= lev.cut0 && z < lev.cut1;
+  }
+
+  // ==================== 2D BLUEPRINT PROJECTION & RENDER ====================
+  function get2DTransform(detail, W, H) {
+    const [minx, miny, , maxx, maxy] = detail.bounds;
+    const dx = Math.max(100, maxx - minx);
+    const dy = Math.max(100, maxy - miny);
+    const pad = 54;
+    const baseScale = Math.min((W - pad * 2) / dx, (H - pad * 2) / dy);
+    const s = baseScale * state.zoom2d;
+    const cx = (minx + maxx) * 0.5;
+    const cy = (miny + maxy) * 0.5;
+    const ox = W * 0.5 + state.panX - cx * s;
+    const oy = H * 0.5 + state.panY - cy * s;
+    return {
+      s,
+      toScreen: (x, y) => [ox + x * s, oy + y * s],
+      toWorld: (sx, sy) => [(sx - ox) / s, (sy - oy) / s],
+    };
+  }
+
+  function renderBlueprint2D(detail, W, H, t) {
+    const tf = get2DTransform(detail, W, H);
+    const s = tf.s;
+    const lev = state.activeLevel >= 0 ? detail.levels[state.activeLevel] : null;
+    const [minx, miny, minz, maxx, maxy, maxz] = detail.bounds;
+
+    // 512 UU grid
+    const g = 512;
+    ctx.save();
+    ctx.strokeStyle = state.palette === "holo" ? "rgba(56, 226, 255, 0.08)" : "rgba(120, 155, 205, 0.075)";
+    ctx.lineWidth = 1;
+    const gx0 = Math.floor((minx - g * 2) / g) * g;
+    const gx1 = Math.ceil((maxx + g * 2) / g) * g;
+    const gy0 = Math.floor((miny - g * 2) / g) * g;
+    const gy1 = Math.ceil((maxy + g * 2) / g) * g;
+    ctx.beginPath();
+    for (let x = gx0; x <= gx1; x += g) {
+      const [sx] = tf.toScreen(x, 0);
+      if (sx < -2 || sx > W + 2) continue;
+      ctx.moveTo(sx, 0);
+      ctx.lineTo(sx, H);
+    }
+    for (let y = gy0; y <= gy1; y += g) {
+      const [, sy] = tf.toScreen(0, y);
+      if (sy < -2 || sy > H + 2) continue;
+      ctx.moveTo(0, sy);
+      ctx.lineTo(W, sy);
+    }
+    ctx.stroke();
+
+    // Ghost levels below when slicing
+    if (state.layers.floors && lev) {
+      ctx.fillStyle = "rgba(30, 44, 66, 0.45)";
+      ctx.strokeStyle = "rgba(90, 120, 160, 0.35)";
+      ctx.lineWidth = 1;
+      for (const lv of detail.levels) {
+        if (lv.idx >= lev.idx) continue;
+        for (const ring of lv.rings) {
+          ctx.beginPath();
+          for (let i = 0; i < ring.length; i++) {
+            const [sx, sy] = tf.toScreen(ring[i][0], ring[i][1]);
+            if (i === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Active walkable floors
+    if (state.layers.floors) {
+      const mine = lev ? detail.floors.filter((f) => floorInLevel(f[1], lev)) : detail.floors;
+      let zlo = minz, zhi = maxz;
+      if (mine.length > 2) {
+        const zs = mine.map((f) => f[1]).sort((a, b) => a - b);
+        zlo = zs[Math.floor(0.02 * (zs.length - 1))];
+        zhi = zs[Math.floor(0.98 * (zs.length - 1))];
+      }
+      const zSpan = Math.max(1, zhi - zlo);
+      const sorted = mine.slice().sort((a, b) => a[1] - b[1]);
+      for (const [pts, z] of sorted) {
+        const col = samplePalette((z - zlo) / zSpan, state.palette);
+        ctx.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          const [sx, sy] = tf.toScreen(pts[i][0], pts[i][1]);
+          if (i === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = col;
+        ctx.fill();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+      }
+
+      // Crisp walkable outline rings
+      ctx.strokeStyle = state.palette === "holo" ? "rgba(155, 242, 255, 0.92)" : "rgba(226, 234, 245, 0.9)";
+      ctx.lineWidth = 1.6;
+      const ringLevels = lev ? [lev] : detail.levels;
+      for (const lv of ringLevels) {
+        for (const ring of lv.rings) {
+          ctx.beginPath();
+          for (let i = 0; i < ring.length; i++) {
+            const [sx, sy] = tf.toScreen(ring[i][0], ring[i][1]);
+            if (i === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Movers / Lifts
+    if (state.layers.specials) {
+      for (const mv of detail.movers) {
+        if (lev && !zInLevel(mv.z, lev) && !(mv.lift && zInLevel(mv.z + mv.r, lev))) continue;
+        ctx.beginPath();
+        let cx = 0, cy = 0;
+        for (let i = 0; i < mv.p.length; i++) {
+          const [sx, sy] = tf.toScreen(mv.p[i][0], mv.p[i][1]);
+          cx += sx; cy += sy;
+          if (i === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = mv.lift ? "rgba(62, 86, 138, 0.78)" : "rgba(55, 62, 80, 0.65)";
+        ctx.fill();
+        ctx.strokeStyle = mv.lift ? "#9bb8ff" : "#8c96a8";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        if (mv.lift && state.layers.labels && mv.p.length) {
+          cx /= mv.p.length; cy /= mv.p.length;
+          drawPillLabel(ctx, cx, cy + 14, `LIFT ${mv.r >= 0 ? "+" : ""}${mv.r}`, "#9bb8ff", 9.5);
+        }
+      }
+    }
+
+    // Bot Path Network
+    if (state.layers.paths) {
+      const nodes = detail.nav.nodes;
+      ctx.strokeStyle = "rgba(92, 210, 255, 0.24)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (const [a, b] of detail.nav.edges) {
+        const na = nodes[a], nb = nodes[b];
+        if (lev && (!zInLevel(na[2], lev) || !zInLevel(nb[2], lev))) continue;
+        const [ax, ay] = tf.toScreen(na[0], na[1]);
+        const [bx, by] = tf.toScreen(nb[0], nb[1]);
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+      }
+      ctx.stroke();
+    }
+
+    // Live AI Bot Swarm
+    if (state.liveBots && state.bots.length) {
+      for (const bot of state.bots) {
+        if (!bot.pos) continue;
+        if (lev && !zInLevel(bot.pos[2], lev)) continue;
+        if (bot.trail.length > 1) {
+          ctx.beginPath();
+          for (let i = 0; i < bot.trail.length; i++) {
+            const [sx, sy] = tf.toScreen(bot.trail[i][0], bot.trail[i][1]);
+            if (i === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.strokeStyle = bot.color;
+          ctx.globalAlpha = 0.45;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        const [bx, by] = tf.toScreen(bot.pos[0], bot.pos[1]);
+        ctx.beginPath();
+        ctx.arc(bx, by, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = bot.color;
+        ctx.shadowColor = bot.color;
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    // Tactical Radar Sweep
+    if (state.radarSweep) {
+      const [rcx, rcy] = tf.toScreen((minx + maxx) * 0.5, (miny + maxy) * 0.5);
+      const rad = Math.max(W, H) * 0.6;
+      const ang = (t * 0.85) % (Math.PI * 2);
+      ctx.save();
+      ctx.translate(rcx, rcy);
+      ctx.rotate(ang);
+      const grad = ctx.createRadialGradient(0, 0, 8, 0, 0, rad);
+      grad.addColorStop(0, "rgba(56, 226, 255, 0.2)");
+      grad.addColorStop(1, "rgba(56, 226, 255, 0)");
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, rad, -0.45, 0);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(rad, 0);
+      ctx.strokeStyle = "rgba(56, 226, 255, 0.55)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Shortest Bot Route overlay
+    if (state.routeMode) {
+      const nodes = detail.nav.nodes;
+      if (state.routePath && state.routePath.nodes.length > 1) {
+        const pts = state.routePath.nodes.map((id) => tf.toScreen(nodes[id][0], nodes[id][1]));
+        ctx.save();
+        ctx.beginPath();
+        pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+        ctx.strokeStyle = "rgba(255, 190, 59, 0.32)";
+        ctx.lineWidth = 8;
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        ctx.strokeStyle = "#ffbe3b";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([10, 6]);
+        ctx.lineDashOffset = -t * 48;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+      if (state.routeStart !== null && nodes[state.routeStart]) {
+        const [sx, sy] = tf.toScreen(nodes[state.routeStart][0], nodes[state.routeStart][1]);
+        drawRoutePin(ctx, sx, sy, "A", "#3ee6a8");
+      }
+      if (state.routeEnd !== null && nodes[state.routeEnd]) {
+        const [ex, ey] = tf.toScreen(nodes[state.routeEnd][0], nodes[state.routeEnd][1]);
+        drawRoutePin(ctx, ex, ey, "B", "#ff4f79");
+      }
+    }
+
+    // Items / Things
+    const order = ["ammo", "jumppad", "teleporter", "health", "armor", "spawn", "weapon", "powerup", "controlpoint", "objective", "flag"];
+    const sortedThings = detail.things.slice().sort((a, b) => order.indexOf(a.c) - order.indexOf(b.c));
+    const labelsToDraw = [];
+
+    for (const it of sortedThings) {
+      if (!isThingLayerOn(it.c)) continue;
+      if (lev && !zInLevel(it.z, lev)) continue;
+      const [sx, sy] = tf.toScreen(it.x, it.y);
+      const isPinged = state.pingLabel && it.l === state.pingLabel;
+      const isHovered = state.hoverItem === it;
+
+      drawThing2D(ctx, it, sx, sy, tf, lev, isHovered);
+
+      if (isPinged) {
+        const phase = (t * 1.4) % 1;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 8 + phase * 36, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 79, 121, ${(1 - phase) * 0.95})`;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(sx, sy, 6 + ((phase + 0.5) % 1) * 32, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 190, 59, ${(1 - ((phase + 0.5) % 1)) * 0.8})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+
+      if (state.layers.labels || isPinged || isHovered) {
+        const lbl = it.s;
+        if (lbl && (it.c === "weapon" || it.c === "powerup" || it.c === "flag" || it.c === "controlpoint" || it.c === "objective" || (it.c === "health" && lbl === "KEG") || it.c === "armor")) {
+          const col = it.c === "flag" ? (TEAM_COL[it.tm] || "#ff5263") : (CAT_COL[it.c] || "#fff");
+          const prio = isHovered || isPinged ? 100 : it.c === "flag" || it.c === "controlpoint" || it.c === "objective" ? 80 : it.c === "powerup" ? 70 : it.cls.toLowerCase() === "warheadlauncher" ? 65 : 30;
+          labelsToDraw.push([sx + 10, sy, lbl, col, isPinged || isHovered, prio]);
+        }
+      }
+    }
+
+    // Simple greedy collision nudging so dense tower labels don't stack on top of each other
+    labelsToDraw.sort((a, b) => b[5] - a[5]);
+    const placedBoxes = [];
+    for (const [lx, ly, text, col, hi] of labelsToDraw) {
+      const sz = hi ? 11 : 9.5;
+      const bw = text.length * sz * 0.66 + 6;
+      const bh = sz + 5;
+      let py = ly;
+      let ok = true;
+      const overlaps = (yTry) =>
+        placedBoxes.some(([bx, by, w, h]) => lx < bx + w && lx + bw > bx && yTry - bh * 0.5 < by + h * 0.5 && yTry + bh * 0.5 > by - h * 0.5);
+      if (overlaps(py)) {
+        const tries = [-13, 13, -25, 25, -37, 37];
+        let found = false;
+        for (const dy of tries) {
+          if (!overlaps(ly + dy)) {
+            py = ly + dy;
+            found = true;
+            break;
+          }
+        }
+        if (!found && !hi) ok = false;
+      }
+      if (ok) {
+        placedBoxes.push([lx, py, bw, bh]);
+        drawPillLabel(ctx, lx, py, text, col, sz, "left", hi);
+      }
+    }
+
+    // Scale bar (1024 UU)
+    const barPx = 1024 * s;
+    const clampedUnits = barPx > 220 ? 512 : barPx < 55 ? 2048 : 1024;
+    const actualPx = clampedUnits * s;
+    const bx = 18, by = H - 26;
+    ctx.strokeStyle = "rgba(226, 234, 245, 0.8)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(bx, by - 6); ctx.lineTo(bx, by); ctx.lineTo(bx + actualPx, by); ctx.lineTo(bx + actualPx, by - 6);
+    ctx.stroke();
+    ctx.font = '600 10.5px "JetBrains Mono", monospace';
+    ctx.fillStyle = "rgba(226, 234, 245, 0.85)";
+    ctx.fillText(`${clampedUnits} UU · ${uuToM(clampedUnits)} m`, bx, by - 10);
+
+    ctx.restore();
+  }
+
+  function isThingLayerOn(cat) {
+    if (cat === "weapon") return state.layers.weapons;
+    if (cat === "powerup") return state.layers.powerups;
+    if (cat === "armor") return state.layers.armor;
+    if (cat === "health") return state.layers.health;
+    if (cat === "ammo") return state.layers.ammo;
+    if (cat === "spawn") return state.layers.spawns;
+    return state.layers.specials; // flag, teleporter, jumppad, controlpoint, objective
+  }
+
+  function drawThing2D(c, it, x, y, tf, lev, hovered) {
+    const cat = it.c;
+    const boost = hovered ? 1.32 : 1.0;
+
+    if (cat === "weapon") {
+      const r = 5.5 * boost;
+      c.beginPath();
+      c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y);
+      c.closePath();
+      c.fillStyle = "#080d18";
+      c.fill();
+      c.strokeStyle = "#ffffff";
+      c.lineWidth = 1.8;
+      c.stroke();
+      c.beginPath();
+      c.arc(x, y, 2 * boost, 0, Math.PI * 2);
+      c.fillStyle = "#ffffff";
+      c.fill();
+    } else if (cat === "health") {
+      const big = it.s === "KEG";
+      const r = (big ? 6.5 : 4.2) * boost;
+      const w = r * 0.36;
+      c.fillStyle = "#080d18";
+      c.beginPath();
+      c.arc(x, y, r + 1.8, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = "#5cdc8c";
+      c.fillRect(x - w, y - r, w * 2, r * 2);
+      c.fillRect(x - r, y - w, r * 2, w * 2);
+    } else if (cat === "armor") {
+      const r = 5.8 * boost;
+      c.beginPath();
+      c.moveTo(x - r, y - r * 0.8);
+      c.lineTo(x + r, y - r * 0.8);
+      c.lineTo(x + r * 0.85, y + r * 0.15);
+      c.lineTo(x, y + r * 1.05);
+      c.lineTo(x - r * 0.85, y + r * 0.15);
+      c.closePath();
+      c.fillStyle = "#fac446";
+      c.fill();
+      c.strokeStyle = "#080d18";
+      c.lineWidth = 1.4;
+      c.stroke();
+    } else if (cat === "ammo") {
+      const r = 2.4 * boost;
+      c.fillStyle = "#96aac8";
+      c.fillRect(x - r, y - r, r * 2, r * 2);
+    } else if (cat === "powerup") {
+      const r1 = 8 * boost, r2 = 3.5 * boost;
+      c.beginPath();
+      c.arc(x, y, r1 + 4, 0, Math.PI * 2);
+      c.strokeStyle = "rgba(236, 92, 220, 0.55)";
+      c.lineWidth = 1.4;
+      c.stroke();
+      c.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = -Math.PI / 2 + (i * Math.PI) / 5;
+        const rr = i % 2 === 0 ? r1 : r2;
+        const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+        if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+      }
+      c.closePath();
+      c.fillStyle = "#ec5cdc";
+      c.fill();
+      c.strokeStyle = "#080d18";
+      c.lineWidth = 1.2;
+      c.stroke();
+    } else if (cat === "spawn") {
+      const col = TEAM_COL[it.tm] || TEAM_COL[255];
+      const dx = it.dx ?? 1, dy = it.dy ?? 0;
+      const r = 5.4 * boost;
+      c.beginPath();
+      c.moveTo(x + dx * r * 1.35, y + dy * r * 1.35);
+      c.lineTo(x - dx * r * 0.65 - dy * r * 0.78, y - dy * r * 0.65 + dx * r * 0.78);
+      c.lineTo(x - dx * r * 0.2, y - dy * r * 0.2);
+      c.lineTo(x - dx * r * 0.65 + dy * r * 0.78, y - dy * r * 0.65 - dx * r * 0.78);
+      c.closePath();
+      c.fillStyle = col;
+      c.fill();
+      c.strokeStyle = "#080d18";
+      c.lineWidth = 1;
+      c.stroke();
+    } else if (cat === "flag") {
+      const col = TEAM_COL[it.tm] || "#ff5263";
+      c.beginPath();
+      c.arc(x, y, 22 * boost, 0, Math.PI * 2);
+      c.fillStyle = col;
+      c.globalAlpha = 0.14;
+      c.fill();
+      c.globalAlpha = 1;
+      c.beginPath();
+      c.arc(x, y, 11 * boost, 0, Math.PI * 2);
+      c.fillStyle = "#080d18";
+      c.fill();
+      c.strokeStyle = col;
+      c.lineWidth = 2.4;
+      c.stroke();
+      // flag glyph
+      c.strokeStyle = "#e2eaf5";
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(x - 3, y + 5.5); c.lineTo(x - 3, y - 6);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(x - 3, y - 6); c.lineTo(x + 5.5, y - 3); c.lineTo(x - 3, y);
+      c.closePath();
+      c.fillStyle = col;
+      c.fill();
+    } else if (cat === "controlpoint" || cat === "objective") {
+      const col = cat === "controlpoint" ? "#d86dff" : "#3ee6a8";
+      const r = 10 * boost;
+      c.beginPath();
+      c.arc(x, y, r + 6, 0, Math.PI * 2);
+      c.fillStyle = col;
+      c.globalAlpha = 0.14;
+      c.fill();
+      c.globalAlpha = 1;
+      c.beginPath();
+      c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y);
+      c.closePath();
+      c.fillStyle = "#080d18";
+      c.fill();
+      c.strokeStyle = col;
+      c.lineWidth = 2.2;
+      c.stroke();
+      c.beginPath();
+      c.arc(x, y, 3, 0, Math.PI * 2);
+      c.fillStyle = col;
+      c.fill();
+    } else if (cat === "teleporter") {
+      const r = 7 * boost;
+      c.beginPath();
+      c.arc(x, y, r, 0, Math.PI * 2);
+      c.fillStyle = "#080d18";
+      c.fill();
+      c.strokeStyle = "#6ce6ff";
+      c.lineWidth = 2;
+      c.stroke();
+      c.beginPath();
+      c.arc(x, y, r * 0.45, 0, Math.PI * 2);
+      c.strokeStyle = "#6ce6ff";
+      c.lineWidth = 1.2;
+      c.stroke();
+      if (it.to && (!lev || zInLevel(it.to[2], lev))) {
+        const [tx, ty] = tf.toScreen(it.to[0], it.to[1]);
+        c.save();
+        c.beginPath();
+        c.setLineDash([5, 5]);
+        c.moveTo(x, y);
+        c.lineTo(tx, ty);
+        c.strokeStyle = "rgba(108, 230, 255, 0.55)";
+        c.lineWidth = 1.4;
+        c.stroke();
+        c.restore();
+      }
+    } else if (cat === "jumppad") {
+      const k = it.k || [0, -1, 400];
+      const h = Math.hypot(k[0], k[1]);
+      const dx = h > 1 ? k[0] / h : 0;
+      const dy = h > 1 ? k[1] / h : -1;
+      const reach = Math.min(900, h * ((2 * Math.max(k[2], 1)) / 950)) * tf.s;
+      if (reach > 6) {
+        c.save();
+        c.setLineDash([3, 5]);
+        c.beginPath();
+        c.moveTo(x, y);
+        c.lineTo(x + dx * reach, y + dy * reach);
+        c.strokeStyle = "rgba(255, 150, 60, 0.72)";
+        c.lineWidth = 1.6;
+        c.stroke();
+        c.restore();
+      }
+      c.strokeStyle = "#ff963c";
+      c.lineWidth = 2.2;
+      for (const off of [0, 5]) {
+        const px = x + dx * off, py = y + dy * off;
+        c.beginPath();
+        c.moveTo(px - dx * 4 - dy * 4.5, py - dy * 4 + dx * 4.5);
+        c.lineTo(px + dx * 2.5, py + dy * 2.5);
+        c.lineTo(px - dx * 4 + dy * 4.5, py - dy * 4 - dx * 4.5);
+        c.stroke();
+      }
+    }
+  }
+
+  function drawPillLabel(c, x, y, text, col, size = 9.5, align = "center", highlight = false) {
+    c.save();
+    c.font = `700 ${size}px "JetBrains Mono", monospace`;
+    c.textAlign = align;
+    c.textBaseline = "middle";
+    c.lineWidth = highlight ? 4.5 : 3.4;
+    c.strokeStyle = "rgba(5, 8, 15, 0.92)";
+    c.lineJoin = "round";
+    c.strokeText(text, x, y);
+    c.fillStyle = highlight ? "#ffffff" : col;
+    c.fillText(text, x, y);
+    c.restore();
+  }
+
+  function drawRoutePin(c, x, y, label, col) {
+    c.save();
+    c.beginPath();
+    c.arc(x, y, 10, 0, Math.PI * 2);
+    c.fillStyle = col;
+    c.fill();
+    c.strokeStyle = "#05070c";
+    c.lineWidth = 2;
+    c.stroke();
+    c.font = '700 11px "JetBrains Mono", monospace';
+    c.fillStyle = "#05070c";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillText(label, x, y + 0.5);
+    c.restore();
+  }
+
+  // ==================== 3D EXPLODED FLOOR-STACK RENDER ====================
+  function make3DProjector(detail, W, H) {
+    const [minx, miny, minz, maxx, maxy, maxz] = detail.bounds;
+    const cx = (minx + maxx) * 0.5;
+    const cy = (miny + maxy) * 0.5;
+    const cz = (minz + maxz) * 0.5;
+    const dx = Math.max(200, maxx - minx);
+    const dy = Math.max(200, maxy - miny);
+    const dz = Math.max(120, maxz - minz);
+    const radius = Math.hypot(dx, dy, dz) * 0.52;
+    const camDist = (radius * 2.15) / state.zoom3d;
+    const fov = Math.min(W, H) * 1.48;
+    const cyaw = Math.cos(state.yaw), syaw = Math.sin(state.yaw);
+    const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+
+    // Exploded Z transform: amplify real Z and add level band spacing
+    const multi = detail.levels.length > 1;
+    const zScale = multi ? (1.0 + state.explode * 0.75) : (1.0 + state.explode * 1.15);
+    const bandGap = multi ? state.explode * Math.max(240, dz * 0.16) : 0;
+
+    function levelOfZ(z) {
+      for (let i = 0; i < detail.levels.length; i++) {
+        if (z >= detail.levels[i].cut0 && z < detail.levels[i].cut1) return i;
+      }
+      return 0;
+    }
+
+    function explodeZ(z) {
+      const li = levelOfZ(z);
+      const midL = (detail.levels.length - 1) * 0.5;
+      return (z - cz) * zScale + (li - midL) * bandGap;
+    }
+
+    return {
+      levelOfZ,
+      proj(x, y, z) {
+        const x0 = x - cx;
+        const y0 = y - cy;
+        const z0 = explodeZ(z);
+        const xr = x0 * cyaw - y0 * syaw;
+        const yr = x0 * syaw + y0 * cyaw;
+        const y2 = yr * cp - z0 * sp;
+        const z2 = yr * sp + z0 * cp;
+        const d = Math.max(80, camDist - y2);
+        const k = fov / d;
+        return { x: W * 0.5 + xr * k, y: H * 0.52 - z2 * k, depth: y2, k };
+      },
+    };
+  }
+
+  function render3DStack(detail, W, H, t) {
+    const p3 = make3DProjector(detail, W, H);
+    const [minx, miny, minz, maxx, maxy, maxz] = detail.bounds;
+    const zSpan = Math.max(1, maxz - minz);
+    const lev = state.activeLevel >= 0 ? detail.levels[state.activeLevel] : null;
+
+    ctx.save();
+
+    // Base architectural reference grid on lowest Z plane
+    const g = 512;
+    ctx.strokeStyle = "rgba(56, 226, 255, 0.08)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = Math.floor(minx / g) * g; x <= maxx; x += g) {
+      const a = p3.proj(x, miny, minz);
+      const b = p3.proj(x, maxy, minz);
+      ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+    }
+    for (let y = Math.floor(miny / g) * g; y <= maxy; y += g) {
+      const a = p3.proj(minx, y, minz);
+      const b = p3.proj(maxx, y, minz);
+      ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+    }
+    ctx.stroke();
+
+    // Level frames & tags when exploded on multi-level maps
+    if (detail.levels.length > 1) {
+      for (const lv of detail.levels) {
+        const isAct = !lev || lev.idx === lv.idx;
+        const mz = (lv.z0 + lv.z1) * 0.5;
+        const c1 = p3.proj(minx, miny, mz);
+        const c2 = p3.proj(maxx, miny, mz);
+        const c3 = p3.proj(maxx, maxy, mz);
+        const c4 = p3.proj(minx, maxy, mz);
+        ctx.beginPath();
+        ctx.moveTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c3.x, c3.y); ctx.lineTo(c4.x, c4.y);
+        ctx.closePath();
+        ctx.strokeStyle = isAct ? "rgba(255, 190, 59, 0.22)" : "rgba(120, 145, 180, 0.07)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([5, 5]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawPillLabel(ctx, c2.x + 14, c2.y, `L${lv.idx + 1}`, isAct ? "#ffbe3b" : "#5a6882", 10, "left");
+      }
+    }
+
+    // Painter-sorted floor polygons (by z then camera depth)
+    if (state.layers.floors) {
+      const items = detail.floors.map((f) => {
+        const z = f[1];
+        const pts = f[0];
+        let mx = 0, my = 0;
+        for (const p of pts) { mx += p[0]; my += p[1]; }
+        mx /= pts.length; my /= pts.length;
+        const c = p3.proj(mx, my, z);
+        return { f, z, depth: c.depth, li: p3.levelOfZ(z) };
+      });
+      items.sort((a, b) => a.li - b.li || a.z - b.z || a.depth - b.depth);
+
+      for (const { f, z, li } of items) {
+        const isAct = !lev || lev.idx === li;
+        const pts = f[0];
+        ctx.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          const q = p3.proj(pts[i][0], pts[i][1], z);
+          if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+        }
+        ctx.closePath();
+        if (isAct) {
+          ctx.fillStyle = samplePalette((z - minz) / zSpan, state.palette);
+          ctx.globalAlpha = 0.86;
+          ctx.fill();
+          ctx.strokeStyle = "rgba(226, 234, 245, 0.22)";
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = "rgba(35, 52, 78, 0.14)";
+          ctx.globalAlpha = 1;
+          ctx.fill();
+          ctx.strokeStyle = "rgba(80, 110, 150, 0.18)";
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      // Crisp 3D rim rings per level
+      for (const lv of detail.levels) {
+        const isAct = !lev || lev.idx === lv.idx;
+        const zRing = (lv.z0 + lv.z1) * 0.5;
+        ctx.strokeStyle = isAct ? "rgba(180, 236, 255, 0.58)" : "rgba(100, 130, 170, 0.14)";
+        ctx.lineWidth = isAct ? 1.3 : 0.8;
+        for (const ring of lv.rings) {
+          ctx.beginPath();
+          for (let i = 0; i < ring.length; i++) {
+            const q = p3.proj(ring[i][0], ring[i][1], zRing);
+            if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+      }
+    }
+
+    // 3D Lift shafts
+    if (state.layers.specials) {
+      for (const mv of detail.movers) {
+        if (!mv.lift || !mv.p.length) continue;
+        let mx = 0, my = 0;
+        for (const pt of mv.p) { mx += pt[0]; my += pt[1]; }
+        mx /= mv.p.length; my /= mv.p.length;
+        const a = p3.proj(mx, my, mv.z);
+        const b = p3.proj(mx, my, mv.z + mv.r);
+        ctx.strokeStyle = "#9bb8ff";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+        ctx.fillStyle = "#9bb8ff";
+        ctx.beginPath(); ctx.arc(a.x, a.y, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(b.x, b.y, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // 3D Bot Path Network
+    if (state.layers.paths) {
+      const nodes = detail.nav.nodes;
+      ctx.strokeStyle = "rgba(56, 226, 255, 0.2)";
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      for (const [a, b] of detail.nav.edges) {
+        const na = nodes[a], nb = nodes[b];
+        if (lev && (!zInLevel(na[2], lev) || !zInLevel(nb[2], lev))) continue;
+        const pa = p3.proj(na[0], na[1], na[2]);
+        const pb = p3.proj(nb[0], nb[1], nb[2]);
+        ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y);
+      }
+      ctx.stroke();
+    }
+
+    // 3D Teleporter parabolic warp arcs
+    if (state.layers.specials) {
+      for (const it of detail.things) {
+        if (it.c !== "teleporter" || !it.to) continue;
+        const steps = 18;
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const x = it.x + (it.to[0] - it.x) * u;
+          const y = it.y + (it.to[1] - it.y) * u;
+          const z = it.z + (it.to[2] - it.z) * u + Math.sin(u * Math.PI) * 260;
+          const q = p3.proj(x, y, z);
+          if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+        }
+        ctx.strokeStyle = "rgba(108, 230, 255, 0.65)";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([5, 5]);
+        ctx.lineDashOffset = -t * 32;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    // Live 3D AI Bot Swarm
+    if (state.liveBots && state.bots.length) {
+      for (const bot of state.bots) {
+        if (!bot.pos) continue;
+        if (lev && !zInLevel(bot.pos[2], lev)) continue;
+        if (bot.trail.length > 1) {
+          ctx.beginPath();
+          bot.trail.forEach((pt, i) => {
+            const q = p3.proj(pt[0], pt[1], pt[2] + 24);
+            if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+          });
+          ctx.strokeStyle = bot.color;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        const q = p3.proj(bot.pos[0], bot.pos[1], bot.pos[2] + 24);
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, 4.4, 0, Math.PI * 2);
+        ctx.fillStyle = bot.color;
+        ctx.shadowColor = bot.color;
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    // 3D Items & Beacons
+    for (const it of detail.things) {
+      if (!isThingLayerOn(it.c)) continue;
+      if (it.c === "ammo" || it.c === "spawn") continue;
+      const isAct = !lev || zInLevel(it.z, lev);
+      if (!isAct) continue;
+      const q = p3.proj(it.x, it.y, it.z + 20);
+      const col = it.c === "flag" ? (TEAM_COL[it.tm] || "#ff5263") : (CAT_COL[it.c] || "#fff");
+      const isPinged = state.pingLabel && it.l === state.pingLabel;
+      const isMajor = it.c === "flag" || it.c === "powerup" || it.c === "controlpoint" || it.c === "objective" || it.cls.toLowerCase() === "warheadlauncher";
+
+      if (isMajor) {
+        const top = p3.proj(it.x, it.y, it.z + 180);
+        ctx.beginPath();
+        ctx.moveTo(q.x, q.y); ctx.lineTo(top.x, top.y);
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, isMajor ? 5.2 : 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.fill();
+
+      if (isPinged) {
+        const phase = (t * 1.4) % 1;
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, 7 + phase * 30, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 79, 121, ${1 - phase})`;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      }
+
+      if ((state.layers.labels && isMajor) || isPinged) {
+        drawPillLabel(ctx, q.x + 8, q.y - 8, it.s || it.l, col, 9.5, "left", isPinged);
+      }
+    }
+
+    ctx.restore();
+  }
+
+  // ==================== ELEVATION X-RAY SIDE CUTAWAY ====================
+  function renderXRay(detail, W, H, t) {
+    const [minx, miny, minz, maxx, maxy, maxz] = detail.bounds;
+    const isX = state.xrayAxis === "x";
+    const hMin = isX ? minx : miny;
+    const hMax = isX ? maxx : maxy;
+    const hSpan = Math.max(200, hMax - hMin);
+    const zSpan = Math.max(160, maxz - minz);
+    const padL = 72, padR = 46, padT = 48, padB = 52;
+    const sx = (W - padL - padR) / hSpan;
+    const sy = (H - padT - padB) / zSpan;
+
+    const toXY = (h, z) => [
+      padL + (h - hMin) * sx,
+      H - padB - (z - minz) * sy,
+    ];
+
+    ctx.save();
+
+    // Level band backgrounds + cut lines
+    for (const lv of detail.levels) {
+      const yTop = H - padB - (Math.min(maxz, lv.z1) - minz) * sy;
+      const yBot = H - padB - (Math.max(minz, lv.z0) - minz) * sy;
+      const isAct = state.activeLevel < 0 || state.activeLevel === lv.idx;
+      ctx.fillStyle = isAct ? "rgba(56, 226, 255, 0.045)" : "rgba(255, 255, 255, 0.015)";
+      ctx.fillRect(padL, yTop, W - padL - padR, Math.max(2, yBot - yTop));
+      if (lv.idx > 0) {
+        const cutY = H - padB - (lv.cut0 - minz) * sy;
+        ctx.beginPath();
+        ctx.setLineDash([6, 6]);
+        ctx.moveTo(padL, cutY); ctx.lineTo(W - padR, cutY);
+        ctx.strokeStyle = "rgba(255, 190, 59, 0.48)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.font = '600 10.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = isAct ? "#ffbe3b" : "#5e6a82";
+      ctx.fillText(`L${lv.idx + 1}`, W - padR + 8, (yTop + yBot) * 0.5 + 3);
+    }
+
+    // Elevation horizontal ticks
+    const stepZ = zSpan > 2000 ? 512 : zSpan > 900 ? 256 : 128;
+    ctx.font = '500 10px "JetBrains Mono", monospace';
+    for (let z = Math.ceil(minz / stepZ) * stepZ; z <= maxz; z += stepZ) {
+      const [, yy] = toXY(hMin, z);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, yy); ctx.lineTo(W - padR, yy);
+      ctx.stroke();
+      ctx.fillStyle = "#7b89a3";
+      ctx.fillText(`${z} UU`, 10, yy + 3);
+    }
+
+    // Bot path network in cutaway
+    if (state.xrayPaths && state.layers.paths) {
+      const nodes = detail.nav.nodes;
+      ctx.strokeStyle = "rgba(56, 226, 255, 0.16)";
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      for (const [a, b] of detail.nav.edges) {
+        const na = nodes[a], nb = nodes[b];
+        const [ax, ay] = toXY(isX ? na[0] : na[1], na[2]);
+        const [bx, by] = toXY(isX ? nb[0] : nb[1], nb[2]);
+        ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
+      }
+      ctx.stroke();
+    }
+
+    // Floor slabs projected into side profile
+    if (state.layers.floors) {
+      for (const [pts, z] of detail.floors) {
+        let a = Infinity, b = -Infinity;
+        for (const p of pts) {
+          const h = isX ? p[0] : p[1];
+          if (h < a) a = h;
+          if (h > b) b = h;
+        }
+        const [x1, y1] = toXY(a, z);
+        const [x2] = toXY(b, z);
+        ctx.strokeStyle = samplePalette((z - minz) / zSpan, state.palette);
+        ctx.lineWidth = 3.2;
+        ctx.globalAlpha = 0.72;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1); ctx.lineTo(Math.max(x1 + 2, x2), y1);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // Vertical Lifts
+    if (state.layers.specials) {
+      for (const mv of detail.movers) {
+        if (!mv.lift || !mv.p.length) continue;
+        const mh = mv.p.reduce((acc, p) => acc + (isX ? p[0] : p[1]), 0) / mv.p.length;
+        const [x1, y1] = toXY(mh, mv.z);
+        const [, y2] = toXY(mh, mv.z + mv.r);
+        ctx.strokeStyle = "#9bb8ff";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1); ctx.lineTo(x1, y2);
+        ctx.stroke();
+      }
+    }
+
+    // Teleporter & Jump Pad arcs
+    if (state.xrayArcs && state.layers.specials) {
+      for (const it of detail.things) {
+        if (it.c === "teleporter" && it.to) {
+          const [x1, y1] = toXY(isX ? it.x : it.y, it.z);
+          const [x2, y2] = toXY(isX ? it.to[0] : it.to[1], it.to[2]);
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.quadraticCurveTo((x1 + x2) * 0.5, Math.min(y1, y2) - 42, x2, y2);
+          ctx.strokeStyle = "rgba(108, 230, 255, 0.55)";
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([4, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else if (it.c === "jumppad" && it.k) {
+          const [x1, y1] = toXY(isX ? it.x : it.y, it.z);
+          const kh = isX ? it.k[0] : it.k[1];
+          const kz = Math.max(120, it.k[2]);
+          const apexZ = it.z + (kz * kz) / 1900;
+          const flightT = (2 * kz) / 950;
+          const endH = (isX ? it.x : it.y) + kh * flightT * 0.65;
+          const [xm, ym] = toXY(((isX ? it.x : it.y) + endH) * 0.5, apexZ);
+          const [x2, y2] = toXY(endH, it.z);
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.quadraticCurveTo(xm, ym, x2, y2);
+          ctx.strokeStyle = "rgba(255, 150, 60, 0.72)";
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Items in cutaway
+    for (const it of detail.things) {
+      if (!isThingLayerOn(it.c)) continue;
+      if (it.c === "ammo" || it.c === "spawn") continue;
+      const [ix, iy] = toXY(isX ? it.x : it.y, it.z);
+      const col = it.c === "flag" ? (TEAM_COL[it.tm] || "#ff5263") : (CAT_COL[it.c] || "#fff");
+      const isPinged = state.pingLabel && it.l === state.pingLabel;
+      ctx.beginPath();
+      ctx.arc(ix, iy, isPinged ? 5.5 : 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.fill();
+      if (isPinged) {
+        const ph = (t * 1.4) % 1;
+        ctx.beginPath();
+        ctx.arc(ix, iy, 6 + ph * 26, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 79, 121, ${1 - ph})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      if (state.layers.labels && (it.c === "flag" || it.c === "powerup" || it.c === "controlpoint" || it.c === "objective" || it.cls.toLowerCase() === "warheadlauncher" || isPinged)) {
+        drawPillLabel(ctx, ix + 7, iy - 6, it.s || it.l, col, 9.5, "left", isPinged);
+      }
+    }
+
+    // Axis label
+    ctx.font = '600 11px "JetBrains Mono", monospace';
+    ctx.fillStyle = "#93a0b8";
+    ctx.fillText(
+      `ELEVATION SECTION (${isX ? "LONG AXIS X" : "CROSS AXIS Y"}) · SPAN ${detail.dims[2]} UU (${uuToM(detail.dims[2])} m)`,
+      padL,
+      24
+    );
+    ctx.restore();
+  }
+
+  // ==================== OFFICIAL SVG VIEWER ====================
+  function updateSvgViewer(detail) {
+    if (!detail || !detail.svgs.length) return;
+    const pills = $("#svgSheetPills");
+    pills.innerHTML = detail.svgs
+      .map(
+        (sv, i) =>
+          `<button class="pill-btn ${i === state.svgSheetIdx ? "active" : ""}" data-svg-idx="${i}" type="button">${esc(sv.label)}</button>`
+      )
+      .join("");
+
+    const active = detail.svgs[state.svgSheetIdx] || detail.svgs[0];
+    const img = $("#officialSvgImg");
+    img.src = active.file;
+    img.alt = `${detail.name} — ${active.label} official ut99-ai-toolkit SVG`;
+
+    const dlBar = $("#btnDownloadSvgBar");
+    dlBar.href = active.file;
+    dlBar.setAttribute("download", active.download);
+    $("#btnOpenRawSvg").href = active.file;
+    applySvgTransform();
+  }
+
+  function applySvgTransform() {
+    $("#svgPanStage").style.transform = `translate(${state.svgPanX}px, ${state.svgPanY}px) scale(${state.svgZoom})`;
+  }
+
+  // ==================== MAIN ANIMATION LOOP ====================
+  let lastFrame = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+    state.animTime += dt;
+
+    renderHero(dt);
+
+    if (state.detail && state.view !== "svg") {
+      if (state.view === "3d" && state.autoOrbit && !state.dragging) {
+        state.yaw += dt * 0.24;
+      }
+      stepBots(dt);
+
+      const r = canvasWrap.getBoundingClientRect();
+      ctx.clearRect(0, 0, r.width, r.height);
+      if (state.view === "blueprint") {
+        renderBlueprint2D(state.detail, r.width, r.height, state.animTime);
+      } else if (state.view === "3d") {
+        render3DStack(state.detail, r.width, r.height, state.animTime);
+      } else if (state.view === "xray") {
+        renderXRay(state.detail, r.width, r.height, state.animTime);
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  // ==================== INSPECTOR & UI RENDERING ====================
+  function updateObservatoryHeader(detail) {
+    const mm = MODE_META[detail.mode] || MODE_META.DM;
+    const badge = $("#stageModeBadge");
+    badge.className = `mode-badge ${mm.cls}`;
+    badge.textContent = detail.mode;
+    $("#stageMapName").textContent = detail.name;
+    const bits = [detail.title !== detail.name ? detail.title : null, detail.author, detail.players ? `${detail.players} players` : null, detail.song ? `♪ ${detail.song}` : null].filter(Boolean);
+    $("#stageMapSub").textContent = bits.join(" · ");
+    $("#stageDimsVal").textContent = `${uuToM(detail.dims[0])} × ${uuToM(detail.dims[1])} m`;
+    updateLevelStatusText(detail);
+  }
+
+  function updateLevelStatusText(detail) {
+    const n = detail.levels.length;
+    $("#towerLevelBadge").textContent = `${n} LEVEL${n === 1 ? "" : "S"}`;
+    if (state.activeLevel < 0) {
+      $("#stageLevelStatus").textContent = n > 1 ? `ALL ${n} LEVELS · ΔZ ${uuToM(detail.dims[2])} m` : `SINGLE FLOOR · ΔZ ${uuToM(detail.dims[2])} m`;
+    } else {
+      const lv = detail.levels[state.activeLevel];
+      $("#stageLevelStatus").textContent = `${lv.name.toUpperCase()} OF ${n} · Z ${lv.z0}..${lv.z1} UU`;
+    }
+  }
+
+  function renderLevelStack(detail) {
+    $("#inspZSpan").textContent = `ΔZ ${fmtInt(detail.dims[2])} UU (${uuToM(detail.dims[2])} m)`;
+    const wrap = $("#levelStack");
+    const rows = [];
+    if (detail.levels.length > 1) {
+      rows.push(`
+        <button class="lev-btn ${state.activeLevel === -1 ? "active" : ""}" data-lev="-1" type="button">
+          <span class="lev-left"><span class="lev-slab"></span><span class="lev-name">ALL ${detail.levels.length} LEVELS</span></span>
+          <span class="lev-z">${fmtInt(detail.areaM2)} m²</span>
+        </button>
+      `);
+    }
+    for (let i = detail.levels.length - 1; i >= 0; i--) {
+      const lv = detail.levels[i];
+      const act = state.activeLevel === i || (detail.levels.length === 1 && state.activeLevel === -1);
+      rows.push(`
+        <button class="lev-btn ${act ? "active" : ""}" data-lev="${i}" type="button">
+          <span class="lev-left"><span class="lev-slab"></span><span class="lev-name">${esc(lv.name.toUpperCase())}</span></span>
+          <span class="lev-z">Z ${lv.z0}..${lv.z1} · ${fmtInt(lv.areaM2)} m²</span>
+        </button>
+      `);
+    }
+    wrap.innerHTML = rows.join("");
+  }
+
+  function renderManifest(detail) {
+    const counts = new Map();
+    const order = ["flag", "controlpoint", "objective", "powerup", "weapon", "armor", "health", "teleporter", "jumppad"];
+    for (const it of detail.things) {
+      if (!order.includes(it.c)) continue;
+      if (it.c === "health" && it.s !== "KEG") continue;
+      const key = it.l;
+      const prev = counts.get(key) || { label: it.l, cat: it.c, count: 0, tm: it.tm };
+      prev.count++;
+      counts.set(key, prev);
+    }
+    const list = Array.from(counts.values()).sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat) || b.count - a.count);
+
+    const wrap = $("#manifestChips");
+    wrap.innerHTML = list
+      .map((item) => {
+        const col = item.cat === "flag" ? (TEAM_COL[item.tm] || "#ff5263") : (CAT_COL[item.cat] || "#fff");
+        const pinged = state.pingLabel === item.label;
+        return `<button class="mchip ${pinged ? "pinged" : ""}" data-ping="${esc(item.label)}" type="button" title="Click to sonar-ping on floor plan"><i style="background:${col}"></i>${esc(item.label)}<b>×${item.count}</b></button>`;
+      })
+      .join("");
+    $("#btnClearPing").hidden = !state.pingLabel;
+  }
+
+  function renderDossier(detail) {
+    const lifts = detail.movers.filter((m) => m.lift).length;
+    const boxes = [
+      ["Walkable Area", `${fmtInt(detail.areaM2)} m²`],
+      ["Vertical Span", `${fmtInt(detail.dims[2])} UU`],
+      ["Bot Path Links", fmtInt(detail.nav.edges.length)],
+      ["Floor Polygons", fmtInt(detail.floors.length)],
+      ["Lifts / Movers", `${lifts} lifts · ${detail.movers.length} total`],
+      ["Soundtrack", detail.song || "—"],
+    ];
+    $("#dossierGrid").innerHTML = boxes
+      .map(([k, v]) => `<div class="dos-box"><div class="dos-k">${esc(k)}</div><div class="dos-v" title="${esc(v)}">${esc(v)}</div></div>`)
+      .join("");
+  }
+
+  function renderSvgDownloads(detail) {
+    $("#svgDlList").innerHTML = detail.svgs
+      .map(
+        (sv, idx) => `
+        <div class="svg-dl-row">
+          <div><span>${esc(sv.label)}</span><small>${Math.round(sv.bytes / 1024)} KB</small></div>
+          <div class="svg-dl-acts">
+            <button class="svg-mini-btn" data-open-svg="${idx}" type="button">View</button>
+            <a class="svg-mini-btn dl" href="${esc(sv.file)}" download="${esc(sv.download)}">⬇ SVG</a>
+          </div>
+        </div>`
+      )
+      .join("");
+  }
+
+  function buildThumbSvg(map, strokeCol = "#38e2ff") {
+    const paths = map.thumb.paths
+      .map((d) => `<path d="${d}" fill="rgba(40,126,154,0.34)" stroke="${strokeCol}" stroke-width="2.1" vector-effect="non-scaling-stroke"/>`)
+      .join("");
+    const marks = map.thumb.marks
+      .map(([x, y, cat, tm]) => {
+        const col = cat === "flag" ? (TEAM_COL[tm] || "#ff5263")
+          : cat === "powerup" ? "#ec5cdc"
+          : cat === "controlpoint" ? "#d86dff"
+          : cat === "objective" ? "#3ee6a8"
+          : "#ffbe3b";
+        const r = cat === "flag" || cat === "controlpoint" || cat === "objective" ? 6.5 : 4.2;
+        return `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#060a13" stroke-width="1.5"/>`;
+      })
+      .join("");
+    return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${paths}${marks}</svg>`;
+  }
+
+  function renderFeaturedTabs() {
+    const feats = state.catalog.maps
+      .filter((m) => m.featured < 99)
+      .sort((a, b) => a.featured - b.featured);
+
+    $("#featuredTabs").innerHTML = feats
+      .map((m) => {
+        const mm = MODE_META[m.mode] || MODE_META.DM;
+        return `
+          <button class="feat-tab ${m.id === state.activeId ? "active" : ""}" data-map-id="${m.id}" type="button" role="tab" aria-selected="${m.id === state.activeId}">
+            <div class="feat-mini">${buildThumbSvg(m, mm.color)}</div>
+            <div class="feat-top">
+              <span class="feat-name">${esc(m.name)}</span>
+              ${m.levels > 1 ? `<span class="feat-lv">${m.levels}L</span>` : ""}
+            </div>
+            <div class="feat-sub">${esc(m.title)}</div>
+          </button>`;
+      })
+      .join("");
+
+    // Populate quick select dropdown grouped by mode
+    const groups = ["DM", "CTF", "DOM", "AS"];
+    $("#quickMapSelect").innerHTML = groups
+      .map((mode) => {
+        const list = state.catalog.maps.filter((m) => m.mode === mode);
+        const opts = list
+          .map((m) => `<option value="${m.id}" ${m.id === state.activeId ? "selected" : ""}>${esc(m.name)} — ${esc(m.title)}${m.levels > 1 ? ` (${m.levels}L)` : ""}</option>`)
+          .join("");
+        return `<optgroup label="${MODE_META[mode].label} (${list.length})">${opts}</optgroup>`;
+      })
+      .join("");
+  }
+
+  function syncSelectionsUI() {
+    $$(".feat-tab").forEach((el) => {
+      const act = el.dataset.mapId === state.activeId;
+      el.classList.toggle("active", act);
+      el.setAttribute("aria-selected", String(act));
+    });
+    const sel = $("#quickMapSelect");
+    if (sel && sel.value !== state.activeId) sel.value = state.activeId;
+    $$(".bp-card").forEach((el) => el.classList.toggle("is-selected", el.dataset.mapId === state.activeId));
+  }
+
+  // ==================== 54-MAP GALLERY ====================
+  function getFilteredMaps() {
+    const q = state.gallerySearch.trim().toLowerCase();
+    return state.catalog.maps.filter((m) => {
+      if (state.galleryMode !== "ALL" && m.mode !== state.galleryMode) return false;
+      if (state.galleryTrait === "multi" && m.levels < 2) return false;
+      if (state.galleryTrait === "redeemer" && !m.hasRedeemer) return false;
+      if (state.galleryTrait === "udamage" && !m.hasUDamage) return false;
+      if (state.galleryTrait === "belt" && !m.hasBelt) return false;
+      if (state.galleryTrait === "teleporter" && m.teleporters < 1) return false;
+      if (state.galleryTrait === "jumppad" && m.jumppads < 1) return false;
+      if (state.galleryTrait === "lift" && m.lifts < 1) return false;
+      if (q) {
+        const hay = `${m.name} ${m.title} ${m.author} ${m.song} ${m.weaponList.join(" ")} ${m.powerupList.join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderGallery() {
+    const list = getFilteredMaps();
+    $("#galleryCount").textContent = `Showing ${list.length} of ${state.catalog.maps.length} stock arenas`;
+
+    if (!list.length) {
+      $("#blueprintGrid").innerHTML = `<div style="grid-column:1/-1;padding:42px;text-align:center;color:var(--muted);border:1px dashed var(--line-2);border-radius:14px;">No stock maps match that filter. Try clearing the search or trait filter.</div>`;
+      return;
+    }
+
+    $("#blueprintGrid").innerHTML = list
+      .map((m) => {
+        const mm = MODE_META[m.mode] || MODE_META.DM;
+        const primarySvg = m.svgs[0];
+        const tags = [];
+        if (m.hasRedeemer) tags.push(`<span class="bp-tag gold">Redeemer</span>`);
+        if (m.hasUDamage) tags.push(`<span class="bp-tag purple">Damage Amp</span>`);
+        if (m.hasBelt) tags.push(`<span class="bp-tag gold">Shield Belt</span>`);
+        if (m.teleporters > 0) tags.push(`<span class="bp-tag">${m.teleporters} Tele</span>`);
+        if (m.jumppads > 0) tags.push(`<span class="bp-tag">${m.jumppads} Jump Pad${m.jumppads > 1 ? "s" : ""}</span>`);
+        if (m.lifts > 0) tags.push(`<span class="bp-tag">${m.lifts} Lift${m.lifts > 1 ? "s" : ""}</span>`);
+        if (!tags.length) tags.push(`<span class="bp-tag">${m.weapons} Weapons</span>`, `<span class="bp-tag">${fmtInt(m.navLinks)} Bot Links</span>`);
+
+        return `
+          <article class="bp-card ${m.id === state.activeId ? "is-selected" : ""}" data-map-id="${m.id}">
+            <div class="bp-preview">
+              <div class="bp-corner-badges">
+                <span class="mode-badge ${mm.cls}">${m.mode}</span>
+                <span class="bp-lev-pill ${m.levels > 1 ? "is-multi" : ""}">${m.levels > 1 ? `${m.levels} LEVELS` : "1 FLOOR"} · ${m.svgs.length} SVG${m.svgs.length > 1 ? "s" : ""}</span>
+              </div>
+              ${buildThumbSvg(m, mm.color)}
+            </div>
+            <div class="bp-body">
+              <div class="bp-head">
+                <div class="bp-name">${esc(m.name)}</div>
+                <div class="bp-area">${fmtInt(m.areaM2)} m²</div>
+              </div>
+              <div class="bp-title">${esc(m.title)}${m.players ? ` · ${esc(m.players)}p` : ""}</div>
+              <div class="bp-tags">${tags.slice(0, 4).join("")}</div>
+              <div class="bp-foot">
+                <span class="bp-author">${esc(m.author)}</span>
+                <div class="bp-acts">
+                  <button class="row-btn" data-inspect="${m.id}" type="button">Inspect</button>
+                  ${primarySvg ? `<a class="row-btn gold" href="${esc(primarySvg.file)}" download="${esc(primarySvg.download)}" data-stop-prop>⬇ SVG</a>` : ""}
+                </div>
+              </div>
+            </div>
+          </article>`;
+      })
+      .join("");
+  }
+
+  // ==================== ARCHITECTURAL LEDGER ====================
+  function renderLedger() {
+    const key = state.sortKey;
+    const dir = state.sortDir;
+    const rows = state.catalog.maps.slice().sort((a, b) => {
+      const va = key === "dz" ? a.dims[2] : a[key];
+      const vb = key === "dz" ? b.dims[2] : b[key];
+      if (typeof va === "string") return va.localeCompare(vb) * dir;
+      return ((va || 0) - (vb || 0)) * dir;
+    });
+
+    $("#ledgerBody").innerHTML = rows
+      .map((m) => {
+        const mm = MODE_META[m.mode] || MODE_META.DM;
+        const primarySvg = m.svgs[0];
+        return `
+          <tr class="ledger-row" data-map-id="${m.id}">
+            <td><span class="mode-badge ${mm.cls}">${m.mode}</span></td>
+            <td><span class="map-cell-main">${esc(m.name)}</span><span class="map-cell-sub">${esc(m.title)}</span></td>
+            <td class="td-trunc" title="${esc(m.author)}">${esc(m.author)}</td>
+            <td class="mono-num">${m.levels}L</td>
+            <td class="mono-num">${fmtInt(m.areaM2)} m²</td>
+            <td class="mono-num" title="${fmtInt(m.dims[2])} UU">${uuToM(m.dims[2])} m</td>
+            <td class="mono-num">${m.weapons}</td>
+            <td class="mono-num">${m.thingsTotal}</td>
+            <td class="mono-num">${fmtInt(m.navLinks)}</td>
+            <td class="td-music" title="${esc(m.song || "—")}">${esc(m.song || "—")}</td>
+            <td><div class="td-acts">
+              <button class="row-btn" data-inspect="${m.id}" type="button">Inspect</button>
+              ${primarySvg ? `<a class="row-btn gold" href="${esc(primarySvg.file)}" download="${esc(primarySvg.download)}" data-stop-prop>SVG</a>` : ""}
+            </div></td>
+          </tr>`;
+      })
+      .join("");
+  }
+
+  // ==================== RECORDS & AUTHORS ====================
+  function renderRecordsAndAuthors() {
+    const maps = state.catalog.maps;
+    const by = (fn) => maps.slice().sort((a, b) => fn(b) - fn(a))[0];
+
+    const tallest = by((m) => m.dims[2]);
+    const mostLevels = by((m) => m.levels);
+    const largest = by((m) => m.areaM2);
+    const densestNav = by((m) => m.navLinks);
+    const mostWeapons = by((m) => m.weapons);
+    const mostThings = by((m) => m.thingsTotal);
+
+    const cards = [
+      ["Deepest Level Stack", `${mostLevels.levels} Stacked Levels`, mostLevels, `${mostLevels.svgs.length} official SVG sheets`],
+      ["Tallest Vertical Drop", `${fmtInt(tallest.dims[2])} UU (${uuToM(tallest.dims[2])} m)`, tallest, tallest.title],
+      ["Largest Walkable Footprint", `${fmtInt(largest.areaM2)} m²`, largest, `${fmtInt(largest.floors)} BSP floor polygons`],
+      ["Densest Bot Nav Mesh", `${fmtInt(densestNav.navLinks)} ReachSpecs`, densestNav, `${fmtInt(densestNav.navNodes)} navigation nodes`],
+      ["Heaviest Arsenal", `${mostWeapons.weapons} Weapons`, mostWeapons, mostWeapons.weaponList.slice(0, 3).join(", ")],
+      ["Most Pickups & Actors", `${mostThings.thingsTotal} Cataloged Items`, mostThings, mostThings.title],
+    ];
+
+    $("#recordsHeroGrid").innerHTML = cards
+      .map(
+        ([k, v, m, sub]) => `
+        <div class="rec-card" data-inspect="${m.id}">
+          <div class="rec-k">${esc(k)}</div>
+          <div class="rec-v">${esc(v)}</div>
+          <div class="rec-who"><strong>${esc(m.name)}</strong> · ${esc(sub)}</div>
+        </div>`
+      )
+      .join("");
+
+    const authorCounts = new Map();
+    for (const m of maps) {
+      authorCounts.set(m.author, (authorCounts.get(m.author) || 0) + 1);
+    }
+    const authors = Array.from(authorCounts.entries()).sort((a, b) => b[1] - a[1]);
+    $("#authorChips").innerHTML = authors
+      .map(
+        ([name, cnt]) =>
+          `<button class="dual-chip" data-author="${esc(name)}" type="button">${esc(name)} <span>${cnt} map${cnt > 1 ? "s" : ""}</span></button>`
+      )
+      .join("");
+  }
+
+  // ==================== VIEW MODE & CAMERA CONTROLS ====================
+  function setViewMode(mode) {
+    state.view = mode;
+    $$("#viewSwitch .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === mode));
+    $$(".ctx-panel").forEach((p) => (p.hidden = p.dataset.ctx !== mode));
+    $("#layersRow").hidden = mode === "svg";
+    $("#svgViewerLayer").hidden = mode !== "svg";
+    $("#stageCanvas").style.visibility = mode === "svg" ? "hidden" : "visible";
+    $("#inspectTooltip").hidden = true;
+
+    const hints = {
+      blueprint: "Scroll zoom · Drag pan · Hover inspect · Click chips to ping",
+      "3d": "Drag orbit 3D · Scroll zoom · Slide Explode Floors",
+      xray: "Side elevation cutaway · Click levels to highlight",
+      svg: "Authentic toolkit SVG · Scroll zoom · Drag pan",
+    };
+    $("#canvasHint").textContent = hints[mode] || "";
+    if (mode !== "blueprint" && state.routeMode) {
+      state.routeMode = false;
+      $("#btnRouteTool").classList.remove("active");
+      canvasWrap.classList.remove("route-mode");
+      updateRouteHud();
+    }
+    if (mode === "svg" && state.detail) updateSvgViewer(state.detail);
+  }
+
+  function resetViewCamera() {
+    state.zoom2d = 1.0;
+    state.panX = 0;
+    state.panY = 0;
+    state.yaw = -0.52;
+    state.pitch = 0.62;
+    state.zoom3d = 1.0;
+    state.svgZoom = 1.0;
+    state.svgPanX = 0;
+    state.svgPanY = 0;
+    applySvgTransform();
+  }
+
+  function zoomBy(factor, clientX = null, clientY = null) {
+    if (state.view === "blueprint") {
+      const prev = state.zoom2d;
+      state.zoom2d = Math.max(0.45, Math.min(12, prev * factor));
+      if (clientX !== null && clientY !== null) {
+        const rect = canvasWrap.getBoundingClientRect();
+        const mx = clientX - rect.left - rect.width * 0.5;
+        const my = clientY - rect.top - rect.height * 0.5;
+        const ratio = state.zoom2d / prev;
+        state.panX = mx - (mx - state.panX) * ratio;
+        state.panY = my - (my - state.panY) * ratio;
+      }
+    } else if (state.view === "3d") {
+      state.zoom3d = Math.max(0.45, Math.min(4.5, state.zoom3d * factor));
+    } else if (state.view === "svg") {
+      state.svgZoom = Math.max(0.6, Math.min(8, state.svgZoom * factor));
+      applySvgTransform();
+    }
+  }
+
+  // ==================== POINTER & HOVER INTERACTIONS ====================
+  function updateHoverInspect(clientX, clientY) {
+    const tt = $("#inspectTooltip");
+    if (!state.detail || state.dragging || state.view !== "blueprint") {
+      state.hoverItem = null;
+      tt.hidden = true;
+      return;
+    }
+    const rect = canvasWrap.getBoundingClientRect();
+    const mx = clientX - rect.left;
+    const my = clientY - rect.top;
+    const tf = get2DTransform(state.detail, rect.width, rect.height);
+    const lev = state.activeLevel >= 0 ? state.detail.levels[state.activeLevel] : null;
+
+    let best = null, bestD = 18 * 18;
+    for (const it of state.detail.things) {
+      if (!isThingLayerOn(it.c)) continue;
+      if (lev && !zInLevel(it.z, lev)) continue;
+      const [sx, sy] = tf.toScreen(it.x, it.y);
+      const d2 = (sx - mx) ** 2 + (sy - my) ** 2;
+      if (d2 < bestD) { bestD = d2; best = it; }
+    }
+
+    state.hoverItem = best;
+    if (!best) {
+      tt.hidden = true;
+      return;
+    }
+
+    const lines = [
+      `Class: ${esc(best.cls)}`,
+      `Elevation Z: ${best.z} UU (${uuToM(best.z)} m)`,
+    ];
+    if (best.to) {
+      const dist = Math.hypot(best.to[0] - best.x, best.to[1] - best.y, best.to[2] - best.z);
+      lines.push(`Warp Dist: ${Math.round(dist)} UU (${uuToM(dist)} m)`);
+    }
+    if (best.k) {
+      lines.push(`Kick Vel: [${best.k.join(", ")}]`);
+    }
+
+    tt.innerHTML = `
+      <div class="tt-cat">${esc(best.c)}</div>
+      <div class="tt-name">${esc(best.l)}</div>
+      <div class="tt-meta">${lines.join("<br>")}</div>
+    `;
+    tt.hidden = false;
+    const left = Math.min(rect.width - 220, Math.max(12, mx + 16));
+    const top = Math.min(rect.height - 96, Math.max(12, my - 12));
+    tt.style.left = `${left}px`;
+    tt.style.top = `${top}px`;
+  }
+
+  function wireEvents() {
+    window.addEventListener("resize", () => {
+      resizeHeroCanvas();
+      resizeStageCanvas();
+    });
+
+    // Hero visibility observer to save CPU when scrolled down
+    new IntersectionObserver(
+      (entries) => (state.heroVisible = entries[0].isIntersecting),
+      { threshold: 0.02 }
+    ).observe($(".hero"));
+
+    // View mode switch
+    $("#viewSwitch").addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (btn) setViewMode(btn.dataset.view);
+    });
+
+    // Featured tabs
+    $("#featuredTabs").addEventListener("click", (e) => {
+      const tab = e.target.closest(".feat-tab");
+      if (tab) loadMapDetail(tab.dataset.mapId);
+    });
+
+    // Quick select
+    $("#quickMapSelect").addEventListener("change", (e) => {
+      loadMapDetail(e.target.value);
+    });
+
+    // Surprise random map
+    const pickRandom = () => {
+      if (!state.catalog) return;
+      const list = state.catalog.maps.filter((m) => m.id !== state.activeId);
+      const pick = list[Math.floor(Math.random() * list.length)];
+      if (pick) loadMapDetail(pick.id, true);
+    };
+    $("#btnSurpriseTop").addEventListener("click", pickRandom);
+    $("#btnSurpriseHero").addEventListener("click", pickRandom);
+
+    // Canvas pointer drag / zoom / route click
+    canvasWrap.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".stage-float-tools, .focus-hud")) return;
+      state.dragging = true;
+      state.dragMoved = false;
+      state.lastPtr = [e.clientX, e.clientY];
+      canvasWrap.classList.add("dragging");
+      canvasWrap.setPointerCapture(e.pointerId);
+    });
+
+    canvasWrap.addEventListener("pointermove", (e) => {
+      if (!state.dragging) {
+        updateHoverInspect(e.clientX, e.clientY);
+        return;
+      }
+      const dx = e.clientX - state.lastPtr[0];
+      const dy = e.clientY - state.lastPtr[1];
+      if (Math.hypot(dx, dy) > 3) state.dragMoved = true;
+      state.lastPtr = [e.clientX, e.clientY];
+
+      if (state.view === "blueprint") {
+        state.panX += dx;
+        state.panY += dy;
+      } else if (state.view === "3d") {
+        state.yaw += dx * 0.0085;
+        state.pitch = Math.max(0.12, Math.min(1.42, state.pitch + dy * 0.0075));
+      } else if (state.view === "svg") {
+        state.svgPanX += dx;
+        state.svgPanY += dy;
+        applySvgTransform();
+      }
+    });
+
+    canvasWrap.addEventListener("pointerup", (e) => {
+      const wasClick = state.dragging && !state.dragMoved;
+      state.dragging = false;
+      canvasWrap.classList.remove("dragging");
+
+      if (wasClick && state.view === "blueprint" && state.routeMode && state.detail) {
+        const rect = canvasWrap.getBoundingClientRect();
+        const tf = get2DTransform(state.detail, rect.width, rect.height);
+        const [wx, wy] = tf.toWorld(e.clientX - rect.left, e.clientY - rect.top);
+        const nodeIdx = findNearestNavNode(wx, wy);
+        if (nodeIdx >= 0) {
+          if (state.routeStart === null || state.routeEnd !== null) {
+            state.routeStart = nodeIdx;
+            state.routeEnd = null;
+            state.routePath = null;
+          } else {
+            state.routeEnd = nodeIdx;
+            state.routePath = computeShortestPath(state.routeStart, state.routeEnd);
+          }
+          updateRouteHud();
+        }
+      }
+    });
+
+    canvasWrap.addEventListener("pointerleave", () => {
+      state.hoverItem = null;
+      $("#inspectTooltip").hidden = true;
+    });
+
+    canvasWrap.addEventListener("wheel", (e) => {
+      if (state.view === "xray") return;
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.14 : 1 / 1.14;
+      zoomBy(factor, e.clientX, e.clientY);
+    }, { passive: false });
+
+    canvasWrap.addEventListener("dblclick", resetViewCamera);
+
+    // Floating zoom / fullscreen buttons
+    $("#btnZoomIn").addEventListener("click", () => zoomBy(1.25));
+    $("#btnZoomOut").addEventListener("click", () => zoomBy(0.8));
+    $("#btnResetView").addEventListener("click", resetViewCamera);
+    $("#btnFullscreen").addEventListener("click", () => {
+      const shell = $("#stageShell");
+      if (!document.fullscreenElement) shell.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    // Context controls
+    $("#btnRouteTool").addEventListener("click", () => {
+      state.routeMode = !state.routeMode;
+      $("#btnRouteTool").classList.toggle("active", state.routeMode);
+      canvasWrap.classList.toggle("route-mode", state.routeMode);
+      if (!state.routeMode) {
+        state.routeStart = state.routeEnd = state.routePath = null;
+      }
+      updateRouteHud();
+    });
+
+    $("#routeClear").addEventListener("click", () => {
+      state.routeMode = false;
+      state.routeStart = state.routeEnd = state.routePath = null;
+      $("#btnRouteTool").classList.remove("active");
+      canvasWrap.classList.remove("route-mode");
+      updateRouteHud();
+    });
+
+    $("#btnSweepToggle").addEventListener("click", (e) => {
+      state.radarSweep = !state.radarSweep;
+      e.currentTarget.classList.toggle("active", state.radarSweep);
+    });
+
+    const toggleBots = () => {
+      state.liveBots = !state.liveBots;
+      $("#btnBotsToggle2d").classList.toggle("active", state.liveBots);
+      $("#btnBotsToggle3d").classList.toggle("active", state.liveBots);
+    };
+    $("#btnBotsToggle2d").addEventListener("click", toggleBots);
+    $("#btnBotsToggle3d").addEventListener("click", toggleBots);
+
+    $("#paletteGroup").addEventListener("click", (e) => {
+      const b = e.target.closest(".pill-btn");
+      if (!b) return;
+      state.palette = b.dataset.pal;
+      $$("#paletteGroup .pill-btn").forEach((x) => x.classList.toggle("active", x === b));
+    });
+
+    $("#explodeSlider").addEventListener("input", (e) => {
+      const v = Number(e.target.value);
+      state.explode = v / 100;
+      $("#explodeVal").textContent = `${v}%`;
+    });
+
+    $("#btnAutoOrbit").addEventListener("click", (e) => {
+      state.autoOrbit = !state.autoOrbit;
+      e.currentTarget.classList.toggle("active", state.autoOrbit);
+    });
+
+    $("#xrayAxisGroup").addEventListener("click", (e) => {
+      const b = e.target.closest(".pill-btn");
+      if (!b) return;
+      state.xrayAxis = b.dataset.axis;
+      $$("#xrayAxisGroup .pill-btn").forEach((x) => x.classList.toggle("active", x === b));
+    });
+
+    $("#btnXrayPaths").addEventListener("click", (e) => {
+      state.xrayPaths = !state.xrayPaths;
+      e.currentTarget.classList.toggle("active", state.xrayPaths);
+    });
+
+    $("#btnXrayArcs").addEventListener("click", (e) => {
+      state.xrayArcs = !state.xrayArcs;
+      e.currentTarget.classList.toggle("active", state.xrayArcs);
+    });
+
+    $("#svgSheetPills").addEventListener("click", (e) => {
+      const b = e.target.closest(".pill-btn");
+      if (!b || !state.detail) return;
+      state.svgSheetIdx = Number(b.dataset.svgIdx);
+      state.svgZoom = 1.0; state.svgPanX = 0; state.svgPanY = 0;
+      updateSvgViewer(state.detail);
+    });
+
+    // Layer toggles
+    $("#layerChips").addEventListener("click", (e) => {
+      const ch = e.target.closest(".lchip");
+      if (!ch) return;
+      const k = ch.dataset.layer;
+      state.layers[k] = !state.layers[k];
+      ch.classList.toggle("active", state.layers[k]);
+    });
+
+    // Level Stack click
+    $("#levelStack").addEventListener("click", (e) => {
+      const btn = e.target.closest(".lev-btn");
+      if (!btn || !state.detail) return;
+      state.activeLevel = Number(btn.dataset.lev);
+      renderLevelStack(state.detail);
+      updateLevelStatusText(state.detail);
+      if (state.view === "svg") {
+        const idx = state.detail.svgs.findIndex((sv) => sv.level === state.activeLevel);
+        if (idx >= 0) {
+          state.svgSheetIdx = idx;
+          updateSvgViewer(state.detail);
+        }
+      }
+    });
+
+    // Manifest sonar ping click
+    $("#manifestChips").addEventListener("click", (e) => {
+      const ch = e.target.closest(".mchip");
+      if (!ch || !state.detail) return;
+      const lbl = ch.dataset.ping;
+      state.pingLabel = state.pingLabel === lbl ? null : lbl;
+      renderManifest(state.detail);
+      if (state.view === "svg" && state.pingLabel) setViewMode("blueprint");
+    });
+
+    $("#btnClearPing").addEventListener("click", () => {
+      state.pingLabel = null;
+      if (state.detail) renderManifest(state.detail);
+    });
+
+    // Inspector SVG quick view
+    $("#svgDlList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-open-svg]");
+      if (!btn || !state.detail) return;
+      state.svgSheetIdx = Number(btn.dataset.openSvg);
+      setViewMode("svg");
+    });
+
+    // Gallery filters
+    $("#galleryModeTabs").addEventListener("click", (e) => {
+      const b = e.target.closest(".scope-btn");
+      if (!b) return;
+      state.galleryMode = b.dataset.mode;
+      $$("#galleryModeTabs .scope-btn").forEach((x) => x.classList.toggle("active", x === b));
+      renderGallery();
+    });
+
+    $("#traitPills").addEventListener("click", (e) => {
+      const b = e.target.closest(".qpill");
+      if (!b) return;
+      state.galleryTrait = b.dataset.trait;
+      $$("#traitPills .qpill").forEach((x) => x.classList.toggle("active", x === b));
+      renderGallery();
+    });
+
+    const searchInp = $("#gallerySearch");
+    const searchClr = $("#gallerySearchClear");
+    searchInp.addEventListener("input", () => {
+      state.gallerySearch = searchInp.value;
+      searchClr.hidden = !state.gallerySearch;
+      renderGallery();
+    });
+    searchClr.addEventListener("click", () => {
+      searchInp.value = "";
+      state.gallerySearch = "";
+      searchClr.hidden = true;
+      renderGallery();
+    });
+
+    // Gallery card click
+    $("#blueprintGrid").addEventListener("click", (e) => {
+      if (e.target.closest("[data-stop-prop]")) return;
+      const btn = e.target.closest("[data-inspect]");
+      const card = e.target.closest(".bp-card");
+      const id = btn?.dataset.inspect || card?.dataset.mapId;
+      if (id) loadMapDetail(id, true);
+    });
+
+    // Ledger sort & click
+    $("#ledgerTable thead").addEventListener("click", (e) => {
+      const th = e.target.closest("th.sortable");
+      if (!th) return;
+      const key = th.dataset.sort;
+      if (state.sortKey === key) state.sortDir *= -1;
+      else { state.sortKey = key; state.sortDir = key === "name" || key === "author" || key === "mode" || key === "song" ? 1 : -1; }
+      $$("#ledgerTable th.sortable").forEach((x) => {
+        x.classList.toggle("active-sort", x === th);
+        const ic = x.querySelector(".sort-ic");
+        if (ic) ic.textContent = x === th ? (state.sortDir === 1 ? "▲" : "▼") : "";
+      });
+      renderLedger();
+    });
+
+    $("#ledgerBody").addEventListener("click", (e) => {
+      if (e.target.closest("[data-stop-prop]")) return;
+      const row = e.target.closest(".ledger-row");
+      const btn = e.target.closest("[data-inspect]");
+      const id = btn?.dataset.inspect || row?.dataset.mapId;
+      if (id) loadMapDetail(id, true);
+    });
+
+    // Records & Authors
+    $("#recordsHeroGrid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-inspect]");
+      if (card) loadMapDetail(card.dataset.inspect, true);
+    });
+
+    $("#authorChips").addEventListener("click", (e) => {
+      const ch = e.target.closest("[data-author]");
+      if (!ch) return;
+      state.galleryMode = "ALL";
+      state.galleryTrait = "all";
+      state.gallerySearch = ch.dataset.author;
+      $$("#galleryModeTabs .scope-btn").forEach((x) => x.classList.toggle("active", x.dataset.mode === "ALL"));
+      $$("#traitPills .qpill").forEach((x) => x.classList.toggle("active", x.dataset.trait === "all"));
+      searchInp.value = state.gallerySearch;
+      searchClr.hidden = false;
+      renderGallery();
+      $("#gallery").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Copy CLI buttons
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-copy]");
+      if (!btn) return;
+      navigator.clipboard?.writeText(btn.dataset.copy).catch(() => {});
+      btn.classList.add("is-copied");
+      const lbl = btn.querySelector("[data-copy-label]");
+      if (lbl) lbl.textContent = "Copied!";
+      setTimeout(() => {
+        btn.classList.remove("is-copied");
+        if (lbl) lbl.textContent = "Copy";
+      }, 1500);
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (e.target.matches("input, select, textarea")) return;
+      if (e.key === "r" || e.key === "R") resetViewCamera();
+      if (e.key === "+" || e.key === "=") zoomBy(1.25);
+      if (e.key === "-") zoomBy(0.8);
+    });
+  }
+
+  // ==================== BOOT ====================
+  async function init() {
+    resizeHeroCanvas();
+    resizeStageCanvas();
+    wireEvents();
+
+    const res = await fetch("data/catalog.json");
+    const cat = await res.json();
+    state.catalog = cat;
+    for (const m of cat.maps) state.mapsById.set(m.id, m);
+
+    // Populate Hero KPIs
+    $("#heroStatMaps").textContent = fmtInt(cat.totals.maps);
+    $("#heroStatSvgs").textContent = fmtInt(cat.totals.svgs);
+    $("#heroStatLevels").textContent = `${fmtInt(cat.totals.levels)} floors across ${cat.totals.maps} maps`;
+    $("#heroStatThings").textContent = fmtInt(cat.totals.things);
+    $("#heroStatLinks").textContent = fmtInt(cat.totals.navLinks);
+
+    // Hero animated scanner rotation
+    heroFeatured.push(
+      ...cat.maps.filter((m) => m.featured < 99).sort((a, b) => a.featured - b.featured)
+    );
+
+    renderFeaturedTabs();
+    renderGallery();
+    renderLedger();
+    renderRecordsAndAuthors();
+
+    // Respect URL hash (#map=dm-deck16-2)
+    const hashMatch = window.location.hash.match(/map=([a-z0-9\-]+)/i);
+    const startId = hashMatch && state.mapsById.has(hashMatch[1]) ? hashMatch[1] : "ctf-face";
+    await loadMapDetail(startId, false);
+
+    requestAnimationFrame(tick);
+  }
+
+  init().catch((err) => console.error("Atlas boot error:", err));
+})();

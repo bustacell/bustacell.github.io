@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UT99 Stock Map Atlas — All 54 Floor Plans, 3D Stacks &amp; Bot Paths</title>
+  <meta name="description" content="Interactive architectural floor plans, downloadable SVGs, 3D exploded floor stacks, elevation cutaways, item locators, and real bot navigation meshes for all 54 Unreal Tournament (1999) stock maps.">
+  <meta property="og:title" content="UT99 Stock Map Atlas — All 54 Floor Plans &amp; Vector SVGs">
+  <meta property="og:description" content="Explore every floor, weapon, power-up, lift, teleporter, and bot path across all 54 Unreal Tournament (1999) stock maps. Generated from compiled .unr files by ut99-ai-toolkit.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bustacell.github.io/map-atlas/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070c'/%3E%3Cpolygon points='32,10 54,22 32,34 10,22' fill='%2338e2ff' fill-opacity='.22' stroke='%2338e2ff' stroke-width='2.5'/%3E%3Cpolygon points='32,22 54,34 32,46 10,34' fill='%23ffbe3b' fill-opacity='.24' stroke='%23ffbe3b' stroke-width='2.5'/%3E%3Cpolygon points='32,34 54,46 32,58 10,46' fill='none' stroke='%2393a0b8' stroke-width='2' stroke-opacity='.55'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="UT99 Stock Map Atlas">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <span class="brand-title">UT99 <span class="brand-sep">/</span> MAP ATLAS</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#observatory">Observatory</a>
+        <a href="#gallery">All 54 Maps</a>
+        <a href="#ledger">Atlas Ledger</a>
+        <a href="#records">Records &amp; Authors</a>
+        <a href="#toolkit">Toolkit</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn btn-glass btn-sm" id="btnSurpriseTop" type="button" title="Load a random stock map">✦ Random Map</button>
+        <a class="btn btn-gold btn-sm" href="../">
+          UT99 AI Toolkit
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+        <div class="hero-scrim"></div>
+        <div class="hero-grid-overlay"></div>
+      </div>
+
+      <div class="hero-scan-tag" id="heroScanTag" aria-hidden="true">
+        <span class="ping"><i></i></span>
+        <span id="heroScanText">SCANNING · CTF-FACE · FACING WORLDS</span>
+      </div>
+
+      <div class="wrap hero-content">
+        <div class="hero-eyebrow">
+          <span class="pill-live">UT99 MAP ATLAS · v1.6</span>
+          <span class="eyebrow-text">ALL 54 STOCK ARENAS · COMPILED BSP TO VECTOR FLOORPLANS</span>
+        </div>
+
+        <h1 class="hero-title">
+          EVERY FLOOR.<br>
+          <span class="title-accent">EVERY ITEM.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Architectural top-down floor plans, downloadable vector SVGs, interactive 3D exploded floor stacks, and real Unreal Engine bot navigation meshes — extracted directly from all 54 original Unreal Tournament (1999) stock <code>.unr</code> maps.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-gold btn-lg" href="#observatory">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 22 7.5 12 13 2 7.5 12 2"/><polyline points="2 12.5 12 18 22 12.5"/><polyline points="2 17.5 12 23 22 17.5"/></svg>
+            Launch Blueprint Observatory
+          </a>
+          <a class="btn btn-glass btn-lg" href="#gallery">
+            Browse All 54 Maps
+            <span aria-hidden="true">↓</span>
+          </a>
+          <button class="btn btn-ghost btn-lg" id="btnSurpriseHero" type="button">
+            Surprise Me ✦
+          </button>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-stats" aria-label="Atlas summary statistics">
+            <div class="stat-tile">
+              <div class="stat-label">Stock UT99 Arenas</div>
+              <div class="stat-val" id="heroStatMaps">54</div>
+              <div class="stat-sub">27 DM · 10 CTF · 10 DOM · 7 AS</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Vector SVG Sheets</div>
+              <div class="stat-val stat-gold" id="heroStatSvgs">—</div>
+              <div class="stat-sub" id="heroStatLevels">Multi-level splits + overviews</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Cataloged Items</div>
+              <div class="stat-val stat-cyan" id="heroStatThings">—</div>
+              <div class="stat-sub">Weapons, power-ups, spawns &amp; flags</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Bot Path Links</div>
+              <div class="stat-val" id="heroStatLinks">—</div>
+              <div class="stat-sub">Unreal ReachSpecs extracted</div>
+            </div>
+          </div>
+
+          <div class="hero-venue" aria-label="Powered by UT99 AI Toolkit">
+            <a class="venue-id" href="#toolkit">
+              <span class="ping" aria-hidden="true"><i></i></span>
+              <span class="venue-text">
+                <span class="venue-label">Extracted directly from .unr binaries by</span>
+                <span class="venue-name">ut99-ai-toolkit<em> · mapatlas</em> <b>v1.6.0</b></span>
+              </span>
+            </a>
+            <div class="venue-tags" aria-hidden="true">
+              <span>BSP Floors</span><span>Movers &amp; Lifts</span><span>ReachSpecs</span>
+            </div>
+            <button class="ip-copy" type="button" data-copy="python tools\mapatlas\map_atlas.py --all --paths" title="Copy CLI command">
+              <span class="ip-k">CLI</span>
+              <code>map_atlas.py --all --paths</code>
+              <span class="ip-act" data-copy-label>Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE BLUEPRINT OBSERVATORY -->
+    <section class="section" id="observatory">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">01 · INTERACTIVE BLUEPRINT OBSERVATORY</div>
+            <h2 class="section-title">Inspect Any Arena in 2D, 3D Stack &amp; Official SVG</h2>
+          </div>
+          <p class="section-note">
+            Pan and zoom crisp vector blueprints, explode stacked multi-level maps in 3D orbit, watch simulated bots traverse the real <code>ReachSpec</code> graph, trace shortest bot paths between any two points, or download the unmodified toolkit SVG.
+          </p>
+        </div>
+
+        <!-- FEATURED MAPS + QUICK PICKER -->
+        <div class="obs-picker-bar">
+          <div class="featured-tabs" id="featuredTabs" role="tablist" aria-label="Featured classic arenas"></div>
+          <div class="quick-select-wrap">
+            <label for="quickMapSelect" class="qs-label">JUMP TO ANY OF 54 MAPS</label>
+            <select id="quickMapSelect" class="qs-select" aria-label="Jump to any UT99 stock map"></select>
+          </div>
+        </div>
+
+        <!-- MAIN OBSERVATORY GRID -->
+        <div class="observatory-grid">
+          <div class="stage-shell" id="stageShell">
+            <!-- Stage Top HUD -->
+            <div class="stage-hud-top">
+              <div class="stage-arena-id">
+                <span class="mode-badge mode-ctf" id="stageModeBadge">CTF</span>
+                <div>
+                  <div class="stage-map-name" id="stageMapName">CTF-Face</div>
+                  <div class="stage-map-sub" id="stageMapSub">Facing Worlds · Cedric 'Inoxx' Fiorentino · 4-10 players</div>
+                </div>
+              </div>
+
+              <div class="stage-view-switch" role="group" aria-label="Viewport mode" id="viewSwitch">
+                <button class="seg-btn active" data-view="blueprint" type="button">Blueprint 2D</button>
+                <button class="seg-btn" data-view="3d" type="button">3D Floor Stack</button>
+                <button class="seg-btn" data-view="xray" type="button">Elevation X-Ray</button>
+                <button class="seg-btn" data-view="svg" type="button">Official SVG</button>
+              </div>
+
+              <div class="stage-clock-box">
+                <div class="clock-label">ARENA FOOTPRINT</div>
+                <div class="clock-val" id="stageDimsVal">—</div>
+                <div class="clock-fin" id="stageLevelStatus">ALL LEVELS</div>
+              </div>
+            </div>
+
+            <!-- Interactive Stage Viewport -->
+            <div class="canvas-wrap" id="canvasWrap">
+              <canvas id="stageCanvas" aria-label="Interactive UT99 map floor plan"></canvas>
+              <div class="svg-viewer-layer" id="svgViewerLayer" hidden>
+                <div class="svg-pan-stage" id="svgPanStage">
+                  <img id="officialSvgImg" alt="Official ut99-ai-toolkit SVG floor plan" draggable="false">
+                </div>
+              </div>
+
+              <!-- Loading veil -->
+              <div class="stage-loading" id="stageLoading" hidden>
+                <div class="loader-ring"></div>
+                <span>Loading BSP geometry…</span>
+              </div>
+
+              <!-- Hover Inspection HUD -->
+              <div class="inspect-tooltip" id="inspectTooltip" hidden></div>
+
+              <!-- Active Pathfinder / Ping Status Banner -->
+              <div class="focus-hud" id="routeHud" hidden>
+                <div class="focus-hud-head">
+                  <span class="focus-dot"></span>
+                  <span class="focus-rank" id="routeTag">BOT ROUTE</span>
+                  <span class="focus-name" id="routeTitle">Click start &amp; target</span>
+                  <button class="focus-clear" id="routeClear" type="button" title="Close route finder" aria-label="Close route finder">×</button>
+                </div>
+                <div class="focus-metrics" id="routeMetrics"></div>
+              </div>
+
+              <!-- Floating Viewport Tools -->
+              <div class="stage-float-tools">
+                <button class="float-tool" id="btnZoomIn" type="button" title="Zoom in (+)">+</button>
+                <button class="float-tool" id="btnZoomOut" type="button" title="Zoom out (-)">−</button>
+                <button class="float-tool" id="btnResetView" type="button" title="Reset camera / fit view (R)">◎</button>
+                <button class="float-tool" id="btnFullscreen" type="button" title="Toggle fullscreen">⛶</button>
+              </div>
+
+              <div class="canvas-hint" id="canvasHint">Scroll zoom · Drag pan · Hover inspect · Click chips to ping</div>
+            </div>
+
+            <!-- Stage Control Deck -->
+            <div class="transport-deck">
+              <!-- Context Mode Row -->
+              <div class="deck-context-row" id="deckContextRow">
+                <!-- Blueprint 2D tools -->
+                <div class="ctx-panel" data-ctx="blueprint">
+                  <div class="ctrl-group">
+                    <button class="ctrl-btn ctrl-gold-toggle" id="btnRouteTool" type="button" title="Trace shortest Unreal bot path between two clicked points">
+                      ◈ Bot Route Finder
+                    </button>
+                    <button class="ctrl-btn" id="btnSweepToggle" type="button" title="Toggle tactical radar sweep">
+                      ◌ Radar Sweep
+                    </button>
+                    <button class="ctrl-btn active" id="btnBotsToggle2d" type="button" title="Simulate bots walking the real ReachSpec network">
+                      ● Live AI Bots
+                    </button>
+                  </div>
+                  <div class="ctrl-group">
+                    <span class="ctrl-label">PALETTE</span>
+                    <div class="pill-group" id="paletteGroup">
+                      <button class="pill-btn active" data-pal="atlas" type="button">Atlas</button>
+                      <button class="pill-btn" data-pal="holo" type="button">Holo</button>
+                      <button class="pill-btn" data-pal="thermal" type="button">Thermal</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3D Stack tools -->
+                <div class="ctx-panel" data-ctx="3d" hidden>
+                  <div class="ctrl-group slider-group">
+                    <label class="ctrl-label" for="explodeSlider">EXPLODE FLOORS</label>
+                    <input type="range" id="explodeSlider" min="0" max="260" value="100" step="5">
+                    <span class="slider-val" id="explodeVal">100%</span>
+                  </div>
+                  <div class="ctrl-group">
+                    <button class="ctrl-btn active" id="btnAutoOrbit" type="button">↻ Auto-Orbit</button>
+                    <button class="ctrl-btn active" id="btnBotsToggle3d" type="button">● Live AI Bots</button>
+                  </div>
+                </div>
+
+                <!-- X-Ray tools -->
+                <div class="ctx-panel" data-ctx="xray" hidden>
+                  <div class="ctrl-group">
+                    <span class="ctrl-label">CUTAWAY AXIS</span>
+                    <div class="pill-group" id="xrayAxisGroup">
+                      <button class="pill-btn active" data-axis="x" type="button">Long Axis (X)</button>
+                      <button class="pill-btn" data-axis="y" type="button">Cross Axis (Y)</button>
+                    </div>
+                  </div>
+                  <div class="ctrl-group">
+                    <button class="ctrl-btn active" id="btnXrayPaths" type="button">Bot Links</button>
+                    <button class="ctrl-btn active" id="btnXrayArcs" type="button">Warp &amp; Jump Arcs</button>
+                  </div>
+                </div>
+
+                <!-- Official SVG tools -->
+                <div class="ctx-panel" data-ctx="svg" hidden>
+                  <div class="ctrl-group">
+                    <span class="ctrl-label">TOOLKIT SHEET</span>
+                    <div class="pill-group" id="svgSheetPills"></div>
+                  </div>
+                  <div class="ctrl-group">
+                    <a class="ctrl-btn ctrl-play" id="btnDownloadSvgBar" href="#" download>⬇ Download .SVG</a>
+                    <a class="ctrl-btn" id="btnOpenRawSvg" href="#" target="_blank" rel="noopener">Open Raw SVG ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layer Toggle Strip (for 2D / 3D / X-Ray) -->
+              <div class="layers-row" id="layersRow">
+                <span class="ctrl-label">LAYERS</span>
+                <div class="layer-chips" id="layerChips">
+                  <button class="lchip active" data-layer="floors" type="button"><i style="background:#347886"></i>Floors</button>
+                  <button class="lchip active" data-layer="paths" type="button"><i style="background:#38e2ff"></i>Bot Paths</button>
+                  <button class="lchip active" data-layer="weapons" type="button"><i style="background:#ffffff"></i>Weapons</button>
+                  <button class="lchip active" data-layer="powerups" type="button"><i style="background:#ec5cdc"></i>Power-ups</button>
+                  <button class="lchip active" data-layer="armor" type="button"><i style="background:#fac446"></i>Armor</button>
+                  <button class="lchip active" data-layer="health" type="button"><i style="background:#5cdc8c"></i>Health</button>
+                  <button class="lchip active" data-layer="specials" type="button"><i style="background:#ff963c"></i>Flags · Tele · Lifts</button>
+                  <button class="lchip active" data-layer="spawns" type="button"><i style="background:#eb4840"></i>Spawns</button>
+                  <button class="lchip" data-layer="ammo" type="button"><i style="background:#96aac8"></i>Ammo</button>
+                  <button class="lchip active" data-layer="labels" type="button"><i style="background:#e2eaf5"></i>Labels</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT TACTICAL INSPECTOR & LEVEL STACK TOWER -->
+          <aside class="inspector-tower" aria-label="Level stack and tactical manifest">
+            <div class="tower-head">
+              <div>
+                <div class="tower-title">FLOOR STACK &amp; MANIFEST</div>
+                <div class="tower-sub">Slice levels · Click item to sonar-ping</div>
+              </div>
+              <span class="tower-count" id="towerLevelBadge">5 LEVELS</span>
+            </div>
+
+            <div class="inspector-body">
+              <!-- Interactive Level Stack Diagram -->
+              <div class="insp-block">
+                <div class="insp-kicker">
+                  <span>ELEVATION BANDS</span>
+                  <span class="insp-meta" id="inspZSpan">—</span>
+                </div>
+                <div class="level-stack" id="levelStack"></div>
+              </div>
+
+              <!-- Interactive Item Manifest (click to sonar ping!) -->
+              <div class="insp-block">
+                <div class="insp-kicker">
+                  <span>ARSENAL &amp; OBJECTIVES</span>
+                  <button class="insp-clear-ping" id="btnClearPing" type="button" hidden>Clear Ping ×</button>
+                </div>
+                <div class="manifest-chips" id="manifestChips"></div>
+              </div>
+
+              <!-- Compact Architectural Telemetry -->
+              <div class="insp-block">
+                <div class="insp-kicker"><span>MAP TELEMETRY</span></div>
+                <div class="dossier-grid" id="dossierGrid"></div>
+              </div>
+
+              <!-- Official Toolkit SVG Export Box -->
+              <div class="insp-block insp-svg-box">
+                <div class="insp-kicker"><span>OFFICIAL TOOLKIT SVGS</span><span class="insp-meta">ut99-ai-toolkit</span></div>
+                <div class="svg-dl-list" id="svgDlList"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: COMPLETE 54-MAP VISUAL GALLERY -->
+    <section class="section section-alt" id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">02 · COMPLETE 54-MAP BLUEPRINT GALLERY</div>
+            <h2 class="section-title">Every UT99 Stock Arena at a Glance</h2>
+          </div>
+          <p class="section-note">
+            Every silhouette below is drawn from the real walkable BSP geometry of the original 1999 maps. Filter by game mode, weapon, author, or architectural feature — click any blueprint to open it in the Observatory or download its SVG.
+          </p>
+        </div>
+
+        <div class="ledger-toolbar">
+          <div class="scope-tabs" id="galleryModeTabs" role="tablist" aria-label="Filter maps by game mode">
+            <button class="scope-btn active" data-mode="ALL" type="button">All Stock <span>54</span></button>
+            <button class="scope-btn" data-mode="DM" type="button">Deathmatch <span>27</span></button>
+            <button class="scope-btn" data-mode="CTF" type="button">CTF <span>10</span></button>
+            <button class="scope-btn" data-mode="DOM" type="button">Domination <span>10</span></button>
+            <button class="scope-btn" data-mode="AS" type="button">Assault <span>7</span></button>
+          </div>
+
+          <div class="ledger-filters">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="gallerySearch" placeholder="Search map, author, weapon, song…" autocomplete="off">
+              <button class="search-clear" id="gallerySearchClear" type="button" hidden aria-label="Clear search">×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="trait-bar">
+          <div class="quick-pills" id="traitPills">
+            <button class="qpill active" data-trait="all" type="button">All</button>
+            <button class="qpill" data-trait="multi" type="button">Multi-Level (2+ Floors)</button>
+            <button class="qpill" data-trait="redeemer" type="button">Redeemer</button>
+            <button class="qpill" data-trait="udamage" type="button">Damage Amp</button>
+            <button class="qpill" data-trait="belt" type="button">Shield Belt</button>
+            <button class="qpill" data-trait="teleporter" type="button">Teleporters</button>
+            <button class="qpill" data-trait="jumppad" type="button">Jump Pads</button>
+            <button class="qpill" data-trait="lift" type="button">Lifts</button>
+          </div>
+          <span class="gallery-count" id="galleryCount">Showing 54 of 54 arenas</span>
+        </div>
+
+        <div class="blueprint-grid" id="blueprintGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ARCHITECTURAL LEDGER -->
+    <section class="section" id="ledger">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">03 · COMPLETE ARCHITECTURAL LEDGER</div>
+            <h2 class="section-title">Compare Dimensions, Verticality &amp; Bot Meshes</h2>
+          </div>
+          <p class="section-note">
+            Sort all 54 stock maps by floor area, vertical elevation span, multi-level stack depth, arsenal count, or Unreal bot path complexity. Click any row to expand its architectural summary or jump straight to its floor plan.
+          </p>
+        </div>
+
+        <div class="ledger-meta-bar">
+          <span id="ledgerCount">54 stock UT99 maps</span>
+          <span class="ledger-tip">Scale: 52.5 Unreal Units ≈ 1 meter · Click any column header to sort</span>
+        </div>
+
+        <div class="table-shell">
+          <table class="ledger-table" id="ledgerTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="mode">Mode <i class="sort-ic"></i></th>
+                <th class="sortable active-sort" data-sort="name">Map <i class="sort-ic">▲</i></th>
+                <th class="sortable" data-sort="author">Designer <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="levels">Lvl <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="areaM2">Area <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="dz">ΔZ <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="weapons">Wpns <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="thingsTotal">Items <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="navLinks">Paths <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="song">Music <i class="sort-ic"></i></th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ARCHITECTURAL RECORDS & DESIGNERS -->
+    <section class="section section-alt" id="records">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">04 · ARCHITECTURAL RECORDS &amp; DESIGNERS</div>
+            <h2 class="section-title">Extremes of the 1999 Stock Rotation</h2>
+          </div>
+          <p class="section-note">
+            From sky-scraping low-gravity towers to labyrinthine gothic cathedrals — click any record card to inspect the champion arena, or click any original UT99 designer to filter their portfolio.
+          </p>
+        </div>
+
+        <div class="records-hero-grid" id="recordsHeroGrid"></div>
+
+        <div class="dual-box">
+          <div class="dual-head">
+            <span class="card-kicker">ORIGINAL UT99 LEVEL DESIGNERS</span>
+            <span class="dual-hint">Click any designer to filter the blueprint gallery above</span>
+          </div>
+          <div class="dual-chips" id="authorChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: POWERED BY UT99 AI TOOLKIT -->
+    <section class="section venue-section" id="toolkit">
+      <div class="venue-glow" aria-hidden="true"></div>
+      <div class="wrap venue-grid">
+        <div class="venue-copy">
+          <div class="kicker">05 · HOW THESE BLUEPRINTS WERE MADE</div>
+          <h2 class="venue-title">Zero UnrealEd.<br><span>Pure .unr BSP Parsing.</span></h2>
+          <p class="venue-desc">
+            Every floor plan, SVG sheet, item coordinate, lift platform, and bot navigation link on this site was extracted directly from compiled Unreal Tournament (1999) map packages using <code>tools/mapatlas/map_atlas.py</code> from the open-source <strong>UT99 AI Toolkit</strong>. Run it on your own custom maps, cache files, or demo trails.
+          </p>
+
+          <div class="venue-maps">
+            <span class="vm-k">What map_atlas.py reads</span>
+            <span class="vm-chip">Level BSP Floors</span>
+            <span class="vm-chip">Auto Level Cuts</span>
+            <span class="vm-chip">Mover Brushes</span>
+            <span class="vm-chip">ReachSpec Bot Graph</span>
+            <span class="vm-chip">PNG + SVG + JSON</span>
+          </div>
+
+          <div class="venue-ctas">
+            <a class="btn btn-gold btn-lg" href="https://github.com/bustacell/ut99-ai-toolkit/blob/main/docs/MAPATLAS.md" target="_blank" rel="noopener">
+              Read MAPATLAS Docs ↗
+            </a>
+            <a class="btn btn-ghost btn-lg" href="../">UT99 AI Toolkit Home ↗</a>
+          </div>
+        </div>
+
+        <aside class="ticket" aria-label="UT99 AI Toolkit map atlas commands">
+          <div class="ticket-radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+
+          <div class="ticket-head">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>OPEN SOURCE · MIT LICENSE · PYTHON</span>
+          </div>
+
+          <div class="ticket-brand">ut99-ai-toolkit<em> · mapatlas</em></div>
+          <div class="ticket-mode">Generate PNG + SVG + JSON floor plans for any UT99 map</div>
+
+          <div class="ticket-ip-k">Generate one map with bot paths</div>
+          <div class="ticket-ip">
+            <code>map_atlas.py CTF-Face <span>--paths</span></code>
+            <button class="ticket-copy" type="button" data-copy="python tools\mapatlas\map_atlas.py CTF-Face --paths">
+              <span data-copy-label>Copy</span>
+            </button>
+          </div>
+
+          <div class="ub" role="region" aria-label="Batch generation command">
+            <div class="ub-bar"><span>POWERSHELL · BATCH MODE</span><span>PNG + SVG + JSON</span></div>
+            <div class="ub-row">
+              <span class="ub-name">python tools\mapatlas\map_atlas.py --all --prefix CTF- --paths</span>
+            </div>
+          </div>
+
+          <div class="ticket-links">
+            <a href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">GitHub Repo ↗</a>
+            <a href="../50-caps-one-race/">50 Caps, One Race ↗</a>
+            <a href="../">Toolkit Homepage ↗</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <div class="footer-brand">UT99 STOCK MAP ATLAS</div>
+        <p class="footer-copy">
+          Architectural floor plans and downloadable SVGs for all 54 Unreal Tournament (1999) stock maps, built with
+          <a class="inline-link" href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">ut99-ai-toolkit</a>.
+          Unreal Tournament (1999) is copyright Epic Games and Digital Extremes. Unofficial fan project.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-gold btn-sm" href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost btn-sm" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script data-goatcounter="https://bustacell.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
