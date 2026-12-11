@@ -22,8 +22,8 @@
   --radius-sm: 10px;
   --wrap: 1320px;
   --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
-  --body: "Inter", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", Consolas, monospace;
+  --body: "Inter", "Segoe UI", system-ui, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", monospace;
   color-scheme: dark;
 }
 
@@ -481,10 +481,13 @@ h3 {
 .pc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .pc-tag {
   display: block;
-  font: 600 10.5px/1 var(--mono);
-  letter-spacing: .07em;
+  font: 600 10.5px/1.2 var(--mono);
+  letter-spacing: .06em;
   color: var(--card-accent);
   margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .pc-metrics {
   display: flex;

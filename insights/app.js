@@ -112,7 +112,9 @@
   }
 
   /* =========================================================================
-   * POLITE RATE-LIMITED GOATCOUNTER API CLIENT (<= 3.5 req/s)
+   * POLITE RATE-LIMITED GOATCOUNTER API CLIENT
+   * GoatCounter enforces 4 req/s across BOTH OPTIONS preflights and GETs.
+   * Spacing calls >= 620ms keeps (OPTIONS + GET) <= 3.2 req/s with auto-retry.
    * ========================================================================= */
   let gcQueue = Promise.resolve();
   let lastGcCall = 0;
@@ -128,19 +130,31 @@
     if (state.cache.has(cacheKey)) return Promise.resolve(state.cache.get(cacheKey));
 
     const run = async (attempt = 0) => {
-      const wait = Math.max(0, 285 - (Date.now() - lastGcCall));
+      const wait = Math.max(0, 620 - (Date.now() - lastGcCall));
       if (wait > 0) await new Promise((r) => setTimeout(r, wait));
       lastGcCall = Date.now();
-      const res = await fetch(url.toString(), {
-        method: 'GET',
-        headers: {
-          'Authorization': 'Bearer ' + state.token,
-          'Content-Type': 'application/json',
-        },
-      });
+      let res;
+      try {
+        res = await fetch(url.toString(), {
+          method: 'GET',
+          headers: {
+            'Authorization': 'Bearer ' + state.token,
+            'Content-Type': 'application/json',
+          },
+        });
+      } catch (netErr) {
+        // Browsers surface a 429 on CORS OPTIONS preflight as a TypeError network failure — retry with backoff
+        if (attempt < 2) {
+          await new Promise((r) => setTimeout(r, 1250 * (attempt + 1)));
+          lastGcCall = Date.now();
+          return run(attempt + 1);
+        }
+        throw netErr;
+      }
       if (res.status === 429 && attempt < 2) {
-        const reset = Number(res.headers.get('X-Rate-Limit-Reset')) || 1.2;
-        await new Promise((r) => setTimeout(r, Math.min(3000, Math.max(600, reset * 1000))));
+        const reset = Number(res.headers.get('X-Rate-Limit-Reset')) || 1.3;
+        await new Promise((r) => setTimeout(r, Math.min(3500, Math.max(1100, reset * 1000))));
+        lastGcCall = Date.now();
         return run(attempt + 1);
       }
       if (!res.ok) {
@@ -433,10 +447,23 @@
 
     try {
       const { start, end } = state.rangeWindow;
-      const [hitsData, totalData] = await Promise.all([
-        gcFetch('/stats/hits', { start, end, limit: 100 }),
-        gcFetch('/stats/total', { start, end }),
-      ]);
+      const hitsParams = { start, end, limit: 100 };
+      if (state.range !== '24h' && state.range !== '7d') hitsParams.daily = true;
+
+      let hitsData;
+      try {
+        hitsData = await gcFetch('/stats/hits', hitsParams);
+      } catch (hitsErr) {
+        // Fallback: some GoatCounter date ranges return 404 when start predates site creation or hourly window
+        if (hitsErr.status === 404) {
+          hitsData = await gcFetch('/stats/hits', { end, limit: 100, daily: true });
+        } else {
+          throw hitsErr;
+        }
+      }
+      if (seq !== state.syncSeq) return;
+
+      const totalData = await gcFetch('/stats/total', { start, end });
       if (seq !== state.syncSeq) return;
 
       state.hitsData = hitsData;
@@ -482,24 +509,34 @@
       const ids = state.buckets[state.scope]?.pathIds || [];
       if (!ids.length) {
         state.scopedStats = { locations: [], toprefs: [], browsers: [], systems: [], sizes: [], languages: [] };
+        renderGeo();
+        renderReferrers();
+        renderTech();
         return;
       }
       params.include_paths = ids;
     }
 
-    const keys = ['locations', 'toprefs', 'systems', 'browsers', 'sizes', 'languages'];
-    const out = {};
-    for (const k of keys) {
+    // Clear stale scoped data immediately when scope changes, then progressively render each dimension
+    const out = { locations: [], toprefs: [], sizes: [], systems: [], browsers: [], languages: [] };
+    state.scopedStats = out;
+
+    const order = ['locations', 'toprefs', 'sizes', state.techTab];
+    ['systems', 'browsers', 'languages'].forEach((k) => { if (!order.includes(k)) order.push(k); });
+
+    for (const k of order) {
       if (seq !== state.syncSeq) return;
       try {
         const res = await gcFetch('/stats/' + k, params);
+        if (seq !== state.syncSeq) return;
         out[k] = res.stats || [];
+        if (k === 'locations') { renderKpisAndCards(); renderGeo(); }
+        else if (k === 'toprefs') renderReferrers();
+        else if (k === 'sizes' || k === state.techTab) renderTech();
       } catch {
         out[k] = [];
       }
     }
-    if (seq !== state.syncSeq) return;
-    state.scopedStats = out;
   }
 
   async function loadPerPageTopRefs(seq) {
@@ -508,7 +545,7 @@
     for (const k of ['main', 'race', 'atlas']) {
       if (seq !== state.syncSeq) return;
       const b = state.buckets[k];
-      if (!b || !b.rawPaths.length) { state.pageTopRefs[k] = 'No visits yet'; continue; }
+      if (!b || !b.count || !b.rawPaths.length) { state.pageTopRefs[k] = 'No visits yet'; continue; }
       const topPath = [...b.rawPaths].sort((a, z) => (z.count || 0) - (a.count || 0))[0];
       if (!topPath || !topPath.path_id) continue;
       try {
