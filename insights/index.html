@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bustacell · Stealth Telemetry Observatory</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070c'/%3E%3Cpolyline points='10,44 22,36 33,40 45,18 54,24' fill='none' stroke='%23f4b740' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='45' cy='18' r='4.5' fill='%2352d3ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-group">
+        <span class="brand-pulse" id="statusPulse" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-title">BUSTACELL <span class="brand-sep">/</span> INSIGHTS</span>
+          <span class="brand-sub" id="statusLabel">INITIALIZING TELEMETRY…</span>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="seg" id="rangeSeg" role="group" aria-label="Time range">
+          <button type="button" data-range="24h">24H</button>
+          <button type="button" data-range="7d">7D</button>
+          <button type="button" data-range="30d" class="active">30D</button>
+          <button type="button" data-range="90d">90D</button>
+          <button type="button" data-range="1y">1Y</button>
+          <button type="button" data-range="all">ALL</button>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnDemoToggle" title="Preview with realistic synthetic telemetry">Demo</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnRefresh" title="Refresh all telemetry">↻ Refresh</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportJson" title="Download current telemetry snapshot as JSON">⬇ JSON</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btnOpenToken">🔑 API Key</button>
+          <a class="btn btn-ghost btn-sm" href="https://bustacell.goatcounter.com/" target="_blank" rel="noopener" title="Open GoatCounter dashboard">GC ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scope-strip">
+      <div class="wrap scope-inner">
+        <span class="scope-label">PAGE SCOPE</span>
+        <div class="scope-pills" id="scopePills" role="tablist" aria-label="Filter analytics by page">
+          <button type="button" role="tab" aria-selected="true" data-scope="all" class="scope-pill active">
+            <span class="dot dot-all"></span>All Pages
+            <span class="pill-count" id="pillCountAll">—</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-scope="main" class="scope-pill">
+            <span class="dot dot-main"></span>Main · UT99 AI Toolkit
+            <span class="pill-count" id="pillCountMain">—</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-scope="race" class="scope-pill">
+            <span class="dot dot-race"></span>50 Caps, One Race
+            <span class="pill-count" id="pillCountRace">—</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-scope="atlas" class="scope-pill">
+            <span class="dot dot-atlas"></span>UT99 Map Atlas
+            <span class="pill-count" id="pillCountAtlas">—</span>
+          </button>
+        </div>
+        <span class="scope-range-readout" id="rangeReadout">—</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main-grid">
+    <!-- CONNECT BANNER (shown when no token is configured and not in demo mode) -->
+    <section class="connect-banner" id="connectBanner" hidden>
+      <div class="connect-left">
+        <div class="kicker">UNLISTED TELEMETRY · LOCAL-ONLY AUTH</div>
+        <h2>Connect your GoatCounter API key to unlock live visitor stats</h2>
+        <p>
+          Your API token stays <strong>strictly inside this browser's <code>localStorage</code></strong> and is never stored in GitHub.
+          Create a read-only token at
+          <a href="https://bustacell.goatcounter.com/user/api" target="_blank" rel="noopener" style="white-space:nowrap">bustacell.goatcounter.com/user/api&nbsp;↗</a>
+          (check <strong>Read statistics</strong> only), then paste it below — or explore the dashboard right now with Demo Data.
+        </p>
+        <div class="connect-form">
+          <input type="password" id="inlineTokenInput" placeholder="Paste GoatCounter API token…" autocomplete="off" spellcheck="false">
+          <button type="button" class="btn btn-gold btn-sm" id="btnInlineConnect">Connect Live</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnInlineDemo">Preview Demo Mode</button>
+        </div>
+        <p class="connect-hint" id="connectFeedback"></p>
+      </div>
+      <div class="connect-right">
+        <div class="mini-check">
+          <span class="badge-ok">✓</span>
+          <div>
+            <strong>Stealth Mode Active</strong>
+            <span>Unlinked from homepage · <code>noindex</code> · zero self-tracking</span>
+          </div>
+        </div>
+        <div class="mini-check">
+          <span class="badge-ok">✓</span>
+          <div>
+            <strong>GitHub &amp; Page Audit Live</strong>
+            <span>Release downloads, stars &amp; tracking checks work without a token</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ERROR / NOTICE TOAST -->
+    <div class="notice-bar" id="noticeBar" hidden></div>
+
+    <!-- EXECUTIVE KPI STRIP -->
+    <section class="kpi-grid" aria-label="Key metrics">
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label" id="kpiTotalLabel">TOTAL VISITS</span>
+          <span class="delta-badge" id="kpiDelta">—</span>
+        </div>
+        <div class="kpi-value" id="kpiTotalValue">—</div>
+        <div class="kpi-sub" id="kpiTotalSub">Waiting for GoatCounter…</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">DAILY VELOCITY</span>
+          <span class="kpi-tag" id="kpiPeakTag">PEAK</span>
+        </div>
+        <div class="kpi-value" id="kpiVelocityValue">—</div>
+        <div class="kpi-sub" id="kpiVelocitySub">Avg/day &amp; peak burst</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">GLOBAL REACH</span>
+          <span class="kpi-tag" id="kpiTopCountryTag">TOP</span>
+        </div>
+        <div class="kpi-value" id="kpiCountriesValue">—</div>
+        <div class="kpi-sub" id="kpiCountriesSub">Distinct countries reached</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">CROSS-PAGE DEPTH</span>
+          <span class="kpi-tag">ENGAGEMENT</span>
+        </div>
+        <div class="kpi-value" id="kpiDepthValue">—</div>
+        <div class="kpi-sub" id="kpiDepthSub">Pages explored per visitor</div>
+      </article>
+
+      <article class="kpi-card kpi-card-gh">
+        <div class="kpi-top">
+          <span class="kpi-label">TOOLKIT ZIP DOWNLOADS</span>
+          <span class="kpi-tag" id="kpiStarsTag">★ —</span>
+        </div>
+        <div class="kpi-value" id="kpiDownloadsValue">—</div>
+        <div class="kpi-sub" id="kpiDownloadsSub">Live from GitHub Releases</div>
+      </article>
+    </section>
+
+    <!-- PER-PAGE HEAD-TO-HEAD SCORECARD -->
+    <section class="panel" aria-labelledby="pagesTitle">
+      <div class="panel-head">
+        <div>
+          <p class="kicker">PAGE COMPARISON · CLICK ANY CARD TO FILTER DASHBOARD</p>
+          <h2 id="pagesTitle">Main Page vs 50 Caps vs UT99 Map Atlas</h2>
+        </div>
+        <div class="share-bar-wrap" id="shareBarWrap" title="Traffic share across your three pages">
+          <div class="share-bar">
+            <span class="sb-main" id="sbMain" style="width:0%"></span>
+            <span class="sb-race" id="sbRace" style="width:0%"></span>
+            <span class="sb-atlas" id="sbAtlas" style="width:0%"></span>
+            <span class="sb-other" id="sbOther" style="width:0%"></span>
+          </div>
+          <div class="share-legend" id="shareLegend"></div>
+        </div>
+      </div>
+
+      <div class="page-cards" id="pageCards">
+        <!-- Main Page Card -->
+        <article class="page-card page-main" data-scope-card="main" tabindex="0">
+          <div class="pc-head">
+            <div>
+              <span class="pc-tag">MAIN LANDING · /</span>
+              <h3>UT99 AI Toolkit</h3>
+            </div>
+            <span class="delta-badge" id="cardDeltaMain">—</span>
+          </div>
+          <div class="pc-metrics">
+            <div class="pc-big" id="cardCountMain">—</div>
+            <div class="pc-share" id="cardShareMain">—% of site</div>
+          </div>
+          <div class="pc-spark" id="cardSparkMain" aria-hidden="true"></div>
+          <div class="pc-foot">
+            <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgMain">—</strong></div>
+            <div class="pc-stat"><span>Peak day</span><strong id="cardPeakMain">—</strong></div>
+            <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefMain">—</strong></div>
+          </div>
+        </article>
+
+        <!-- 50 Caps Card -->
+        <article class="page-card page-race" data-scope-card="race" tabindex="0">
+          <div class="pc-head">
+            <div>
+              <span class="pc-tag">TELEMETRY 3D · /50-caps-one-race/</span>
+              <h3>50 Caps, One Race</h3>
+            </div>
+            <span class="delta-badge" id="cardDeltaRace">—</span>
+          </div>
+          <div class="pc-metrics">
+            <div class="pc-big" id="cardCountRace">—</div>
+            <div class="pc-share" id="cardShareRace">—% of site</div>
+          </div>
+          <div class="pc-spark" id="cardSparkRace" aria-hidden="true"></div>
+          <div class="pc-foot">
+            <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgRace">—</strong></div>
+            <div class="pc-stat"><span>Peak day</span><strong id="cardPeakRace">—</strong></div>
+            <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefRace">—</strong></div>
+          </div>
+        </article>
+
+        <!-- Map Atlas Card -->
+        <article class="page-card page-atlas" data-scope-card="atlas" tabindex="0">
+          <div class="pc-head">
+            <div>
+              <span class="pc-tag">ARCHITECTURAL · /map-atlas/</span>
+              <h3>UT99 Map Atlas</h3>
+            </div>
+            <span class="delta-badge" id="cardDeltaAtlas">—</span>
+          </div>
+          <div class="pc-metrics">
+            <div class="pc-big" id="cardCountAtlas">—</div>
+            <div class="pc-share" id="cardShareAtlas">—% of site</div>
+          </div>
+          <div class="pc-spark" id="cardSparkAtlas" aria-hidden="true"></div>
+          <div class="pc-foot">
+            <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgAtlas">—</strong></div>
+            <div class="pc-stat"><span>Peak day</span><strong id="cardPeakAtlas">—</strong></div>
+            <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefAtlas">—</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VISITS OVER TIME CHART -->
+    <section class="panel" aria-labelledby="timelineTitle">
+      <div class="panel-head panel-head-wrap">
+        <div>
+          <p class="kicker">TEMPORAL TELEMETRY · MULTI-PAGE SERIES</p>
+          <h2 id="timelineTitle">Visits Over Time</h2>
+        </div>
+
+        <div class="chart-controls">
+          <div class="seg seg-sm" id="chartModeSeg" role="group" aria-label="Chart style">
+            <button type="button" data-mode="lines" class="active">Lines</button>
+            <button type="button" data-mode="stacked">Stacked</button>
+            <button type="button" data-mode="bars">Bars</button>
+          </div>
+          <div class="seg seg-sm" id="chartGranSeg" role="group" aria-label="Time granularity">
+            <button type="button" data-gran="auto" class="active">Auto</button>
+            <button type="button" data-gran="hourly">Hourly</button>
+            <button type="button" data-gran="daily">Daily</button>
+            <button type="button" data-gran="cumulative">Cumulative</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="series-toggles" id="seriesToggles">
+        <label class="series-chip"><input type="checkbox" data-series="total" checked><span class="swatch sw-total"></span>Total Site</label>
+        <label class="series-chip"><input type="checkbox" data-series="main" checked><span class="swatch sw-main"></span>Main Page</label>
+        <label class="series-chip"><input type="checkbox" data-series="race" checked><span class="swatch sw-race"></span>50 Caps, One Race</label>
+        <label class="series-chip"><input type="checkbox" data-series="atlas" checked><span class="swatch sw-atlas"></span>UT99 Map Atlas</label>
+        <label class="series-chip" id="otherSeriesChip" hidden><input type="checkbox" data-series="other" checked><span class="swatch sw-other"></span>Other Paths</label>
+      </div>
+
+      <div class="chart-stage" id="chartStage">
+        <svg id="timelineSvg" class="timeline-svg" viewBox="0 0 1000 320" preserveAspectRatio="none" role="img" aria-label="Visits over time chart"></svg>
+        <div class="chart-tooltip" id="chartTooltip" hidden></div>
+        <div class="chart-empty" id="chartEmpty">Connect GoatCounter API key or enable Demo Mode to plot visits over time.</div>
+      </div>
+    </section>
+
+    <!-- GEOGRAPHY: WORLD CHOROPLETH + COUNTRY BREAKDOWN -->
+    <section class="panel" aria-labelledby="geoTitle">
+      <div class="panel-head panel-head-wrap">
+        <div>
+          <p class="kicker">GEOGRAPHIC SPREAD · <span id="geoScopeTag">ALL PAGES</span></p>
+          <h2 id="geoTitle">Visitors by Country &amp; Region</h2>
+        </div>
+        <div class="continent-pills" id="continentPills"></div>
+      </div>
+
+      <div class="geo-grid">
+        <div class="map-wrap">
+          <div class="map-stage" id="mapStage">
+            <svg id="worldSvg" class="world-svg" viewBox="0 0 1000 460" role="img" aria-label="World map of visitors by country"></svg>
+            <div class="map-tooltip" id="mapTooltip" hidden></div>
+            <div class="map-legend">
+              <span>0</span>
+              <span class="map-ramp" id="mapRamp"></span>
+              <span id="mapMaxLabel">Max</span>
+            </div>
+          </div>
+          <div class="region-drawer" id="regionDrawer" hidden>
+            <div class="region-drawer-head">
+              <strong id="regionDrawerTitle">Region Breakdown</strong>
+              <button type="button" class="btn btn-ghost btn-xs" id="btnCloseRegion">✕</button>
+            </div>
+            <div class="region-list" id="regionList"></div>
+          </div>
+        </div>
+
+        <div class="country-panel">
+          <div class="country-search-row">
+            <input type="search" id="countryFilter" placeholder="Filter countries…" aria-label="Filter countries">
+            <span class="country-count-badge" id="countryTotalBadge">0 countries</span>
+          </div>
+          <div class="bar-list country-list" id="countryList">
+            <p class="empty-msg">No country data loaded yet.</p>
+          </div>
+          <p class="panel-footnote">Tip: click any highlighted country on the map or list to drill into states / regions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDUCED INTELLIGENCE ROW: ACTIVITY HEATMAP + REFERRER INTELLIGENCE -->
+    <section class="two-col">
+      <!-- 7x24 Activity Heatmap -->
+      <article class="panel" aria-labelledby="heatmapTitle">
+        <div class="panel-head panel-head-wrap">
+          <div>
+            <p class="kicker">TEMPORAL RHYTHM · <span id="heatScopeTag">ALL PAGES</span></p>
+            <h2 id="heatmapTitle">When Visitors Show Up</h2>
+          </div>
+          <div class="seg seg-xs" id="tzSeg" role="group" aria-label="Timezone">
+            <button type="button" data-tz="local" class="active">Local</button>
+            <button type="button" data-tz="utc">UTC</button>
+          </div>
+        </div>
+
+        <div class="heatmap-wrap" id="heatmapWrap">
+          <p class="empty-msg">Hourly rhythm heatmap appears once visits load.</p>
+        </div>
+
+        <div class="rhythm-insights" id="rhythmInsights">
+          <div class="insight-pill"><span>Peak window</span><strong id="insPeakWindow">—</strong></div>
+          <div class="insight-pill"><span>Weekday vs Weekend</span><strong id="insWeekSplit">—</strong></div>
+          <div class="insight-pill"><span>Quiet hours</span><strong id="insQuietWindow">—</strong></div>
+        </div>
+      </article>
+
+      <!-- Traffic Sources & Channels -->
+      <article class="panel" aria-labelledby="refTitle">
+        <div class="panel-head panel-head-wrap">
+          <div>
+            <p class="kicker">ACQUISITION · <span id="refScopeTag">ALL PAGES</span></p>
+            <h2 id="refTitle">Referrers &amp; Channels</h2>
+          </div>
+          <div class="seg seg-xs" id="refTabSeg" role="group" aria-label="Referrer view">
+            <button type="button" data-reftab="sources" class="active">Top Sources</button>
+            <button type="button" data-reftab="channels">Channels</button>
+          </div>
+        </div>
+
+        <div class="channel-chips" id="channelChips"></div>
+        <div class="bar-list" id="referrerList">
+          <p class="empty-msg">Referrer breakdown appears once GoatCounter connects.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- AUDIENCE TECH PROFILE + DEDUCED HIGHLIGHTS -->
+    <section class="two-col">
+      <!-- Tech Profile -->
+      <article class="panel" aria-labelledby="techTitle">
+        <div class="panel-head panel-head-wrap">
+          <div>
+            <p class="kicker">AUDIENCE PROFILE · <span id="techScopeTag">ALL PAGES</span></p>
+            <h2 id="techTitle">Devices, OS, Browsers &amp; Languages</h2>
+          </div>
+          <div class="seg seg-xs" id="techTabSeg" role="group" aria-label="Tech dimension">
+            <button type="button" data-tech="systems" class="active">OS</button>
+            <button type="button" data-tech="browsers">Browsers</button>
+            <button type="button" data-tech="sizes">Screens</button>
+            <button type="button" data-tech="languages">Languages</button>
+          </div>
+        </div>
+
+        <div class="device-strip" id="deviceStrip">
+          <div class="dev-pill"><span>Desktop</span><strong id="devDesktop">—</strong></div>
+          <div class="dev-pill"><span>Mobile</span><strong id="devMobile">—</strong></div>
+          <div class="dev-pill"><span>Tablet</span><strong id="devTablet">—</strong></div>
+          <div class="dev-pill"><span>Unknown</span><strong id="devOther">—</strong></div>
+        </div>
+
+        <div class="bar-list" id="techList">
+          <p class="empty-msg">Audience tech profile appears once GoatCounter connects.</p>
+        </div>
+      </article>
+
+      <!-- Automated Deduced Signals -->
+      <article class="panel" aria-labelledby="deducedTitle">
+        <div class="panel-head">
+          <div>
+            <p class="kicker">AUTOMATED TELEMETRY DEDUCTIONS</p>
+            <h2 id="deducedTitle">Notable Signals &amp; Ratios</h2>
+          </div>
+        </div>
+        <div class="signals-list" id="signalsList">
+          <p class="empty-msg">Signals compute automatically once GitHub &amp; GoatCounter data arrive.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- GITHUB RELEASES & CONVERSION FUNNEL + LIVE TRACKING AUDITOR -->
+    <section class="two-col">
+      <!-- GitHub Release Funnel -->
+      <article class="panel" aria-labelledby="ghTitle">
+        <div class="panel-head panel-head-wrap">
+          <div>
+            <p class="kicker">LIVE GITHUB TELEMETRY · ZERO AUTH NEEDED</p>
+            <h2 id="ghTitle">UT99 AI Toolkit Releases &amp; Funnel</h2>
+          </div>
+          <a class="btn btn-ghost btn-xs" href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">Repo ↗</a>
+        </div>
+
+        <div class="gh-stats-row" id="ghStatsRow">
+          <div class="gh-stat"><span>Stars</span><strong id="ghStars">—</strong></div>
+          <div class="gh-stat"><span>Forks</span><strong id="ghForks">—</strong></div>
+          <div class="gh-stat"><span>Total ZIP DLs</span><strong id="ghTotalDl">—</strong></div>
+          <div class="gh-stat"><span>Est. DL / Main Visit</span><strong id="ghConvRate">—</strong></div>
+        </div>
+
+        <div class="bar-list" id="ghReleaseList">
+          <p class="empty-msg">Fetching GitHub releases…</p>
+        </div>
+      </article>
+
+      <!-- Live Tracking Coverage & Adblocker Auditor -->
+      <article class="panel" aria-labelledby="auditTitle">
+        <div class="panel-head panel-head-wrap">
+          <div>
+            <p class="kicker">LIVE SITE INTEGRITY CHECK</p>
+            <h2 id="auditTitle">Tracking Coverage &amp; Path Ledger</h2>
+          </div>
+          <button type="button" class="btn btn-ghost btn-xs" id="btnReaudit">Re-scan Pages</button>
+        </div>
+
+        <div class="audit-list" id="auditList">
+          <p class="empty-msg">Scanning live pages…</p>
+        </div>
+
+        <div class="adblock-status" id="adblockStatus">
+          Probing <code>gc.zgo.at/count.js</code> reachability…
+        </div>
+
+        <details class="raw-paths-box" id="rawPathsBox">
+          <summary>All Raw Tracked Paths from GoatCounter (<span id="rawPathsCount">0</span>)</summary>
+          <div class="bar-list compact" id="rawPathsList">
+            <p class="empty-msg">Connect GoatCounter to inspect raw paths.</p>
+          </div>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>Unlisted private dashboard · <code>bustacell.github.io/insights</code> · Not linked publicly · Zero self-tracking</span>
+    <span id="lastUpdated">Not synced yet</span>
+  </footer>
+
+  <!-- API KEY MODAL -->
+  <div class="modal-backdrop" id="tokenModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">GoatCounter API Connection</h3>
+        <button type="button" class="btn btn-ghost btn-xs" id="btnCloseModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-copy">
+          Paste a <strong>read-only</strong> API token from your GoatCounter account. It is saved exclusively in this browser's
+          <code>localStorage</code> and sent only to <code>https://bustacell.goatcounter.com/api/v0/</code>.
+        </p>
+        <ol class="modal-steps">
+          <li>Open <a href="https://bustacell.goatcounter.com/user/api" target="_blank" rel="noopener">bustacell.goatcounter.com/user/api ↗</a> (sign in &amp; verify your email first if needed).</li>
+          <li>Create a new API token with <strong>Read statistics</strong> enabled (leave write/record permissions unchecked).</li>
+          <li>Paste the token below and click <strong>Save &amp; Sync</strong>.</li>
+        </ol>
+        <label class="field-label" for="modalTokenInput">GOATCOUNTER API TOKEN</label>
+        <input type="password" id="modalTokenInput" class="modal-input" placeholder="Paste API token…" autocomplete="off" spellcheck="false">
+        <p class="modal-status" id="modalStatus"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-danger btn-sm" id="btnForgetToken">Forget Key</button>
+        <div class="modal-foot-right">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCancelModal">Cancel</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btnSaveToken">Save &amp; Sync</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="world-paths.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
