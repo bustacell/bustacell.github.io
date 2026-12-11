@@ -437,7 +437,7 @@ async function main() {
           const subs = colSubs ? parseNumber(rec[colSubs]) : null;
           const imp = colImpr ? parseNumber(rec[colImpr]) : null;
           const ctr = colCtr ? parseNumber(rec[colCtr]) : null;
-          const isShort = prev.isShort ?? (/#shorts?\b/i.test(title) || (dur !== null && dur > 0 && dur <= 61));
+          const isShort = prev.isShort ?? Boolean(/#shorts?\b/i.test(title));
 
           videosById.set(id, {
             ...prev,

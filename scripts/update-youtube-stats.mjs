@@ -23,7 +23,7 @@ const DATA_PATH = path.join(ROOT, 'youtube', 'data', 'stats.json');
 
 const CHANNEL_ID = process.env.YOUTUBE_CHANNEL_ID || 'UC4-L5hYz8TsFAzuUN4xvjNg';
 const API_KEY = (process.env.YOUTUBE_API_KEY || '').trim();
-const MAX_VIDEO_PAGES = Number(process.env.YOUTUBE_MAX_PAGES || 10); // up to 500 videos
+const MAX_VIDEO_PAGES = Number(process.env.YOUTUBE_MAX_PAGES || 30); // up to 1,500 videos
 
 function defaultData() {
   return {
@@ -209,6 +209,33 @@ async function fetchJson(url) {
   return res.json();
 }
 
+async function fetchPlaylistVideoIds(base, playlistId) {
+  const ids = [];
+  if (!playlistId) return ids;
+  let pageToken = '';
+  for (let page = 0; page < MAX_VIDEO_PAGES; page++) {
+    const pUrl =
+      `${base}/playlistItems?part=contentDetails&playlistId=${encodeURIComponent(playlistId)}&maxResults=50` +
+      (pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : '') +
+      `&key=${encodeURIComponent(API_KEY)}`;
+    let pRes;
+    try {
+      pRes = await fetchJson(pUrl);
+    } catch (err) {
+      // 404 simply means the channel has no items in that system playlist (e.g. UUSH/UULF)
+      if (String(err.message || '').includes('HTTP 404')) break;
+      throw err;
+    }
+    for (const item of pRes.items || []) {
+      const vid = item.contentDetails?.videoId;
+      if (vid) ids.push(vid);
+    }
+    pageToken = pRes.nextPageToken || '';
+    if (!pageToken) break;
+  }
+  return ids;
+}
+
 async function updateFromApi(data) {
   const base = 'https://www.googleapis.com/youtube/v3';
   const chUrl = `${base}/channels?part=snippet,statistics,contentDetails&id=${encodeURIComponent(CHANNEL_ID)}&key=${encodeURIComponent(API_KEY)}`;
@@ -283,25 +310,21 @@ async function updateFromApi(data) {
   if (existingIdx >= 0) data.history[existingIdx] = snap;
   else data.history.push(snap);
 
-  // Fetch uploads playlist items
+  // Fetch uploads playlist + official YouTube system playlists for Shorts (UUSH) and regular Videos (UULF)
   const uploadsId = ch.contentDetails?.relatedPlaylists?.uploads;
-  const videoIds = [];
-  if (uploadsId) {
-    let pageToken = '';
-    for (let page = 0; page < MAX_VIDEO_PAGES; page++) {
-      const pUrl =
-        `${base}/playlistItems?part=contentDetails&playlistId=${encodeURIComponent(uploadsId)}&maxResults=50` +
-        (pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : '') +
-        `&key=${encodeURIComponent(API_KEY)}`;
-      const pRes = await fetchJson(pUrl);
-      for (const item of pRes.items || []) {
-        const vid = item.contentDetails?.videoId;
-        if (vid) videoIds.push(vid);
-      }
-      pageToken = pRes.nextPageToken || '';
-      if (!pageToken) break;
-    }
-  }
+  const suffix = ch.id.startsWith('UC') ? ch.id.slice(2) : '';
+  const shortsPlaylistId = suffix ? `UUSH${suffix}` : '';
+  const longPlaylistId = suffix ? `UULF${suffix}` : '';
+
+  const [videoIds, shortIdsList, longIdsList] = await Promise.all([
+    fetchPlaylistVideoIds(base, uploadsId),
+    fetchPlaylistVideoIds(base, shortsPlaylistId),
+    fetchPlaylistVideoIds(base, longPlaylistId),
+  ]);
+  const shortIds = new Set(shortIdsList);
+  const longIds = new Set(longIdsList);
+  const hasAuthoritativeSplit = shortIds.size > 0 || longIds.size > 0;
+  console.log(`[API] System playlists: ${videoIds.length} uploads, ${shortIds.size} Shorts (UUSH), ${longIds.size} regular Videos (UULF)`);
 
   // Batch fetch video details (50 per call)
   const existingVideos = new Map(data.videos.map((v) => [v.id, v]));
@@ -320,12 +343,15 @@ async function updateFromApi(data) {
       const dur = parseIsoDuration(item.contentDetails?.duration);
       const title = sn.title || prev.title || '';
       const desc = sn.description || '';
-      const isShort = Boolean(
-        prev.isShort ||
-        /#shorts?\b/i.test(title) ||
-        /#shorts?\b/i.test(desc) ||
-        (dur !== null && dur > 0 && dur <= 61)
-      );
+
+      // Authoritative Shorts classification via YouTube's UUSH/UULF playlists
+      // (never guess by duration <= 60s, since many landscape UT99 clips are under 1 minute)
+      let isShort;
+      if (shortIds.has(id)) isShort = true;
+      else if (longIds.has(id)) isShort = false;
+      else if (hasAuthoritativeSplit) isShort = false;
+      else isShort = Boolean(/#shorts?\b/i.test(title) || /#shorts?\b/i.test(desc));
+
       const th = sn.thumbnails || {};
       const thumbnail =
         th.maxres?.url || th.standard?.url || th.high?.url || th.medium?.url ||
@@ -344,6 +370,17 @@ async function updateFromApi(data) {
         comments: st.commentCount != null ? Number(st.commentCount) : (prev.comments ?? null),
         durationSec: dur ?? prev.durationSec ?? null,
       });
+    }
+  }
+
+  // Also fix any older Studio-only entries that were previously misclassified by duration <= 61s
+  if (hasAuthoritativeSplit) {
+    for (const [id, v] of existingVideos) {
+      if (!seenIds.has(id)) {
+        const isShort = shortIds.has(id) || Boolean(/#shorts?\b/i.test(v.title || ''));
+        v.isShort = isShort;
+        v.url = isShort ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`;
+      }
     }
   }
 
