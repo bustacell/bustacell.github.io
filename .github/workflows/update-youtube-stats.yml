@@ -1,0 +1,44 @@
+name: Update YouTube Stats
+
+on:
+  schedule:
+    # Daily at 04:17 UTC
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-youtube-stats
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch latest YouTube stats
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CHANNEL_ID: UC4-L5hYz8TsFAzuUN4xvjNg
+        run: node scripts/update-youtube-stats.mjs
+
+      - name: Commit updated stats.json
+        run: |
+          if git diff --quiet -- youtube/data/stats.json; then
+            echo "No changes to youtube/data/stats.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add youtube/data/stats.json
+          git commit -m "YouTube: daily stats snapshot ($(date -u +%Y-%m-%d))"
+          git push

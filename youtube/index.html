@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bustacell · YouTube Channel Telemetry</title>
+  <meta name="description" content="6-year YouTube subscriber growth, view history, watch time, and video catalog for @bustacell (Unreal Tournament 99 films &amp; AI toolkit).">
+  <meta name="theme-color" content="#05070c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bustacell · YouTube Telemetry">
+  <meta property="og:description" content="6-year subscriber growth, view history, and UT99 video archive for @bustacell.">
+  <meta property="og:url" content="https://bustacell.github.io/youtube/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070c'/%3E%3Crect x='11' y='18' width='42' height='28' rx='8' fill='%23ff4e45'/%3E%3Cpolygon points='27,25 41,32 27,39' fill='%2305070c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-group">
+        <span class="brand-pulse" id="statusPulse" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-title">BUSTACELL <span class="brand-sep">/</span> YOUTUBE</span>
+          <span class="brand-sub" id="statusLabel">LOADING CHANNEL TELEMETRY…</span>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="seg" id="rangeSeg" role="group" aria-label="Time range">
+          <button type="button" data-range="30d">30D</button>
+          <button type="button" data-range="90d">90D</button>
+          <button type="button" data-range="1y">1Y</button>
+          <button type="button" data-range="3y">3Y</button>
+          <button type="button" data-range="all" class="active">ALL</button>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnDemoToggle" title="Preview 6-year charts with synthetic demo data">Demo</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnOpenImport" title="Import YouTube Studio CSV or see setup instructions">⬆ Import CSV</button>
+          <a class="btn btn-yt btn-sm" id="channelLink" href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">▶ @bustacell ↗</a>
+          <a class="btn btn-ghost btn-sm" href="../" title="Back to UT99 AI Toolkit">← Home</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="meta-strip">
+      <div class="wrap meta-inner">
+        <div class="meta-pills">
+          <span class="meta-pill"><span>CHANNEL</span><strong id="metaHandle">@bustacell</strong></span>
+          <span class="meta-pill"><span>UT ERA</span><strong id="metaCreated">May 2020</strong></span>
+          <span class="meta-pill"><span>HISTORY</span><strong id="metaSpan">No daily history yet</strong></span>
+          <span class="meta-pill"><span>SOURCE</span><strong id="metaSource">—</strong></span>
+        </div>
+        <span class="meta-updated" id="metaUpdated">—</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main-grid">
+    <!-- SETUP BANNER (shown only when history[] is empty and not in Demo mode) -->
+    <section class="setup-banner" id="setupBanner" hidden>
+      <div class="setup-left">
+        <div class="kicker">6-YEAR BACKFILL READY · ZERO BACKEND</div>
+        <h2>Load your 6-year YouTube Studio history in 2 minutes</h2>
+        <p>
+          Your latest uploads from <strong>@bustacell</strong> are already live below via YouTube's official feed.
+          To unlock the <strong>6-year subscriber, view, and watch-time charts</strong>, export your lifetime CSV from
+          <strong>YouTube Studio → Analytics → Advanced mode</strong> and either drop it in the importer right here or run
+          <code>node scripts/import-youtube-studio.mjs &lt;export.zip&gt;</code>.
+        </p>
+        <div class="setup-actions">
+          <button type="button" class="btn btn-gold btn-sm" id="btnBannerImport">⬆ Import Studio CSV</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnBannerDemo">Preview 6-Year Demo</button>
+        </div>
+      </div>
+      <div class="setup-right">
+        <div class="mini-check">
+          <span class="badge-ok">1</span>
+          <div>
+            <strong>Backfill 6 Years (One-Time)</strong>
+            <span>YouTube Studio CSV gives exact daily subs, views &amp; watch hours</span>
+          </div>
+        </div>
+        <div class="mini-check">
+          <span class="badge-ok">2</span>
+          <div>
+            <strong>Auto-Update Daily via GitHub Actions</strong>
+            <span>Add <code>YOUTUBE_API_KEY</code> repo secret for automatic daily snapshots</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTICE BAR -->
+    <div class="notice-bar" id="noticeBar" hidden></div>
+
+    <!-- KPI STRIP -->
+    <section class="kpi-grid" aria-label="Channel key metrics">
+      <article class="kpi-card kpi-card-yt">
+        <div class="kpi-top">
+          <span class="kpi-label">SUBSCRIBERS</span>
+          <span class="delta-badge" id="kpiSubsDelta">—</span>
+        </div>
+        <div class="kpi-value" id="kpiSubsValue">—</div>
+        <div class="kpi-sub" id="kpiSubsSub">Total channel subscribers</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">VIEWS</span>
+          <span class="delta-badge" id="kpiViewsDelta">—</span>
+        </div>
+        <div class="kpi-value" id="kpiViewsValue">—</div>
+        <div class="kpi-sub" id="kpiViewsSub">Channel views &amp; daily average</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">WATCH TIME</span>
+          <span class="kpi-tag" id="kpiWatchTag">HOURS</span>
+        </div>
+        <div class="kpi-value" id="kpiWatchValue">—</div>
+        <div class="kpi-sub" id="kpiWatchSub">Total hours watched in range</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">VIDEOS TRACKED</span>
+          <span class="kpi-tag" id="kpiVideosTag">CATALOG</span>
+        </div>
+        <div class="kpi-value" id="kpiVideosValue">—</div>
+        <div class="kpi-sub" id="kpiVideosSub">Long-form vs Shorts breakdown</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">PEAK BURST</span>
+          <span class="kpi-tag" id="kpiPeakTag">BEST DAY</span>
+        </div>
+        <div class="kpi-value" id="kpiPeakValue">—</div>
+        <div class="kpi-sub" id="kpiPeakSub">Highest single-day views in range</div>
+      </article>
+    </section>
+
+    <!-- PRIMARY TIMELINE CHART -->
+    <section class="panel" aria-labelledby="chartTitle">
+      <div class="panel-head panel-head-wrap">
+        <div>
+          <p class="kicker">HISTORICAL TELEMETRY · <span id="chartRangeLabel">SINCE MAY 2020</span></p>
+          <h2 id="chartTitle">Subscriber Growth Over Time</h2>
+        </div>
+
+        <div class="chart-controls">
+          <div class="seg seg-sm" id="metricSeg" role="group" aria-label="Chart metric">
+            <button type="button" data-metric="subsTotal" class="active">Subscribers</button>
+            <button type="button" data-metric="views">Views</button>
+            <button type="button" data-metric="subsDelta">Net Subs</button>
+            <button type="button" data-metric="watchHours">Watch Hours</button>
+          </div>
+          <div class="seg seg-sm" id="granSeg" role="group" aria-label="Aggregation">
+            <button type="button" data-gran="auto" class="active">Auto</button>
+            <button type="button" data-gran="daily">Daily</button>
+            <button type="button" data-gran="weekly">Weekly</button>
+            <button type="button" data-gran="monthly">Monthly</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-stage" id="chartStage">
+        <svg id="mainChartSvg" class="timeline-svg" viewBox="0 0 1000 340" preserveAspectRatio="none" role="img" aria-label="YouTube channel performance chart"></svg>
+        <div class="chart-tooltip" id="chartTooltip" hidden></div>
+        <div class="chart-empty" id="chartEmpty" hidden>
+          No historical time-series data loaded yet. Click <strong>Import CSV</strong> to load your YouTube Studio export, or click <strong>Demo</strong> to preview.
+        </div>
+      </div>
+
+      <div class="chart-foot">
+        <span id="chartSummary">Hover chart to inspect exact dates, net gains, and uploads.</span>
+        <span class="chart-legend-note" id="chartUploadLegend" hidden><span class="upload-dot"></span> Upload milestones</span>
+      </div>
+    </section>
+
+    <!-- YEAR-BY-YEAR + CHANNEL HIGHLIGHTS -->
+    <section class="two-col">
+      <!-- Year-by-year breakdown -->
+      <article class="panel" aria-labelledby="yearlyTitle">
+        <div class="panel-head panel-head-wrap">
+          <div>
+            <p class="kicker">ANNUAL TRAJECTORY</p>
+            <h2 id="yearlyTitle">Year-by-Year Breakdown</h2>
+          </div>
+          <div class="seg seg-xs" id="yearlyMetricSeg" role="group" aria-label="Annual bar metric">
+            <button type="button" data-ymetric="views" class="active">Views</button>
+            <button type="button" data-ymetric="subsDelta">Net Subs</button>
+            <button type="button" data-ymetric="watchHours">Watch h</button>
+          </div>
+        </div>
+        <div class="yearly-list" id="yearlyList">
+          <p class="empty-msg">Import YouTube Studio history (or toggle Demo) to compare annual growth.</p>
+        </div>
+      </article>
+
+      <!-- Content Mix & Milestones -->
+      <article class="panel" aria-labelledby="mixTitle">
+        <div class="panel-head">
+          <div>
+            <p class="kicker">CONTENT INTELLIGENCE</p>
+            <h2 id="mixTitle">Format Split &amp; Channel Milestones</h2>
+          </div>
+        </div>
+
+        <div class="mix-block">
+          <div class="mix-labels">
+            <span><strong>Long-Form Videos</strong> <em id="mixLongMeta">—</em></span>
+            <span><strong>Shorts</strong> <em id="mixShortMeta">—</em></span>
+          </div>
+          <div class="mix-bar" aria-label="Share of views between Long-Form videos and Shorts">
+            <span class="mix-seg-long" id="mixBarLong" style="width:50%"></span>
+            <span class="mix-seg-short" id="mixBarShort" style="width:50%"></span>
+          </div>
+        </div>
+
+        <div class="milestone-grid" id="milestoneGrid">
+          <div class="milestone-tile">
+            <span>Best Month (Views)</span>
+            <strong id="msBestMonth">—</strong>
+            <small id="msBestMonthSub">—</small>
+          </div>
+          <div class="milestone-tile">
+            <span>Best Month (Subs)</span>
+            <strong id="msBestSubMonth">—</strong>
+            <small id="msBestSubMonthSub">—</small>
+          </div>
+          <div class="milestone-tile">
+            <span>Avg Views / Video</span>
+            <strong id="msAvgViews">—</strong>
+            <small id="msAvgViewsSub">Across tracked catalog</small>
+          </div>
+          <div class="milestone-tile">
+            <span>Most Viewed Upload</span>
+            <strong id="msTopVideo">—</strong>
+            <small id="msTopVideoSub">—</small>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIDEO CATALOG -->
+    <section class="panel" aria-labelledby="videosTitle">
+      <div class="panel-head panel-head-wrap">
+        <div>
+          <p class="kicker">UPLOADS &amp; ARCHIVE · <span id="catalogCountTag">0 VIDEOS</span></p>
+          <h2 id="videosTitle">Videos &amp; Top Performers</h2>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="seg seg-xs" id="videoTypeSeg" role="group" aria-label="Filter video format">
+            <button type="button" data-vtype="all" class="active">All</button>
+            <button type="button" data-vtype="long">Videos</button>
+            <button type="button" data-vtype="short">Shorts</button>
+          </div>
+          <div class="seg seg-xs" id="videoSortSeg" role="group" aria-label="Sort videos">
+            <button type="button" data-vsort="views" class="active">Top Views</button>
+            <button type="button" data-vsort="newest">Newest</button>
+            <button type="button" data-vsort="subs">Subs Gained</button>
+          </div>
+          <input type="search" id="videoSearch" class="search-input" placeholder="Search titles…" aria-label="Search videos">
+        </div>
+      </div>
+
+      <div class="video-grid" id="videoGrid">
+        <p class="empty-msg">Loading videos…</p>
+      </div>
+      <div class="catalog-more" id="catalogMoreWrap" hidden>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnShowMoreVideos">Show more videos</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>BUSTACELL · YOUTUBE TELEMETRY · <a href="../">UT99 AI Toolkit</a> · <a href="../map-atlas/">Map Atlas</a> · <a href="../50-caps-one-race/">50 Caps</a></span>
+      <span>Static JSON powered by YouTube Studio export + daily GitHub Actions snapshot</span>
+    </div>
+  </footer>
+
+  <!-- IMPORT / SETUP MODAL -->
+  <div class="modal-backdrop" id="importModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+      <div class="modal-head">
+        <div>
+          <p class="kicker">YOUTUBE STUDIO IMPORTER</p>
+          <h3 id="importModalTitle">Load 6 Years of YouTube Studio History</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-xs" id="btnCloseImport" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <ol class="howto-steps">
+          <li>Open <a href="https://studio.youtube.com/" target="_blank" rel="noopener">studio.youtube.com ↗</a> → <strong>Analytics</strong> → <strong>Advanced mode</strong> (<em>Erweiterter Modus</em>).</li>
+          <li>Set the date range to <strong>Lifetime</strong> (<em>Seit Erstellung</em>) or your last 6 years, and switch the table tab to <strong>Date</strong> (<em>Datum</em>).</li>
+          <li>Click <strong>Export</strong> (top right) → <strong>Comma-separated values (.csv)</strong>.</li>
+          <li>Either run the CLI script on the downloaded <code>.zip</code> and commit:<br>
+            <code class="cmd-block">node scripts/import-youtube-studio.mjs "C:\Users\...\Export.zip"</code>
+          </li>
+          <li>Or drop any extracted <code>.csv</code> file(s) below to preview live right now and download the ready-to-commit <code>stats.json</code>:</li>
+        </ol>
+
+        <div class="dropzone" id="csvDropzone">
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" multiple hidden>
+          <p><strong>Drop YouTube Studio <code>.csv</code> files here</strong> (English or German: <code>Table data.csv</code>, <code>Totals.csv</code>, <code>Tabellendaten.csv</code>)</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnPickCsv">Choose CSV file(s)…</button>
+        </div>
+
+        <div class="anchor-row">
+          <label>
+            <span>Optional: Current Total Subscribers</span>
+            <input type="number" id="inputAnchorSubs" placeholder="e.g. 2450" min="0">
+          </label>
+          <label>
+            <span>Optional: Current Total Views</span>
+            <input type="number" id="inputAnchorViews" placeholder="e.g. 420000" min="0">
+          </label>
+        </div>
+
+        <p class="import-feedback" id="importFeedback"></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-gold btn-sm" id="btnDownloadJson" disabled>⬇ Download stats.json</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnResetImported" hidden>Reset to repo data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+  <script data-goatcounter="https://bustacell.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
