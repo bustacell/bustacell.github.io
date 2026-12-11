@@ -1,4 +1,4 @@
-/* Bustacell Stealth Telemetry Observatory (/insights/)
+/* bustacell Stealth Telemetry Observatory (/insights/)
  * Zero dependencies · localStorage-only GoatCounter API auth · GitHub live telemetry · Natural Earth SVG map
  */
 (() => {
@@ -240,8 +240,8 @@
         { path_id: 1, path: '/',                  title: 'UT99 AI Toolkit · Unreal Tournament × Claude Code', event: false, count: mainS.count,     stats: mainS.stats },
         { path_id: 2, path: '/map-atlas/',        title: 'UT99 Map Atlas — All 54 Stock Maps + EatSleepUT Top 10', event: false, count: atlasS.count,    stats: atlasS.stats },
         { path_id: 3, path: '/50-caps-one-race/', title: '50 Caps, One Race — 150 Verified UT99 Flag Captures', event: false, count: raceS.count,     stats: raceS.stats },
-        { path_id: 4, path: '/youtube/',          title: 'Bustacell · YouTube Channel Telemetry', event: false, count: youtubeS.count,  stats: youtubeS.stats },
-        { path_id: 5, path: '/insights/',         title: 'Bustacell · Stealth Telemetry Observatory', event: false, count: insightsS.count, stats: insightsS.stats },
+        { path_id: 4, path: '/youtube/',          title: 'bustacell · YouTube Channel Telemetry', event: false, count: youtubeS.count,  stats: youtubeS.stats },
+        { path_id: 5, path: '/insights/',         title: 'bustacell · Stealth Telemetry Observatory', event: false, count: insightsS.count, stats: insightsS.stats },
       ],
     };
     const totalData = { total: totalCount, total_events: 0, total_utc: totalCount, stats: totalStats };

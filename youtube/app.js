@@ -1,4 +1,4 @@
-/* Bustacell YouTube Channel Telemetry (/youtube/)
+/* bustacell YouTube Channel Telemetry (/youtube/)
  * Zero dependencies · Static JSON (YouTube Studio export + GitHub Actions daily snapshot) · Custom SVG charts
  */
 (() => {
