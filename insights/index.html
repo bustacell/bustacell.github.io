@@ -37,7 +37,7 @@
           <button type="button" class="btn btn-ghost btn-sm" id="btnDemoToggle" title="Preview with realistic synthetic telemetry">Demo</button>
           <button type="button" class="btn btn-ghost btn-sm" id="btnRefresh" title="Refresh all telemetry">↻ Refresh</button>
           <button type="button" class="btn btn-ghost btn-sm" id="btnExportJson" title="Download current telemetry snapshot as JSON">⬇ JSON</button>
-          <button type="button" class="btn btn-gold btn-sm" id="btnOpenToken">🔑 API Key</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnOpenToken" title="Override built-in read-only API key">🔑 Key</button>
           <a class="btn btn-ghost btn-sm" href="https://bustacell.goatcounter.com/" target="_blank" rel="noopener" title="Open GoatCounter dashboard">GC ↗</a>
         </div>
       </div>
@@ -62,6 +62,10 @@
           <button type="button" role="tab" aria-selected="false" data-scope="atlas" class="scope-pill">
             <span class="dot dot-atlas"></span>UT99 Map Atlas
             <span class="pill-count" id="pillCountAtlas">—</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-scope="insights" class="scope-pill">
+            <span class="dot dot-insights"></span>Insights
+            <span class="pill-count" id="pillCountInsights">—</span>
           </button>
         </div>
         <span class="scope-range-readout" id="rangeReadout">—</span>
@@ -162,13 +166,14 @@
       <div class="panel-head">
         <div>
           <p class="kicker">PAGE COMPARISON · CLICK ANY CARD TO FILTER DASHBOARD</p>
-          <h2 id="pagesTitle">Main Page vs 50 Caps vs UT99 Map Atlas</h2>
+          <h2 id="pagesTitle">Main Page vs 50 Caps vs Map Atlas vs Insights</h2>
         </div>
-        <div class="share-bar-wrap" id="shareBarWrap" title="Traffic share across your three pages">
+        <div class="share-bar-wrap" id="shareBarWrap" title="Traffic share across your four pages">
           <div class="share-bar">
             <span class="sb-main" id="sbMain" style="width:0%"></span>
             <span class="sb-race" id="sbRace" style="width:0%"></span>
             <span class="sb-atlas" id="sbAtlas" style="width:0%"></span>
+            <span class="sb-insights" id="sbInsights" style="width:0%"></span>
             <span class="sb-other" id="sbOther" style="width:0%"></span>
           </div>
           <div class="share-legend" id="shareLegend"></div>
@@ -238,6 +243,27 @@
             <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefAtlas">—</strong></div>
           </div>
         </article>
+
+        <!-- Insights Card -->
+        <article class="page-card page-insights" data-scope-card="insights" tabindex="0">
+          <div class="pc-head">
+            <div>
+              <span class="pc-tag">STEALTH · /insights/</span>
+              <h3>Insights Observatory</h3>
+            </div>
+            <span class="delta-badge" id="cardDeltaInsights">—</span>
+          </div>
+          <div class="pc-metrics">
+            <div class="pc-big" id="cardCountInsights">—</div>
+            <div class="pc-share" id="cardShareInsights">—% of site</div>
+          </div>
+          <div class="pc-spark" id="cardSparkInsights" aria-hidden="true"></div>
+          <div class="pc-foot">
+            <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgInsights">—</strong></div>
+            <div class="pc-stat"><span>Peak day</span><strong id="cardPeakInsights">—</strong></div>
+            <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefInsights">—</strong></div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -269,6 +295,7 @@
         <label class="series-chip"><input type="checkbox" data-series="main" checked><span class="swatch sw-main"></span>Main Page</label>
         <label class="series-chip"><input type="checkbox" data-series="race" checked><span class="swatch sw-race"></span>50 Caps, One Race</label>
         <label class="series-chip"><input type="checkbox" data-series="atlas" checked><span class="swatch sw-atlas"></span>UT99 Map Atlas</label>
+        <label class="series-chip"><input type="checkbox" data-series="insights" checked><span class="swatch sw-insights"></span>Insights</label>
         <label class="series-chip" id="otherSeriesChip" hidden><input type="checkbox" data-series="other" checked><span class="swatch sw-other"></span>Other Paths</label>
       </div>
 
@@ -464,7 +491,7 @@
   </main>
 
   <footer class="footer wrap">
-    <span>Unlisted private dashboard · <code>bustacell.github.io/insights</code> · Not linked publicly · Zero self-tracking</span>
+    <span>Unlisted private dashboard · <code>bustacell.github.io/insights</code> · Not linked publicly · <code>noindex</code> + self-tracked</span>
     <span id="lastUpdated">Not synced yet</span>
   </footer>
 
@@ -501,5 +528,7 @@
 
   <script src="world-paths.js"></script>
   <script src="app.js" defer></script>
+  <script data-goatcounter="https://bustacell.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
