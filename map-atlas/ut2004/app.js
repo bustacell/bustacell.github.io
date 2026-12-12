@@ -311,6 +311,17 @@
       }
       state.detail = detail;
       state.sortedFloors = detail.floors.slice().sort((a, b) => a[1] - b[1]);
+      state.floorMeta = state.sortedFloors.map((f) => {
+        const pts = f[0], z = f[1];
+        let mx = 0, my = 0;
+        for (let i = 0; i < pts.length; i++) { mx += pts[i][0]; my += pts[i][1]; }
+        const inv = 1 / (pts.length || 1);
+        let li = 0;
+        for (let i = 0; i < detail.levels.length; i++) {
+          if (z >= detail.levels[i].cut0 && z < detail.levels[i].cut1) { li = i; break; }
+        }
+        return { f, z, mx: mx * inv, my: my * inv, li };
+      });
       buildNavGraph(detail);
       spawnBots(detail);
       updateObservatoryHeader(detail);
@@ -362,8 +373,12 @@
   function buildNavGraph(detail) {
     const n = detail.nav.nodes.length;
     const adj = Array.from({ length: n }, () => []);
+    const seen = new Set();
     for (const [a, b, dist] of detail.nav.edges) {
-      if (a < n && b < n) {
+      if (a >= 0 && b >= 0 && a < n && b < n && a !== b) {
+        const key = a < b ? `${a}:${b}` : `${b}:${a}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
         adj[a].push([b, dist]);
         adj[b].push([a, dist]);
       }
@@ -421,12 +436,14 @@
         bot.from = bot.to;
         const nbrs = adj[bot.from];
         if (nbrs && nbrs.length) {
-          const choices = nbrs.length > 1 ? nbrs.filter(([id]) => id !== bot.prev) : nbrs;
+          const filtered = nbrs.length > 1 ? nbrs.filter(([id]) => id !== bot.prev) : nbrs;
+          const choices = filtered.length ? filtered : nbrs;
           bot.to = choices[Math.floor(Math.random() * choices.length)][0];
         }
       }
       const na = nodes[bot.from];
       const nb = nodes[bot.to];
+      if (!na || !nb) continue;
       const x = na[0] + (nb[0] - na[0]) * bot.t;
       const y = na[1] + (nb[1] - na[1]) * bot.t;
       const z = na[2] + (nb[2] - na[2]) * bot.t;
@@ -1458,18 +1475,17 @@
       }
     }
 
-    // Painter-sorted floor polygons
+    // Painter-sorted floor polygons (using precomputed centroids for smooth 3D orbit on large UE2 maps)
     if (state.layers.floors) {
-      const items = state.sortedFloors.map((f) => {
-        const z = f[1];
-        const pts = f[0];
-        let mx = 0, my = 0;
-        for (const p of pts) { mx += p[0]; my += p[1]; }
-        mx /= pts.length; my /= pts.length;
-        const c = p3.proj(mx, my, z);
-        return { f, z, depth: c.depth, li: p3.levelOfZ(z) };
-      });
+      const meta = state.floorMeta || [];
+      const items = meta.map((m) => ({
+        f: m.f,
+        z: m.z,
+        li: m.li,
+        depth: p3.proj(m.mx, m.my, m.z).depth,
+      }));
       items.sort((a, b) => a.li - b.li || a.z - b.z || a.depth - b.depth);
+      const drawWire = items.length <= 1500;
 
       for (const { f, z, li } of items) {
         const isAct = !lev || lev.idx === li;
@@ -1482,18 +1498,22 @@
         ctx.closePath();
         if (isAct) {
           ctx.fillStyle = samplePalette((z - minz) / zSpan, state.palette);
-          ctx.globalAlpha = 0.86;
+          ctx.globalAlpha = 0.88;
           ctx.fill();
-          ctx.strokeStyle = "rgba(226, 234, 245, 0.18)";
-          ctx.lineWidth = 0.6;
-          ctx.stroke();
+          if (drawWire) {
+            ctx.strokeStyle = "rgba(226, 234, 245, 0.18)";
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
         } else {
           ctx.fillStyle = "rgba(35, 52, 78, 0.14)";
           ctx.globalAlpha = 1;
           ctx.fill();
-          ctx.strokeStyle = "rgba(80, 110, 150, 0.18)";
-          ctx.lineWidth = 0.6;
-          ctx.stroke();
+          if (drawWire) {
+            ctx.strokeStyle = "rgba(80, 110, 150, 0.18)";
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
         }
       }
       ctx.globalAlpha = 1;
@@ -1716,8 +1736,8 @@
       ctx.fillText(`L${lv.idx + 1}`, W - padR + 8, (yTop + yBot) * 0.5 + 3);
     }
 
-    // Elevation ticks
-    const stepZ = zSpan > 4000 ? 1024 : zSpan > 2000 ? 512 : zSpan > 900 ? 256 : 128;
+    // Elevation ticks (adaptive power-of-2 step so labels never stack on huge maps)
+    const stepZ = Math.max(128, Math.pow(2, Math.ceil(Math.log2(Math.max(128, zSpan / 7)))));
     ctx.font = '500 10px "JetBrains Mono", monospace';
     for (let z = Math.ceil(minz / stepZ) * stepZ; z <= maxz; z += stepZ) {
       const [, yy] = toXY(hMin, z);
@@ -1878,30 +1898,35 @@
   // ==================== MAIN ANIMATION LOOP ====================
   let lastFrame = performance.now();
   function tick(now) {
+    requestAnimationFrame(tick);
     const dt = Math.min(0.05, (now - lastFrame) / 1000);
     lastFrame = now;
     state.animTime += dt;
 
-    renderHero(dt);
+    try {
+      renderHero(dt);
 
-    if (state.detail && state.view !== "svg") {
-      if (state.view === "3d" && state.autoOrbit && !state.dragging) {
-        state.yaw += dt * 0.24;
-      }
-      stepBots(dt);
+      if (state.detail && state.view !== "svg") {
+        if (state.view === "3d" && state.autoOrbit && !state.dragging) {
+          state.yaw += dt * 0.24;
+        }
+        stepBots(dt);
 
-      const r = canvasWrap.getBoundingClientRect();
-      ctx.clearRect(0, 0, r.width, r.height);
-      if (state.view === "blueprint") {
-        renderBlueprint2D(state.detail, r.width, r.height, state.animTime);
-      } else if (state.view === "3d") {
-        render3DStack(state.detail, r.width, r.height, state.animTime);
-      } else if (state.view === "xray") {
-        renderXRay(state.detail, r.width, r.height, state.animTime);
+        const r = canvasWrap.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          ctx.clearRect(0, 0, r.width, r.height);
+          if (state.view === "blueprint") {
+            renderBlueprint2D(state.detail, r.width, r.height, state.animTime);
+          } else if (state.view === "3d") {
+            render3DStack(state.detail, r.width, r.height, state.animTime);
+          } else if (state.view === "xray") {
+            renderXRay(state.detail, r.width, r.height, state.animTime);
+          }
+        }
       }
+    } catch (err) {
+      console.error("Observatory frame error:", err);
     }
-
-    requestAnimationFrame(tick);
   }
 
   // ==================== INSPECTOR & UI RENDERING ====================
@@ -2485,6 +2510,10 @@
       resizeHeroCanvas();
       resizeStageCanvas();
     });
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => resizeStageCanvas()).observe(canvasWrap);
+    }
 
     new IntersectionObserver(
       (entries) => (state.heroVisible = entries[0].isIntersecting),

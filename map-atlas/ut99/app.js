@@ -322,9 +322,15 @@
   function buildNavGraph(detail) {
     const n = detail.nav.nodes.length;
     const adj = Array.from({ length: n }, () => []);
+    const seen = new Set();
     for (const [a, b, dist] of detail.nav.edges) {
-      adj[a].push([b, dist]);
-      adj[b].push([a, dist]);
+      if (a >= 0 && b >= 0 && a < n && b < n && a !== b) {
+        const key = a < b ? `${a}:${b}` : `${b}:${a}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        adj[a].push([b, dist]);
+        adj[b].push([a, dist]);
+      }
     }
     state.navAdj = adj;
   }
@@ -375,12 +381,14 @@
         bot.from = bot.to;
         const nbrs = adj[bot.from];
         if (nbrs && nbrs.length) {
-          const choices = nbrs.length > 1 ? nbrs.filter(([id]) => id !== bot.prev) : nbrs;
+          const filtered = nbrs.length > 1 ? nbrs.filter(([id]) => id !== bot.prev) : nbrs;
+          const choices = filtered.length ? filtered : nbrs;
           bot.to = choices[Math.floor(Math.random() * choices.length)][0];
         }
       }
       const na = nodes[bot.from];
       const nb = nodes[bot.to];
+      if (!na || !nb) continue;
       const x = na[0] + (nb[0] - na[0]) * bot.t;
       const y = na[1] + (nb[1] - na[1]) * bot.t;
       const z = na[2] + (nb[2] - na[2]) * bot.t;
@@ -1540,30 +1548,35 @@
   // ==================== MAIN ANIMATION LOOP ====================
   let lastFrame = performance.now();
   function tick(now) {
+    requestAnimationFrame(tick);
     const dt = Math.min(0.05, (now - lastFrame) / 1000);
     lastFrame = now;
     state.animTime += dt;
 
-    renderHero(dt);
+    try {
+      renderHero(dt);
 
-    if (state.detail && state.view !== "svg") {
-      if (state.view === "3d" && state.autoOrbit && !state.dragging) {
-        state.yaw += dt * 0.24;
-      }
-      stepBots(dt);
+      if (state.detail && state.view !== "svg") {
+        if (state.view === "3d" && state.autoOrbit && !state.dragging) {
+          state.yaw += dt * 0.24;
+        }
+        stepBots(dt);
 
-      const r = canvasWrap.getBoundingClientRect();
-      ctx.clearRect(0, 0, r.width, r.height);
-      if (state.view === "blueprint") {
-        renderBlueprint2D(state.detail, r.width, r.height, state.animTime);
-      } else if (state.view === "3d") {
-        render3DStack(state.detail, r.width, r.height, state.animTime);
-      } else if (state.view === "xray") {
-        renderXRay(state.detail, r.width, r.height, state.animTime);
+        const r = canvasWrap.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          ctx.clearRect(0, 0, r.width, r.height);
+          if (state.view === "blueprint") {
+            renderBlueprint2D(state.detail, r.width, r.height, state.animTime);
+          } else if (state.view === "3d") {
+            render3DStack(state.detail, r.width, r.height, state.animTime);
+          } else if (state.view === "xray") {
+            renderXRay(state.detail, r.width, r.height, state.animTime);
+          }
+        }
       }
+    } catch (err) {
+      console.error("Observatory frame error:", err);
     }
-
-    requestAnimationFrame(tick);
   }
 
   // ==================== INSPECTOR & UI RENDERING ====================
