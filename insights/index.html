@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,10 +36,8 @@
         </div>
 
         <div class="topbar-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="btnDemoToggle" title="Preview with realistic synthetic telemetry">Demo</button>
           <button type="button" class="btn btn-ghost btn-sm" id="btnRefresh" title="Refresh all telemetry">↻ Refresh</button>
           <button type="button" class="btn btn-ghost btn-sm" id="btnExportJson" title="Download current telemetry snapshot as JSON">⬇ JSON</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnOpenToken" title="Override built-in read-only API key">🔑 Key</button>
           <a class="btn btn-ghost btn-sm" href="https://bustacell.goatcounter.com/" target="_blank" rel="noopener" title="Open GoatCounter dashboard">GC ↗</a>
         </div>
       </div>
@@ -88,42 +86,6 @@
   </header>
 
   <main id="main" class="wrap main-grid">
-    <!-- CONNECT BANNER (shown when no token is configured and not in demo mode) -->
-    <section class="connect-banner" id="connectBanner" hidden>
-      <div class="connect-left">
-        <div class="kicker">UNLISTED TELEMETRY · LOCAL OVERRIDE AUTH</div>
-        <h2>Connect your GoatCounter API key to unlock live visitor stats</h2>
-        <p>
-          Any custom override token you enter stays <strong>strictly inside this browser's <code>localStorage</code></strong>.
-          Create a read-only token at
-          <a href="https://bustacell.goatcounter.com/user/api" target="_blank" rel="noopener" style="white-space:nowrap">bustacell.goatcounter.com/user/api&nbsp;↗</a>
-          (check <strong>Read statistics</strong> only), then paste it below — or explore the dashboard right now with Demo Data.
-        </p>
-        <div class="connect-form">
-          <input type="password" id="inlineTokenInput" placeholder="Paste GoatCounter API token…" autocomplete="off" spellcheck="false">
-          <button type="button" class="btn btn-gold btn-sm" id="btnInlineConnect">Connect Live</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnInlineDemo">Preview Demo Mode</button>
-        </div>
-        <p class="connect-hint" id="connectFeedback"></p>
-      </div>
-      <div class="connect-right">
-        <div class="mini-check">
-          <span class="badge-ok">✓</span>
-          <div>
-            <strong>Stealth Mode Active</strong>
-            <span>Unlinked from public pages · <code>noindex</code> · self-tracked in Insights</span>
-          </div>
-        </div>
-        <div class="mini-check">
-          <span class="badge-ok">✓</span>
-          <div>
-            <strong>GitHub &amp; Page Audit Live</strong>
-            <span>Release downloads, stars &amp; tracking checks work without a token</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ERROR / NOTICE TOAST -->
     <div class="notice-bar" id="noticeBar" hidden></div>
 
@@ -385,7 +347,7 @@
       <div class="chart-stage" id="chartStage">
         <svg id="timelineSvg" class="timeline-svg" viewBox="0 0 1000 320" preserveAspectRatio="none" role="img" aria-label="Visits over time chart"></svg>
         <div class="chart-tooltip" id="chartTooltip" hidden></div>
-        <div class="chart-empty" id="chartEmpty">Connect GoatCounter API key or enable Demo Mode to plot visits over time.</div>
+        <div class="chart-empty" id="chartEmpty">Loading visits over time…</div>
       </div>
     </section>
 
@@ -473,7 +435,7 @@
 
         <div class="channel-chips" id="channelChips"></div>
         <div class="bar-list" id="referrerList">
-          <p class="empty-msg">Referrer breakdown appears once GoatCounter connects.</p>
+          <p class="empty-msg">Loading referrer breakdown…</p>
         </div>
       </article>
     </section>
@@ -503,7 +465,7 @@
         </div>
 
         <div class="bar-list" id="techList">
-          <p class="empty-msg">Audience tech profile appears once GoatCounter connects.</p>
+          <p class="empty-msg">Loading audience tech profile…</p>
         </div>
       </article>
 
@@ -566,7 +528,7 @@
         <details class="raw-paths-box" id="rawPathsBox">
           <summary>All Raw Tracked Paths from GoatCounter (<span id="rawPathsCount">0</span>)</summary>
           <div class="bar-list compact" id="rawPathsList">
-            <p class="empty-msg">Connect GoatCounter to inspect raw paths.</p>
+            <p class="empty-msg">Loading tracked paths…</p>
           </div>
         </details>
       </article>
@@ -578,39 +540,8 @@
     <span id="lastUpdated">Not synced yet</span>
   </footer>
 
-  <!-- API KEY MODAL -->
-  <div class="modal-backdrop" id="tokenModal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head">
-        <h3 id="modalTitle">GoatCounter API Connection</h3>
-        <button type="button" class="btn btn-ghost btn-xs" id="btnCloseModal" aria-label="Close">✕</button>
-      </div>
-      <div class="modal-body">
-        <p class="modal-copy">
-          Paste a <strong>read-only</strong> API token from your GoatCounter account. It is saved exclusively in this browser's
-          <code>localStorage</code> and sent only to <code>https://bustacell.goatcounter.com/api/v0/</code>.
-        </p>
-        <ol class="modal-steps">
-          <li>Open <a href="https://bustacell.goatcounter.com/user/api" target="_blank" rel="noopener">bustacell.goatcounter.com/user/api ↗</a> (sign in &amp; verify your email first if needed).</li>
-          <li>Create a new API token with <strong>Read statistics</strong> enabled (leave write/record permissions unchecked).</li>
-          <li>Paste the token below and click <strong>Save &amp; Sync</strong>.</li>
-        </ol>
-        <label class="field-label" for="modalTokenInput">GOATCOUNTER API TOKEN</label>
-        <input type="password" id="modalTokenInput" class="modal-input" placeholder="Paste API token…" autocomplete="off" spellcheck="false">
-        <p class="modal-status" id="modalStatus"></p>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="btn btn-danger btn-sm" id="btnForgetToken">Forget Key</button>
-        <div class="modal-foot-right">
-          <button type="button" class="btn btn-ghost btn-sm" id="btnCancelModal">Cancel</button>
-          <button type="button" class="btn btn-gold btn-sm" id="btnSaveToken">Save &amp; Sync</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script src="world-paths.js"></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>

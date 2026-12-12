@@ -1,13 +1,12 @@
 /* bustacell Stealth Telemetry Observatory (/insights/)
- * Zero dependencies · localStorage-only GoatCounter API auth · GitHub live telemetry · Natural Earth SVG map
+ * Zero dependencies · Built-in read-only GoatCounter API · GitHub live telemetry · Natural Earth SVG map
  */
 (() => {
   'use strict';
 
   const GC_BASE = 'https://bustacell.goatcounter.com';
   const GH_REPO = 'bustacell/ut99-ai-toolkit';
-  const TOKEN_KEY = 'gc_insights_token_v1';
-  // Strictly read-only ("Read statistics" only) GoatCounter API token; can be overridden via API Key modal / localStorage
+  // Strictly read-only ("Read statistics" only) GoatCounter API token
   const DEFAULT_TOKEN = 'x78uub73lyqjkgkbwkq51fss13xj4qxkvkc4k20xt8b2df8o5f';
 
   const PAGES = {
@@ -33,8 +32,7 @@
   ];
 
   const state = {
-    token: '',
-    demo: false,
+    token: DEFAULT_TOKEN,
     range: '30d',
     scope: 'all',          // 'all' | 'main' | 'race' | 'atlas' | 'bots' | 'sounds' | 'youtube' | 'insights'
     chartMode: 'lines',    // 'lines' | 'stacked' | 'bars'
@@ -188,176 +186,7 @@
   }
 
   /* =========================================================================
-   * REALISTIC SYNTHETIC DEMO DATA GENERATOR (for instant preview / testing)
-   * ========================================================================= */
-  function generateDemoBundle(rangeKey) {
-    const win = computeRangeWindow(rangeKey);
-    const days = Math.max(2, Math.min(365, Math.ceil((win.endDate - win.startDate) / 86400000)));
-    const seed = (n) => {
-      const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
-      return x - Math.floor(x);
-    };
-
-    const makeSeries = (baseDaily, launchOffsetDays, spikeDayIdx, seedBase) => {
-      const stats = [];
-      let total = 0;
-      for (let i = 0; i < days; i++) {
-        const d = new Date(win.startDate.getTime() + i * 86400000);
-        const dayStr = d.toISOString().slice(0, 10);
-        const dow = d.getUTCDay();
-        const wkBoost = (dow === 0 || dow === 6) ? 1.28 : 1.0;
-        const active = i >= Math.max(0, days - launchOffsetDays);
-        let mult = active ? wkBoost * (0.72 + seed(seedBase + i) * 0.65) : 0;
-        if (active && Math.abs(i - (days - spikeDayIdx)) <= 1) mult *= 2.4;
-        const hourly = [];
-        let daily = 0;
-        for (let h = 0; h < 24; h++) {
-          // EU + NA prime time curve
-          const euPeak = Math.exp(-Math.pow((h - 19) / 3.6, 2));
-          const naPeak = Math.exp(-Math.pow((h - 2) / 3.2, 2)) * 0.65;
-          const shape = 0.14 + euPeak + naPeak;
-          const v = active ? Math.max(0, Math.round((baseDaily / 11) * mult * shape * (0.55 + seed(seedBase + i * 31 + h) * 0.9))) : 0;
-          hourly.push(v);
-          daily += v;
-        }
-        total += daily;
-        stats.push({ day: dayStr, daily, hourly });
-      }
-      return { count: total, stats };
-    };
-
-    const mainS     = makeSeries(86, 400, 4, 101);
-    const atlasS    = makeSeries(74, 400, 2, 202);
-    const botsS     = makeSeries(64, 400, 1, 252);
-    const soundsS   = makeSeries(58, 400, 1, 277);
-    const raceS     = makeSeries(52, 400, 6, 303);
-    const youtubeS  = makeSeries(38, 400, 3, 353);
-    const insightsS = makeSeries(8,  400, 1, 404);
-
-    const totalStats = mainS.stats.map((s, i) => {
-      const hourly = s.hourly.map((v, h) => Math.round((v + atlasS.stats[i].hourly[h] + botsS.stats[i].hourly[h] + soundsS.stats[i].hourly[h] + raceS.stats[i].hourly[h] + youtubeS.stats[i].hourly[h] + insightsS.stats[i].hourly[h]) * 0.80));
-      const daily = hourly.reduce((a, b) => a + b, 0);
-      return { day: s.day, daily, hourly };
-    });
-    const totalCount = totalStats.reduce((a, s) => a + s.daily, 0);
-
-    const hitsData = {
-      total: totalCount,
-      more: false,
-      hits: [
-        { path_id: 1, path: '/',                  title: 'UT99 AI Toolkit · Unreal Tournament × Claude Code', event: false, count: mainS.count,     stats: mainS.stats },
-        { path_id: 2, path: '/map-atlas/',        title: 'UT99 Map Atlas — All 54 Stock Maps + EatSleepUT Top 10', event: false, count: atlasS.count,    stats: atlasS.stats },
-        { path_id: 3, path: '/50-caps-one-race/', title: '50 Caps, One Race — 150 Verified UT99 Flag Captures', event: false, count: raceS.count,     stats: raceS.stats },
-        { path_id: 4, path: '/bots/',             title: 'UT99 Bot Yearbook & Mind Lab', event: false, count: botsS.count,     stats: botsS.stats },
-        { path_id: 5, path: '/sounds/',           title: 'UT99 Audio Observatory & Sound Lab', event: false, count: soundsS.count,   stats: soundsS.stats },
-        { path_id: 6, path: '/youtube/',          title: 'bustacell · YouTube Channel Telemetry', event: false, count: youtubeS.count,  stats: youtubeS.stats },
-        { path_id: 7, path: '/insights/',         title: 'bustacell · Stealth Telemetry Observatory', event: false, count: insightsS.count, stats: insightsS.stats },
-      ],
-    };
-    const totalData = { total: totalCount, total_events: 0, total_utc: totalCount, stats: totalStats };
-
-    const scopeScale = { all: 1.0, main: 0.44, race: 0.24, atlas: 0.36, bots: 0.32, sounds: 0.28, youtube: 0.18, insights: 0.05 };
-    const mkLocations = (scope) => {
-      const f = scopeScale[scope] || 1;
-      const base = [
-        ['DE', 'Germany', 318], ['US', 'United States', 284], ['GB', 'United Kingdom', 216],
-        ['NL', 'Netherlands', 129], ['FR', 'France', 112], ['PL', 'Poland', 94],
-        ['CA', 'Canada', 76], ['SE', 'Sweden', 64], ['BR', 'Brazil', 58],
-        ['AU', 'Australia', 51], ['ES', 'Spain', 44], ['FI', 'Finland', 39],
-        ['IT', 'Italy', 34], ['CZ', 'Czechia', 29], ['BE', 'Belgium', 27],
-        ['NO', 'Norway', 24], ['AT', 'Austria', 22], ['CH', 'Switzerland', 19],
-        ['JP', 'Japan', 17], ['PT', 'Portugal', 15], ['DK', 'Denmark', 14],
-        ['RU', 'Russia', 13], ['RO', 'Romania', 11], ['AR', 'Argentina', 9],
-      ];
-      // Slightly vary country weights per page for realistic comparison
-      return base.map(([id, name, c], idx) => {
-        const skew = scope === 'race' && (id === 'GB' || id === 'NL' || id === 'DE') ? 1.35
-                   : scope === 'atlas' && (id === 'US' || id === 'CA' || id === 'FR') ? 1.28 : 1.0;
-        return { id, name, count: Math.max(1, Math.round(c * f * skew * (days / 30))) };
-      }).sort((a, b) => b.count - a.count);
-    };
-
-    const mkRefs = (scope) => {
-      const f = scopeScale[scope] || 1;
-      const map = {
-        all: [
-          ['youtube.com', 412, 'h'], ['reddit.com/r/unrealtournament', 295, 'h'], ['github.com/bustacell/ut99-ai-toolkit', 214, 'h'],
-          ['eatsleeput.com', 168, 'h'], ['bustacell.github.io', 146, 'h'], ['Google', 122, 'g'],
-          ['discord.com', 88, 'h'], ['oldunreal.com', 64, 'h'], ['ut99.org', 51, 'h'], ['t.co', 28, 'h'],
-        ],
-        main: [
-          ['youtube.com', 220, 'h'], ['github.com/bustacell/ut99-ai-toolkit', 164, 'h'], ['reddit.com/r/unrealtournament', 118, 'h'],
-          ['Google', 82, 'g'], ['bustacell.github.io/map-atlas/', 54, 'h'], ['ut99.org', 34, 'h'],
-        ],
-        race: [
-          ['eatsleeput.com', 142, 'h'], ['youtube.com', 96, 'h'], ['bustacell.github.io', 71, 'h'],
-          ['discord.com', 58, 'h'], ['reddit.com/r/unrealtournament', 44, 'h'],
-        ],
-        atlas: [
-          ['reddit.com/r/unrealtournament', 158, 'h'], ['youtube.com', 132, 'h'], ['bustacell.github.io', 92, 'h'],
-          ['oldunreal.com', 52, 'h'], ['Google', 48, 'g'], ['github.com/bustacell/ut99-ai-toolkit', 38, 'h'],
-        ],
-        bots: [
-          ['youtube.com', 148, 'h'], ['bustacell.github.io', 112, 'h'], ['reddit.com/r/unrealtournament', 94, 'h'],
-          ['ut99.org', 42, 'h'], ['Google', 34, 'g'],
-        ],
-        sounds: [
-          ['youtube.com', 136, 'h'], ['bustacell.github.io', 98, 'h'], ['reddit.com/r/unrealtournament', 88, 'h'],
-          ['discord.com', 44, 'h'], ['Google', 31, 'g'],
-        ],
-        youtube: [
-          ['youtube.com', 140, 'h'], ['bustacell.github.io', 68, 'h'], ['reddit.com/r/unrealtournament', 44, 'h'],
-          ['(Direct)', 36, 'h'],
-        ],
-        insights: [
-          ['(Direct)', 42, 'h'],
-        ],
-      };
-      return (map[scope] || map.all).map(([name, c, ref_scheme]) => ({
-        id: name, name, ref_scheme, count: Math.max(1, Math.round(c * (days / 30) * (scope === 'all' ? 1 : 0.95))),
-      }));
-    };
-
-    const mkScaled = (rows, scope) => rows.map(([id, name, c]) => ({
-      id, name, count: Math.max(1, Math.round(c * (scopeScale[scope] || 1) * (days / 30))),
-    }));
-
-    return {
-      win,
-      hitsData,
-      totalData,
-      pageTopRefs: {
-        main: 'youtube.com',
-        race: 'eatsleeput.com',
-        atlas: 'reddit.com/r/unrealtournament',
-        bots: 'youtube.com',
-        sounds: 'youtube.com',
-        youtube: 'youtube.com',
-        insights: 'Direct / bookmark',
-      },
-      getScoped(scope) {
-        return {
-          locations: mkLocations(scope),
-          toprefs: mkRefs(scope),
-          systems: mkScaled([['Windows', 'Windows', 910], ['Linux', 'Linux', 268], ['macOS', 'macOS', 184], ['Android', 'Android', 142], ['iOS', 'iOS', 96]], scope),
-          browsers: mkScaled([['Chrome', 'Chrome', 684], ['Firefox', 'Firefox', 452], ['Edge', 'Edge', 194], ['Safari', 'Safari', 148], ['Brave', 'Brave', 84], ['Opera', 'Opera', 38]], scope),
-          sizes: mkScaled([['desktophd', 'Desktop HD (>1440px)', 712], ['desktop', 'Desktop / Laptop', 584], ['phone', 'Phone', 228], ['tablet', 'Tablet', 54], ['unknown', 'Unknown', 22]], scope),
-          languages: mkScaled([['en-US', 'English (US)', 518], ['de-DE', 'German', 298], ['en-GB', 'English (UK)', 212], ['nl-NL', 'Dutch', 118], ['fr-FR', 'French', 106], ['pl-PL', 'Polish', 88], ['pt-BR', 'Portuguese (BR)', 54]], scope),
-        };
-      },
-      getRegions(countryId) {
-        const samples = {
-          DE: [['North Rhine-Westphalia', 74], ['Bavaria', 62], ['Baden-Württemberg', 48], ['Berlin', 41], ['Lower Saxony', 31], ['Hesse', 26]],
-          US: [['California', 54], ['Texas', 38], ['New York', 32], ['Washington', 27], ['Florida', 24], ['Illinois', 19]],
-          GB: [['England · London', 68], ['England · South East', 42], ['England · North West', 34], ['Scotland', 28], ['Wales', 16]],
-        };
-        return (samples[countryId] || [['Capital / Metro Region', 14], ['North Region', 8], ['South Region', 5]]).map(([name, count]) => ({ name, count }));
-      },
-    };
-  }
-
-  /* =========================================================================
-   * AGGREGATE HITS INTO MAIN / RACE / ATLAS / OTHER BUCKETS
+   * AGGREGATE HITS INTO PAGE BUCKETS
    * ========================================================================= */
   function buildBuckets(hitsData, totalData) {
     const daySet = new Set();
@@ -460,33 +289,13 @@
     $('#rangeReadout').textContent = `${state.rangeWindow.start.slice(0, 10)} → ${state.rangeWindow.end.slice(0, 10)} UTC`;
     showNotice('');
 
-    if (state.demo) {
-      setStatus('demo', 'DEMO MODE · SYNTHETIC TELEMETRY');
-      $('#connectBanner').hidden = true;
-      $('#btnDemoToggle').classList.add('active-toggle');
-      const bundle = generateDemoBundle(state.range);
-      state.demoBundle = bundle;
-      state.hitsData = bundle.hitsData;
-      state.totalData = bundle.totalData;
-      state.buckets = buildBuckets(bundle.hitsData, bundle.totalData);
-      state.pageTopRefs = bundle.pageTopRefs;
-      state.scopedStats = bundle.getScoped(state.scope);
-      renderAll();
-      $('#lastUpdated').textContent = 'Demo telemetry generated · ' + new Date().toLocaleTimeString();
-      return;
-    }
-
-    $('#btnDemoToggle').classList.remove('active-toggle');
-
     if (!state.token) {
-      setStatus('', 'AWAITING API KEY · GITHUB LIVE');
-      $('#connectBanner').hidden = false;
+      setStatus('', 'GOATCOUNTER UNAVAILABLE · GITHUB LIVE');
       state.buckets = null;
       renderEmptyGoatCounter();
       return;
     }
 
-    $('#connectBanner').hidden = true;
     setStatus('live', 'SYNCING GOATCOUNTER…');
 
     try {
@@ -533,7 +342,7 @@
       if (seq !== state.syncSeq) return;
       setStatus('err', 'GOATCOUNTER SYNC ERROR');
       if (err.status === 401 || err.status === 403) {
-        showNotice(`<strong>Authentication failed (${err.status}):</strong> Check that your GoatCounter API key is valid and has <em>Read statistics</em> enabled. Also confirm you verified your email address.`);
+        showNotice(`<strong>Authentication failed (${err.status}):</strong> The built-in GoatCounter read-only token was rejected.`);
       } else {
         showNotice(`<strong>Could not reach GoatCounter API:</strong> ${esc(err.message)}. If you use an adblocker or privacy shield, allowlist <code>bustacell.goatcounter.com</code> for this dashboard.`);
       }
@@ -541,10 +350,6 @@
   }
 
   async function loadScopedBreakdowns(seq) {
-    if (state.demo && state.demoBundle) {
-      state.scopedStats = state.demoBundle.getScoped(state.scope);
-      return;
-    }
     if (!state.token || !state.buckets) return;
     const { start, end } = state.rangeWindow;
     const params = { start, end, limit: 50 };
@@ -704,7 +509,7 @@
 
   function renderEmptyGoatCounter() {
     $('#kpiTotalValue').textContent = '—';
-    $('#kpiTotalSub').textContent = 'Add GoatCounter API key or click Demo';
+    $('#kpiTotalSub').textContent = 'Waiting for GoatCounter…';
     $('#kpiDelta').textContent = '—';
     $('#kpiDelta').className = 'delta-badge';
     $('#kpiVelocityValue').textContent = '—';
@@ -1215,9 +1020,7 @@
 
     try {
       let regs = [];
-      if (state.demo && state.demoBundle) {
-        regs = state.demoBundle.getRegions(iso);
-      } else if (state.token && state.rangeWindow) {
+      if (state.token && state.rangeWindow) {
         const params = { start: state.rangeWindow.start, end: state.rangeWindow.end, limit: 24 };
         if (state.scope !== 'all') {
           const ids = state.buckets[state.scope]?.pathIds || [];
@@ -1599,7 +1402,7 @@
         title: `${fmtNum(gh.totalDownloads)} total toolkit ZIP downloads · ★ ${fmtNum(gh.repo.stargazers_count)} stars`,
         body: mainV > 0
           ? `Across ${gh.releases.length} GitHub releases — roughly ${((gh.totalDownloads / mainV) * 100).toFixed(1)}% of main-page visits in this range convert to a download.`
-          : `Live from github.com/${GH_REPO} (${gh.releases.length} releases published). Connect GoatCounter to calculate visit-to-download conversion.`,
+          : `Live from github.com/${GH_REPO} (${gh.releases.length} releases published). Waiting for GoatCounter stats to calculate visit-to-download conversion.`,
       });
     }
 
@@ -1656,16 +1459,6 @@
       renderTech();
       renderDeducedSignals();
     });
-  }
-
-  function saveTokenAndSync(raw) {
-    const tok = String(raw || '').trim();
-    if (!tok) return;
-    state.token = tok;
-    state.demo = false;
-    try { localStorage.setItem(TOKEN_KEY, tok); } catch {}
-    $('#tokenModal').hidden = true;
-    syncAll(true);
   }
 
   function wireEvents() {
@@ -1733,20 +1526,7 @@
       renderWorldMap(state.scopedStats.locations || []);
     });
 
-    // Inline connect form
-    $('#btnInlineConnect').addEventListener('click', () => {
-      const val = $('#inlineTokenInput').value.trim();
-      if (!val) { $('#connectFeedback').textContent = 'Please paste a GoatCounter API token first.'; return; }
-      saveTokenAndSync(val);
-    });
-    $('#inlineTokenInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#btnInlineConnect').click(); });
-    $('#btnInlineDemo').addEventListener('click', () => { state.demo = true; syncAll(false); });
-
     // Topbar actions
-    $('#btnDemoToggle').addEventListener('click', () => {
-      state.demo = !state.demo;
-      syncAll(false);
-    });
     $('#btnRefresh').addEventListener('click', () => {
       syncAll(true);
       loadGithubTelemetry();
@@ -1758,7 +1538,7 @@
     $('#btnExportJson').addEventListener('click', () => {
       const payload = {
         exportedAt: new Date().toISOString(),
-        mode: state.demo ? 'demo' : 'live',
+        mode: 'live',
         range: state.range,
         scope: state.scope,
         window: state.rangeWindow,
@@ -1784,40 +1564,11 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
-
-    // Token Modal
-    const openModal = () => {
-      $('#modalTokenInput').value = state.token || '';
-      $('#modalStatus').textContent = state.token ? 'Key is currently saved in this browser\'s localStorage.' : 'No API key stored yet.';
-      $('#tokenModal').hidden = false;
-      $('#modalTokenInput').focus();
-    };
-    const closeModal = () => { $('#tokenModal').hidden = true; };
-    $('#btnOpenToken').addEventListener('click', openModal);
-    $('#btnCloseModal').addEventListener('click', closeModal);
-    $('#btnCancelModal').addEventListener('click', closeModal);
-    $('#tokenModal').addEventListener('click', (e) => { if (e.target.id === 'tokenModal') closeModal(); });
-    $('#btnSaveToken').addEventListener('click', () => {
-      const val = $('#modalTokenInput').value.trim();
-      if (!val) { $('#modalStatus').textContent = 'Paste a valid API token or click Forget Key.'; return; }
-      saveTokenAndSync(val);
-    });
-    $('#modalTokenInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#btnSaveToken').click(); });
-    $('#btnForgetToken').addEventListener('click', () => {
-      state.token = DEFAULT_TOKEN;
-      try { localStorage.removeItem(TOKEN_KEY); } catch {}
-      $('#modalTokenInput').value = '';
-      $('#modalStatus').textContent = DEFAULT_TOKEN ? 'Cleared custom override; reverted to built-in read-only key.' : 'Key removed from localStorage.';
-      closeModal();
-      syncAll(true);
-    });
   }
 
   function init() {
     wireEvents();
-    try { state.token = localStorage.getItem(TOKEN_KEY) || DEFAULT_TOKEN; } catch { state.token = DEFAULT_TOKEN; }
-    const params = new URLSearchParams(location.search);
-    if (params.get('demo') === '1') state.demo = true;
+    state.token = DEFAULT_TOKEN;
     renderWorldMap([]);
     loadGithubTelemetry();
     runSiteAudit();
