@@ -15,6 +15,7 @@
     atlas:    { key: 'atlas',    label: 'UT99 Map Atlas',         short: 'Map Atlas', color: '#52d3ff', fillClass: 'fill-cyan',   ramp: ['#162033', '#1c5d78', '#52d3ff', '#b4eeff'] },
     bots:     { key: 'bots',     label: 'UT99 Bot Lab',           short: 'Bot Lab',   color: '#ff8c38', fillClass: 'fill-bots',   ramp: ['#162033', '#7a441a', '#ff8c38', '#ffc89b'] },
     sounds:   { key: 'sounds',   label: 'UT99 Audio Lab',         short: 'Audio Lab', color: '#f472b6', fillClass: 'fill-sounds', ramp: ['#162033', '#783459', '#f472b6', '#fbcfe8'] },
+    discords: { key: 'discords', label: 'UT99 Discord Directory', short: 'Discords',  color: '#6c7aff', fillClass: 'fill-discords', ramp: ['#162033', '#313a85', '#6c7aff', '#c4cbff'] },
     youtube:  { key: 'youtube',  label: 'YouTube Telemetry',      short: 'YouTube',   color: '#3ddc97', fillClass: 'fill-green',  ramp: ['#162033', '#1a6646', '#3ddc97', '#a7f3d0'] },
     insights: { key: 'insights', label: 'Insights Observatory',   short: 'Insights',  color: '#a78bfa', fillClass: 'fill-violet', ramp: ['#162033', '#4f3a8a', '#a78bfa', '#ddd6fe'] },
     other:    { key: 'other',    label: 'Other Paths',            short: 'Other',     color: '#64748b', fillClass: '',            ramp: ['#162033', '#3b4a62', '#64748b', '#cbd5e1'] },
@@ -27,6 +28,7 @@
     { name: 'UT99 Map Atlas',              path: '/map-atlas/',        url: '../map-atlas/',        expectTracked: true },
     { name: 'UT99 Bot Lab',                path: '/bots/',             url: '../bots/',             expectTracked: true },
     { name: 'UT99 Audio Lab',              path: '/sounds/',           url: '../sounds/',           expectTracked: true },
+    { name: 'UT99 Discord Directory',      path: '/discords/',         url: '../discords/',         expectTracked: true },
     { name: 'YouTube Telemetry',           path: '/youtube/',          url: '../youtube/',          expectTracked: true, expectNoIndex: true },
     { name: 'Stealth Insights (this page)',path: '/insights/',         url: './',                   expectTracked: true, expectNoIndex: true },
   ];
@@ -34,10 +36,10 @@
   const state = {
     token: DEFAULT_TOKEN,
     range: '30d',
-    scope: 'all',          // 'all' | 'main' | 'race' | 'atlas' | 'bots' | 'sounds' | 'youtube' | 'insights'
+    scope: 'all',          // 'all' | 'main' | 'race' | 'atlas' | 'bots' | 'sounds' | 'discords' | 'youtube' | 'insights'
     chartMode: 'lines',    // 'lines' | 'stacked' | 'bars'
     chartGran: 'auto',     // 'auto' | 'hourly' | 'daily' | 'cumulative'
-    visibleSeries: { total: true, main: true, race: true, atlas: true, bots: true, sounds: true, youtube: true, insights: true, other: true },
+    visibleSeries: { total: true, main: true, race: true, atlas: true, bots: true, sounds: true, discords: true, youtube: true, insights: true, other: true },
     tzMode: 'local',       // 'local' | 'utc'
     refTab: 'sources',     // 'sources' | 'channels'
     techTab: 'systems',    // 'systems' | 'browsers' | 'sizes' | 'languages'
@@ -87,6 +89,7 @@
     if (p === '/map-atlas' || p.startsWith('/map-atlas/')) return 'atlas';
     if (p === '/bots' || p.startsWith('/bots/')) return 'bots';
     if (p === '/sounds' || p.startsWith('/sounds/')) return 'sounds';
+    if (p === '/discords' || p.startsWith('/discords/')) return 'discords';
     if (p === '/youtube' || p.startsWith('/youtube/')) return 'youtube';
     if (p === '/insights' || p.startsWith('/insights/')) return 'insights';
     return 'other';
@@ -210,6 +213,7 @@
       atlas: mkBucket('atlas'),
       bots: mkBucket('bots'),
       sounds: mkBucket('sounds'),
+      discords: mkBucket('discords'),
       youtube: mkBucket('youtube'),
       insights: mkBucket('insights'),
       other: mkBucket('other'),
@@ -249,10 +253,10 @@
         }
       });
     } else {
-      buckets.total.count = buckets.main.count + buckets.race.count + buckets.atlas.count + buckets.bots.count + buckets.sounds.count + buckets.youtube.count + buckets.insights.count + buckets.other.count;
+      buckets.total.count = buckets.main.count + buckets.race.count + buckets.atlas.count + buckets.bots.count + buckets.sounds.count + buckets.discords.count + buckets.youtube.count + buckets.insights.count + buckets.other.count;
       days.forEach((_, idx) => {
         const t = buckets.total.daily[idx];
-        ['main', 'race', 'atlas', 'bots', 'sounds', 'youtube', 'insights', 'other'].forEach((k) => {
+        ['main', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights', 'other'].forEach((k) => {
           t.count += buckets[k].daily[idx].count;
           for (let hr = 0; hr < 24; hr++) t.hourly[hr] += buckets[k].daily[idx].hourly[hr];
         });
@@ -391,7 +395,7 @@
   async function loadPerPageTopRefs(seq) {
     if (!state.token || !state.buckets) return;
     const { start, end } = state.rangeWindow;
-    for (const k of ['main', 'race', 'atlas', 'bots', 'sounds', 'youtube', 'insights']) {
+    for (const k of ['main', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights']) {
       if (seq !== state.syncSeq) return;
       const b = state.buckets[k];
       if (!b || !b.count || !b.rawPaths.length) { state.pageTopRefs[k] = 'No visits yet'; continue; }
@@ -564,7 +568,7 @@
     const b = state.buckets;
     const activeBucket = state.scope === 'all' ? b.total : b[state.scope];
     const daysCount = Math.max(1, b.days.length);
-    const pageSum = b.main.count + b.race.count + b.atlas.count + b.bots.count + b.sounds.count + b.youtube.count + b.insights.count + b.other.count;
+    const pageSum = b.main.count + b.race.count + b.atlas.count + b.bots.count + b.sounds.count + b.discords.count + b.youtube.count + b.insights.count + b.other.count;
 
     // Scope pills counts
     $('#pillCountAll').textContent = fmtNum(b.total.count);
@@ -573,6 +577,7 @@
     $('#pillCountAtlas').textContent = fmtNum(b.atlas.count);
     $('#pillCountBots').textContent = fmtNum(b.bots.count);
     $('#pillCountSounds').textContent = fmtNum(b.sounds.count);
+    $('#pillCountDiscords').textContent = fmtNum(b.discords.count);
     $('#pillCountYoutube').textContent = fmtNum(b.youtube.count);
     $('#pillCountInsights').textContent = fmtNum(b.insights.count);
 
@@ -621,6 +626,7 @@
     $('#sbAtlas').style.width    = (b.atlas.count    / denom * 100).toFixed(2) + '%';
     $('#sbBots').style.width     = (b.bots.count     / denom * 100).toFixed(2) + '%';
     $('#sbSounds').style.width   = (b.sounds.count   / denom * 100).toFixed(2) + '%';
+    $('#sbDiscords').style.width = (b.discords.count / denom * 100).toFixed(2) + '%';
     $('#sbYoutube').style.width  = (b.youtube.count  / denom * 100).toFixed(2) + '%';
     $('#sbInsights').style.width = (b.insights.count / denom * 100).toFixed(2) + '%';
     $('#sbOther').style.width    = (b.other.count    / denom * 100).toFixed(2) + '%';
@@ -630,6 +636,7 @@
       `<span style="color:var(--cyan)">● Atlas ${fmtPct(b.atlas.count, pageSum)}</span>`,
       `<span style="color:var(--bots)">● Bots ${fmtPct(b.bots.count, pageSum)}</span>`,
       `<span style="color:var(--sounds)">● Sounds ${fmtPct(b.sounds.count, pageSum)}</span>`,
+      `<span style="color:var(--discords)">● Discords ${fmtPct(b.discords.count, pageSum)}</span>`,
       `<span style="color:var(--green)">● YouTube ${fmtPct(b.youtube.count, pageSum)}</span>`,
       `<span style="color:var(--violet)">● Insights ${fmtPct(b.insights.count, pageSum)}</span>`,
       b.other.count > 0 ? `<span style="color:#94a3b8">● Other ${fmtPct(b.other.count, pageSum)}</span>` : '',
@@ -642,6 +649,7 @@
       ['atlas',    'Atlas',    PAGES.atlas.color],
       ['bots',     'Bots',     PAGES.bots.color],
       ['sounds',   'Sounds',   PAGES.sounds.color],
+      ['discords', 'Discords', PAGES.discords.color],
       ['youtube',  'Youtube',  PAGES.youtube.color],
       ['insights', 'Insights', PAGES.insights.color],
     ];
@@ -698,6 +706,7 @@
             atlas:    b.atlas.daily[i].hourly[h]    || 0,
             bots:     b.bots.daily[i].hourly[h]     || 0,
             sounds:   b.sounds.daily[i].hourly[h]   || 0,
+            discords: b.discords.daily[i].hourly[h] || 0,
             youtube:  b.youtube.daily[i].hourly[h]  || 0,
             insights: b.insights.daily[i].hourly[h] || 0,
             other:    b.other.daily[i].hourly[h]    || 0,
@@ -716,6 +725,7 @@
           atlas:    b.atlas.daily[i].count    || 0,
           bots:     b.bots.daily[i].count     || 0,
           sounds:   b.sounds.daily[i].count   || 0,
+          discords: b.discords.daily[i].count || 0,
           youtube:  b.youtube.daily[i].count  || 0,
           insights: b.insights.daily[i].count || 0,
           other:    b.other.daily[i].count    || 0,
@@ -725,7 +735,7 @@
     }
 
     if (gran === 'cumulative') {
-      const acc = { main: 0, race: 0, atlas: 0, bots: 0, sounds: 0, youtube: 0, insights: 0, other: 0, total: 0 };
+      const acc = { main: 0, race: 0, atlas: 0, bots: 0, sounds: 0, discords: 0, youtube: 0, insights: 0, other: 0, total: 0 };
       pts.forEach((p) => {
         for (const k of Object.keys(acc)) { acc[k] += p[k]; p[k] = acc[k]; }
       });
@@ -749,7 +759,7 @@
     const plotW = W - pad.left - pad.right;
     const plotH = H - pad.top - pad.bottom;
 
-    const pageKeys = ['main', 'race', 'atlas', 'bots', 'sounds', 'youtube', 'insights'].concat(state.buckets.other.count > 0 ? ['other'] : []);
+    const pageKeys = ['main', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights'].concat(state.buckets.other.count > 0 ? ['other'] : []);
     const activePageKeys = pageKeys.filter((k) => state.visibleSeries[k]);
     const showTotal = state.visibleSeries.total && state.chartMode === 'lines';
 
@@ -773,7 +783,7 @@
     const yOf = (v) => pad.top + plotH - (v / yMax) * plotH;
 
     let out = `<defs>`;
-    ['main', 'race', 'atlas', 'bots', 'sounds', 'youtube', 'insights', 'other', 'total'].forEach((k) => {
+    ['main', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights', 'other', 'total'].forEach((k) => {
       out += `<linearGradient id="cg-${k}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="${PAGES[k].color}" stop-opacity=".30"/>
         <stop offset="100%" stop-color="${PAGES[k].color}" stop-opacity=".02"/>
@@ -1316,6 +1326,7 @@
         { k: 'atlas',    label: 'UT99 Map Atlas',              c: b.atlas.count,    d: computeHalfDelta(b.atlas.daily) },
         { k: 'bots',     label: 'UT99 Bot Lab',                c: b.bots.count,     d: computeHalfDelta(b.bots.daily) },
         { k: 'sounds',   label: 'UT99 Audio Lab',              c: b.sounds.count,   d: computeHalfDelta(b.sounds.daily) },
+        { k: 'discords', label: 'UT99 Discord Directory',      c: b.discords.count, d: computeHalfDelta(b.discords.daily) },
         { k: 'youtube',  label: 'YouTube Telemetry',           c: b.youtube.count,  d: computeHalfDelta(b.youtube.daily) },
         { k: 'insights', label: 'Insights Observatory',        c: b.insights.count, d: computeHalfDelta(b.insights.daily) },
       ];
@@ -1326,7 +1337,7 @@
         signals.push({
           ico: '🏆', cls: '',
           title: `Traffic leader: ${leader.label}`,
-          body: `Captures ${fmtPct(leader.c, pageSum)} (${fmtNum(leader.c)} hits) of tracked visits across your 7 properties in this ${state.range.toUpperCase()} window.`,
+          body: `Captures ${fmtPct(leader.c, pageSum)} (${fmtNum(leader.c)} hits) of tracked visits across your 8 properties in this ${state.range.toUpperCase()} window.`,
         });
       }
 
@@ -1549,6 +1560,7 @@
           atlas: state.buckets.atlas.count,
           bots: state.buckets.bots.count,
           sounds: state.buckets.sounds.count,
+          discords: state.buckets.discords.count,
           youtube: state.buckets.youtube.count,
           insights: state.buckets.insights.count,
           other: state.buckets.other.count,

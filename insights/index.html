@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -71,6 +71,10 @@
           <button type="button" role="tab" aria-selected="false" data-scope="sounds" class="scope-pill">
             <span class="dot dot-sounds"></span>UT99 Audio Lab
             <span class="pill-count" id="pillCountSounds">—</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-scope="discords" class="scope-pill">
+            <span class="dot dot-discords"></span>UT99 Discords
+            <span class="pill-count" id="pillCountDiscords">—</span>
           </button>
           <button type="button" role="tab" aria-selected="false" data-scope="youtube" class="scope-pill">
             <span class="dot dot-youtube"></span>YouTube
@@ -143,15 +147,16 @@
       <div class="panel-head">
         <div>
           <p class="kicker">PAGE COMPARISON · CLICK ANY CARD TO FILTER DASHBOARD</p>
-          <h2 id="pagesTitle">All 7 Properties Head-to-Head</h2>
+          <h2 id="pagesTitle">All 8 Properties Head-to-Head</h2>
         </div>
-        <div class="share-bar-wrap" id="shareBarWrap" title="Traffic share across your seven pages">
+        <div class="share-bar-wrap" id="shareBarWrap" title="Traffic share across your eight pages">
           <div class="share-bar">
             <span class="sb-main" id="sbMain" style="width:0%"></span>
             <span class="sb-race" id="sbRace" style="width:0%"></span>
             <span class="sb-atlas" id="sbAtlas" style="width:0%"></span>
             <span class="sb-bots" id="sbBots" style="width:0%"></span>
             <span class="sb-sounds" id="sbSounds" style="width:0%"></span>
+            <span class="sb-discords" id="sbDiscords" style="width:0%"></span>
             <span class="sb-youtube" id="sbYoutube" style="width:0%"></span>
             <span class="sb-insights" id="sbInsights" style="width:0%"></span>
             <span class="sb-other" id="sbOther" style="width:0%"></span>
@@ -266,6 +271,27 @@
           </div>
         </article>
 
+        <!-- Discord Directory Card -->
+        <article class="page-card page-discords" data-scope-card="discords" tabindex="0">
+          <div class="pc-head">
+            <div>
+              <span class="pc-tag">COMMUNITY · /discords/</span>
+              <h3>UT99 Discords</h3>
+            </div>
+            <span class="delta-badge" id="cardDeltaDiscords">—</span>
+          </div>
+          <div class="pc-metrics">
+            <div class="pc-big" id="cardCountDiscords">—</div>
+            <div class="pc-share" id="cardShareDiscords">—% of site</div>
+          </div>
+          <div class="pc-spark" id="cardSparkDiscords" aria-hidden="true"></div>
+          <div class="pc-foot">
+            <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgDiscords">—</strong></div>
+            <div class="pc-stat"><span>Peak day</span><strong id="cardPeakDiscords">—</strong></div>
+            <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefDiscords">—</strong></div>
+          </div>
+        </article>
+
         <!-- YouTube Card -->
         <article class="page-card page-youtube" data-scope-card="youtube" tabindex="0">
           <div class="pc-head">
@@ -340,6 +366,7 @@
         <label class="series-chip"><input type="checkbox" data-series="atlas" checked><span class="swatch sw-atlas"></span>UT99 Map Atlas</label>
         <label class="series-chip"><input type="checkbox" data-series="bots" checked><span class="swatch sw-bots"></span>UT99 Bot Lab</label>
         <label class="series-chip"><input type="checkbox" data-series="sounds" checked><span class="swatch sw-sounds"></span>UT99 Audio Lab</label>
+        <label class="series-chip"><input type="checkbox" data-series="discords" checked><span class="swatch sw-discords"></span>UT99 Discords</label>
         <label class="series-chip"><input type="checkbox" data-series="youtube" checked><span class="swatch sw-youtube"></span>YouTube</label>
         <label class="series-chip"><input type="checkbox" data-series="insights" checked><span class="swatch sw-insights"></span>Insights</label>
         <label class="series-chip" id="otherSeriesChip" hidden><input type="checkbox" data-series="other" checked><span class="swatch sw-other"></span>Other Paths</label>
@@ -542,7 +569,7 @@
   </footer>
 
   <script src="world-paths.js"></script>
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>

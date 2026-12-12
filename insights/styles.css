@@ -3,6 +3,7 @@
   --race: var(--red);
   --bots: #ff8c38;
   --sounds: #f472b6;
+  --discords: #6c7aff;
   --danger: #ff5a6b;
   --accent: var(--gold);
   --wrap: 1320px;
@@ -214,6 +215,7 @@ button, input { font-family: inherit; }
 .scope-pill[data-scope="atlas"].active { border-color: rgba(82, 211, 255, .55); background: rgba(82, 211, 255, .12); }
 .scope-pill[data-scope="bots"].active { border-color: rgba(255, 140, 56, .55); background: rgba(255, 140, 56, .12); }
 .scope-pill[data-scope="sounds"].active { border-color: rgba(244, 114, 182, .55); background: rgba(244, 114, 182, .12); }
+.scope-pill[data-scope="discords"].active { border-color: rgba(108, 122, 255, .55); background: rgba(108, 122, 255, .14); }
 .scope-pill[data-scope="youtube"].active { border-color: rgba(61, 220, 151, .55); background: rgba(61, 220, 151, .12); }
 .scope-pill[data-scope="insights"].active { border-color: rgba(167, 139, 250, .55); background: rgba(167, 139, 250, .14); }
 .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
@@ -223,6 +225,7 @@ button, input { font-family: inherit; }
 .dot-atlas { background: var(--cyan); }
 .dot-bots { background: var(--bots); }
 .dot-sounds { background: var(--sounds); }
+.dot-discords { background: var(--discords); }
 .dot-youtube { background: var(--green); }
 .dot-insights { background: var(--violet); }
 .pill-count {
@@ -427,6 +430,7 @@ h3 {
 .sb-atlas { background: var(--cyan); transition: width .4s ease; }
 .sb-bots { background: var(--bots); transition: width .4s ease; }
 .sb-sounds { background: var(--sounds); transition: width .4s ease; }
+.sb-discords { background: var(--discords); transition: width .4s ease; }
 .sb-youtube { background: var(--green); transition: width .4s ease; }
 .sb-insights { background: var(--violet); transition: width .4s ease; }
 .sb-other { background: #64748b; transition: width .4s ease; }
@@ -467,6 +471,7 @@ h3 {
 .page-atlas { --card-accent: var(--cyan); }
 .page-bots { --card-accent: var(--bots); }
 .page-sounds { --card-accent: var(--sounds); }
+.page-discords { --card-accent: var(--discords); }
 .page-youtube { --card-accent: var(--green); }
 .page-insights { --card-accent: var(--violet); }
 .page-card:hover {
@@ -558,6 +563,7 @@ h3 {
 .sw-atlas { background: var(--cyan); }
 .sw-bots { background: var(--bots); }
 .sw-sounds { background: var(--sounds); }
+.sw-discords { background: var(--discords); }
 .sw-youtube { background: var(--green); }
 .sw-insights { background: var(--violet); }
 .sw-other { background: #64748b; }
@@ -754,6 +760,7 @@ h3 {
 .bar-fill.fill-green { background: linear-gradient(90deg, rgba(61, 220, 151, .18), rgba(61, 220, 151, .05)); }
 .bar-fill.fill-bots { background: linear-gradient(90deg, rgba(255, 140, 56, .20), rgba(255, 140, 56, .06)); }
 .bar-fill.fill-sounds { background: linear-gradient(90deg, rgba(244, 114, 182, .20), rgba(244, 114, 182, .06)); }
+.bar-fill.fill-discords { background: linear-gradient(90deg, rgba(108, 122, 255, .22), rgba(108, 122, 255, .06)); }
 .bar-label {
   position: relative;
   display: flex;
