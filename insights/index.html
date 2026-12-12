@@ -65,6 +65,14 @@
             <span class="dot dot-atlas"></span>UT99 Map Atlas
             <span class="pill-count" id="pillCountAtlas">—</span>
           </button>
+          <button type="button" role="tab" aria-selected="false" data-scope="bots" class="scope-pill">
+            <span class="dot dot-bots"></span>UT99 Bot Lab
+            <span class="pill-count" id="pillCountBots">—</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-scope="sounds" class="scope-pill">
+            <span class="dot dot-sounds"></span>UT99 Audio Lab
+            <span class="pill-count" id="pillCountSounds">—</span>
+          </button>
           <button type="button" role="tab" aria-selected="false" data-scope="youtube" class="scope-pill">
             <span class="dot dot-youtube"></span>YouTube
             <span class="pill-count" id="pillCountYoutube">—</span>
@@ -172,13 +180,15 @@
       <div class="panel-head">
         <div>
           <p class="kicker">PAGE COMPARISON · CLICK ANY CARD TO FILTER DASHBOARD</p>
-          <h2 id="pagesTitle">Main Page vs 50 Caps vs Map Atlas vs YouTube vs Insights</h2>
+          <h2 id="pagesTitle">All 7 Properties Head-to-Head</h2>
         </div>
-        <div class="share-bar-wrap" id="shareBarWrap" title="Traffic share across your five pages">
+        <div class="share-bar-wrap" id="shareBarWrap" title="Traffic share across your seven pages">
           <div class="share-bar">
             <span class="sb-main" id="sbMain" style="width:0%"></span>
             <span class="sb-race" id="sbRace" style="width:0%"></span>
             <span class="sb-atlas" id="sbAtlas" style="width:0%"></span>
+            <span class="sb-bots" id="sbBots" style="width:0%"></span>
+            <span class="sb-sounds" id="sbSounds" style="width:0%"></span>
             <span class="sb-youtube" id="sbYoutube" style="width:0%"></span>
             <span class="sb-insights" id="sbInsights" style="width:0%"></span>
             <span class="sb-other" id="sbOther" style="width:0%"></span>
@@ -248,6 +258,48 @@
             <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgAtlas">—</strong></div>
             <div class="pc-stat"><span>Peak day</span><strong id="cardPeakAtlas">—</strong></div>
             <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefAtlas">—</strong></div>
+          </div>
+        </article>
+
+        <!-- Bot Lab Card -->
+        <article class="page-card page-bots" data-scope-card="bots" tabindex="0">
+          <div class="pc-head">
+            <div>
+              <span class="pc-tag">3D + MIND · /bots/</span>
+              <h3>UT99 Bot Lab</h3>
+            </div>
+            <span class="delta-badge" id="cardDeltaBots">—</span>
+          </div>
+          <div class="pc-metrics">
+            <div class="pc-big" id="cardCountBots">—</div>
+            <div class="pc-share" id="cardShareBots">—% of site</div>
+          </div>
+          <div class="pc-spark" id="cardSparkBots" aria-hidden="true"></div>
+          <div class="pc-foot">
+            <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgBots">—</strong></div>
+            <div class="pc-stat"><span>Peak day</span><strong id="cardPeakBots">—</strong></div>
+            <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefBots">—</strong></div>
+          </div>
+        </article>
+
+        <!-- Audio Lab Card -->
+        <article class="page-card page-sounds" data-scope-card="sounds" tabindex="0">
+          <div class="pc-head">
+            <div>
+              <span class="pc-tag">AUDIO + VOICES · /sounds/</span>
+              <h3>UT99 Audio Lab</h3>
+            </div>
+            <span class="delta-badge" id="cardDeltaSounds">—</span>
+          </div>
+          <div class="pc-metrics">
+            <div class="pc-big" id="cardCountSounds">—</div>
+            <div class="pc-share" id="cardShareSounds">—% of site</div>
+          </div>
+          <div class="pc-spark" id="cardSparkSounds" aria-hidden="true"></div>
+          <div class="pc-foot">
+            <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgSounds">—</strong></div>
+            <div class="pc-stat"><span>Peak day</span><strong id="cardPeakSounds">—</strong></div>
+            <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefSounds">—</strong></div>
           </div>
         </article>
 
@@ -323,6 +375,8 @@
         <label class="series-chip"><input type="checkbox" data-series="main" checked><span class="swatch sw-main"></span>Main Page</label>
         <label class="series-chip"><input type="checkbox" data-series="race" checked><span class="swatch sw-race"></span>50 Caps, One Race</label>
         <label class="series-chip"><input type="checkbox" data-series="atlas" checked><span class="swatch sw-atlas"></span>UT99 Map Atlas</label>
+        <label class="series-chip"><input type="checkbox" data-series="bots" checked><span class="swatch sw-bots"></span>UT99 Bot Lab</label>
+        <label class="series-chip"><input type="checkbox" data-series="sounds" checked><span class="swatch sw-sounds"></span>UT99 Audio Lab</label>
         <label class="series-chip"><input type="checkbox" data-series="youtube" checked><span class="swatch sw-youtube"></span>YouTube</label>
         <label class="series-chip"><input type="checkbox" data-series="insights" checked><span class="swatch sw-insights"></span>Insights</label>
         <label class="series-chip" id="otherSeriesChip" hidden><input type="checkbox" data-series="other" checked><span class="swatch sw-other"></span>Other Paths</label>

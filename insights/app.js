@@ -14,6 +14,8 @@
     main:     { key: 'main',     label: 'Main · UT99 AI Toolkit', short: 'Main Page', color: '#f4b740', fillClass: '',            ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
     race:     { key: 'race',     label: '50 Caps, One Race',      short: '50 Caps',   color: '#ff5a48', fillClass: 'fill-race',   ramp: ['#162033', '#7a2c26', '#ff5a48', '#ffa397'] },
     atlas:    { key: 'atlas',    label: 'UT99 Map Atlas',         short: 'Map Atlas', color: '#52d3ff', fillClass: 'fill-cyan',   ramp: ['#162033', '#1c5d78', '#52d3ff', '#b4eeff'] },
+    bots:     { key: 'bots',     label: 'UT99 Bot Lab',           short: 'Bot Lab',   color: '#ff8c38', fillClass: 'fill-bots',   ramp: ['#162033', '#7a441a', '#ff8c38', '#ffc89b'] },
+    sounds:   { key: 'sounds',   label: 'UT99 Audio Lab',         short: 'Audio Lab', color: '#f472b6', fillClass: 'fill-sounds', ramp: ['#162033', '#783459', '#f472b6', '#fbcfe8'] },
     youtube:  { key: 'youtube',  label: 'YouTube Telemetry',      short: 'YouTube',   color: '#3ddc97', fillClass: 'fill-green',  ramp: ['#162033', '#1a6646', '#3ddc97', '#a7f3d0'] },
     insights: { key: 'insights', label: 'Insights Observatory',   short: 'Insights',  color: '#a78bfa', fillClass: 'fill-violet', ramp: ['#162033', '#4f3a8a', '#a78bfa', '#ddd6fe'] },
     other:    { key: 'other',    label: 'Other Paths',            short: 'Other',     color: '#64748b', fillClass: '',            ramp: ['#162033', '#3b4a62', '#64748b', '#cbd5e1'] },
@@ -24,6 +26,8 @@
     { name: 'Main Page (UT99 AI Toolkit)', path: '/',                  url: '../',                  expectTracked: true },
     { name: '50 Caps, One Race',           path: '/50-caps-one-race/', url: '../50-caps-one-race/', expectTracked: true },
     { name: 'UT99 Map Atlas',              path: '/map-atlas/',        url: '../map-atlas/',        expectTracked: true },
+    { name: 'UT99 Bot Lab',                path: '/bots/',             url: '../bots/',             expectTracked: true },
+    { name: 'UT99 Audio Lab',              path: '/sounds/',           url: '../sounds/',           expectTracked: true },
     { name: 'YouTube Telemetry',           path: '/youtube/',          url: '../youtube/',          expectTracked: true, expectNoIndex: true },
     { name: 'Stealth Insights (this page)',path: '/insights/',         url: './',                   expectTracked: true, expectNoIndex: true },
   ];
@@ -32,10 +36,10 @@
     token: '',
     demo: false,
     range: '30d',
-    scope: 'all',          // 'all' | 'main' | 'race' | 'atlas' | 'youtube' | 'insights'
+    scope: 'all',          // 'all' | 'main' | 'race' | 'atlas' | 'bots' | 'sounds' | 'youtube' | 'insights'
     chartMode: 'lines',    // 'lines' | 'stacked' | 'bars'
     chartGran: 'auto',     // 'auto' | 'hourly' | 'daily' | 'cumulative'
-    visibleSeries: { total: true, main: true, race: true, atlas: true, youtube: true, insights: true, other: true },
+    visibleSeries: { total: true, main: true, race: true, atlas: true, bots: true, sounds: true, youtube: true, insights: true, other: true },
     tzMode: 'local',       // 'local' | 'utc'
     refTab: 'sources',     // 'sources' | 'channels'
     techTab: 'systems',    // 'systems' | 'browsers' | 'sizes' | 'languages'
@@ -83,6 +87,8 @@
     if (p === '/' || p === '') return 'main';
     if (p === '/50-caps-one-race' || p.startsWith('/50-caps-one-race/')) return 'race';
     if (p === '/map-atlas' || p.startsWith('/map-atlas/')) return 'atlas';
+    if (p === '/bots' || p.startsWith('/bots/')) return 'bots';
+    if (p === '/sounds' || p.startsWith('/sounds/')) return 'sounds';
     if (p === '/youtube' || p.startsWith('/youtube/')) return 'youtube';
     if (p === '/insights' || p.startsWith('/insights/')) return 'insights';
     return 'other';
@@ -222,12 +228,14 @@
 
     const mainS     = makeSeries(86, 400, 4, 101);
     const atlasS    = makeSeries(74, 400, 2, 202);
+    const botsS     = makeSeries(64, 400, 1, 252);
+    const soundsS   = makeSeries(58, 400, 1, 277);
     const raceS     = makeSeries(52, 400, 6, 303);
     const youtubeS  = makeSeries(38, 400, 3, 353);
     const insightsS = makeSeries(8,  400, 1, 404);
 
     const totalStats = mainS.stats.map((s, i) => {
-      const hourly = s.hourly.map((v, h) => Math.round((v + atlasS.stats[i].hourly[h] + raceS.stats[i].hourly[h] + youtubeS.stats[i].hourly[h] + insightsS.stats[i].hourly[h]) * 0.84));
+      const hourly = s.hourly.map((v, h) => Math.round((v + atlasS.stats[i].hourly[h] + botsS.stats[i].hourly[h] + soundsS.stats[i].hourly[h] + raceS.stats[i].hourly[h] + youtubeS.stats[i].hourly[h] + insightsS.stats[i].hourly[h]) * 0.80));
       const daily = hourly.reduce((a, b) => a + b, 0);
       return { day: s.day, daily, hourly };
     });
@@ -240,13 +248,15 @@
         { path_id: 1, path: '/',                  title: 'UT99 AI Toolkit · Unreal Tournament × Claude Code', event: false, count: mainS.count,     stats: mainS.stats },
         { path_id: 2, path: '/map-atlas/',        title: 'UT99 Map Atlas — All 54 Stock Maps + EatSleepUT Top 10', event: false, count: atlasS.count,    stats: atlasS.stats },
         { path_id: 3, path: '/50-caps-one-race/', title: '50 Caps, One Race — 150 Verified UT99 Flag Captures', event: false, count: raceS.count,     stats: raceS.stats },
-        { path_id: 4, path: '/youtube/',          title: 'bustacell · YouTube Channel Telemetry', event: false, count: youtubeS.count,  stats: youtubeS.stats },
-        { path_id: 5, path: '/insights/',         title: 'bustacell · Stealth Telemetry Observatory', event: false, count: insightsS.count, stats: insightsS.stats },
+        { path_id: 4, path: '/bots/',             title: 'UT99 Bot Yearbook & Mind Lab', event: false, count: botsS.count,     stats: botsS.stats },
+        { path_id: 5, path: '/sounds/',           title: 'UT99 Audio Observatory & Sound Lab', event: false, count: soundsS.count,   stats: soundsS.stats },
+        { path_id: 6, path: '/youtube/',          title: 'bustacell · YouTube Channel Telemetry', event: false, count: youtubeS.count,  stats: youtubeS.stats },
+        { path_id: 7, path: '/insights/',         title: 'bustacell · Stealth Telemetry Observatory', event: false, count: insightsS.count, stats: insightsS.stats },
       ],
     };
     const totalData = { total: totalCount, total_events: 0, total_utc: totalCount, stats: totalStats };
 
-    const scopeScale = { all: 1.0, main: 0.44, race: 0.24, atlas: 0.36, youtube: 0.18, insights: 0.05 };
+    const scopeScale = { all: 1.0, main: 0.44, race: 0.24, atlas: 0.36, bots: 0.32, sounds: 0.28, youtube: 0.18, insights: 0.05 };
     const mkLocations = (scope) => {
       const f = scopeScale[scope] || 1;
       const base = [
@@ -287,6 +297,14 @@
           ['reddit.com/r/unrealtournament', 158, 'h'], ['youtube.com', 132, 'h'], ['bustacell.github.io', 92, 'h'],
           ['oldunreal.com', 52, 'h'], ['Google', 48, 'g'], ['github.com/bustacell/ut99-ai-toolkit', 38, 'h'],
         ],
+        bots: [
+          ['youtube.com', 148, 'h'], ['bustacell.github.io', 112, 'h'], ['reddit.com/r/unrealtournament', 94, 'h'],
+          ['ut99.org', 42, 'h'], ['Google', 34, 'g'],
+        ],
+        sounds: [
+          ['youtube.com', 136, 'h'], ['bustacell.github.io', 98, 'h'], ['reddit.com/r/unrealtournament', 88, 'h'],
+          ['discord.com', 44, 'h'], ['Google', 31, 'g'],
+        ],
         youtube: [
           ['youtube.com', 140, 'h'], ['bustacell.github.io', 68, 'h'], ['reddit.com/r/unrealtournament', 44, 'h'],
           ['(Direct)', 36, 'h'],
@@ -312,6 +330,8 @@
         main: 'youtube.com',
         race: 'eatsleeput.com',
         atlas: 'reddit.com/r/unrealtournament',
+        bots: 'youtube.com',
+        sounds: 'youtube.com',
         youtube: 'youtube.com',
         insights: 'Direct / bookmark',
       },
@@ -359,6 +379,8 @@
       main: mkBucket('main'),
       race: mkBucket('race'),
       atlas: mkBucket('atlas'),
+      bots: mkBucket('bots'),
+      sounds: mkBucket('sounds'),
       youtube: mkBucket('youtube'),
       insights: mkBucket('insights'),
       other: mkBucket('other'),
@@ -398,10 +420,10 @@
         }
       });
     } else {
-      buckets.total.count = buckets.main.count + buckets.race.count + buckets.atlas.count + buckets.youtube.count + buckets.insights.count + buckets.other.count;
+      buckets.total.count = buckets.main.count + buckets.race.count + buckets.atlas.count + buckets.bots.count + buckets.sounds.count + buckets.youtube.count + buckets.insights.count + buckets.other.count;
       days.forEach((_, idx) => {
         const t = buckets.total.daily[idx];
-        ['main', 'race', 'atlas', 'youtube', 'insights', 'other'].forEach((k) => {
+        ['main', 'race', 'atlas', 'bots', 'sounds', 'youtube', 'insights', 'other'].forEach((k) => {
           t.count += buckets[k].daily[idx].count;
           for (let hr = 0; hr < 24; hr++) t.hourly[hr] += buckets[k].daily[idx].hourly[hr];
         });
@@ -564,7 +586,7 @@
   async function loadPerPageTopRefs(seq) {
     if (!state.token || !state.buckets) return;
     const { start, end } = state.rangeWindow;
-    for (const k of ['main', 'race', 'atlas', 'youtube', 'insights']) {
+    for (const k of ['main', 'race', 'atlas', 'bots', 'sounds', 'youtube', 'insights']) {
       if (seq !== state.syncSeq) return;
       const b = state.buckets[k];
       if (!b || !b.count || !b.rawPaths.length) { state.pageTopRefs[k] = 'No visits yet'; continue; }
@@ -737,13 +759,15 @@
     const b = state.buckets;
     const activeBucket = state.scope === 'all' ? b.total : b[state.scope];
     const daysCount = Math.max(1, b.days.length);
-    const pageSum = b.main.count + b.race.count + b.atlas.count + b.youtube.count + b.insights.count + b.other.count;
+    const pageSum = b.main.count + b.race.count + b.atlas.count + b.bots.count + b.sounds.count + b.youtube.count + b.insights.count + b.other.count;
 
     // Scope pills counts
     $('#pillCountAll').textContent = fmtNum(b.total.count);
     $('#pillCountMain').textContent = fmtNum(b.main.count);
     $('#pillCountRace').textContent = fmtNum(b.race.count);
     $('#pillCountAtlas').textContent = fmtNum(b.atlas.count);
+    $('#pillCountBots').textContent = fmtNum(b.bots.count);
+    $('#pillCountSounds').textContent = fmtNum(b.sounds.count);
     $('#pillCountYoutube').textContent = fmtNum(b.youtube.count);
     $('#pillCountInsights').textContent = fmtNum(b.insights.count);
 
@@ -790,6 +814,8 @@
     $('#sbMain').style.width     = (b.main.count     / denom * 100).toFixed(2) + '%';
     $('#sbRace').style.width     = (b.race.count     / denom * 100).toFixed(2) + '%';
     $('#sbAtlas').style.width    = (b.atlas.count    / denom * 100).toFixed(2) + '%';
+    $('#sbBots').style.width     = (b.bots.count     / denom * 100).toFixed(2) + '%';
+    $('#sbSounds').style.width   = (b.sounds.count   / denom * 100).toFixed(2) + '%';
     $('#sbYoutube').style.width  = (b.youtube.count  / denom * 100).toFixed(2) + '%';
     $('#sbInsights').style.width = (b.insights.count / denom * 100).toFixed(2) + '%';
     $('#sbOther').style.width    = (b.other.count    / denom * 100).toFixed(2) + '%';
@@ -797,6 +823,8 @@
       `<span style="color:var(--gold)">● Main ${fmtPct(b.main.count, pageSum)}</span>`,
       `<span style="color:var(--race)">● 50 Caps ${fmtPct(b.race.count, pageSum)}</span>`,
       `<span style="color:var(--cyan)">● Atlas ${fmtPct(b.atlas.count, pageSum)}</span>`,
+      `<span style="color:var(--bots)">● Bots ${fmtPct(b.bots.count, pageSum)}</span>`,
+      `<span style="color:var(--sounds)">● Sounds ${fmtPct(b.sounds.count, pageSum)}</span>`,
       `<span style="color:var(--green)">● YouTube ${fmtPct(b.youtube.count, pageSum)}</span>`,
       `<span style="color:var(--violet)">● Insights ${fmtPct(b.insights.count, pageSum)}</span>`,
       b.other.count > 0 ? `<span style="color:#94a3b8">● Other ${fmtPct(b.other.count, pageSum)}</span>` : '',
@@ -807,6 +835,8 @@
       ['main',     'Main',     PAGES.main.color],
       ['race',     'Race',     PAGES.race.color],
       ['atlas',    'Atlas',    PAGES.atlas.color],
+      ['bots',     'Bots',     PAGES.bots.color],
+      ['sounds',   'Sounds',   PAGES.sounds.color],
       ['youtube',  'Youtube',  PAGES.youtube.color],
       ['insights', 'Insights', PAGES.insights.color],
     ];
@@ -861,6 +891,8 @@
             main:     b.main.daily[i].hourly[h]     || 0,
             race:     b.race.daily[i].hourly[h]     || 0,
             atlas:    b.atlas.daily[i].hourly[h]    || 0,
+            bots:     b.bots.daily[i].hourly[h]     || 0,
+            sounds:   b.sounds.daily[i].hourly[h]   || 0,
             youtube:  b.youtube.daily[i].hourly[h]  || 0,
             insights: b.insights.daily[i].hourly[h] || 0,
             other:    b.other.daily[i].hourly[h]    || 0,
@@ -877,6 +909,8 @@
           main:     b.main.daily[i].count     || 0,
           race:     b.race.daily[i].count     || 0,
           atlas:    b.atlas.daily[i].count    || 0,
+          bots:     b.bots.daily[i].count     || 0,
+          sounds:   b.sounds.daily[i].count   || 0,
           youtube:  b.youtube.daily[i].count  || 0,
           insights: b.insights.daily[i].count || 0,
           other:    b.other.daily[i].count    || 0,
@@ -886,7 +920,7 @@
     }
 
     if (gran === 'cumulative') {
-      const acc = { main: 0, race: 0, atlas: 0, youtube: 0, insights: 0, other: 0, total: 0 };
+      const acc = { main: 0, race: 0, atlas: 0, bots: 0, sounds: 0, youtube: 0, insights: 0, other: 0, total: 0 };
       pts.forEach((p) => {
         for (const k of Object.keys(acc)) { acc[k] += p[k]; p[k] = acc[k]; }
       });
@@ -910,7 +944,7 @@
     const plotW = W - pad.left - pad.right;
     const plotH = H - pad.top - pad.bottom;
 
-    const pageKeys = ['main', 'race', 'atlas', 'youtube', 'insights'].concat(state.buckets.other.count > 0 ? ['other'] : []);
+    const pageKeys = ['main', 'race', 'atlas', 'bots', 'sounds', 'youtube', 'insights'].concat(state.buckets.other.count > 0 ? ['other'] : []);
     const activePageKeys = pageKeys.filter((k) => state.visibleSeries[k]);
     const showTotal = state.visibleSeries.total && state.chartMode === 'lines';
 
@@ -934,7 +968,7 @@
     const yOf = (v) => pad.top + plotH - (v / yMax) * plotH;
 
     let out = `<defs>`;
-    ['main', 'race', 'atlas', 'youtube', 'insights', 'other', 'total'].forEach((k) => {
+    ['main', 'race', 'atlas', 'bots', 'sounds', 'youtube', 'insights', 'other', 'total'].forEach((k) => {
       out += `<linearGradient id="cg-${k}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="${PAGES[k].color}" stop-opacity=".30"/>
         <stop offset="100%" stop-color="${PAGES[k].color}" stop-opacity=".02"/>
@@ -1477,6 +1511,8 @@
         { k: 'main',     label: 'Main Page (UT99 AI Toolkit)', c: b.main.count,     d: computeHalfDelta(b.main.daily) },
         { k: 'race',     label: '50 Caps, One Race',           c: b.race.count,     d: computeHalfDelta(b.race.daily) },
         { k: 'atlas',    label: 'UT99 Map Atlas',              c: b.atlas.count,    d: computeHalfDelta(b.atlas.daily) },
+        { k: 'bots',     label: 'UT99 Bot Lab',                c: b.bots.count,     d: computeHalfDelta(b.bots.daily) },
+        { k: 'sounds',   label: 'UT99 Audio Lab',              c: b.sounds.count,   d: computeHalfDelta(b.sounds.daily) },
         { k: 'youtube',  label: 'YouTube Telemetry',           c: b.youtube.count,  d: computeHalfDelta(b.youtube.daily) },
         { k: 'insights', label: 'Insights Observatory',        c: b.insights.count, d: computeHalfDelta(b.insights.daily) },
       ];
@@ -1487,7 +1523,7 @@
         signals.push({
           ico: '🏆', cls: '',
           title: `Traffic leader: ${leader.label}`,
-          body: `Captures ${fmtPct(leader.c, pageSum)} (${fmtNum(leader.c)} hits) of tracked visits across your 5 properties in this ${state.range.toUpperCase()} window.`,
+          body: `Captures ${fmtPct(leader.c, pageSum)} (${fmtNum(leader.c)} hits) of tracked visits across your 7 properties in this ${state.range.toUpperCase()} window.`,
         });
       }
 
@@ -1731,6 +1767,8 @@
           main: state.buckets.main.count,
           race: state.buckets.race.count,
           atlas: state.buckets.atlas.count,
+          bots: state.buckets.bots.count,
+          sounds: state.buckets.sounds.count,
           youtube: state.buckets.youtube.count,
           insights: state.buckets.insights.count,
           other: state.buckets.other.count,
