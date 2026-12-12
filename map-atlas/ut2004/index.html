@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UT2004 Map Atlas — All 119 Official Arenas · Floor Plans, Onslaught Links &amp; 3D Stacks</title>
+  <meta name="description" content="Interactive architectural floor plans, downloadable SVGs &amp; PNGs, 3D exploded floor stacks, Onslaught PowerNode link setups, vehicle deployments, elevation cutaways, and Unreal Engine 2 bot navigation meshes for all 119 official Unreal Tournament 2004 maps.">
+  <meta property="og:title" content="UT2004 Map Atlas — All 119 Official Maps Floor Plans">
+  <meta property="og:description" content="Explore and batch-export SVG/PNG floor plans, Onslaught link setups, vehicle grids, and 3D floor stacks for all 119 official UT2004 arenas across DM, CTF, ONS, BR, DOM, and AS.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bustacell.github.io/map-atlas/ut2004/">
+  <meta property="og:image" content="https://bustacell.github.io/map-atlas/ut2004/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://bustacell.github.io/map-atlas/ut2004/">
+  <link rel="icon" href="favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#top">Skip to content</a>
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="UT2004 Map Atlas">
+        <span class="brand-pulse brand-pulse-ut2k4" aria-hidden="true"></span>
+        <span class="brand-title">UT2004 <span class="brand-sep">/</span> MAP ATLAS</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#observatory">Observatory</a>
+        <a href="#gallery">All 119 Maps</a>
+        <a href="#modes">ONS · BR · AS</a>
+        <a href="#ledger">Ledger</a>
+        <a href="#toolkit">Toolkit</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="../" title="Map Atlas Hub (UT99 &amp; UT2004)">← Atlas Hub</a>
+        <a class="btn btn-glass btn-sm" href="../ut99/" title="Switch to UT99 Map Atlas">UT99 →</a>
+        <button class="btn btn-ghost btn-sm" id="btnSurpriseTop" type="button" title="Load a random UT2004 map">✦ Random</button>
+        <button class="btn btn-gold btn-sm" id="btnOpenExportTop" type="button" title="Export maps as SVG, PNG, or batch ZIP">⬇ Export</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+        <div class="hero-scrim"></div>
+        <div class="hero-grid-overlay"></div>
+      </div>
+
+      <div class="hero-scan-tag" id="heroScanTag" aria-hidden="true">
+        <span class="ping"><i></i></span>
+        <span id="heroScanText">SCANNING · ONS-TORLAN · TORLAN</span>
+      </div>
+
+      <div class="wrap hero-content">
+        <div class="hero-eyebrow">
+          <span class="pill-live">UT2004 MAP ATLAS · UE2</span>
+          <span class="eyebrow-text">119 OFFICIAL ARENAS · STOCK + ECE + BONUS PACK · VECTOR FLOORPLANS</span>
+        </div>
+
+        <h1 class="hero-title">
+          EVERY ARENA.<br>
+          <span class="title-accent">EVERY NODE.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Architectural top-down floor plans, batch SVG &amp; PNG exports, interactive 3D floor stacks, live Onslaught PowerNode link setups, vehicle deployments, and Unreal Engine 2 bot navigation networks — extracted directly from all 119 official Unreal Tournament 2004 <code>.ut2</code> packages (BSP, StaticMeshes &amp; TerrainInfo).
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-gold btn-lg" href="#observatory">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 22 7.5 12 13 2 7.5 12 2"/><polyline points="2 12.5 12 18 22 12.5"/><polyline points="2 17.5 12 23 22 17.5"/></svg>
+            Launch Blueprint Observatory
+          </a>
+          <button class="btn btn-glass btn-lg" id="btnExportHero" type="button">
+            ⬇ Export All (SVG / PNG)
+          </button>
+          <button class="btn btn-ghost btn-lg" id="btnSurpriseHero" type="button">
+            Surprise Me ✦
+          </button>
+          <a class="btn btn-ghost btn-lg" href="../ut99/">
+            Switch to UT99 →
+          </a>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-stats" aria-label="UT2004 Atlas summary statistics">
+            <div class="stat-tile">
+              <div class="stat-label">UT2004 Arenas Mapped</div>
+              <div class="stat-val" id="heroStatMaps">119</div>
+              <div class="stat-sub">DM · CTF · ONS · BR · DOM · AS</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Vector SVG Sheets</div>
+              <div class="stat-val stat-gold" id="heroStatSvgs">—</div>
+              <div class="stat-sub" id="heroStatLevels">Multi-level splits + overviews</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Cataloged Actors</div>
+              <div class="stat-val stat-cyan" id="heroStatThings">—</div>
+              <div class="stat-sub" id="heroStatVehicles">Weapons, vehicles, nodes &amp; flags</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Bot Path Links</div>
+              <div class="stat-val" id="heroStatLinks">—</div>
+              <div class="stat-sub">Infantry, Road &amp; Flying ReachSpecs</div>
+            </div>
+          </div>
+
+          <div class="hero-venue" aria-label="Powered by UT2004 AI Toolkit">
+            <a class="venue-id" href="#toolkit">
+              <span class="ping" aria-hidden="true"><i></i></span>
+              <span class="venue-text">
+                <span class="venue-label">Extracted directly from .ut2 binaries by</span>
+                <span class="venue-name">ut2004-ai-toolkit<em> · atlas</em> <b>UE2</b></span>
+              </span>
+            </a>
+            <div class="venue-tags" aria-hidden="true">
+              <span>BSP + StaticMeshes</span><span>TerrainInfo</span><span>ONS Link Setups</span>
+            </div>
+            <button class="ip-copy" type="button" data-copy="python tools\atlas\map_atlas.py --all" title="Copy CLI command">
+              <span class="ip-k">CLI</span>
+              <code>map_atlas.py --all</code>
+              <span class="ip-act" data-copy-label>Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE BLUEPRINT OBSERVATORY -->
+    <section class="section" id="observatory">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">01 · INTERACTIVE BLUEPRINT OBSERVATORY</div>
+            <h2 class="section-title">Inspect Any Arena in 2D, 3D Stack &amp; Official SVG</h2>
+          </div>
+          <p class="section-note">
+            Pan and zoom crisp blueprints, switch live Onslaught PowerNode link setups, measure exact distances, explode multi-level maps in 3D orbit, watch infantry, road &amp; air bots traverse the real <code>ReachSpec</code> graph, or export unmodified vector SVGs &amp; PNGs.
+          </p>
+        </div>
+
+        <!-- FEATURED MAPS + QUICK PICKER -->
+        <div class="obs-picker-bar">
+          <div class="featured-tabs" id="featuredTabs" role="tablist" aria-label="Featured UT2004 arenas"></div>
+          <div class="quick-select-wrap">
+            <label for="quickMapSelect" class="qs-label">JUMP TO ANY OF 119 MAPS</label>
+            <select id="quickMapSelect" class="qs-select" aria-label="Jump to any UT2004 map"></select>
+          </div>
+        </div>
+
+        <!-- MAIN OBSERVATORY GRID -->
+        <div class="observatory-grid">
+          <div class="stage-shell" id="stageShell">
+            <!-- Stage Top HUD -->
+            <div class="stage-hud-top">
+              <div class="stage-arena-id">
+                <span class="mode-badge mode-ons" id="stageModeBadge">ONS</span>
+                <div>
+                  <div class="stage-map-name" id="stageMapName">ONS-Torlan</div>
+                  <div class="stage-map-sub" id="stageMapSub">Torlan · Streamline Studios/Hourences · 8-16 players</div>
+                </div>
+              </div>
+
+              <div class="stage-view-switch" role="group" aria-label="Viewport mode" id="viewSwitch">
+                <button class="seg-btn active" data-view="blueprint" type="button">Blueprint 2D</button>
+                <button class="seg-btn" data-view="3d" type="button">3D Floor Stack</button>
+                <button class="seg-btn" data-view="xray" type="button">Elevation X-Ray</button>
+                <button class="seg-btn" data-view="svg" type="button">Official SVG</button>
+              </div>
+
+              <div class="stage-clock-box">
+                <div class="clock-label">ARENA FOOTPRINT</div>
+                <div class="clock-val" id="stageDimsVal">—</div>
+                <div class="clock-fin" id="stageLevelStatus">ALL LEVELS</div>
+              </div>
+            </div>
+
+            <!-- Onslaught Live Link Setup Switcher (shown on ONS maps) -->
+            <div class="ons-setup-row" id="onsSetupRow" hidden>
+              <span class="ons-setup-tag"><i></i>ONSLAUGHT POWER LINK SETUP</span>
+              <div class="pill-group" id="onsSetupPills"></div>
+            </div>
+
+            <!-- Interactive Stage Viewport -->
+            <div class="canvas-wrap" id="canvasWrap">
+              <canvas id="stageCanvas" aria-label="Interactive UT2004 map floor plan"></canvas>
+              <div class="svg-viewer-layer" id="svgViewerLayer" hidden>
+                <div class="svg-pan-stage" id="svgPanStage">
+                  <img id="officialSvgImg" alt="Official ut2004-ai-toolkit SVG floor plan" draggable="false">
+                </div>
+              </div>
+
+              <!-- Loading veil -->
+              <div class="stage-loading" id="stageLoading" hidden>
+                <div class="loader-ring"></div>
+                <span>Loading UE2 geometry…</span>
+              </div>
+
+              <!-- Hover Inspection HUD -->
+              <div class="inspect-tooltip" id="inspectTooltip" hidden></div>
+
+              <!-- Active Pathfinder / Ruler Status Banner -->
+              <div class="focus-hud" id="routeHud" hidden>
+                <div class="focus-hud-head">
+                  <span class="focus-dot"></span>
+                  <span class="focus-rank" id="routeTag">BOT ROUTE</span>
+                  <span class="focus-name" id="routeTitle">Click start &amp; target</span>
+                  <button class="focus-clear" id="routeClear" type="button" title="Close tool" aria-label="Close tool">×</button>
+                </div>
+                <div class="focus-metrics" id="routeMetrics"></div>
+              </div>
+
+              <!-- Floating Viewport Tools -->
+              <div class="stage-float-tools">
+                <button class="float-tool" id="btnZoomIn" type="button" title="Zoom in (+)">+</button>
+                <button class="float-tool" id="btnZoomOut" type="button" title="Zoom out (-)">−</button>
+                <button class="float-tool" id="btnResetView" type="button" title="Reset camera / fit view (R)">◎</button>
+                <button class="float-tool" id="btnSnapshotPng" type="button" title="Download current viewport as PNG">⬇</button>
+                <button class="float-tool" id="btnFullscreen" type="button" title="Toggle fullscreen">⛶</button>
+              </div>
+
+              <div class="canvas-hint" id="canvasHint">Scroll zoom · Drag pan · Hover inspect · Click chips to ping</div>
+            </div>
+
+            <!-- Stage Control Deck -->
+            <div class="transport-deck">
+              <!-- Context Mode Row -->
+              <div class="deck-context-row" id="deckContextRow">
+                <!-- Blueprint 2D tools -->
+                <div class="ctx-panel" data-ctx="blueprint">
+                  <div class="ctrl-group">
+                    <button class="ctrl-btn ctrl-gold-toggle" id="btnRouteTool" type="button" title="Trace shortest Unreal bot path between two clicked points">
+                      ◈ Bot Route
+                    </button>
+                    <button class="ctrl-btn" id="btnRulerTool" type="button" title="Measure exact line-of-sight distance and traversal times between any two points">
+                      📏 Measure
+                    </button>
+                    <button class="ctrl-btn" id="btnSweepToggle" type="button" title="Toggle tactical radar sweep">
+                      ◌ Radar
+                    </button>
+                    <button class="ctrl-btn active" id="btnBotsToggle2d" type="button" title="Simulate bots traversing infantry, road &amp; air nav networks">
+                      ● Live Bots
+                    </button>
+                  </div>
+                  <div class="ctrl-group">
+                    <span class="ctrl-label">PALETTE</span>
+                    <div class="pill-group" id="paletteGroup">
+                      <button class="pill-btn active" data-pal="atlas" type="button">Atlas</button>
+                      <button class="pill-btn" data-pal="holo" type="button">Holo</button>
+                      <button class="pill-btn" data-pal="thermal" type="button">Thermal</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3D Stack tools -->
+                <div class="ctx-panel" data-ctx="3d" hidden>
+                  <div class="ctrl-group slider-group">
+                    <label class="ctrl-label" for="explodeSlider">EXPLODE FLOORS</label>
+                    <input type="range" id="explodeSlider" min="0" max="260" value="100" step="5">
+                    <span class="slider-val" id="explodeVal">100%</span>
+                  </div>
+                  <div class="ctrl-group">
+                    <button class="ctrl-btn active" id="btnAutoOrbit" type="button">↻ Auto-Orbit</button>
+                    <button class="ctrl-btn active" id="btnBotsToggle3d" type="button">● Live Bots</button>
+                  </div>
+                </div>
+
+                <!-- X-Ray tools -->
+                <div class="ctx-panel" data-ctx="xray" hidden>
+                  <div class="ctrl-group">
+                    <span class="ctrl-label">CUTAWAY AXIS</span>
+                    <div class="pill-group" id="xrayAxisGroup">
+                      <button class="pill-btn active" data-axis="x" type="button">Long Axis (X)</button>
+                      <button class="pill-btn" data-axis="y" type="button">Cross Axis (Y)</button>
+                    </div>
+                  </div>
+                  <div class="ctrl-group">
+                    <button class="ctrl-btn active" id="btnXrayPaths" type="button">Bot Links</button>
+                    <button class="ctrl-btn active" id="btnXrayArcs" type="button">Warp &amp; Jump Arcs</button>
+                  </div>
+                </div>
+
+                <!-- Official SVG tools -->
+                <div class="ctx-panel" data-ctx="svg" hidden>
+                  <div class="ctrl-group">
+                    <span class="ctrl-label">TOOLKIT SHEET</span>
+                    <div class="pill-group" id="svgSheetPills"></div>
+                  </div>
+                  <div class="ctrl-group">
+                    <a class="ctrl-btn ctrl-play" id="btnDownloadSvgBar" href="#" download>⬇ SVG</a>
+                    <button class="ctrl-btn" id="btnDownloadSvgAsPngBar" type="button">⬇ PNG (2K)</button>
+                    <a class="ctrl-btn" id="btnOpenRawSvg" href="#" target="_blank" rel="noopener">Raw ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layer Toggle Strip (for 2D / 3D / X-Ray) -->
+              <div class="layers-row" id="layersRow">
+                <span class="ctrl-label">LAYERS</span>
+                <div class="layer-chips" id="layerChips">
+                  <button class="lchip active" data-layer="floors" type="button"><i style="background:#347886"></i>Floors</button>
+                  <button class="lchip active" data-layer="paths" type="button"><i style="background:#38e2ff"></i>Bot Paths</button>
+                  <button class="lchip active" data-layer="onslinks" type="button"><i style="background:#84f55a"></i>Power Links</button>
+                  <button class="lchip active" data-layer="vehicles" type="button"><i style="background:#ff8c38"></i>Vehicles · Turrets</button>
+                  <button class="lchip active" data-layer="weapons" type="button"><i style="background:#ffffff"></i>Weapons</button>
+                  <button class="lchip active" data-layer="powerups" type="button"><i style="background:#ec5cdc"></i>Power-ups</button>
+                  <button class="lchip active" data-layer="armor" type="button"><i style="background:#fac446"></i>Shields</button>
+                  <button class="lchip active" data-layer="health" type="button"><i style="background:#5cdc8c"></i>Health</button>
+                  <button class="lchip active" data-layer="specials" type="button"><i style="background:#ff963c"></i>Objectives · Tele · Lifts</button>
+                  <button class="lchip active" data-layer="spawns" type="button"><i style="background:#eb4840"></i>Spawns</button>
+                  <button class="lchip" data-layer="adrenaline" type="button"><i style="background:#64f0e8"></i>Adrenaline</button>
+                  <button class="lchip" data-layer="ammo" type="button"><i style="background:#96aac8"></i>Ammo</button>
+                  <button class="lchip active" data-layer="labels" type="button"><i style="background:#e2eaf5"></i>Labels</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT TACTICAL INSPECTOR & LEVEL STACK TOWER -->
+          <aside class="inspector-tower" aria-label="Level stack and tactical manifest">
+            <div class="tower-head">
+              <div>
+                <div class="tower-title">FLOOR STACK &amp; MANIFEST</div>
+                <div class="tower-sub">Slice levels · Click item to sonar-ping</div>
+              </div>
+              <span class="tower-count" id="towerLevelBadge">1 LEVEL</span>
+            </div>
+
+            <div class="inspector-body">
+              <!-- Official Map Description (shown when present) -->
+              <div class="insp-block" id="inspDescBlock" hidden>
+                <div class="insp-kicker"><span>ARENA BRIEFING</span></div>
+                <p class="insp-desc" id="inspDescText"></p>
+              </div>
+
+              <!-- Interactive Level Stack Diagram -->
+              <div class="insp-block">
+                <div class="insp-kicker">
+                  <span>ELEVATION BANDS</span>
+                  <span class="insp-meta" id="inspZSpan">—</span>
+                </div>
+                <div class="level-stack" id="levelStack"></div>
+              </div>
+
+              <!-- Assault Objectives Sequence (shown on AS maps) -->
+              <div class="insp-block" id="inspAsBlock" hidden>
+                <div class="insp-kicker">
+                  <span>ASSAULT OBJECTIVES</span>
+                  <span class="insp-meta" id="inspAsCount"></span>
+                </div>
+                <div class="as-obj-list" id="asObjList"></div>
+              </div>
+
+              <!-- Interactive Item Manifest (click to sonar ping!) -->
+              <div class="insp-block">
+                <div class="insp-kicker">
+                  <span>ARSENAL, VEHICLES &amp; OBJECTIVES</span>
+                  <button class="insp-clear-ping" id="btnClearPing" type="button" hidden>Clear Ping ×</button>
+                </div>
+                <div class="manifest-chips" id="manifestChips"></div>
+              </div>
+
+              <!-- Compact Architectural Telemetry -->
+              <div class="insp-block">
+                <div class="insp-kicker"><span>UE2 TELEMETRY</span></div>
+                <div class="dossier-grid" id="dossierGrid"></div>
+              </div>
+
+              <!-- Official Toolkit SVG Export Box -->
+              <div class="insp-block insp-svg-box">
+                <div class="insp-kicker">
+                  <span>EXPORT · SVG &amp; PNG</span>
+                  <button class="insp-export-link" id="btnExportMapQuick" type="button">Batch Export…</button>
+                </div>
+                <div class="insp-quick-exports">
+                  <button class="exp-pill-btn" id="btnExportCanvasPng" type="button" title="Save current Observatory view (2D/3D/X-Ray) as PNG">⬇ Current View PNG</button>
+                  <button class="exp-pill-btn gold" id="btnExportAllQuick" type="button" title="Open Export All (ZIP) dialog">⬇ Export All (ZIP)</button>
+                </div>
+                <div class="svg-dl-list" id="svgDlList"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: COMPLETE 119-MAP VISUAL GALLERY -->
+    <section class="section section-alt" id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">02 · COMPLETE 119-MAP BLUEPRINT GALLERY</div>
+            <h2 class="section-title">Every Official UT2004 Arena</h2>
+          </div>
+          <p class="section-note">
+            Every silhouette below is extracted from the real walkable BSP, StaticMesh, and TerrainInfo geometry of the compiled <code>.ut2</code> packages. Filter by game mode, vehicle, weapon, designer, or architectural trait — click any card to inspect or export SVG / PNG.
+          </p>
+        </div>
+
+        <div class="ledger-toolbar">
+          <div class="scope-tabs" id="galleryModeTabs" role="tablist" aria-label="Filter maps by game mode">
+            <button class="scope-btn active" data-mode="ALL" type="button">All <span id="cntALL">119</span></button>
+            <button class="scope-btn" data-mode="DM" type="button">DM <span id="cntDM">46</span></button>
+            <button class="scope-btn" data-mode="CTF" type="button">CTF <span id="cntCTF">25</span></button>
+            <button class="scope-btn" data-mode="ONS" type="button">ONS <span id="cntONS">13</span></button>
+            <button class="scope-btn" data-mode="BR" type="button">BR <span id="cntBR">12</span></button>
+            <button class="scope-btn" data-mode="DOM" type="button">DOM <span id="cntDOM">12</span></button>
+            <button class="scope-btn" data-mode="AS" type="button">AS <span id="cntAS">11</span></button>
+          </div>
+
+          <div class="ledger-filters">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="gallerySearch" placeholder="Search map, author, weapon, vehicle, song…" autocomplete="off">
+              <button class="search-clear" id="gallerySearchClear" type="button" hidden aria-label="Clear search">×</button>
+            </div>
+            <button class="btn btn-glass btn-sm" id="btnExportGallery" type="button" title="Batch export filtered or all 119 maps as SVG / PNG ZIP">⬇ Export Maps (ZIP)</button>
+          </div>
+        </div>
+
+        <div class="trait-bar">
+          <div class="quick-pills" id="traitPills">
+            <button class="qpill active" data-trait="all" type="button">All</button>
+            <button class="qpill" data-trait="multi" type="button">Multi-Level (2+ Floors)</button>
+            <button class="qpill" data-trait="vehicles" type="button">Vehicles</button>
+            <button class="qpill" data-trait="1on1" type="button">1on1 Duel</button>
+            <button class="qpill" data-trait="redeemer" type="button">Redeemer</button>
+            <button class="qpill" data-trait="painter" type="button">Ion Painter</button>
+            <button class="qpill" data-trait="udamage" type="button">Damage Amp</button>
+            <button class="qpill" data-trait="belt" type="button">Super Shield</button>
+            <button class="qpill" data-trait="locker" type="button">Weapon Lockers</button>
+            <button class="qpill" data-trait="terrain" type="button">Outdoor Terrain</button>
+            <button class="qpill" data-trait="teleporter" type="button">Teleporters</button>
+            <button class="qpill" data-trait="jumppad" type="button">Jump Pads</button>
+            <button class="qpill" data-trait="lift" type="button">Lifts</button>
+          </div>
+          <span class="gallery-count" id="galleryCount">Showing 119 of 119 UT2004 arenas</span>
+        </div>
+
+        <div class="blueprint-grid" id="blueprintGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SIGNATURE UT2004 MODES SPOTLIGHT -->
+    <section class="section venue-section" id="modes">
+      <div class="venue-glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">03 · SIGNATURE UT2004 MODES</div>
+            <h2 class="section-title">Vehicular Warfare, Bombing Run &amp; Objective Assault</h2>
+          </div>
+          <p class="section-note">
+            Unreal Engine 2 expanded the tournament from tight indoor arenas to sprawling outdoor terrain, PowerNode networks, spacefighters, and multi-stage vehicular assaults. Explore or batch-export each signature collection below.
+          </p>
+        </div>
+
+        <div class="mode-spotlight-grid" id="modeSpotlightGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ARCHITECTURAL LEDGER -->
+    <section class="section section-alt" id="ledger">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">04 · COMPLETE ARCHITECTURAL LEDGER</div>
+            <h2 class="section-title">Compare Dimensions, Vehicles, Meshes &amp; Bot Paths</h2>
+          </div>
+          <p class="section-note">
+            Sort all 119 official UT2004 arenas by floor area, vertical elevation span, multi-level stack depth, vehicle count, arsenal size, or UE2 bot path complexity.
+          </p>
+        </div>
+
+        <div class="ledger-meta-bar">
+          <span id="ledgerCount">119 official UT2004 maps</span>
+          <span class="ledger-tip">Scale: 52.5 Unreal Units ≈ 1 meter · Click any column header to sort</span>
+        </div>
+
+        <div class="table-shell">
+          <table class="ledger-table" id="ledgerTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="mode">Mode <i class="sort-ic"></i></th>
+                <th class="sortable active-sort" data-sort="name">Map <i class="sort-ic">▲</i></th>
+                <th class="sortable" data-sort="author">Designer <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="levels">Lvl <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="areaM2">Area <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="dz">ΔZ <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="vehicles">Veh <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="weapons">Wpns <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="thingsTotal">Items <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="navLinks">Paths <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="song">Music <i class="sort-ic"></i></th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ARCHITECTURAL RECORDS & DESIGNERS -->
+    <section class="section" id="records">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">05 · ARCHITECTURAL RECORDS &amp; DESIGNERS</div>
+            <h2 class="section-title">Extremes of the UT2004 Atlas</h2>
+          </div>
+          <p class="section-note">
+            From massive Onslaught continents to razor-sharp 1on1 duel boxes — click any record card to inspect the champion arena, or click any level designer to filter their maps.
+          </p>
+        </div>
+
+        <div class="records-hero-grid" id="recordsHeroGrid"></div>
+
+        <div class="dual-box">
+          <div class="dual-head">
+            <span class="card-kicker">UT2004 LEVEL DESIGNERS</span>
+            <span class="dual-hint">Click any designer to filter the blueprint gallery above</span>
+          </div>
+          <div class="dual-chips" id="authorChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: POWERED BY UT2004 AI TOOLKIT -->
+    <section class="section section-alt venue-section" id="toolkit">
+      <div class="venue-glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="venue-grid">
+          <div class="venue-copy">
+            <div class="kicker">06 · HOW THESE BLUEPRINTS WERE MADE</div>
+            <h2 class="venue-title">Zero UnrealEd.<br><span>Pure .ut2 Binary Parsing.</span></h2>
+            <p class="venue-desc">
+              Every floor plan, SVG sheet, vehicle factory, Onslaught PowerNode link setup, StaticMesh floor, TerrainInfo heightmap, and bot navigation graph on this site was extracted directly from compiled Unreal Tournament 2004 <code>.ut2</code> and <code>.usx</code> packages using the open-source <strong>UT2004 AI Toolkit</strong>.
+            </p>
+
+            <div class="venue-ctas">
+              <a class="btn btn-gold btn-lg" href="https://github.com/bustacell/ut2004-ai-toolkit" target="_blank" rel="noopener">
+                UT2004 AI Toolkit on GitHub ↗
+              </a>
+              <a class="btn btn-glass btn-lg" href="../ut99/">
+                Explore UT99 Map Atlas →
+              </a>
+              <a class="btn btn-ghost btn-lg" href="../">
+                ← Map Atlas Hub
+              </a>
+            </div>
+          </div>
+
+          <aside class="ticket" aria-label="UT2004 AI Toolkit map atlas commands">
+            <div class="ticket-radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+
+            <div class="ticket-head">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>OPEN SOURCE · MIT LICENSE · PYTHON</span>
+            </div>
+
+            <div class="ticket-brand">ut2004-ai-toolkit<em> · atlas</em></div>
+            <div class="ticket-mode">Generate PNG + SVG + JSON floor plans for any UT2004 .ut2 map</div>
+
+            <div class="ticket-ip-k">Generate every playable map in your install</div>
+            <div class="ticket-ip">
+              <code>map_atlas.py <span>--all</span></code>
+              <button class="ticket-copy" type="button" data-copy="python tools\atlas\map_atlas.py --all">
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+
+            <div class="ub" role="region" aria-label="Single map and website export commands">
+              <div class="ub-bar"><span>POWERSHELL · SINGLE MAP + SITE DATA</span><span>PNG + SVG + JSON</span></div>
+              <div class="ub-row">
+                <span class="ub-name">python tools\atlas\map_atlas.py ONS-Torlan --paths</span>
+              </div>
+            </div>
+
+            <div class="ticket-links">
+              <a href="https://github.com/bustacell/ut2004-ai-toolkit" target="_blank" rel="noopener">UT2004 Toolkit GitHub ↗</a>
+              <a href="https://github.com/bustacell/ut2004-ai-toolkit/releases/latest" target="_blank" rel="noopener">Latest Release ↗</a>
+              <a href="../ut99/">UT99 Map Atlas →</a>
+              <a href="../">← Atlas Hub</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <div class="footer-brand">UT2004 MAP ATLAS</div>
+        <p class="footer-copy">
+          Architectural floor plans, interactive 3D stacks, and downloadable SVGs &amp; PNGs for all 119 official Unreal Tournament 2004 maps, built with
+          <a class="inline-link" href="https://github.com/bustacell/ut2004-ai-toolkit" target="_blank" rel="noopener">UT2004 AI Toolkit</a>.
+          Also explore the <a class="inline-link" href="../ut99/">UT99 Map Atlas</a>, <a class="inline-link" href="../../">UT99 AI Toolkit</a>, and the <a class="inline-link" href="../">Map Atlas Hub</a>.
+          Unreal Tournament 2004 is copyright Epic Games, Inc. and Digital Extremes. Unofficial fan project.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-ghost btn-sm" href="../">← Atlas Hub</a>
+        <a class="btn btn-glass btn-sm" href="../ut99/">UT99 Atlas →</a>
+        <a class="btn btn-ghost btn-sm" href="../../">UT99 AI Toolkit</a>
+        <a class="btn btn-gold btn-sm" href="https://github.com/bustacell/ut2004-ai-toolkit" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost btn-sm" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EXPORT & BATCH DOWNLOAD MODAL -->
+  <div class="modal-backdrop" id="exportModal" hidden role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">UT2004 MAP ATLAS · EXPORT ENGINE</div>
+          <h3 class="modal-title" id="exportModalTitle">Export Floor Plans (SVG &amp; PNG)</h3>
+        </div>
+        <button class="modal-close" id="btnCloseExport" type="button" aria-label="Close export modal">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="exp-field">
+          <label class="exp-label">1. WHICH MAPS TO EXPORT</label>
+          <div class="exp-seg" id="expScopeGroup">
+            <button class="exp-opt" data-scope="current" type="button">
+              <strong id="expScopeCurName">Current Map</strong>
+              <span id="expScopeCurSub">Active arena</span>
+            </button>
+            <button class="exp-opt" data-scope="filtered" type="button">
+              <strong>Filtered View</strong>
+              <span id="expScopeFiltSub">119 maps</span>
+            </button>
+            <button class="exp-opt" data-scope="ons" type="button">
+              <strong>Onslaught</strong>
+              <span>13 ONS maps</span>
+            </button>
+            <button class="exp-opt active" data-scope="all" type="button">
+              <strong>All 119 Maps</strong>
+              <span>Complete UT2004</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="exp-row-2">
+          <div class="exp-field">
+            <label class="exp-label">2. FILE FORMAT</label>
+            <div class="exp-seg" id="expFormatGroup">
+              <button class="exp-opt active" data-format="svg" type="button">
+                <strong>SVG</strong>
+                <span>Crisp vector</span>
+              </button>
+              <button class="exp-opt" data-format="png" type="button">
+                <strong>PNG</strong>
+                <span>Raster image</span>
+              </button>
+              <button class="exp-opt" data-format="both" type="button">
+                <strong>SVG + PNG</strong>
+                <span>Both formats</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="exp-field">
+            <label class="exp-label">3. FLOOR SHEETS</label>
+            <div class="exp-seg" id="expSheetsGroup">
+              <button class="exp-opt active" data-sheets="overview" type="button">
+                <strong>1 per Map</strong>
+                <span>Overview sheet</span>
+              </button>
+              <button class="exp-opt" data-sheets="all" type="button">
+                <strong>All Levels</strong>
+                <span>Every L1..Ln + all</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-field" id="expResField" hidden>
+          <label class="exp-label">PNG RESOLUTION</label>
+          <div class="exp-seg" id="expResGroup">
+            <button class="exp-opt active" data-res="2048" type="button">
+              <strong>2048 × 1152</strong>
+              <span>2K crisp (faster)</span>
+            </button>
+            <button class="exp-opt" data-res="3840" type="button">
+              <strong>3840 × 2160</strong>
+              <span>4K Ultra HD</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="exp-summary" id="expSummary">
+          Ready to package <strong>119 SVG files</strong> into a single downloadable <code>.zip</code> archive.
+        </div>
+
+        <div class="exp-progress" id="expProgressWrap" hidden>
+          <div class="exp-prog-top">
+            <span id="expProgText">Preparing archive…</span>
+            <span id="expProgPct">0%</span>
+          </div>
+          <div class="exp-prog-track"><div class="exp-prog-fill" id="expProgFill"></div></div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-ghost btn-sm" id="btnExpSingleViewPng" type="button">⬇ Snapshot Current Viewport (PNG)</button>
+        <div class="modal-foot-right">
+          <button class="btn btn-ghost btn-sm" id="btnCancelExport" type="button" hidden>Cancel</button>
+          <button class="btn btn-gold btn-sm" id="btnStartExport" type="button">⬇ Download .ZIP Archive</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+  <script data-goatcounter="https://bustacell.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -12,7 +12,7 @@
   const PAGES = {
     main:     { key: 'main',     label: 'Main · UT99 AI Toolkit', short: 'Main Page', color: '#f4b740', fillClass: '',            ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
     race:     { key: 'race',     label: '50 Caps, One Race',      short: '50 Caps',   color: '#ff5a48', fillClass: 'fill-race',   ramp: ['#162033', '#7a2c26', '#ff5a48', '#ffa397'] },
-    atlas:    { key: 'atlas',    label: 'UT99 Map Atlas',         short: 'Map Atlas', color: '#52d3ff', fillClass: 'fill-cyan',   ramp: ['#162033', '#1c5d78', '#52d3ff', '#b4eeff'] },
+    atlas:    { key: 'atlas',    label: 'Map Atlas (UT99/2004)',  short: 'Map Atlas', color: '#52d3ff', fillClass: 'fill-cyan',   ramp: ['#162033', '#1c5d78', '#52d3ff', '#b4eeff'] },
     bots:     { key: 'bots',     label: 'UT99 Bot Lab',           short: 'Bot Lab',   color: '#ff8c38', fillClass: 'fill-bots',   ramp: ['#162033', '#7a441a', '#ff8c38', '#ffc89b'] },
     sounds:   { key: 'sounds',   label: 'UT99 Audio Lab',         short: 'Audio Lab', color: '#f472b6', fillClass: 'fill-sounds', ramp: ['#162033', '#783459', '#f472b6', '#fbcfe8'] },
     discords: { key: 'discords', label: 'UT99 Discord Directory', short: 'Discords',  color: '#6c7aff', fillClass: 'fill-discords', ramp: ['#162033', '#313a85', '#6c7aff', '#c4cbff'] },
@@ -25,7 +25,9 @@
   const AUDIT_TARGETS = [
     { name: 'Main Page (UT99 AI Toolkit)', path: '/',                  url: '../',                  expectTracked: true },
     { name: '50 Caps, One Race',           path: '/50-caps-one-race/', url: '../50-caps-one-race/', expectTracked: true },
-    { name: 'UT99 Map Atlas',              path: '/map-atlas/',        url: '../map-atlas/',        expectTracked: true },
+    { name: 'Map Atlas Hub',               path: '/map-atlas/',        url: '../map-atlas/',        expectTracked: true },
+    { name: 'UT99 Map Atlas',              path: '/map-atlas/ut99/',   url: '../map-atlas/ut99/',   expectTracked: true },
+    { name: 'UT2004 Map Atlas',            path: '/map-atlas/ut2004/', url: '../map-atlas/ut2004/', expectTracked: true },
     { name: 'UT99 Bot Lab',                path: '/bots/',             url: '../bots/',             expectTracked: true },
     { name: 'UT99 Audio Lab',              path: '/sounds/',           url: '../sounds/',           expectTracked: true },
     { name: 'UT99 Discord Directory',      path: '/discords/',         url: '../discords/',         expectTracked: true },

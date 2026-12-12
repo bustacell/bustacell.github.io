@@ -2355,7 +2355,11 @@ code { font-family: var(--mono); }
   .obs-picker-bar { grid-template-columns: 1fr; }
   .featured-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .venue-tags { display: none; }
+  .nav-links { gap: 13px; }
   #btnSurpriseTop { display: none; }
+}
+@media (max-width: 1040px) {
+  .nav-links { display: none; }
 }
 @media (max-width: 980px) {
   .observatory-grid { grid-template-columns: 1fr; }
@@ -2383,4 +2387,208 @@ code { font-family: var(--mono); }
   #btnSurpriseTop { display: none; }
   .exp-row-2 { grid-template-columns: 1fr; }
   .exp-seg { grid-auto-flow: row; }
+}
+
+
+/* ==================== UT2004 ATLAS EXTENSIONS ==================== */
+.mode-ons { background: rgba(132, 245, 90, 0.14); border-color: rgba(132, 245, 90, 0.44); color: #b9ff9c; }
+.mode-br  { background: rgba(255, 140, 56, 0.15); border-color: rgba(255, 140, 56, 0.46); color: #ffc594; }
+
+.brand-pulse-ut2k4 {
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+.bp-tag.lime   { border-color: rgba(132, 245, 90, 0.38); color: #c4ffaa; background: rgba(132, 245, 90, 0.09); }
+.bp-tag.orange { border-color: rgba(255, 140, 56, 0.42); color: #ffc594; background: rgba(255, 140, 56, 0.1); }
+.bp-tag.cyan   { border-color: rgba(82, 211, 255, 0.38); color: var(--cyan-2); background: rgba(82, 211, 255, 0.08); }
+
+/* Onslaught Link Setup live bar */
+.ons-setup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(132, 245, 90, 0.08) 0%, rgba(56, 226, 255, 0.04) 100%);
+}
+.ons-setup-row[hidden] { display: none; }
+.ons-setup-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #b9ff9c;
+}
+.ons-setup-tag i {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #84f55a;
+  box-shadow: 0 0 8px #84f55a;
+}
+
+/* Official UT2004 LevelInfo briefing inside inspector */
+.insp-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 11px;
+}
+
+/* Assault Mission Briefing list */
+.as-obj-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.as-obj-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(62, 230, 168, 0.24);
+  background: rgba(62, 230, 168, 0.05);
+  color: var(--text);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.as-obj-item:hover, .as-obj-item.pinged {
+  border-color: var(--mint);
+  background: rgba(62, 230, 168, 0.14);
+}
+.as-obj-num {
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(62, 230, 168, 0.22);
+  color: var(--mint-2);
+}
+
+/* Signature Modes Showcase (ONS / BR / AS) */
+.mode-spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+.ms-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(16, 24, 38, 0.94) 0%, rgba(7, 11, 20, 0.96) 100%);
+  border: 1px solid var(--line-2);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.2s ease;
+}
+.ms-card:hover { transform: translateY(-3px); border-color: var(--ms-col, var(--cyan)); }
+.ms-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--ms-col, var(--cyan));
+  opacity: 0.85;
+}
+.ms-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ms-title {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+.ms-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.ms-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.ms-thumb-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: rgba(5, 8, 15, 0.72);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.16s ease, transform 0.14s ease;
+}
+.ms-thumb-btn:hover {
+  border-color: var(--ms-col, var(--cyan));
+  transform: translateY(-2px);
+}
+.ms-thumb-btn svg { width: 100%; height: 48px; }
+.ms-thumb-btn span {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--dim);
+}
+.ms-stats b { color: var(--text); }
+.ms-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.ms-actions .btn { flex: 1; justify-content: center; }
+
+/* Nav legend badges inside blueprint */
+.nav-legend-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+.nav-legend-pills span { display: inline-flex; align-items: center; gap: 4px; }
+.nav-legend-pills i { width: 8px; height: 2px; display: inline-block; border-radius: 2px; }
+
+@media (max-width: 1080px) {
+  .mode-spotlight-grid { grid-template-columns: 1fr; }
 }
