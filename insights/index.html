@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -61,7 +61,7 @@
             <span class="pill-count" id="pillCountRace">—</span>
           </button>
           <button type="button" role="tab" aria-selected="false" data-scope="atlas" class="scope-pill">
-            <span class="dot dot-atlas"></span>UT99 Map Atlas
+            <span class="dot dot-atlas"></span>Map Atlas
             <span class="pill-count" id="pillCountAtlas">—</span>
           </button>
           <button type="button" role="tab" aria-selected="false" data-scope="bots" class="scope-pill">
@@ -213,7 +213,7 @@
           <div class="pc-head">
             <div>
               <span class="pc-tag">ARCHITECTURAL · /map-atlas/</span>
-              <h3>UT99 Map Atlas</h3>
+              <h3>Map Atlas (UT99/2004)</h3>
             </div>
             <span class="delta-badge" id="cardDeltaAtlas">—</span>
           </div>
@@ -363,7 +363,7 @@
         <label class="series-chip"><input type="checkbox" data-series="total" checked><span class="swatch sw-total"></span>Total Site</label>
         <label class="series-chip"><input type="checkbox" data-series="main" checked><span class="swatch sw-main"></span>Main Page</label>
         <label class="series-chip"><input type="checkbox" data-series="race" checked><span class="swatch sw-race"></span>50 Caps, One Race</label>
-        <label class="series-chip"><input type="checkbox" data-series="atlas" checked><span class="swatch sw-atlas"></span>UT99 Map Atlas</label>
+        <label class="series-chip"><input type="checkbox" data-series="atlas" checked><span class="swatch sw-atlas"></span>Map Atlas (UT99/2004)</label>
         <label class="series-chip"><input type="checkbox" data-series="bots" checked><span class="swatch sw-bots"></span>UT99 Bot Lab</label>
         <label class="series-chip"><input type="checkbox" data-series="sounds" checked><span class="swatch sw-sounds"></span>UT99 Audio Lab</label>
         <label class="series-chip"><input type="checkbox" data-series="discords" checked><span class="swatch sw-discords"></span>UT99 Discords</label>
@@ -513,14 +513,33 @@
 
     <!-- GITHUB RELEASES & CONVERSION FUNNEL + LIVE TRACKING AUDITOR -->
     <section class="two-col">
-      <!-- GitHub Release Funnel -->
+      <!-- GitHub Release Funnel (UT99 + UT2004) -->
       <article class="panel" aria-labelledby="ghTitle">
         <div class="panel-head panel-head-wrap">
           <div>
             <p class="kicker">LIVE GITHUB TELEMETRY · ZERO AUTH NEEDED</p>
-            <h2 id="ghTitle">UT99 AI Toolkit Releases &amp; Funnel</h2>
+            <h2 id="ghTitle">AI Toolkit Releases &amp; Funnel</h2>
           </div>
-          <a class="btn btn-ghost btn-xs" href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">Repo ↗</a>
+          <div class="gh-head-controls">
+            <div class="seg seg-xs" id="ghRepoSeg" role="group" aria-label="GitHub repository">
+              <button type="button" data-ghrepo="all" class="active">All</button>
+              <button type="button" data-ghrepo="ut99">UT99</button>
+              <button type="button" data-ghrepo="ut2004">UT2004</button>
+            </div>
+            <a class="btn btn-ghost btn-xs" id="ghRepoLink" href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">UT99 ↗</a>
+            <a class="btn btn-ghost btn-xs" href="https://github.com/bustacell/ut2004-ai-toolkit" target="_blank" rel="noopener">UT2004 ↗</a>
+          </div>
+        </div>
+
+        <div class="gh-repo-compare" id="ghRepoCompare">
+          <div class="gh-repo-card" data-ghpick="ut99">
+            <div class="gh-rc-top"><strong>ut99-ai-toolkit</strong><span id="ghCmp99Stars">★ —</span></div>
+            <div class="gh-rc-meta"><span id="ghCmp99Dl">— DLs</span> · <span id="ghCmp99Rels">— rels</span> · <span id="ghCmp99Forks">— forks</span></div>
+          </div>
+          <div class="gh-repo-card is-ut2k4" data-ghpick="ut2004">
+            <div class="gh-rc-top"><strong>ut2004-ai-toolkit</strong><span id="ghCmp04Stars">★ —</span></div>
+            <div class="gh-rc-meta"><span id="ghCmp04Dl">— DLs</span> · <span id="ghCmp04Rels">— rels</span> · <span id="ghCmp04Forks">— forks</span></div>
+          </div>
         </div>
 
         <div class="gh-stats-row" id="ghStatsRow">
@@ -569,7 +588,7 @@
   </footer>
 
   <script src="world-paths.js"></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>

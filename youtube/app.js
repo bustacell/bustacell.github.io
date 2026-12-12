@@ -62,6 +62,16 @@
     return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
   }
 
+  function fmtDateTimeUTC(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return fmtDateShort(iso);
+    const datePart = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    const hh = String(d.getUTCHours()).padStart(2, '0');
+    const mm = String(d.getUTCMinutes()).padStart(2, '0');
+    return `${datePart} · ${hh}:${mm} UTC`;
+  }
+
   function fmtMonth(ym) {
     const [y, m] = ym.split('-').map(Number);
     if (!y || !m) return ym;
@@ -191,14 +201,14 @@
       : 'May 2020';
     if (ch.url) $('#channelLink').href = ch.url;
 
-    setStatus('live', 'LIVE · AUTO-UPDATED DAILY VIA YOUTUBE API');
+    setStatus('live', 'LIVE · AUTO-UPDATED EVERY 6H VIA YOUTUBE API');
     if (history.length) {
       const first = history[0].date;
       const last = history[history.length - 1].date;
       $('#metaSpan').textContent = `${first} → ${last} (${history.length.toLocaleString('en-US')}d)`;
     }
     $('#metaUpdated').textContent = data.meta?.updatedAt
-      ? `Synced ${fmtDateShort(data.meta.updatedAt)}`
+      ? `Synced ${fmtDateTimeUTC(data.meta.updatedAt)}`
       : '—';
 
     const rangeLabelMap = { '30d': '30D', '90d': '90D', '1y': '1Y', '3y': '3Y', 'all': 'UT ERA' };
@@ -215,6 +225,7 @@
     const lastSubs = rangedRows.length ? rangedRows[rangedRows.length - 1].subsTotal : null;
     const totalSubs = ch.subscribers ?? lastSubs;
     $('#kpiSubsValue').textContent = totalSubs != null ? fmtNum(totalSubs) : '—';
+    $('#kpiSubsValue').title = 'YouTube Data API v3 rounds public subscriber counts to 3 significant digits above 1K (10-sub steps)';
     const subsDeltaEl = $('#kpiSubsDelta');
     subsDeltaEl.textContent = `${fmtSigned(rangeSubsDelta)} (${rTag})`;
     subsDeltaEl.className = 'delta-badge ' + (rangeSubsDelta > 0 ? 'up' : rangeSubsDelta < 0 ? 'down' : '');
@@ -903,7 +914,7 @@
   async function init() {
     bindEvents();
     try {
-      const res = await fetch(DATA_URL, { cache: 'no-cache' });
+      const res = await fetch(`${DATA_URL}?v=${Math.floor(Date.now() / 60000)}`, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.data = await res.json();
       renderAll();

@@ -5,7 +5,10 @@
   'use strict';
 
   const GC_BASE = 'https://bustacell.goatcounter.com';
-  const GH_REPO = 'bustacell/ut99-ai-toolkit';
+  const GH_REPOS = {
+    ut99: 'bustacell/ut99-ai-toolkit',
+    ut2004: 'bustacell/ut2004-ai-toolkit',
+  };
   // Strictly read-only ("Read statistics" only) GoatCounter API token
   const DEFAULT_TOKEN = 'x78uub73lyqjkgkbwkq51fss13xj4qxkvkc4k20xt8b2df8o5f';
 
@@ -62,7 +65,8 @@
       sizes: [],
       languages: [],
     },
-    github: null,          // { repo, releases, totalDownloads }
+    github: null,          // { ut99: {...}, ut2004: {...} }
+    ghRepoTab: 'all',      // 'all' | 'ut99' | 'ut2004'
     auditResults: [],
     cache: new Map(),
     syncSeq: 0,
@@ -414,34 +418,47 @@
   }
 
   /* =========================================================================
-   * GITHUB LIVE TELEMETRY (ZERO AUTH REQUIRED)
+   * GITHUB LIVE TELEMETRY (ZERO AUTH REQUIRED — UT99 + UT2004)
    * ========================================================================= */
+  async function fetchOneRepoTelemetry(slug, key) {
+    const headers = { Accept: 'application/vnd.github+json' };
+    const [repoRes, relRes] = await Promise.all([
+      fetch(`https://api.github.com/repos/${slug}`, { headers }),
+      fetch(`https://api.github.com/repos/${slug}/releases?per_page=25`, { headers }),
+    ]);
+    if (!repoRes.ok) throw new Error(`${slug} HTTP ${repoRes.status}`);
+    const repo = await repoRes.json();
+    const releases = relRes.ok ? await relRes.json() : [];
+    const cleanRels = releases.filter((r) => !r.draft).map((r) => {
+      const zipAssets = (r.assets || []).filter((a) => a.name.endsWith('.zip'));
+      const allDownloads = (r.assets || []).reduce((s, a) => s + (a.download_count || 0), 0);
+      const zipSize = zipAssets[0] ? zipAssets[0].size : 0;
+      return {
+        repoKey: key,
+        tag: r.tag_name,
+        name: r.name || r.tag_name,
+        date: r.published_at,
+        downloads: allDownloads,
+        size: zipSize,
+        url: r.html_url,
+      };
+    }).sort((a, b) => new Date(b.date) - new Date(a.date));
+    const totalDownloads = cleanRels.reduce((s, r) => s + r.downloads, 0);
+    return { slug, repo, releases: cleanRels, totalDownloads };
+  }
+
   async function loadGithubTelemetry() {
     try {
-      const headers = { Accept: 'application/vnd.github+json' };
-      const [repoRes, relRes] = await Promise.all([
-        fetch(`https://api.github.com/repos/${GH_REPO}`, { headers }),
-        fetch(`https://api.github.com/repos/${GH_REPO}/releases?per_page=25`, { headers }),
+      const [ut99Res, ut2004Res] = await Promise.allSettled([
+        fetchOneRepoTelemetry(GH_REPOS.ut99, 'ut99'),
+        fetchOneRepoTelemetry(GH_REPOS.ut2004, 'ut2004'),
       ]);
-      if (!repoRes.ok) throw new Error('GitHub HTTP ' + repoRes.status);
-      const repo = await repoRes.json();
-      const releases = relRes.ok ? await relRes.json() : [];
-      const cleanRels = releases.filter((r) => !r.draft).map((r) => {
-        const zipAssets = (r.assets || []).filter((a) => a.name.endsWith('.zip'));
-        const allDownloads = (r.assets || []).reduce((s, a) => s + (a.download_count || 0), 0);
-        const zipSize = zipAssets[0] ? zipAssets[0].size : 0;
-        return {
-          tag: r.tag_name,
-          name: r.name || r.tag_name,
-          date: r.published_at,
-          downloads: allDownloads,
-          size: zipSize,
-          url: r.html_url,
-        };
-      }).sort((a, b) => new Date(b.date) - new Date(a.date));
-
-      const totalDownloads = cleanRels.reduce((s, r) => s + r.downloads, 0);
-      state.github = { repo, releases: cleanRels, totalDownloads };
+      const ut99 = ut99Res.status === 'fulfilled' ? ut99Res.value : null;
+      const ut2004 = ut2004Res.status === 'fulfilled' ? ut2004Res.value : null;
+      if (!ut99 && !ut2004) {
+        throw new Error(ut99Res.reason?.message || ut2004Res.reason?.message || 'GitHub API error');
+      }
+      state.github = { ut99, ut2004 };
       renderGithub();
       renderDeducedSignals();
     } catch (err) {
@@ -1273,39 +1290,74 @@
   }
 
   /* =========================================================================
-   * GITHUB RELEASE FUNNEL
+   * GITHUB RELEASE FUNNEL (UT99 + UT2004)
    * ========================================================================= */
   function renderGithub() {
     const gh = state.github;
     if (!gh) return;
-    $('#ghStars').textContent = fmtNum(gh.repo.stargazers_count);
-    $('#ghForks').textContent = fmtNum(gh.repo.forks_count);
-    $('#ghTotalDl').textContent = fmtNum(gh.totalDownloads);
-    $('#kpiStarsTag').textContent = `★ ${fmtNum(gh.repo.stargazers_count)}`;
-    $('#kpiDownloadsValue').textContent = fmtNum(gh.totalDownloads);
+    const u99 = gh.ut99;
+    const u04 = gh.ut2004;
+
+    // Update side-by-side repo cards
+    if (u99) {
+      $('#ghCmp99Stars').textContent = `★ ${fmtNum(u99.repo.stargazers_count)}`;
+      $('#ghCmp99Dl').textContent = `${fmtNum(u99.totalDownloads)} DLs`;
+      $('#ghCmp99Rels').textContent = `${u99.releases.length} rels`;
+      $('#ghCmp99Forks').textContent = `${fmtNum(u99.repo.forks_count)} forks`;
+    }
+    if (u04) {
+      $('#ghCmp04Stars').textContent = `★ ${fmtNum(u04.repo.stargazers_count)}`;
+      $('#ghCmp04Dl').textContent = `${fmtNum(u04.totalDownloads)} DLs`;
+      $('#ghCmp04Rels').textContent = `${u04.releases.length} rels`;
+      $('#ghCmp04Forks').textContent = `${fmtNum(u04.repo.forks_count)} forks`;
+    }
+    $$('#ghRepoCompare .gh-repo-card').forEach((c) => c.classList.toggle('active', c.dataset.ghpick === state.ghRepoTab));
+
+    // Top KPI tile always shows combined totals across both toolkits
+    const combStars = (u99?.repo.stargazers_count || 0) + (u04?.repo.stargazers_count || 0);
+    const combForks = (u99?.repo.forks_count || 0) + (u04?.repo.forks_count || 0);
+    const combDls = (u99?.totalDownloads || 0) + (u04?.totalDownloads || 0);
+    $('#kpiStarsTag').textContent = `★ ${fmtNum(combStars)}`;
+    $('#kpiDownloadsValue').textContent = fmtNum(combDls);
+    $('#kpiDownloadsSub').textContent = `UT99: ${fmtNum(u99?.totalDownloads || 0)} · UT2004: ${fmtNum(u04?.totalDownloads || 0)} DLs`;
+
+    // Active tab breakdown
+    const tab = state.ghRepoTab;
+    const stars = tab === 'ut99' ? (u99?.repo.stargazers_count || 0) : tab === 'ut2004' ? (u04?.repo.stargazers_count || 0) : combStars;
+    const forks = tab === 'ut99' ? (u99?.repo.forks_count || 0) : tab === 'ut2004' ? (u04?.repo.forks_count || 0) : combForks;
+    const totalDls = tab === 'ut99' ? (u99?.totalDownloads || 0) : tab === 'ut2004' ? (u04?.totalDownloads || 0) : combDls;
+    const rels = tab === 'ut99'
+      ? (u99?.releases || [])
+      : tab === 'ut2004'
+      ? (u04?.releases || [])
+      : [...(u99?.releases || []), ...(u04?.releases || [])].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    $('#ghStars').textContent = fmtNum(stars);
+    $('#ghForks').textContent = fmtNum(forks);
+    $('#ghTotalDl').textContent = fmtNum(totalDls);
 
     const mainVisits = state.buckets ? state.buckets.main.count : 0;
-    if (mainVisits > 0 && gh.totalDownloads > 0) {
-      const conv = ((gh.totalDownloads / mainVisits) * 100);
+    if (mainVisits > 0 && totalDls > 0) {
+      const conv = ((totalDls / mainVisits) * 100);
       $('#ghConvRate').textContent = (conv > 99 ? '>99%' : conv.toFixed(1) + '%');
-      $('#kpiDownloadsSub').textContent = `${gh.releases.length} releases · ~${conv.toFixed(1)}% of main visits`;
     } else {
       $('#ghConvRate').textContent = '—';
-      $('#kpiDownloadsSub').textContent = `${gh.releases.length} releases · ${fmtNum(gh.repo.forks_count)} forks`;
     }
 
     const listEl = $('#ghReleaseList');
-    if (!gh.releases.length) {
+    if (!rels.length) {
       listEl.innerHTML = '<p class="empty-msg">No public releases found.</p>';
       return;
     }
-    const maxDl = Math.max(1, ...gh.releases.map((r) => r.downloads));
-    listEl.innerHTML = gh.releases.slice(0, 8).map((r) => {
+    const maxDl = Math.max(1, ...rels.map((r) => r.downloads));
+    listEl.innerHTML = rels.slice(0, 10).map((r) => {
       const dt = r.date ? new Date(r.date).toLocaleDateString('en', { month: 'short', day: 'numeric' }) : '';
+      const is04 = r.repoKey === 'ut2004';
+      const badge = tab === 'all' ? `<span class="gh-rel-badge${is04 ? ' u04' : ''}">${is04 ? 'UT2004' : 'UT99'}</span>` : '';
       return `<div class="bar-row">
-        <div class="bar-fill fill-green" style="width:${(r.downloads / maxDl * 100).toFixed(1)}%"></div>
+        <div class="bar-fill ${is04 ? '' : 'fill-green'}" style="width:${(r.downloads / maxDl * 100).toFixed(1)}%"></div>
         <div class="bar-label">
-          <a class="name" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.tag)}</a>
+          ${badge}<a class="name" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.tag)}</a>
           <span class="sub">${esc(dt)}</span>
         </div>
         <div class="bar-val">${fmtNum(r.downloads)} <small>DLs</small></div>
@@ -1408,14 +1460,18 @@
     }
 
     if (state.github) {
-      const gh = state.github;
+      const u99 = state.github.ut99;
+      const u04 = state.github.ut2004;
+      const totDls = (u99?.totalDownloads || 0) + (u04?.totalDownloads || 0);
+      const totStars = (u99?.repo.stargazers_count || 0) + (u04?.repo.stargazers_count || 0);
+      const totRels = (u99?.releases.length || 0) + (u04?.releases.length || 0);
       const mainV = state.buckets ? state.buckets.main.count : 0;
       signals.push({
         ico: '📦', cls: 'green',
-        title: `${fmtNum(gh.totalDownloads)} total toolkit ZIP downloads · ★ ${fmtNum(gh.repo.stargazers_count)} stars`,
+        title: `${fmtNum(totDls)} toolkit ZIP downloads · ★ ${fmtNum(totStars)} stars (UT99 + UT2004)`,
         body: mainV > 0
-          ? `Across ${gh.releases.length} GitHub releases — roughly ${((gh.totalDownloads / mainV) * 100).toFixed(1)}% of main-page visits in this range convert to a download.`
-          : `Live from github.com/${GH_REPO} (${gh.releases.length} releases published). Waiting for GoatCounter stats to calculate visit-to-download conversion.`,
+          ? `UT99: ${fmtNum(u99?.totalDownloads || 0)} DLs (★ ${fmtNum(u99?.repo.stargazers_count || 0)}) · UT2004: ${fmtNum(u04?.totalDownloads || 0)} DLs (★ ${fmtNum(u04?.repo.stargazers_count || 0)}) across ${totRels} releases — ~${((totDls / mainV) * 100).toFixed(1)}% of main visits.`
+          : `UT99: ${fmtNum(u99?.totalDownloads || 0)} DLs · UT2004: ${fmtNum(u04?.totalDownloads || 0)} DLs across ${totRels} GitHub releases.`,
       });
     }
 
@@ -1538,6 +1594,17 @@
       $('#regionDrawer').hidden = true;
       renderWorldMap(state.scopedStats.locations || []);
     });
+
+    // GitHub repo tab switcher & clickable comparison cards
+    const setGhTab = (tab) => {
+      state.ghRepoTab = tab;
+      $$('#ghRepoSeg button').forEach((x) => x.classList.toggle('active', x.dataset.ghrepo === tab));
+      renderGithub();
+    };
+    $$('#ghRepoSeg button').forEach((b) => b.addEventListener('click', () => setGhTab(b.dataset.ghrepo)));
+    $$('#ghRepoCompare .gh-repo-card').forEach((c) => c.addEventListener('click', () => {
+      setGhTab(state.ghRepoTab === c.dataset.ghpick ? 'all' : c.dataset.ghpick);
+    }));
 
     // Topbar actions
     $('#btnRefresh').addEventListener('click', () => {

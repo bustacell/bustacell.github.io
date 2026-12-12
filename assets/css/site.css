@@ -270,6 +270,43 @@ a.film-in:hover { color: var(--text); }
 .needs li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
 .needs li b { color: var(--text); font-weight: 600; }
 .fine { font-size: 13px; color: var(--dim); }
+
+/* ---------- UT2004 sister toolkit nudge ---------- */
+.sister-banner {
+  margin-top: 28px;
+  padding: 26px 28px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(244, 183, 64, 0.34);
+  background:
+    radial-gradient(110% 120% at 95% 0%, rgba(132, 245, 90, 0.09), transparent 55%),
+    radial-gradient(90% 120% at 0% 100%, rgba(244, 183, 64, 0.1), transparent 55%),
+    var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.sister-copy { max-width: 660px; }
+.sister-kicker {
+  margin: 0 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 11.5px/1 var(--mono);
+  letter-spacing: .12em;
+  color: var(--gold-2);
+}
+.sister-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #84f55a;
+  box-shadow: 0 0 10px #84f55a;
+}
+.sister-copy h3 { margin: 0 0 8px; font: 700 24px/1.15 var(--display); }
+.sister-copy h3 span { color: var(--gold); }
+.sister-copy p:last-child { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.sister-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .needs .fine { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
 
 /* ---------- faq ---------- */

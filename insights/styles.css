@@ -1035,3 +1035,41 @@ h3 {
   .kpi-grid { grid-template-columns: 1fr; }
   .scope-range-readout { margin-left: 0; }
 }
+
+/* Dual-repo GitHub telemetry (UT99 + UT2004) */
+.gh-head-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.gh-repo-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.gh-repo-card {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(82, 211, 255, .05);
+  border: 1px solid rgba(82, 211, 255, .24);
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease;
+}
+.gh-repo-card.is-ut2k4 {
+  background: rgba(244, 183, 64, .05);
+  border-color: rgba(244, 183, 64, .26);
+}
+.gh-repo-card:hover { background: rgba(255, 255, 255, .06); }
+.gh-repo-card.active { box-shadow: 0 0 0 1px var(--cyan); border-color: var(--cyan); }
+.gh-repo-card.is-ut2k4.active { box-shadow: 0 0 0 1px var(--gold); border-color: var(--gold); }
+.gh-rc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 700 12.5px/1.2 var(--mono); color: var(--text); }
+.gh-rc-top span { color: var(--gold-2); }
+.gh-rc-meta { margin-top: 5px; font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.gh-rel-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font: 700 9.5px/1.2 var(--mono);
+  background: rgba(82, 211, 255, .16);
+  color: var(--cyan-2);
+}
+.gh-rel-badge.u04 { background: rgba(244, 183, 64, .18); color: var(--gold-2); }
+@media (max-width: 560px) { .gh-repo-compare { grid-template-columns: 1fr; } }
