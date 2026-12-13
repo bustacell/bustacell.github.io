@@ -125,6 +125,8 @@
     yaw: -0.52,
     pitch: 0.62,
     zoom3d: 1.0,
+    pan3dX: 0,
+    pan3dY: 0,
     // SVG pan/zoom
     svgZoom: 1.0,
     svgPanX: 0,
@@ -132,6 +134,7 @@
     svgSheetIdx: 0,
     // Interaction
     dragging: false,
+    dragMode: "orbit",
     dragMoved: false,
     lastPtr: null,
     hoverItem: null,
@@ -939,6 +942,9 @@
     const fov = Math.min(W, H) * 1.48;
     const cyaw = Math.cos(state.yaw), syaw = Math.sin(state.yaw);
     const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+    const camZ = camDist * sp;
+    const screenCx = W * 0.5 + state.pan3dX;
+    const screenCy = H * 0.52 + state.pan3dY;
 
     // Exploded Z transform: amplify real Z and add level band spacing
     const multi = detail.levels.length > 1;
@@ -960,17 +966,20 @@
 
     return {
       levelOfZ,
+      explodeZ,
+      camZ,
       proj(x, y, z) {
         const x0 = x - cx;
         const y0 = y - cy;
         const z0 = explodeZ(z);
         const xr = x0 * cyaw - y0 * syaw;
         const yr = x0 * syaw + y0 * cyaw;
-        const y2 = yr * cp - z0 * sp;
-        const z2 = yr * sp + z0 * cp;
+        // +pitch orbits above the map looking down; -pitch orbits below looking up
+        const y2 = yr * cp + z0 * sp;
+        const z2 = z0 * cp - yr * sp;
         const d = Math.max(80, camDist - y2);
         const k = fov / d;
-        return { x: W * 0.5 + xr * k, y: H * 0.52 - z2 * k, depth: y2, k };
+        return { x: screenCx + xr * k, y: screenCy - z2 * k, depth: y2, k };
       },
     };
   }
@@ -1000,9 +1009,16 @@
     }
     ctx.stroke();
 
+    const orderedLevels = detail.levels
+      .slice()
+      .sort((a, b) =>
+        Math.abs(p3.explodeZ((b.z0 + b.z1) * 0.5) - p3.camZ) -
+        Math.abs(p3.explodeZ((a.z0 + a.z1) * 0.5) - p3.camZ)
+      );
+
     // Level frames & tags when exploded on multi-level maps
     if (detail.levels.length > 1) {
-      for (const lv of detail.levels) {
+      for (const lv of orderedLevels) {
         const isAct = !lev || lev.idx === lv.idx;
         const mz = (lv.z0 + lv.z1) * 0.5;
         const c1 = p3.proj(minx, miny, mz);
@@ -1021,7 +1037,7 @@
       }
     }
 
-    // Painter-sorted floor polygons (by z then camera depth)
+    // Painter-sorted floor polygons (geometrically exact from above, side, and below)
     if (state.layers.floors) {
       const items = detail.floors.map((f) => {
         const z = f[1];
@@ -1030,9 +1046,15 @@
         for (const p of pts) { mx += p[0]; my += p[1]; }
         mx /= pts.length; my /= pts.length;
         const c = p3.proj(mx, my, z);
-        return { f, z, depth: c.depth, li: p3.levelOfZ(z) };
+        return {
+          f,
+          z,
+          depth: c.depth,
+          zDist: Math.abs(p3.explodeZ(z) - p3.camZ),
+          li: p3.levelOfZ(z),
+        };
       });
-      items.sort((a, b) => a.li - b.li || a.z - b.z || a.depth - b.depth);
+      items.sort((a, b) => b.zDist - a.zDist || a.depth - b.depth);
 
       for (const { f, z, li } of items) {
         const isAct = !lev || lev.idx === li;
@@ -1062,7 +1084,7 @@
       ctx.globalAlpha = 1;
 
       // Crisp 3D rim rings per level
-      for (const lv of detail.levels) {
+      for (const lv of orderedLevels) {
         const isAct = !lev || lev.idx === lv.idx;
         const zRing = (lv.z0 + lv.z1) * 0.5;
         ctx.strokeStyle = isAct ? "rgba(180, 236, 255, 0.58)" : "rgba(100, 130, 170, 0.14)";
@@ -1899,7 +1921,7 @@
 
     const hints = {
       blueprint: "Scroll zoom · Drag pan · Hover inspect · Click chips to ping",
-      "3d": "Drag orbit 3D · Scroll zoom · Slide Explode Floors",
+      "3d": "Drag to orbit 360° (above & below) · Right/Shift+Drag pan · Scroll zoom · Double-click reset",
       xray: "Side elevation cutaway · Click levels to highlight",
       svg: "Authentic toolkit SVG · Scroll zoom · Drag pan",
     };
@@ -1920,6 +1942,8 @@
     state.yaw = -0.52;
     state.pitch = 0.62;
     state.zoom3d = 1.0;
+    state.pan3dX = 0;
+    state.pan3dY = 0;
     state.svgZoom = 1.0;
     state.svgPanX = 0;
     state.svgPanY = 0;
@@ -2040,9 +2064,17 @@
     $("#btnSurpriseHero").addEventListener("click", pickRandom);
 
     // Canvas pointer drag / zoom / route click
+    canvasWrap.addEventListener("contextmenu", (e) => {
+      if (state.view === "3d") e.preventDefault();
+    });
+
     canvasWrap.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".stage-float-tools, .focus-hud")) return;
       state.dragging = true;
+      state.dragMode =
+        state.view === "3d" && (e.button === 2 || e.button === 1 || e.shiftKey)
+          ? "pan"
+          : "orbit";
       state.dragMoved = false;
       state.lastPtr = [e.clientX, e.clientY];
       canvasWrap.classList.add("dragging");
@@ -2063,8 +2095,13 @@
         state.panX += dx;
         state.panY += dy;
       } else if (state.view === "3d") {
-        state.yaw += dx * 0.0085;
-        state.pitch = Math.max(0.12, Math.min(1.42, state.pitch + dy * 0.0075));
+        if (state.dragMode === "pan") {
+          state.pan3dX += dx;
+          state.pan3dY += dy;
+        } else {
+          state.yaw -= dx * 0.0085;
+          state.pitch = Math.max(-1.55, Math.min(1.55, state.pitch + dy * 0.0075));
+        }
       } else if (state.view === "svg") {
         state.svgPanX += dx;
         state.svgPanY += dy;
@@ -2094,6 +2131,11 @@
           updateRouteHud();
         }
       }
+    });
+
+    canvasWrap.addEventListener("pointercancel", () => {
+      state.dragging = false;
+      canvasWrap.classList.remove("dragging");
     });
 
     canvasWrap.addEventListener("pointerleave", () => {

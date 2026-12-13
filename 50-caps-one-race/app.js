@@ -31,7 +31,10 @@
     yaw: -0.34,
     pitch: 0.42,
     zoom: 1.0,
+    panX: 0,
+    panY: 0,
     dragging: false,
+    dragMode: "orbit",
     lastPtr: null,
     // Ledger State
     ledgerScope: "w00t", // "w00t" | "bolt" | "duku" | "all"
@@ -199,6 +202,8 @@
     const camDist = radius * 1.78 / state.zoom;
     const fov = Math.min(W, H) * 1.32;
     const zBoost = arena.id === "bolt" ? 1.85 : 1.18;
+    const screenCx = W * 0.5 + state.panX;
+    const screenCy = H * 0.52 + state.panY;
 
     return (u, v, w) => {
       const x0 = u - cu;
@@ -207,14 +212,14 @@
       // Rotate around Z (yaw)
       const xr = x0 * cy - y0 * sy;
       const yr = x0 * sy + y0 * cy;
-      // Tilt around X (pitch)
-      const y2 = yr * cp - z0 * sp;
+      // Tilt around X (pitch): +pitch orbits above looking down, -pitch orbits below looking up
+      const y2 = -yr * cp + z0 * sp;
       const z2 = yr * sp + z0 * cp;
       const d = Math.max(12, camDist - y2);
       const k = fov / d;
       return {
-        x: W * 0.5 + xr * k,
-        y: H * 0.52 - z2 * k,
+        x: screenCx + xr * k,
+        y: screenCy - z2 * k,
         depth: y2,
         scale: k,
       };
@@ -326,7 +331,7 @@
 
       ctx.globalAlpha = 1;
       const lx = Math.max(58, Math.min(W - 58, top.x));
-      const ly = Math.max(26, top.y - 14);
+      const ly = Math.max(26, Math.min(H - 28, top.y - 14));
       ctx.font = '700 10.5px "JetBrains Mono", monospace';
       ctx.textAlign = "center";
       ctx.fillStyle = color;
@@ -472,7 +477,7 @@
             ctx.font = '600 11px "JetBrains Mono", monospace';
             const tw = ctx.measureText(tag).width + 14;
             const bx = Math.max(8, Math.min(W - tw - 8, hp.x - tw * 0.5));
-            const by = Math.max(12, hp.y - (isFocus ? 30 : 26));
+            const by = Math.max(12, Math.min(H - 28, hp.y - (isFocus ? 30 : 26)));
             ctx.fillStyle = "rgba(5, 8, 15, 0.86)";
             ctx.strokeStyle = isFocus ? "rgba(255, 79, 121, 0.85)" : "rgba(255, 190, 59, 0.85)";
             ctx.lineWidth = 1.1;
@@ -1104,8 +1109,8 @@
         canvasWrap.classList.toggle("mode-2d", state.view !== "3d");
         $("#canvasHint").textContent =
           state.view === "3d"
-            ? "Drag to orbit 3D · Scroll to zoom · Double-click to reset · Click any runner to spotlight"
-            : "Scroll to zoom · Double-click to reset · Click any runner in the tower to spotlight";
+            ? "Drag to orbit 360° (above & below) · Right/Shift+Drag pan · Shift+Scroll zoom · Double-click reset"
+            : "Shift+Scroll to zoom · Double-click to reset · Click any runner in the tower to spotlight";
         renderRaceCanvas();
       });
     });
@@ -1130,6 +1135,8 @@
       state.yaw = -0.34;
       state.pitch = 0.42;
       state.zoom = 1.0;
+      state.panX = 0;
+      state.panY = 0;
       renderRaceCanvas();
     });
 
@@ -1174,11 +1181,15 @@
     });
     track.addEventListener("pointerup", () => { scrubbing = false; });
 
-    // 3D Canvas Orbit Drag + Zoom
+    // 3D Canvas Orbit Drag + Pan + Zoom
+    canvasWrap.addEventListener("contextmenu", (e) => {
+      if (state.view === "3d") e.preventDefault();
+    });
     canvasWrap.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".focus-hud")) return;
       if (state.view !== "3d") return;
       state.dragging = true;
+      state.dragMode = e.button === 2 || e.button === 1 || e.shiftKey ? "pan" : "orbit";
       state.lastPtr = { x: e.clientX, y: e.clientY };
       canvasWrap.classList.add("dragging");
       canvasWrap.setPointerCapture(e.pointerId);
@@ -1188,11 +1199,20 @@
       const dx = e.clientX - state.lastPtr.x;
       const dy = e.clientY - state.lastPtr.y;
       state.lastPtr = { x: e.clientX, y: e.clientY };
-      state.yaw += dx * 0.0075;
-      state.pitch = Math.max(-0.25, Math.min(1.42, state.pitch + dy * 0.0065));
+      if (state.dragMode === "pan") {
+        state.panX += dx;
+        state.panY += dy;
+      } else {
+        state.yaw += dx * 0.0075;
+        state.pitch = Math.max(-1.55, Math.min(1.55, state.pitch + dy * 0.0065));
+      }
       renderRaceCanvas();
     });
     canvasWrap.addEventListener("pointerup", () => {
+      state.dragging = false;
+      canvasWrap.classList.remove("dragging");
+    });
+    canvasWrap.addEventListener("pointercancel", () => {
       state.dragging = false;
       canvasWrap.classList.remove("dragging");
     });
@@ -1200,6 +1220,8 @@
       state.yaw = -0.34;
       state.pitch = 0.42;
       state.zoom = 1.0;
+      state.panX = 0;
+      state.panY = 0;
       renderRaceCanvas();
     });
     canvasWrap.addEventListener(
@@ -1209,7 +1231,7 @@
         // Only zoom if pointer is over canvas and user uses pinch or shift/alt or deliberate wheel
         if (e.shiftKey || e.ctrlKey) {
           e.preventDefault();
-          state.zoom = Math.max(0.65, Math.min(2.2, state.zoom - e.deltaY * 0.0015));
+          state.zoom = Math.max(0.55, Math.min(3.0, state.zoom - e.deltaY * 0.0015));
           renderRaceCanvas();
         }
       },
