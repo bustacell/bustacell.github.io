@@ -810,11 +810,20 @@ code { font-family: var(--mono); }
   text-transform: uppercase;
   color: var(--cyan);
 }
+.tt-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 4px;
+}
+.tt-head .sym-ic {
+  flex-shrink: 0;
+}
 .tt-name {
   font-family: var(--display);
   font-size: 15px;
   font-weight: 700;
-  margin: 1px 0 4px;
+  margin: 0;
 }
 .tt-meta {
   font-family: var(--mono);
@@ -1202,40 +1211,97 @@ code { font-family: var(--mono); }
 }
 .lev-btn.active .lev-z { color: var(--gold-2); }
 
-/* Manifest sonar chips */
+/* Symbol Legend & Manifest sonar chips */
 .manifest-chips {
   display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.legend-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.legend-group-hd {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.legend-grid {
+  display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 .mchip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 9px;
+  gap: 6px;
+  padding: 4px 8px 4px 5px;
   border-radius: 7px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.03);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10.8px;
   color: #cfd8e8;
   cursor: pointer;
+  max-width: 100%;
+  text-align: left;
   transition: all 0.14s ease;
+}
+.mchip .sym-ic {
+  flex-shrink: 0;
+  display: block;
+}
+.mchip-lbl {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .mchip i {
   width: 6px; height: 6px;
   border-radius: 50%;
 }
 .mchip b {
-  font-size: 10px;
+  font-size: 9.8px;
   color: var(--muted);
+  flex-shrink: 0;
 }
-.mchip:hover { border-color: var(--cyan); background: rgba(56, 226, 255, 0.1); }
+.mchip:hover { border-color: var(--cyan); background: rgba(56, 226, 255, 0.1); color: #fff; }
+.mchip.is-layer-off {
+  opacity: 0.54;
+  border-style: dashed;
+}
+.mchip.is-layer-off:hover {
+  opacity: 0.95;
+}
 .mchip.pinged {
+  opacity: 1;
+  border-style: solid;
   border-color: var(--rose);
   background: rgba(255, 79, 121, 0.18);
   color: #fff;
   box-shadow: 0 0 12px rgba(255, 79, 121, 0.35);
+}
+.legend-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-top: 2px;
+}
+.legend-line-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+.legend-line-item .sym-line-ic {
+  flex-shrink: 0;
+  display: block;
 }
 
 /* Telemetry grid */

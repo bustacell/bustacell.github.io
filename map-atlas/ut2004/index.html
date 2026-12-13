@@ -319,18 +319,18 @@
                   <button class="lchip active" data-layer="spawns" type="button"><i style="background:#eb4840"></i>Spawns</button>
                   <button class="lchip" data-layer="adrenaline" type="button"><i style="background:#64f0e8"></i>Adrenaline</button>
                   <button class="lchip" data-layer="ammo" type="button"><i style="background:#96aac8"></i>Ammo</button>
-                  <button class="lchip active" data-layer="labels" type="button"><i style="background:#e2eaf5"></i>Labels</button>
+                  <button class="lchip" data-layer="labels" type="button" title="Toggle on-map text labels (off by default — hover map or check Symbol Legend)"><i style="background:#e2eaf5"></i>Labels</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- RIGHT TACTICAL INSPECTOR & LEVEL STACK TOWER -->
-          <aside class="inspector-tower" aria-label="Level stack and tactical manifest">
+          <!-- RIGHT TACTICAL INSPECTOR & SYMBOL LEGEND TOWER -->
+          <aside class="inspector-tower" aria-label="Level stack and symbol legend">
             <div class="tower-head">
               <div>
-                <div class="tower-title">FLOOR STACK &amp; MANIFEST</div>
-                <div class="tower-sub">Slice levels · Click item to sonar-ping</div>
+                <div class="tower-title">FLOOR STACK &amp; LEGEND</div>
+                <div class="tower-sub">Slice levels · Click symbol to sonar-ping</div>
               </div>
               <span class="tower-count" id="towerLevelBadge">1 LEVEL</span>
             </div>
@@ -360,10 +360,10 @@
                 <div class="as-obj-list" id="asObjList"></div>
               </div>
 
-              <!-- Interactive Item Manifest (click to sonar ping!) -->
+              <!-- Interactive Symbol Legend & Manifest (click to sonar ping!) -->
               <div class="insp-block">
                 <div class="insp-kicker">
-                  <span>ARSENAL, VEHICLES &amp; OBJECTIVES</span>
+                  <span>SYMBOL LEGEND</span>
                   <button class="insp-clear-ping" id="btnClearPing" type="button" hidden>Clear Ping ×</button>
                 </div>
                 <div class="manifest-chips" id="manifestChips"></div>
@@ -724,6 +724,7 @@
     </div>
   </div>
 
+  <script src="../symbols.js" defer></script>
   <script src="app.js" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
