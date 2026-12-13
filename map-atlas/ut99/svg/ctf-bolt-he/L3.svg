@@ -1,161 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1152" viewBox="0 0 2048 1152">
+<svg xmlns="http://www.w3.org/2000/svg" width="4096" height="2304" viewBox="0 0 4096 2304">
 <rect width="100%" height="100%" fill="#090e18"/>
-<polyline points="454.4,1382.4 1584.4,899.6" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="394.0,1241.1 1524.1,758.4" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="333.7,1099.9 1463.7,617.1" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="273.3,958.6 1403.4,475.9" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="213.0,817.4 1343.0,334.6" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="152.6,676.1 1282.7,193.4" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="92.3,534.9 1222.3,52.1" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="31.9,393.6 1162.0,-89.1" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="-28.4,252.4 1101.6,-230.4" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="454.4,1382.4 -28.4,252.4" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="595.6,1322.1 112.9,192.0" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="736.9,1261.7 254.1,131.7" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="878.1,1201.4 395.4,71.3" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="1019.4,1141.0 536.6,11.0" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="1160.6,1080.7 677.9,-49.4" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="1301.9,1020.3 819.1,-109.7" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="1443.1,960.0 960.4,-170.1" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polyline points="1584.4,899.6 1101.6,-230.4" fill="none" stroke="#182234" stroke-width="0.50" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polygon points="1282.0,778.3 1382.8,818.7 1284.9,589.5 1284.7,589.2 1262.1,536.2 1262.1,536.2 1262.1,536.2 1254.6,533.2 1237.1,526.2 1233.0,524.5 1233.0,524.5 1226.9,522.1 1208.5,514.7 1208.4,514.7 1205.0,513.3 1205.0,513.3 1161.3,495.8 980.3,72.0 274.0,373.7 173.2,333.3 293.9,615.8 293.9,615.8 293.9,615.8 323.0,627.5 323.0,627.5 329.1,629.9 347.6,637.3 349.0,637.9 350.2,638.4 394.7,656.2 575.7,1080.0 1282.0,778.3" fill="#1e2c42" stroke="#3c4e68" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polygon points="765.5,497.8 730.2,512.9 669.8,371.7 705.1,356.6 765.5,497.8" fill="#1e2c42" stroke="#3c4e68" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polygon points="576.4,495.1 475.6,454.6 599.2,401.8 629.4,472.5 576.4,495.1" fill="#1e2c42" stroke="#3c4e68" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polygon points="858.9,374.4 805.9,397.0 775.8,326.4 899.4,273.6 959.7,414.9 911.3,395.4 858.9,374.4" fill="#1e2c42" stroke="#3c4e68" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polygon points="697.1,777.6 750.1,755.0 780.2,825.6 656.6,878.4 596.3,737.1 697.1,777.6" fill="#1e2c42" stroke="#3c4e68" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polygon points="825.8,639.1 886.2,780.3 850.9,795.4 790.5,654.2 825.8,639.1" fill="#1e2c42" stroke="#3c4e68" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polygon points="1080.4,697.4 956.8,750.2 926.6,679.5 979.6,656.9 1080.4,697.4" fill="#1e2c42" stroke="#3c4e68" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.550"/>
-<polygon points="575.7,1080.0 560.6,1044.7 567.7,1041.7 582.9,1041.5 597.1,1047.2 608.0,1057.9 611.0,1064.9" fill="#447d85" stroke="#447d85" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="805.6,689.5 823.3,681.9 838.3,717.3 820.7,724.8" fill="#447d85" stroke="#447d85" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="790.5,654.2 730.2,512.9 747.8,505.4 808.2,646.6" fill="#447d85" stroke="#447d85" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="730.2,512.9 700.0,442.3 717.7,434.7 732.7,470.1 747.8,505.4" fill="#447d85" stroke="#447d85" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="805.6,689.5 790.5,654.2 808.2,646.6 823.3,681.9" fill="#447d85" stroke="#447d85" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="823.3,681.9 808.2,646.6 747.8,505.4 732.7,470.1 750.4,462.5 765.5,497.8 825.8,639.1 856.0,709.7 838.3,717.3" fill="#447d85" stroke="#447d85" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="980.3,72.0 995.4,107.3 988.3,110.3 973.1,110.5 958.9,104.8 948.0,94.1 945.0,87.1" fill="#447d85" stroke="#447d85" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="732.7,470.1 717.7,434.7 735.3,427.2 750.4,462.5" fill="#447d85" stroke="#447d85" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="958.9,104.8 973.1,110.5 988.3,110.3 995.4,107.3 980.3,72.0 945.0,87.1 948.0,94.1 958.9,104.8" fill="none" stroke="#e2eaf5" stroke-width="1.20" stroke-linejoin="round" stroke-linecap="round" opacity="0.950"/>
-<polygon points="820.7,724.8 856.0,709.7 735.3,427.2 700.0,442.3 820.7,724.8" fill="none" stroke="#e2eaf5" stroke-width="1.20" stroke-linejoin="round" stroke-linecap="round" opacity="0.950"/>
-<polygon points="597.1,1047.2 582.9,1041.5 567.7,1041.7 560.6,1044.7 575.7,1080.0 611.0,1064.9 608.0,1057.9 597.1,1047.2" fill="none" stroke="#e2eaf5" stroke-width="1.20" stroke-linejoin="round" stroke-linecap="round" opacity="0.950"/>
-<polyline points="975.8,103.0 959.4,95.9" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="959.4,95.9 975.8,103.0" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="959.4,95.9 971.6,93.7" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="578.2,1046.9 596.3,1054.1" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="596.3,1054.1 578.2,1046.9" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="596.3,1054.1 584.4,1058.3" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="763.3,540.3 768.4,552.2" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="768.4,552.2 763.3,540.3" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="792.3,611.9 786.8,600.6" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="786.8,600.6 792.3,611.9" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="786.8,600.6 778.0,576.5" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="786.8,600.6 823.2,680.9" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="768.4,552.2 778.0,576.5" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="768.4,552.2 732.9,469.2" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="778.0,576.5 786.8,600.6" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="778.0,576.5 768.4,552.2" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="823.2,680.9 786.8,600.6" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="732.9,469.2 768.4,552.2" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="971.6,93.7 959.4,95.9" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<polyline points="584.4,1058.3 596.3,1054.1" fill="none" stroke="#6ec8ff" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.350"/>
-<circle cx="786.8" cy="600.6" r="1.5" fill="#6ec8ff" stroke="none" stroke-width="1.00" opacity="0.600"/>
-<circle cx="778.0" cy="576.5" r="1.5" fill="#6ec8ff" stroke="none" stroke-width="1.00" opacity="0.600"/>
-<circle cx="732.9" cy="469.2" r="1.5" fill="#6ec8ff" stroke="none" stroke-width="1.00" opacity="0.600"/>
-<circle cx="768.4" cy="552.2" r="1.5" fill="#6ec8ff" stroke="none" stroke-width="1.00" opacity="0.600"/>
-<circle cx="823.2" cy="680.9" r="1.5" fill="#6ec8ff" stroke="none" stroke-width="1.00" opacity="0.600"/>
-<circle cx="596.3" cy="1054.1" r="1.5" fill="#6ec8ff" stroke="none" stroke-width="1.00" opacity="0.600"/>
-<circle cx="959.4" cy="95.9" r="1.5" fill="#6ec8ff" stroke="none" stroke-width="1.00" opacity="0.600"/>
-<circle cx="971.6" cy="93.7" r="1.5" fill="#6ec8ff" stroke="none" stroke-width="1.00" opacity="0.600"/>
-<circle cx="584.4" cy="1058.3" r="1.5" fill="#6ec8ff" stroke="none" stroke-width="1.00" opacity="0.600"/>
-<circle cx="792.3" cy="611.9" r="1.5" fill="#6ec8ff" stroke="none" stroke-width="1.00" opacity="0.600"/>
-<circle cx="763.3" cy="540.3" r="1.5" fill="#6ec8ff" stroke="none" stroke-width="1.00" opacity="0.600"/>
-<circle cx="975.8" cy="103.0" r="1.5" fill="#6ec8ff" stroke="none" stroke-width="1.00" opacity="0.600"/>
-<circle cx="578.2" cy="1046.9" r="1.5" fill="#6ec8ff" stroke="none" stroke-width="1.00" opacity="0.600"/>
-<circle cx="732.9" cy="469.2" r="5.5" fill="#090e18" stroke="none" stroke-width="1.00" opacity="1.000"/>
-<polygon points="731.5,465.2 734.3,465.2 734.3,467.8 736.9,467.8 736.9,470.6 734.3,470.6 734.3,473.2 731.5,473.2 731.5,470.6 728.9,470.6 728.9,467.8 731.5,467.8" fill="#5cdc8c" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<circle cx="823.2" cy="680.9" r="5.5" fill="#090e18" stroke="none" stroke-width="1.00" opacity="1.000"/>
-<polygon points="821.8,676.9 824.6,676.9 824.6,679.5 827.2,679.5 827.2,682.3 824.6,682.3 824.6,684.9 821.8,684.9 821.8,682.3 819.2,682.3 819.2,679.5 821.8,679.5" fill="#5cdc8c" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="582.1,1057.6 588.6,1064.1 582.1,1070.6 575.6,1064.1" fill="#090e18" stroke="#fafafa" stroke-width="1.30" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="582.1,1061.2 585.0,1064.1 582.1,1067.0 579.2,1064.1" fill="#fafafa" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="973.1,82.5 979.6,89.0 973.1,95.5 966.6,89.0" fill="#090e18" stroke="#fafafa" stroke-width="1.30" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="973.1,86.1 976.0,89.0 973.1,91.9 970.2,89.0" fill="#fafafa" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="778.0,570.0 784.5,576.5 778.0,583.0 771.5,576.5" fill="#090e18" stroke="#fafafa" stroke-width="1.30" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="778.0,573.6 780.9,576.5 778.0,579.4 775.1,576.5" fill="#fafafa" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<text x="591.6" y="1064.1" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#fafafa" opacity="1.000" text-anchor="start" dominant-baseline="central" letter-spacing="0.75" stroke="#090e18" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round">SNIPER</text>
-<text x="982.6" y="89.0" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#fafafa" opacity="1.000" text-anchor="start" dominant-baseline="central" letter-spacing="0.75" stroke="#090e18" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round">SNIPER</text>
-<text x="787.5" y="576.5" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#fafafa" opacity="1.000" text-anchor="start" dominant-baseline="central" letter-spacing="0.75" stroke="#090e18" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round">REDEEMER</text>
-<polyline points="1541.6,72.0 1541.6,1080.0" fill="none" stroke="#3c4a62" stroke-width="0.70" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<text x="1606.4" y="82.0" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="10.0" font-weight="normal" fill="#8ca0be" opacity="1.000" text-anchor="start" dominant-baseline="hanging" letter-spacing="3.50">UT99 MAP ATLAS</text>
-<text x="1606.4" y="109.0" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="37.0" font-weight="bold" fill="#e2eaf5" opacity="1.000" text-anchor="start" dominant-baseline="hanging" letter-spacing="0.00">CTF-BOLT_HE</text>
-<text x="1606.4" y="155.2" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="13.0" font-weight="normal" fill="#e2be78" opacity="1.000" text-anchor="start" dominant-baseline="hanging" letter-spacing="3.25">LEVEL 3  OF 3</text>
-<polygon points="1619.4,195.2 1890.0,195.2 1877.0,210.2 1606.4,210.2" fill="#d6b070" stroke="#788caa" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<text x="1898.0" y="202.8" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="8.5" font-weight="bold" fill="#e2eaf5" opacity="1.000" text-anchor="start" dominant-baseline="central" letter-spacing="1.27">LEVEL 3</text>
-<polygon points="1619.4,216.2 1890.0,216.2 1877.0,231.2 1606.4,231.2" fill="#223046" stroke="#788caa" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<text x="1898.0" y="223.8" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="8.5" font-weight="normal" fill="#6e7e96" opacity="1.000" text-anchor="start" dominant-baseline="central" letter-spacing="1.27">LEVEL 2</text>
-<polygon points="1619.4,237.2 1890.0,237.2 1877.0,252.2 1606.4,252.2" fill="#223046" stroke="#788caa" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<text x="1898.0" y="244.8" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="8.5" font-weight="normal" fill="#6e7e96" opacity="1.000" text-anchor="start" dominant-baseline="central" letter-spacing="1.27">LEVEL 1</text>
-<text x="1606.4" y="278.2" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="8.5" font-weight="normal" fill="#8ca0be" opacity="1.000" text-anchor="start" dominant-baseline="hanging" letter-spacing="2.97">LEGEND</text>
-<polygon points="1614.4,294.8 1620.9,301.2 1614.4,307.8 1607.9,301.2" fill="#090e18" stroke="#fafafa" stroke-width="1.30" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1614.4,298.3 1617.3,301.2 1614.4,304.2 1611.5,301.2" fill="#fafafa" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<text x="1631.4" y="301.2" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="9.0" font-weight="normal" fill="#c8d2e1" opacity="1.000" text-anchor="start" dominant-baseline="central" letter-spacing="1.08">WEAPON</text>
-<circle cx="1614.4" cy="323.2" r="5.5" fill="#090e18" stroke="none" stroke-width="1.00" opacity="1.000"/>
-<polygon points="1613.0,319.2 1615.8,319.2 1615.8,321.9 1618.4,321.9 1618.4,324.6 1615.8,324.6 1615.8,327.2 1613.0,327.2 1613.0,324.6 1610.4,324.6 1610.4,321.9 1613.0,321.9" fill="#5cdc8c" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<text x="1631.4" y="323.2" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="9.0" font-weight="normal" fill="#c8d2e1" opacity="1.000" text-anchor="start" dominant-baseline="central" letter-spacing="1.08">HEALTH  ·  KEG</text>
-<polygon points="1608.4,340.4 1620.4,340.4 1619.5,345.9 1614.4,351.6 1609.3,345.9" fill="#fac446" stroke="#090e18" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<text x="1631.4" y="345.2" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="9.0" font-weight="normal" fill="#c8d2e1" opacity="1.000" text-anchor="start" dominant-baseline="central" letter-spacing="1.08">ARMOR  ·  PADS  ·  BELT</text>
-<polygon points="1612.1,365.0 1616.6,365.0 1616.6,369.5 1612.1,369.5" fill="#96aac8" stroke="#090e18" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.900"/>
-<text x="1631.4" y="367.2" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="9.0" font-weight="normal" fill="#c8d2e1" opacity="1.000" text-anchor="start" dominant-baseline="central" letter-spacing="1.08">AMMO</text>
-<polygon points="1620.5,395.1 1608.2,390.1 1613.5,388.4 1615.0,383.0" fill="#eb4840" stroke="#090e18" stroke-width="0.70" stroke-linejoin="round" stroke-linecap="round" opacity="0.950"/>
-<text x="1631.4" y="389.2" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="9.0" font-weight="normal" fill="#c8d2e1" opacity="1.000" text-anchor="start" dominant-baseline="central" letter-spacing="1.08">PLAYER START</text>
-<polyline points="1607.4,411.2 1621.4,411.2" fill="none" stroke="#6ec8ff" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="0.700"/>
-<text x="1631.4" y="411.2" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="9.0" font-weight="normal" fill="#c8d2e1" opacity="1.000" text-anchor="start" dominant-baseline="central" letter-spacing="1.08">BOT PATH NETWORK</text>
-<text x="1606.4" y="442.2" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="8.5" font-weight="normal" fill="#8ca0be" opacity="1.000" text-anchor="start" dominant-baseline="hanging" letter-spacing="2.97">FLOOR HEIGHT</text>
-<polygon points="1606.4,461.2 1614.3,461.2 1614.3,469.2 1606.4,469.2" fill="#16485c" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1613.8,461.2 1621.7,461.2 1621.7,469.2 1613.8,469.2" fill="#184b5e" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1621.2,461.2 1629.0,461.2 1629.0,469.2 1621.2,469.2" fill="#194d61" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1628.5,461.2 1636.4,461.2 1636.4,469.2 1628.5,469.2" fill="#1b5063" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1635.9,461.2 1643.8,461.2 1643.8,469.2 1635.9,469.2" fill="#1d5366" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1643.3,461.2 1651.2,461.2 1651.2,469.2 1643.3,469.2" fill="#1f5668" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1650.7,461.2 1658.6,461.2 1658.6,469.2 1650.7,469.2" fill="#20586a" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1658.1,461.2 1665.9,461.2 1665.9,469.2 1658.1,469.2" fill="#225b6d" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1665.4,461.2 1673.3,461.2 1673.3,469.2 1665.4,469.2" fill="#245e6f" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1672.8,461.2 1680.7,461.2 1680.7,469.2 1672.8,469.2" fill="#256172" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1680.2,461.2 1688.1,461.2 1688.1,469.2 1680.2,469.2" fill="#276374" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1687.6,461.2 1695.5,461.2 1695.5,469.2 1687.6,469.2" fill="#296676" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1695.0,461.2 1702.8,461.2 1702.8,469.2 1695.0,469.2" fill="#2b6979" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1702.3,461.2 1710.2,461.2 1710.2,469.2 1702.3,469.2" fill="#2c6c7b" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1709.7,461.2 1717.6,461.2 1717.6,469.2 1709.7,469.2" fill="#2e6e7e" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1717.1,461.2 1725.0,461.2 1725.0,469.2 1717.1,469.2" fill="#307180" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1724.5,461.2 1732.4,461.2 1732.4,469.2 1724.5,469.2" fill="#317482" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1731.9,461.2 1739.7,461.2 1739.7,469.2 1731.9,469.2" fill="#337685" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1739.2,461.2 1747.1,461.2 1747.1,469.2 1739.2,469.2" fill="#387986" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1746.6,461.2 1754.5,461.2 1754.5,469.2 1746.6,469.2" fill="#407c85" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1754.0,461.2 1761.9,461.2 1761.9,469.2 1754.0,469.2" fill="#497e85" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1761.4,461.2 1769.3,461.2 1769.3,469.2 1761.4,469.2" fill="#518184" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1768.8,461.2 1776.6,461.2 1776.6,469.2 1768.8,469.2" fill="#598384" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1776.1,461.2 1784.0,461.2 1784.0,469.2 1776.1,469.2" fill="#628683" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1783.5,461.2 1791.4,461.2 1791.4,469.2 1783.5,469.2" fill="#6a8983" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1790.9,461.2 1798.8,461.2 1798.8,469.2 1790.9,469.2" fill="#728b82" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1798.3,461.2 1806.2,461.2 1806.2,469.2 1798.3,469.2" fill="#7b8e82" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1805.7,461.2 1813.5,461.2 1813.5,469.2 1805.7,469.2" fill="#839081" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1813.0,461.2 1820.9,461.2 1820.9,469.2 1813.0,469.2" fill="#8c9381" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1820.4,461.2 1828.3,461.2 1828.3,469.2 1820.4,469.2" fill="#949580" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1827.8,461.2 1835.7,461.2 1835.7,469.2 1827.8,469.2" fill="#9b987f" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1835.2,461.2 1843.1,461.2 1843.1,469.2 1835.2,469.2" fill="#a19b7d" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1842.6,461.2 1850.4,461.2 1850.4,469.2 1842.6,469.2" fill="#a89d7b" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1849.9,461.2 1857.8,461.2 1857.8,469.2 1849.9,469.2" fill="#afa07a" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1857.3,461.2 1865.2,461.2 1865.2,469.2 1857.3,469.2" fill="#b5a378" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1864.7,461.2 1872.6,461.2 1872.6,469.2 1864.7,469.2" fill="#bca577" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1872.1,461.2 1880.0,461.2 1880.0,469.2 1872.1,469.2" fill="#c2a875" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1879.5,461.2 1887.3,461.2 1887.3,469.2 1879.5,469.2" fill="#c9ab73" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1886.8,461.2 1894.7,461.2 1894.7,469.2 1886.8,469.2" fill="#cfad72" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polygon points="1894.2,461.2 1902.1,461.2 1902.1,469.2 1894.2,469.2" fill="#d6b070" stroke="none" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<text x="1606.4" y="478.2" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="7.0" font-weight="normal" fill="#8ca0be" opacity="1.000" text-anchor="start" dominant-baseline="central" letter-spacing="1.40">LOW</text>
-<text x="1901.6" y="478.2" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="7.0" font-weight="normal" fill="#8ca0be" opacity="1.000" text-anchor="end" dominant-baseline="central" letter-spacing="1.40">HIGH</text>
-<polyline points="1606.4,1060.0 1913.6,1060.0" fill="none" stroke="#e2eaf5" stroke-width="1.20" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polyline points="1606.4,1055.0 1606.4,1060.0" fill="none" stroke="#e2eaf5" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polyline points="1683.2,1057.0 1683.2,1060.0" fill="none" stroke="#e2eaf5" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polyline points="1760.0,1057.0 1760.0,1060.0" fill="none" stroke="#e2eaf5" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polyline points="1836.8,1057.0 1836.8,1060.0" fill="none" stroke="#e2eaf5" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polyline points="1913.6,1055.0 1913.6,1060.0" fill="none" stroke="#e2eaf5" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<text x="1606.4" y="1072.0" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="7.0" font-weight="normal" fill="#a0b0c8" opacity="1.000" text-anchor="middle" dominant-baseline="central" letter-spacing="0.00">0</text>
-<text x="1913.6" y="1072.0" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="7.0" font-weight="normal" fill="#a0b0c8" opacity="1.000" text-anchor="middle" dominant-baseline="central" letter-spacing="1.05">1024 UU</text>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M908.6,2766.4L3170.9,1799.9 M787.8,2483.6L3050.1,1517.1 M667,2200.8L2929.3,1234.3 M546.1,1918L2808.5,951.6 M425.3,1635.2L2687.7,668.8 M304.5,1352.4L2566.9,386 M183.7,1069.7L2446,103.2 M62.9,786.9L2325.2,-179.6 M-57.9,504.1L2204.4,-462.4 M908.6,2766.4L-57.9,504.1 M1191.4,2645.6L224.9,383.3 M1474.2,2524.8L507.7,262.5 M1756.9,2404L790.5,141.6 M2039.7,2283.2L1073.3,20.8 M2322.5,2162.4L1356.1,-100 M2605.3,2041.5L1638.8,-220.8 M2888.1,1920.7L1921.6,-341.6 M3170.9,1799.9L2204.4,-462.4" fill="none" stroke="#182234" stroke-width="1" opacity="0.550"/>
+<path d="M2565.5,1557L2767.3,1637.9L2571.2,1179L2571,1178.4L2525.7,1072.4L2525.7,1072.4L2525.7,1072.4L2510.7,1066.3L2475.6,1052.3L2467.4,1049L2467.4,1049L2455.2,1044.1L2418.4,1029.3L2418.1,1029.2L2411.3,1026.4L2411.3,1026.4L2323.9,991.4L1961.5,143L547.5,747L345.7,666.1L587.3,1231.6L587.3,1231.6L587.3,1231.6L645.7,1255.1L645.7,1255.1L657.8,1259.9L694.9,1274.8L697.6,1275.9L700.1,1276.9L789.1,1312.6L1151.5,2161L2565.5,1557Z M1531.4,995.5L1460.7,1025.7L1339.9,742.9L1410.6,712.7L1531.4,995.5Z M1152.9,990L951.1,909L1198.5,803.3L1258.9,944.7L1152.9,990Z M1718.5,748.4L1612.4,793.7L1552,652.3L1799.5,546.6L1920.3,829.4L1823.4,790.5L1718.5,748.4Z M1394.5,1555.6L1500.6,1510.3L1561,1651.7L1313.5,1757.4L1192.7,1474.6L1394.5,1555.6Z M1652.3,1278.3L1773.1,1561.1L1702.4,1591.3L1581.6,1308.5L1652.3,1278.3Z M2161.9,1395L1914.5,1500.7L1854.1,1359.3L1960.1,1314L2161.9,1395Z" fill="#1e2c42" stroke="#3c4e68" stroke-width="1.2" opacity="0.550"/>
+<path d="M1151.5,2161L1121.3,2090.3L1135.4,2084.3L1166,2084L1194.4,2095.3L1216.2,2116.7L1222.2,2130.8Z M1611.8,1379.2L1647.1,1364.1L1677.3,1434.8L1642,1449.9Z M1581.6,1308.5L1460.7,1025.7L1496.1,1010.6L1616.9,1293.4Z M1460.7,1025.7L1400.3,884.3L1435.7,869.2L1465.9,939.9L1496.1,1010.6Z M1611.8,1379.2L1581.6,1308.5L1616.9,1293.4L1647.1,1364.1Z M1647.1,1364.1L1616.9,1293.4L1496.1,1010.6L1465.9,939.9L1501.2,924.8L1531.4,995.5L1652.3,1278.3L1712.7,1419.7L1677.3,1434.8Z M1961.5,143L1991.7,213.7L1977.6,219.7L1947,220L1918.6,208.7L1896.8,187.3L1890.8,173.2Z M1465.9,939.9L1435.7,869.2L1471,854.1L1501.2,924.8Z" fill="#447d85" stroke="#447d85" stroke-width="0.9"/>
+<path d="M1918.6,208.7L1947,220L1977.6,219.7L1991.7,213.7L1961.5,143L1890.8,173.2L1896.8,187.3L1918.6,208.7Z M1642,1449.9L1712.7,1419.7L1471,854.1L1400.3,884.3L1642,1449.9Z M1194.4,2095.3L1166,2084L1135.4,2084.3L1121.3,2090.3L1151.5,2161L1222.2,2130.8L1216.2,2116.7L1194.4,2095.3Z" fill="none" stroke="#e2eaf5" stroke-width="2.4" opacity="0.950"/>
+<path d="M1952.4,205L1919.7,190.7 M1919.7,190.7L1952.4,205 M1919.7,190.7L1944,186.4 M1156.5,2094.8L1192.8,2109.2 M1192.8,2109.2L1156.5,2094.8 M1192.8,2109.2L1169,2117.6 M1527,1080.6L1537.2,1104.4 M1537.2,1104.4L1527,1080.6 M1585.1,1223.8L1574.1,1201.2 M1574.1,1201.2L1585.1,1223.8 M1574.1,1201.2L1556.5,1153 M1574.1,1201.2L1646.9,1362.1 M1537.2,1104.4L1556.5,1153 M1537.2,1104.4L1466.1,938.2 M1556.5,1153L1574.1,1201.2 M1556.5,1153L1537.2,1104.4 M1646.9,1362.1L1574.1,1201.2 M1466.1,938.2L1537.2,1104.4 M1944,186.4L1919.7,190.7 M1169,2117.6L1192.8,2109.2" fill="none" stroke="#6ec8ff" stroke-width="1.2" opacity="0.350"/>
+<circle cx="1574.1" cy="1201.2" r="3" fill="#6ec8ff" opacity="0.600"/>
+<circle cx="1556.5" cy="1153" r="3" fill="#6ec8ff" opacity="0.600"/>
+<circle cx="1466.1" cy="938.2" r="3" fill="#6ec8ff" opacity="0.600"/>
+<circle cx="1537.2" cy="1104.4" r="3" fill="#6ec8ff" opacity="0.600"/>
+<circle cx="1646.9" cy="1362.1" r="3" fill="#6ec8ff" opacity="0.600"/>
+<circle cx="1192.8" cy="2109.2" r="3" fill="#6ec8ff" opacity="0.600"/>
+<circle cx="1919.7" cy="190.7" r="3" fill="#6ec8ff" opacity="0.600"/>
+<circle cx="1944" cy="186.4" r="3" fill="#6ec8ff" opacity="0.600"/>
+<circle cx="1169" cy="2117.6" r="3" fill="#6ec8ff" opacity="0.600"/>
+<circle cx="1585.1" cy="1223.8" r="3" fill="#6ec8ff" opacity="0.600"/>
+<circle cx="1527" cy="1080.6" r="3" fill="#6ec8ff" opacity="0.600"/>
+<circle cx="1952.4" cy="205" r="3" fill="#6ec8ff" opacity="0.600"/>
+<circle cx="1156.5" cy="2094.8" r="3" fill="#6ec8ff" opacity="0.600"/>
+<circle cx="1466.1" cy="938.2" r="13" fill="#090e18"/>
+<path d="M1462.6,927.9L1469.6,927.9L1469.6,948.4L1462.6,948.4Z M1455.9,934.7L1476.4,934.7L1476.4,941.7L1455.9,941.7Z" fill="#5cdc8c"/>
+<circle cx="1646.9" cy="1362.1" r="13" fill="#090e18"/>
+<path d="M1643.4,1351.8L1650.4,1351.8L1650.4,1372.3L1643.4,1372.3Z M1636.7,1358.6L1657.2,1358.6L1657.2,1365.6L1636.7,1365.6Z" fill="#5cdc8c"/>
+<circle cx="1164.3" cy="2129.1" r="15.5" fill="#090e18" stroke="#e8f1ff" stroke-width="2.8"/>
+<circle cx="1164.3" cy="2129.1" r="8.4" fill="none" stroke="#e8f1ff" stroke-width="2.2"/>
+<path d="M1164.3,2114.9L1164.3,2124.8 M1164.3,2133.5L1164.3,2143.4 M1150,2129.1L1160,2129.1 M1168.6,2129.1L1178.6,2129.1" fill="none" stroke="#e8f1ff" stroke-width="2.3"/>
+<circle cx="1164.3" cy="2129.1" r="1.9" fill="#ff5c5c"/>
+<circle cx="1947.1" cy="177" r="15.5" fill="#090e18" stroke="#e8f1ff" stroke-width="2.8"/>
+<circle cx="1947.1" cy="177" r="8.4" fill="none" stroke="#e8f1ff" stroke-width="2.2"/>
+<path d="M1947.1,162.8L1947.1,172.7 M1947.1,181.4L1947.1,191.3 M1932.8,177L1942.7,177 M1951.4,177L1961.3,177" fill="none" stroke="#e8f1ff" stroke-width="2.3"/>
+<circle cx="1947.1" cy="177" r="1.9" fill="#ff5c5c"/>
+<circle cx="1556.5" cy="1153" r="25.1" fill="#ffd166" opacity="0.180"/>
+<circle cx="1556.5" cy="1153" r="19" fill="#090e18" stroke="#ffd166" stroke-width="3.8"/>
+<path d="M1556.5,1153L1549.7,1139L1563.4,1139Z M1556.5,1153L1571,1154.2L1564.5,1166Z M1556.5,1153L1548.5,1166L1542.1,1154.2Z" fill="#ffd166"/>
+<circle cx="1556.5" cy="1153" r="4.9" fill="#090e18"/>
+<circle cx="1556.5" cy="1153" r="2.7" fill="#ff5c5c"/>
+<path d="M3084.4,143L3084.4,2161" fill="none" stroke="#3c4a62" stroke-width="1.4"/>
+<text x="3206" y="163" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="20.0" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="hanging" letter-spacing="7.00">UT99 MAP ATLAS</text>
+<text x="3206" y="217" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="72.0" font-weight="bold" fill="#e2eaf5" text-anchor="start" dominant-baseline="hanging">CTF-BOLT_HE</text>
+<text x="3206" y="307" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="25.0" font-weight="normal" fill="#e2be78" text-anchor="start" dominant-baseline="hanging" letter-spacing="6.25">LEVEL 3  OF 3</text>
+<path d="M3230,379L3741.1,379L3717.1,405L3206,405Z" fill="#d6b070" stroke="#788caa" stroke-width="1.2"/>
+<text x="3755.1" y="392" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="16.0" font-weight="bold" fill="#e2eaf5" text-anchor="start" dominant-baseline="central" letter-spacing="2.24">LEVEL 3   +7 M</text>
+<path d="M3230,417.7L3741.1,417.7L3717.1,443.7L3206,443.7Z" fill="#223046" stroke="#788caa" stroke-width="1.2"/>
+<text x="3755.1" y="430.7" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="16.0" font-weight="normal" fill="#6e7e96" text-anchor="start" dominant-baseline="central" letter-spacing="2.24">LEVEL 2   +5 M</text>
+<path d="M3230,495L3741.1,495L3717.1,521L3206,521Z" fill="#223046" stroke="#788caa" stroke-width="1.2"/>
+<text x="3755.1" y="508" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="16.0" font-weight="normal" fill="#6e7e96" text-anchor="start" dominant-baseline="central" letter-spacing="2.24">LEVEL 1</text>
+<text x="3206" y="565" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="17.0" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="hanging" letter-spacing="5.44">SYMBOL LEGEND</text>
+<circle cx="3223.5" cy="624.5" r="20.5" fill="#ffd166" opacity="0.180"/>
+<circle cx="3223.5" cy="624.5" r="15.5" fill="#090e18" stroke="#ffd166" stroke-width="3.1"/>
+<path d="M3223.5,624.5L3217.9,613L3229,613Z M3223.5,624.5L3235.2,625.4L3230,635Z M3223.5,624.5L3216.9,635L3211.7,625.4Z" fill="#ffd166"/>
+<circle cx="3223.5" cy="624.5" r="4" fill="#090e18"/>
+<circle cx="3223.5" cy="624.5" r="2.2" fill="#ff5c5c"/>
+<text x="3255.2" y="624.5" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="18.0" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.44">REDEEMER</text>
+<circle cx="3223.5" cy="674.5" r="15.5" fill="#090e18" stroke="#e8f1ff" stroke-width="2.8"/>
+<circle cx="3223.5" cy="674.5" r="8.4" fill="none" stroke="#e8f1ff" stroke-width="2.2"/>
+<path d="M3223.5,660.2L3223.5,670.2 M3223.5,678.8L3223.5,688.8 M3209.2,674.5L3219.1,674.5 M3227.8,674.5L3237.7,674.5" fill="none" stroke="#e8f1ff" stroke-width="2.3"/>
+<circle cx="3223.5" cy="674.5" r="1.9" fill="#ff5c5c"/>
+<text x="3255.2" y="674.5" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="18.0" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.44">SNIPER RIFLE</text>
+<circle cx="3223.5" cy="724.5" r="16.1" fill="#090e18"/>
+<path d="M3219.1,711.8L3227.8,711.8L3227.8,737.2L3219.1,737.2Z M3210.7,720.2L3236.2,720.2L3236.2,728.8L3210.7,728.8Z" fill="#5cdc8c"/>
+<text x="3255.2" y="724.5" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="18.0" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.44">HEALTH PACK</text>
+<path d="M3208,774.5L3238.5,774.5" fill="none" stroke="#6ec8ff" stroke-width="2.8" opacity="0.850"/>
+<text x="3255.2" y="774.5" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="18.0" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.44">BOT PATHS</text>
+<text x="3206" y="1987" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="16.0" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="hanging" letter-spacing="5.12">FLOOR HEIGHT</text>
+<path d="M3206,2021L3221.7,2021L3221.7,2036L3206,2036Z" fill="#16485c"/>
+<path d="M3221.2,2021L3236.9,2021L3236.9,2036L3221.2,2036Z" fill="#184b5e"/>
+<path d="M3236.4,2021L3252.2,2021L3252.2,2036L3236.4,2036Z" fill="#194d61"/>
+<path d="M3251.7,2021L3267.4,2021L3267.4,2036L3251.7,2036Z" fill="#1b5063"/>
+<path d="M3266.9,2021L3282.6,2021L3282.6,2036L3266.9,2036Z" fill="#1d5366"/>
+<path d="M3282.1,2021L3297.9,2021L3297.9,2036L3282.1,2036Z" fill="#1f5668"/>
+<path d="M3297.4,2021L3313.1,2021L3313.1,2036L3297.4,2036Z" fill="#20586a"/>
+<path d="M3312.6,2021L3328.3,2021L3328.3,2036L3312.6,2036Z" fill="#225b6d"/>
+<path d="M3327.8,2021L3343.6,2021L3343.6,2036L3327.8,2036Z" fill="#245e6f"/>
+<path d="M3343.1,2021L3358.8,2021L3358.8,2036L3343.1,2036Z" fill="#256172"/>
+<path d="M3358.3,2021L3374.1,2021L3374.1,2036L3358.3,2036Z" fill="#276374"/>
+<path d="M3373.6,2021L3389.3,2021L3389.3,2036L3373.6,2036Z" fill="#296676"/>
+<path d="M3388.8,2021L3404.5,2021L3404.5,2036L3388.8,2036Z" fill="#2b6979"/>
+<path d="M3404,2021L3419.8,2021L3419.8,2036L3404,2036Z" fill="#2c6c7b"/>
+<path d="M3419.3,2021L3435,2021L3435,2036L3419.3,2036Z" fill="#2e6e7e"/>
+<path d="M3434.5,2021L3450.2,2021L3450.2,2036L3434.5,2036Z" fill="#307180"/>
+<path d="M3449.7,2021L3465.5,2021L3465.5,2036L3449.7,2036Z" fill="#317482"/>
+<path d="M3465,2021L3480.7,2021L3480.7,2036L3465,2036Z" fill="#337685"/>
+<path d="M3480.2,2021L3495.9,2021L3495.9,2036L3480.2,2036Z" fill="#387986"/>
+<path d="M3495.4,2021L3511.2,2021L3511.2,2036L3495.4,2036Z" fill="#407c85"/>
+<path d="M3510.7,2021L3526.4,2021L3526.4,2036L3510.7,2036Z" fill="#497e85"/>
+<path d="M3525.9,2021L3541.7,2021L3541.7,2036L3525.9,2036Z" fill="#518184"/>
+<path d="M3541.2,2021L3556.9,2021L3556.9,2036L3541.2,2036Z" fill="#598384"/>
+<path d="M3556.4,2021L3572.1,2021L3572.1,2036L3556.4,2036Z" fill="#628683"/>
+<path d="M3571.6,2021L3587.4,2021L3587.4,2036L3571.6,2036Z" fill="#6a8983"/>
+<path d="M3586.9,2021L3602.6,2021L3602.6,2036L3586.9,2036Z" fill="#728b82"/>
+<path d="M3602.1,2021L3617.8,2021L3617.8,2036L3602.1,2036Z" fill="#7b8e82"/>
+<path d="M3617.3,2021L3633.1,2021L3633.1,2036L3617.3,2036Z" fill="#839081"/>
+<path d="M3632.6,2021L3648.3,2021L3648.3,2036L3632.6,2036Z" fill="#8c9381"/>
+<path d="M3647.8,2021L3663.5,2021L3663.5,2036L3647.8,2036Z" fill="#949580"/>
+<path d="M3663,2021L3678.8,2021L3678.8,2036L3663,2036Z" fill="#9b987f"/>
+<path d="M3678.3,2021L3694,2021L3694,2036L3678.3,2036Z" fill="#a19b7d"/>
+<path d="M3693.5,2021L3709.3,2021L3709.3,2036L3693.5,2036Z" fill="#a89d7b"/>
+<path d="M3708.8,2021L3724.5,2021L3724.5,2036L3708.8,2036Z" fill="#afa07a"/>
+<path d="M3724,2021L3739.7,2021L3739.7,2036L3724,2036Z" fill="#b5a378"/>
+<path d="M3739.2,2021L3755,2021L3755,2036L3739.2,2036Z" fill="#bca577"/>
+<path d="M3754.5,2021L3770.2,2021L3770.2,2036L3754.5,2036Z" fill="#c2a875"/>
+<path d="M3769.7,2021L3785.4,2021L3785.4,2036L3769.7,2036Z" fill="#c9ab73"/>
+<path d="M3784.9,2021L3800.7,2021L3800.7,2036L3784.9,2036Z" fill="#cfad72"/>
+<path d="M3800.2,2021L3815.9,2021L3815.9,2036L3800.2,2036Z" fill="#d6b070"/>
+<text x="3206" y="2053" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="central" letter-spacing="2.70">LOW</text>
+<text x="3815.4" y="2053" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" fill="#8ca0be" text-anchor="end" dominant-baseline="central" letter-spacing="2.70">HIGH</text>
+<path d="M3206,2121L3821,2121" fill="none" stroke="#e2eaf5" stroke-width="2.4"/>
+<path d="M3206,2111L3206,2121 M3359.7,2115L3359.7,2121 M3513.5,2115L3513.5,2121 M3667.2,2115L3667.2,2121 M3821,2111L3821,2121" fill="none" stroke="#e2eaf5" stroke-width="2"/>
+<text x="3206" y="2145" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="14.0" font-weight="normal" fill="#a0b0c8" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="3821" y="2145" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="14.0" font-weight="normal" fill="#a0b0c8" text-anchor="middle" dominant-baseline="central" letter-spacing="2.10">1024 UU</text>
+</g>
 </svg>

@@ -115,7 +115,7 @@
       specials: true,
       spawns: true,
       ammo: false,
-      labels: true,
+      labels: false,
     },
     // 2D camera
     zoom2d: 1.0,
@@ -638,9 +638,20 @@
         ctx.strokeStyle = mv.lift ? "#9bb8ff" : "#8c96a8";
         ctx.lineWidth = 1.5;
         ctx.stroke();
-        if (mv.lift && state.layers.labels && mv.p.length) {
+        if (mv.lift && mv.p.length) {
           cx /= mv.p.length; cy /= mv.p.length;
-          drawPillLabel(ctx, cx, cy + 14, `LIFT ${mv.r >= 0 ? "+" : ""}${mv.r}`, "#9bb8ff", 9.5);
+          const isLiftPinged = state.pingLabel === "cat:lift";
+          if (isLiftPinged) {
+            const phase = (t * 1.4) % 1;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 8 + phase * 36, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(255, 79, 121, ${(1 - phase) * 0.95})`;
+            ctx.lineWidth = 2.4;
+            ctx.stroke();
+          }
+          if (state.layers.labels || isLiftPinged) {
+            drawPillLabel(ctx, cx, cy + 14, `LIFT ${mv.r >= 0 ? "+" : ""}${mv.r}`, "#9bb8ff", isLiftPinged ? 11 : 9.5, "center", isLiftPinged);
+          }
         }
       }
     }
@@ -758,10 +769,10 @@
       if (!isThingLayerOn(it.c)) continue;
       if (lev && !zInLevel(it.z, lev)) continue;
       const [sx, sy] = tf.toScreen(it.x, it.y);
-      const isPinged = state.pingLabel && it.l === state.pingLabel;
+      const isPinged = isThingPinged(it);
       const isHovered = state.hoverItem === it;
 
-      drawThing2D(ctx, it, sx, sy, tf, lev, isHovered);
+      drawThing2D(ctx, it, sx, sy, tf, lev, isHovered, isPinged);
 
       if (isPinged) {
         const phase = (t * 1.4) % 1;
@@ -777,12 +788,18 @@
         ctx.stroke();
       }
 
-      if (state.layers.labels || isPinged || isHovered) {
-        const lbl = it.s;
-        if (lbl && (it.c === "weapon" || it.c === "powerup" || it.c === "flag" || it.c === "controlpoint" || it.c === "objective" || (it.c === "health" && lbl === "KEG") || it.c === "armor")) {
-          const col = it.c === "flag" ? (TEAM_COL[it.tm] || "#ff5263") : (CAT_COL[it.c] || "#fff");
-          const prio = isHovered || isPinged ? 100 : it.c === "flag" || it.c === "controlpoint" || it.c === "objective" ? 80 : it.c === "powerup" ? 70 : it.cls.toLowerCase() === "warheadlauncher" ? 65 : 30;
-          labelsToDraw.push([sx + 10, sy, lbl, col, isPinged || isHovered, prio]);
+      if (state.layers.labels || isPinged) {
+        const lbl = it.s || (isPinged ? it.l : "");
+        const showCat =
+          isPinged ||
+          it.c === "weapon" || it.c === "powerup" || it.c === "flag" ||
+          it.c === "controlpoint" || it.c === "objective" ||
+          (it.c === "health" && it.s === "KEG") || it.c === "armor";
+        if (lbl && showCat) {
+          const spec = window.UTAtlasSymbols ? window.UTAtlasSymbols.classify(it, "ut99") : null;
+          const col = spec ? spec.color : (it.c === "flag" ? (TEAM_COL[it.tm] || "#ff5263") : (CAT_COL[it.c] || "#fff"));
+          const prio = isPinged ? 100 : it.c === "flag" || it.c === "controlpoint" || it.c === "objective" ? 80 : it.c === "powerup" ? 70 : it.cls.toLowerCase() === "warheadlauncher" ? 65 : 30;
+          labelsToDraw.push([sx + 10, sy, lbl, col, isPinged, prio]);
         }
       }
     }
@@ -833,198 +850,47 @@
     ctx.restore();
   }
 
-  function isThingLayerOn(cat) {
-    if (cat === "weapon") return state.layers.weapons;
-    if (cat === "powerup") return state.layers.powerups;
-    if (cat === "armor") return state.layers.armor;
-    if (cat === "health") return state.layers.health;
-    if (cat === "ammo") return state.layers.ammo;
-    if (cat === "spawn") return state.layers.spawns;
-    return state.layers.specials; // flag, teleporter, jumppad, controlpoint, objective
+  function layerKeyForCat(cat) {
+    if (cat === "weapon") return "weapons";
+    if (cat === "powerup") return "powerups";
+    if (cat === "armor") return "armor";
+    if (cat === "health") return "health";
+    if (cat === "ammo") return "ammo";
+    if (cat === "spawn") return "spawns";
+    return "specials"; // flag, teleporter, jumppad, controlpoint, objective, lift
   }
 
-  function drawThing2D(c, it, x, y, tf, lev, hovered) {
-    const cat = it.c;
-    const boost = hovered ? 1.32 : 1.0;
+  function isThingLayerOn(cat) {
+    return !!state.layers[layerKeyForCat(cat)];
+  }
 
-    if (cat === "weapon") {
-      const r = 5.5 * boost;
-      c.beginPath();
-      c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y);
-      c.closePath();
-      c.fillStyle = "#080d18";
-      c.fill();
-      c.strokeStyle = "#ffffff";
-      c.lineWidth = 1.8;
-      c.stroke();
-      c.beginPath();
-      c.arc(x, y, 2 * boost, 0, Math.PI * 2);
-      c.fillStyle = "#ffffff";
-      c.fill();
-    } else if (cat === "health") {
-      const big = it.s === "KEG";
-      const r = (big ? 6.5 : 4.2) * boost;
-      const w = r * 0.36;
-      c.fillStyle = "#080d18";
-      c.beginPath();
-      c.arc(x, y, r + 1.8, 0, Math.PI * 2);
-      c.fill();
-      c.fillStyle = "#5cdc8c";
-      c.fillRect(x - w, y - r, w * 2, r * 2);
-      c.fillRect(x - r, y - w, r * 2, w * 2);
-    } else if (cat === "armor") {
-      const r = 5.8 * boost;
-      c.beginPath();
-      c.moveTo(x - r, y - r * 0.8);
-      c.lineTo(x + r, y - r * 0.8);
-      c.lineTo(x + r * 0.85, y + r * 0.15);
-      c.lineTo(x, y + r * 1.05);
-      c.lineTo(x - r * 0.85, y + r * 0.15);
-      c.closePath();
-      c.fillStyle = "#fac446";
-      c.fill();
-      c.strokeStyle = "#080d18";
-      c.lineWidth = 1.4;
-      c.stroke();
-    } else if (cat === "ammo") {
-      const r = 2.4 * boost;
-      c.fillStyle = "#96aac8";
-      c.fillRect(x - r, y - r, r * 2, r * 2);
-    } else if (cat === "powerup") {
-      const r1 = 8 * boost, r2 = 3.5 * boost;
-      c.beginPath();
-      c.arc(x, y, r1 + 4, 0, Math.PI * 2);
-      c.strokeStyle = "rgba(236, 92, 220, 0.55)";
-      c.lineWidth = 1.4;
-      c.stroke();
-      c.beginPath();
-      for (let i = 0; i < 10; i++) {
-        const a = -Math.PI / 2 + (i * Math.PI) / 5;
-        const rr = i % 2 === 0 ? r1 : r2;
-        const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
-        if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
-      }
-      c.closePath();
-      c.fillStyle = "#ec5cdc";
-      c.fill();
-      c.strokeStyle = "#080d18";
-      c.lineWidth = 1.2;
-      c.stroke();
-    } else if (cat === "spawn") {
-      const col = TEAM_COL[it.tm] || TEAM_COL[255];
-      const dx = it.dx ?? 1, dy = it.dy ?? 0;
-      const r = 5.4 * boost;
-      c.beginPath();
-      c.moveTo(x + dx * r * 1.35, y + dy * r * 1.35);
-      c.lineTo(x - dx * r * 0.65 - dy * r * 0.78, y - dy * r * 0.65 + dx * r * 0.78);
-      c.lineTo(x - dx * r * 0.2, y - dy * r * 0.2);
-      c.lineTo(x - dx * r * 0.65 + dy * r * 0.78, y - dy * r * 0.65 - dx * r * 0.78);
-      c.closePath();
-      c.fillStyle = col;
-      c.fill();
-      c.strokeStyle = "#080d18";
-      c.lineWidth = 1;
-      c.stroke();
-    } else if (cat === "flag") {
-      const col = TEAM_COL[it.tm] || "#ff5263";
-      c.beginPath();
-      c.arc(x, y, 22 * boost, 0, Math.PI * 2);
-      c.fillStyle = col;
-      c.globalAlpha = 0.14;
-      c.fill();
-      c.globalAlpha = 1;
-      c.beginPath();
-      c.arc(x, y, 11 * boost, 0, Math.PI * 2);
-      c.fillStyle = "#080d18";
-      c.fill();
-      c.strokeStyle = col;
-      c.lineWidth = 2.4;
-      c.stroke();
-      // flag glyph
-      c.strokeStyle = "#e2eaf5";
-      c.lineWidth = 1.6;
-      c.beginPath();
-      c.moveTo(x - 3, y + 5.5); c.lineTo(x - 3, y - 6);
-      c.stroke();
-      c.beginPath();
-      c.moveTo(x - 3, y - 6); c.lineTo(x + 5.5, y - 3); c.lineTo(x - 3, y);
-      c.closePath();
-      c.fillStyle = col;
-      c.fill();
-    } else if (cat === "controlpoint" || cat === "objective") {
-      const col = cat === "controlpoint" ? "#d86dff" : "#3ee6a8";
-      const r = 10 * boost;
-      c.beginPath();
-      c.arc(x, y, r + 6, 0, Math.PI * 2);
-      c.fillStyle = col;
-      c.globalAlpha = 0.14;
-      c.fill();
-      c.globalAlpha = 1;
-      c.beginPath();
-      c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y);
-      c.closePath();
-      c.fillStyle = "#080d18";
-      c.fill();
-      c.strokeStyle = col;
-      c.lineWidth = 2.2;
-      c.stroke();
-      c.beginPath();
-      c.arc(x, y, 3, 0, Math.PI * 2);
-      c.fillStyle = col;
-      c.fill();
-    } else if (cat === "teleporter") {
-      const r = 7 * boost;
-      c.beginPath();
-      c.arc(x, y, r, 0, Math.PI * 2);
-      c.fillStyle = "#080d18";
-      c.fill();
-      c.strokeStyle = "#6ce6ff";
-      c.lineWidth = 2;
-      c.stroke();
-      c.beginPath();
-      c.arc(x, y, r * 0.45, 0, Math.PI * 2);
-      c.strokeStyle = "#6ce6ff";
-      c.lineWidth = 1.2;
-      c.stroke();
-      if (it.to && (!lev || zInLevel(it.to[2], lev))) {
-        const [tx, ty] = tf.toScreen(it.to[0], it.to[1]);
-        c.save();
-        c.beginPath();
-        c.setLineDash([5, 5]);
-        c.moveTo(x, y);
-        c.lineTo(tx, ty);
-        c.strokeStyle = "rgba(108, 230, 255, 0.55)";
-        c.lineWidth = 1.4;
-        c.stroke();
-        c.restore();
-      }
-    } else if (cat === "jumppad") {
-      const k = it.k || [0, -1, 400];
-      const h = Math.hypot(k[0], k[1]);
-      const dx = h > 1 ? k[0] / h : 0;
-      const dy = h > 1 ? k[1] / h : -1;
-      const reach = Math.min(900, h * ((2 * Math.max(k[2], 1)) / 950)) * tf.s;
-      if (reach > 6) {
-        c.save();
-        c.setLineDash([3, 5]);
-        c.beginPath();
-        c.moveTo(x, y);
-        c.lineTo(x + dx * reach, y + dy * reach);
-        c.strokeStyle = "rgba(255, 150, 60, 0.72)";
-        c.lineWidth = 1.6;
-        c.stroke();
-        c.restore();
-      }
-      c.strokeStyle = "#ff963c";
-      c.lineWidth = 2.2;
-      for (const off of [0, 5]) {
-        const px = x + dx * off, py = y + dy * off;
-        c.beginPath();
-        c.moveTo(px - dx * 4 - dy * 4.5, py - dy * 4 + dx * 4.5);
-        c.lineTo(px + dx * 2.5, py + dy * 2.5);
-        c.lineTo(px - dx * 4 + dy * 4.5, py - dy * 4 - dx * 4.5);
-        c.stroke();
-      }
+  function isThingPinged(it) {
+    if (!state.pingLabel) return false;
+    if (state.pingLabel.startsWith("cat:")) return it.c === state.pingLabel.slice(4);
+    if (state.pingLabel.startsWith("sym:")) {
+      const spec = window.UTAtlasSymbols ? window.UTAtlasSymbols.classify(it, "ut99") : null;
+      return spec ? spec.key === state.pingLabel.slice(4) : false;
+    }
+    return it.l === state.pingLabel;
+  }
+
+  function ensureLayerVisible(layerKey) {
+    if (!layerKey || state.layers[layerKey]) return;
+    state.layers[layerKey] = true;
+    const ch = $(`#layerChips .lchip[data-layer="${layerKey}"]`);
+    if (ch) ch.classList.add("active");
+  }
+
+  function drawThing2D(c, it, x, y, tf, lev, hovered, pinged = false) {
+    if (window.UTAtlasSymbols) {
+      window.UTAtlasSymbols.drawCanvas(c, it, x, y, {
+        game: "ut99",
+        tf,
+        lev,
+        zInLevel,
+        hovered,
+        pinged,
+      });
     }
   }
 
@@ -1303,12 +1169,13 @@
     // 3D Items & Beacons
     for (const it of detail.things) {
       if (!isThingLayerOn(it.c)) continue;
-      if (it.c === "ammo" || it.c === "spawn") continue;
+      const isPinged = isThingPinged(it);
+      if (!isPinged && (it.c === "ammo" || it.c === "spawn")) continue;
       const isAct = !lev || zInLevel(it.z, lev);
       if (!isAct) continue;
       const q = p3.proj(it.x, it.y, it.z + 20);
-      const col = it.c === "flag" ? (TEAM_COL[it.tm] || "#ff5263") : (CAT_COL[it.c] || "#fff");
-      const isPinged = state.pingLabel && it.l === state.pingLabel;
+      const spec = window.UTAtlasSymbols ? window.UTAtlasSymbols.classify(it, "ut99") : null;
+      const col = spec ? spec.color : (it.c === "flag" ? (TEAM_COL[it.tm] || "#ff5263") : (CAT_COL[it.c] || "#fff"));
       const isMajor = it.c === "flag" || it.c === "powerup" || it.c === "controlpoint" || it.c === "objective" || it.cls.toLowerCase() === "warheadlauncher";
 
       if (isMajor) {
@@ -1486,10 +1353,11 @@
     // Items in cutaway
     for (const it of detail.things) {
       if (!isThingLayerOn(it.c)) continue;
-      if (it.c === "ammo" || it.c === "spawn") continue;
+      const isPinged = isThingPinged(it);
+      if (!isPinged && (it.c === "ammo" || it.c === "spawn")) continue;
       const [ix, iy] = toXY(isX ? it.x : it.y, it.z);
-      const col = it.c === "flag" ? (TEAM_COL[it.tm] || "#ff5263") : (CAT_COL[it.c] || "#fff");
-      const isPinged = state.pingLabel && it.l === state.pingLabel;
+      const spec = window.UTAtlasSymbols ? window.UTAtlasSymbols.classify(it, "ut99") : null;
+      const col = spec ? spec.color : (it.c === "flag" ? (TEAM_COL[it.tm] || "#ff5263") : (CAT_COL[it.c] || "#fff"));
       ctx.beginPath();
       ctx.arc(ix, iy, isPinged ? 5.5 : 3.5, 0, Math.PI * 2);
       ctx.fillStyle = col;
@@ -1502,7 +1370,8 @@
         ctx.lineWidth = 2;
         ctx.stroke();
       }
-      if (state.layers.labels && (it.c === "flag" || it.c === "powerup" || it.c === "controlpoint" || it.c === "objective" || it.cls.toLowerCase() === "warheadlauncher" || isPinged)) {
+      const isKey = it.c === "flag" || it.c === "powerup" || it.c === "controlpoint" || it.c === "objective" || it.cls.toLowerCase() === "warheadlauncher";
+      if ((state.layers.labels && isKey) || isPinged) {
         drawPillLabel(ctx, ix + 7, iy - 6, it.s || it.l, col, 9.5, "left", isPinged);
       }
     }
@@ -1629,26 +1498,108 @@
   }
 
   function renderManifest(detail) {
-    const counts = new Map();
-    const order = ["flag", "controlpoint", "objective", "powerup", "weapon", "armor", "health", "teleporter", "jumppad"];
-    for (const it of detail.things) {
-      if (!order.includes(it.c)) continue;
-      if (it.c === "health" && it.s !== "KEG") continue;
-      const key = it.l;
-      const prev = counts.get(key) || { label: it.l, cat: it.c, count: 0, tm: it.tm };
-      prev.count++;
-      counts.set(key, prev);
-    }
-    const list = Array.from(counts.values()).sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat) || b.count - a.count);
+    const sym = window.UTAtlasSymbols;
+    const groups = [
+      { id: "objectives", title: "Objectives", items: new Map() },
+      { id: "weapons",    title: "Weapons", items: new Map() },
+      { id: "pickups",    title: "Pickups & Ammo", items: new Map() },
+      { id: "navigation", title: "Navigation & Spawns", items: new Map() },
+    ];
+    const byGroup = new Map(groups.map((g) => [g.id, g]));
+    const catRank = {
+      flag: 1, controlpoint: 2, objective: 3,
+      weapon: 10,
+      powerup: 20, armor: 21, health: 22, ammo: 23,
+      teleporter: 30, jumppad: 31, lift: 32, spawn: 33,
+    };
 
-    const wrap = $("#manifestChips");
-    wrap.innerHTML = list
-      .map((item) => {
-        const col = item.cat === "flag" ? (TEAM_COL[item.tm] || "#ff5263") : (CAT_COL[item.cat] || "#fff");
-        const pinged = state.pingLabel === item.label;
-        return `<button class="mchip ${pinged ? "pinged" : ""}" data-ping="${esc(item.label)}" type="button" title="Click to sonar-ping on floor plan"><i style="background:${col}"></i>${esc(item.label)}<b>×${item.count}</b></button>`;
-      })
-      .join("");
+    const addEntry = (groupId, key, entry) => {
+      const g = byGroup.get(groupId);
+      if (!g) return;
+      const prev = g.items.get(key);
+      if (prev) prev.count += entry.count;
+      else g.items.set(key, entry);
+    };
+
+    for (const it of detail.things) {
+      const spec = sym ? sym.classify(it, "ut99") : { key: it.c, group: "pickups", color: CAT_COL[it.c] || "#fff" };
+      const layerKey = layerKeyForCat(it.c);
+
+      if (it.c === "ammo") {
+        addEntry("pickups", "cat:ammo", {
+          ping: "cat:ammo",
+          label: "Ammo / Magazine",
+          fullTitle: "All ammo & magazine pickups",
+          sample: it,
+          layerKey,
+          rank: catRank.ammo,
+          count: 1,
+        });
+      } else {
+        const subRank = it.c === "health"
+          ? (spec.key === "hlth_keg" ? 0 : spec.key === "hlth_pack" ? 1 : 2)
+          : it.c === "armor"
+          ? (spec.key === "arm_super" ? 0 : spec.key === "arm_shield" ? 1 : 2)
+          : it.c === "weapon"
+          ? (spec.key === "wpn_redeemer" ? 0 : 0.5)
+          : 0;
+        addEntry(spec.group, `${it.c}:${it.l}:${it.tm ?? ""}`, {
+          ping: it.l,
+          label: it.l,
+          fullTitle: it.l,
+          sample: it,
+          layerKey,
+          rank: (catRank[it.c] || 50) + subRank * 0.1,
+          count: 1,
+        });
+      }
+    }
+
+    const lifts = detail.movers.filter((m) => m.lift);
+    if (lifts.length) {
+      addEntry("navigation", "cat:lift", {
+        ping: "cat:lift",
+        label: "Lift / Elevator",
+        fullTitle: "Vertical lifts / elevators",
+        sample: { c: "lift", cls: "Lift", l: "Lift" },
+        layerKey: "specials",
+        rank: catRank.lift,
+        count: lifts.length,
+      });
+    }
+
+    const htmlParts = [];
+    for (const g of groups) {
+      if (!g.items.size) continue;
+      const list = Array.from(g.items.values()).sort((a, b) => a.rank - b.rank || b.count - a.count || a.label.localeCompare(b.label));
+      const chips = list
+        .map((item) => {
+          const pinged = state.pingLabel === item.ping;
+          const layerOff = !state.layers[item.layerKey];
+          const icon = sym ? sym.toSvgHtml(item.sample, { game: "ut99", size: 18 }) : `<i style="background:${CAT_COL[item.sample.c] || "#fff"}"></i>`;
+          const tip = layerOff
+            ? `${item.fullTitle} — Layer off (click to show & sonar-ping)`
+            : `${item.fullTitle} — Click to sonar-ping on floor plan`;
+          return `<button class="mchip ${pinged ? "pinged" : ""} ${layerOff ? "is-layer-off" : ""}" data-ping="${esc(item.ping)}" data-layer="${esc(item.layerKey)}" type="button" title="${esc(tip)}">${icon}<span class="mchip-lbl">${esc(item.label)}</span><b>×${item.count}</b></button>`;
+        })
+        .join("");
+      htmlParts.push(`<div class="legend-group"><div class="legend-group-hd">${esc(g.title)}</div><div class="legend-grid">${chips}</div></div>`);
+    }
+
+    if (sym) {
+      const lineItems = [];
+      if (detail.nav && detail.nav.edges && detail.nav.edges.length) {
+        lineItems.push(`<span class="legend-line-item">${sym.lineLegendSvg("#5cd2ff", false)}Bot Paths</span>`);
+      }
+      if (detail.things.some((it) => it.c === "teleporter" && it.to)) {
+        lineItems.push(`<span class="legend-line-item">${sym.lineLegendSvg("#6ce6ff", true)}Teleporter Warp</span>`);
+      }
+      if (lineItems.length) {
+        htmlParts.push(`<div class="legend-group"><div class="legend-group-hd">Paths &amp; Links</div><div class="legend-lines">${lineItems.join("")}</div></div>`);
+      }
+    }
+
+    $("#manifestChips").innerHTML = htmlParts.join("");
     $("#btnClearPing").hidden = !state.pingLabel;
   }
 
@@ -2036,9 +1987,10 @@
       lines.push(`Kick Vel: [${best.k.join(", ")}]`);
     }
 
+    const ttIcon = window.UTAtlasSymbols ? window.UTAtlasSymbols.toSvgHtml(best, { game: "ut99", size: 20 }) : "";
     tt.innerHTML = `
       <div class="tt-cat">${esc(best.c)}</div>
-      <div class="tt-name">${esc(best.l)}</div>
+      <div class="tt-head">${ttIcon}<div class="tt-name">${esc(best.l)}</div></div>
       <div class="tt-meta">${lines.join("<br>")}</div>
     `;
     tt.hidden = false;
@@ -2250,6 +2202,7 @@
       const k = ch.dataset.layer;
       state.layers[k] = !state.layers[k];
       ch.classList.toggle("active", state.layers[k]);
+      if (state.detail) renderManifest(state.detail);
     });
 
     // Level Stack click
@@ -2274,6 +2227,9 @@
       if (!ch || !state.detail) return;
       const lbl = ch.dataset.ping;
       state.pingLabel = state.pingLabel === lbl ? null : lbl;
+      if (state.pingLabel && ch.dataset.layer) {
+        ensureLayerVisible(ch.dataset.layer);
+      }
       renderManifest(state.detail);
       if (state.view === "svg" && state.pingLabel) setViewMode("blueprint");
     });
