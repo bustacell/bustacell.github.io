@@ -174,7 +174,7 @@
       const scale = Math.min((W - padX * 2) / spanU, (H - padY * 2) / Math.max(spanV, spanU * 0.35)) * state.zoom;
       return (u, v, _w) => ({
         x: W * 0.5 + (u - cu) * scale,
-        y: H * 0.5 - (v - cv) * scale,
+        y: H * 0.5 + (v - cv) * scale,
         depth: 0,
         scale,
       });
@@ -212,9 +212,10 @@
       // Rotate around Z (yaw)
       const xr = x0 * cy - y0 * sy;
       const yr = x0 * sy + y0 * cy;
-      // Tilt around X (pitch): +pitch orbits above looking down, -pitch orbits below looking up
-      const y2 = -yr * cp + z0 * sp;
-      const z2 = yr * sp + z0 * cp;
+      // Tilt around X (pitch): Unreal left-handed (+u forward, +v runner's right/foreground, +w up)
+      // +pitch orbits above looking down, -pitch orbits below looking up
+      const y2 = yr * cp + z0 * sp;
+      const z2 = z0 * cp - yr * sp;
       const d = Math.max(12, camDist - y2);
       const k = fov / d;
       return {
@@ -1203,7 +1204,7 @@
         state.panX += dx;
         state.panY += dy;
       } else {
-        state.yaw += dx * 0.0075;
+        state.yaw -= dx * 0.0075;
         state.pitch = Math.max(-1.55, Math.min(1.55, state.pitch + dy * 0.0065));
       }
       renderRaceCanvas();
