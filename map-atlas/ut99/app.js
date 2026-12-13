@@ -160,9 +160,24 @@
 
   const heroCanvas = $("#heroCanvas");
   const heroCtx = heroCanvas.getContext("2d");
+  const webgl3dCanvas = $("#webgl3dCanvas");
   const stageCanvas = $("#stageCanvas");
   const ctx = stageCanvas.getContext("2d");
   const canvasWrap = $("#canvasWrap");
+  const map3d = window.UTMap3DViewer && webgl3dCanvas ? new window.UTMap3DViewer(webgl3dCanvas) : null;
+
+  async function ensure3DWorldLoaded(detail) {
+    if (!map3d || !map3d.supported || !detail) return;
+    if (map3d.mapId === detail.id) return;
+    $("#stageLoading").hidden = false;
+    try {
+      await map3d.loadMap(detail.id, `data/m3d/${detail.id}.m3d.gz`, detail);
+      map3d.setPalette(state.palette);
+      map3d.autoOrbit = state.autoOrbit;
+    } finally {
+      $("#stageLoading").hidden = true;
+    }
+  }
 
   // ==================== CANVAS RESIZING ====================
   function resizeHeroCanvas() {
@@ -311,6 +326,9 @@
       renderSvgDownloads(detail);
       updateSvgViewer(detail);
       updateRouteHud();
+      if (state.view === "3dworld") {
+        await ensure3DWorldLoaded(detail);
+      }
     } catch (err) {
       console.error("Failed to load map:", id, err);
     } finally {
@@ -1233,6 +1251,134 @@
     ctx.restore();
   }
 
+  // ==================== 3D WORLD (WEBGL) OVERLAY RENDER ====================
+  function render3DWorldOverlay(detail, W, H, t) {
+    if (!map3d || !map3d.mesh) return;
+    const lev = state.activeLevel >= 0 ? detail.levels[state.activeLevel] : null;
+    ctx.save();
+
+    // 3D Lift shafts
+    if (state.layers.specials) {
+      for (const mv of detail.movers) {
+        if (!mv.lift || !mv.p.length) continue;
+        let mx = 0, my = 0;
+        for (const pt of mv.p) { mx += pt[0]; my += pt[1]; }
+        mx /= mv.p.length; my /= mv.p.length;
+        const a = map3d.project(mx, my, mv.z, W, H);
+        const b = map3d.project(mx, my, mv.z + mv.r, W, H);
+        if (!a || !b) continue;
+        ctx.strokeStyle = "#9bb8ff";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        ctx.fillStyle = "#9bb8ff";
+        ctx.beginPath(); ctx.arc(a.x, a.y, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(b.x, b.y, 3, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // 3D Teleporter parabolic warp arcs
+    if (state.layers.specials) {
+      for (const it of detail.things) {
+        if (it.c !== "teleporter" || !it.to) continue;
+        const steps = 18;
+        ctx.beginPath();
+        let moved = false;
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const x = it.x + (it.to[0] - it.x) * u;
+          const y = it.y + (it.to[1] - it.y) * u;
+          const z = it.z + (it.to[2] - it.z) * u + Math.sin(u * Math.PI) * 260;
+          const q = map3d.project(x, y, z, W, H);
+          if (!q) { moved = false; continue; }
+          if (!moved) { ctx.moveTo(q.x, q.y); moved = true; } else ctx.lineTo(q.x, q.y);
+        }
+        ctx.strokeStyle = "rgba(108, 230, 255, 0.75)";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([5, 5]);
+        ctx.lineDashOffset = -t * 32;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    // Live 3D AI Bot Swarm
+    if (state.liveBots && state.bots.length) {
+      for (const bot of state.bots) {
+        if (!bot.pos) continue;
+        if (lev && !zInLevel(bot.pos[2], lev)) continue;
+        if (bot.trail.length > 1) {
+          ctx.beginPath();
+          let moved = false;
+          for (const pt of bot.trail) {
+            const q = map3d.project(pt[0], pt[1], pt[2] + 32, W, H);
+            if (!q) { moved = false; continue; }
+            if (!moved) { ctx.moveTo(q.x, q.y); moved = true; } else ctx.lineTo(q.x, q.y);
+          }
+          ctx.strokeStyle = bot.color;
+          ctx.globalAlpha = 0.6;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        const q = map3d.project(bot.pos[0], bot.pos[1], bot.pos[2] + 32, W, H);
+        if (!q) continue;
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, 4.4, 0, Math.PI * 2);
+        ctx.fillStyle = bot.color;
+        ctx.shadowColor = bot.color;
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    // 3D Items & Beacons
+    for (const it of detail.things) {
+      if (!isThingLayerOn(it.c)) continue;
+      const isPinged = isThingPinged(it);
+      if (!isPinged && (it.c === "ammo" || it.c === "spawn")) continue;
+      if (lev && !zInLevel(it.z, lev)) continue;
+      const q = map3d.project(it.x, it.y, it.z + 24, W, H);
+      if (!q) continue;
+      const spec = window.UTAtlasSymbols ? window.UTAtlasSymbols.classify(it, "ut99") : null;
+      const col = spec ? spec.color : (it.c === "flag" ? (TEAM_COL[it.tm] || "#ff5263") : (CAT_COL[it.c] || "#fff"));
+      const isMajor = it.c === "flag" || it.c === "powerup" || it.c === "controlpoint" || it.c === "objective" || it.cls.toLowerCase() === "warheadlauncher";
+
+      if (isMajor) {
+        const top = map3d.project(it.x, it.y, it.z + 190, W, H);
+        if (top) {
+          ctx.beginPath();
+          ctx.moveTo(q.x, q.y); ctx.lineTo(top.x, top.y);
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, isMajor ? 5.2 : 3.0, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.fill();
+
+      if (isPinged) {
+        const phase = (t * 1.4) % 1;
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, 7 + phase * 30, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 79, 121, ${1 - phase})`;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      }
+
+      if ((state.layers.labels && isMajor) || isPinged) {
+        drawPillLabel(ctx, q.x + 8, q.y - 8, it.s || it.l, col, 9.5, "left", isPinged);
+      }
+    }
+
+    ctx.restore();
+  }
+
   // ==================== ELEVATION X-RAY SIDE CUTAWAY ====================
   function renderXRay(detail, W, H, t) {
     const [minx, miny, minz, maxx, maxy, maxz] = detail.bounds;
@@ -1450,6 +1596,8 @@
       if (state.detail && state.view !== "svg") {
         if (state.view === "3d" && state.autoOrbit && !state.dragging) {
           state.yaw += dt * 0.24;
+        } else if (state.view === "3dworld" && map3d) {
+          map3d.stepCamera(dt, state.dragging);
         }
         stepBots(dt);
 
@@ -1458,6 +1606,13 @@
           ctx.clearRect(0, 0, r.width, r.height);
           if (state.view === "blueprint") {
             renderBlueprint2D(state.detail, r.width, r.height, state.animTime);
+          } else if (state.view === "3dworld" && map3d) {
+            const lev = state.activeLevel >= 0 ? state.detail.levels[state.activeLevel] : null;
+            map3d.render(r.width, r.height, state.animTime, {
+              showPaths: state.layers.paths,
+              clipMaxZ: lev ? lev.cut1 : null,
+            });
+            render3DWorldOverlay(state.detail, r.width, r.height, state.animTime);
           } else if (state.view === "3d") {
             render3DStack(state.detail, r.width, r.height, state.animTime);
           } else if (state.view === "xray") {
@@ -1916,11 +2071,13 @@
     $$(".ctx-panel").forEach((p) => (p.hidden = p.dataset.ctx !== mode));
     $("#layersRow").hidden = mode === "svg";
     $("#svgViewerLayer").hidden = mode !== "svg";
+    if (webgl3dCanvas) webgl3dCanvas.hidden = mode !== "3dworld";
     $("#stageCanvas").style.visibility = mode === "svg" ? "hidden" : "visible";
     $("#inspectTooltip").hidden = true;
 
     const hints = {
       blueprint: "Scroll zoom · Drag pan · Hover inspect · Click chips to ping",
+      "3dworld": "Drag to orbit 360° · Right/Shift+Drag pan · Scroll zoom · WASD/QE fly · Double-click reset",
       "3d": "Drag to orbit 360° (above & below) · Right/Shift+Drag pan · Scroll zoom · Double-click reset",
       xray: "Side elevation cutaway · Click levels to highlight",
       svg: "Authentic toolkit SVG · Scroll zoom · Drag pan",
@@ -1933,6 +2090,7 @@
       updateRouteHud();
     }
     if (mode === "svg" && state.detail) updateSvgViewer(state.detail);
+    if (mode === "3dworld" && state.detail) ensure3DWorldLoaded(state.detail);
   }
 
   function resetViewCamera() {
@@ -1944,6 +2102,7 @@
     state.zoom3d = 1.0;
     state.pan3dX = 0;
     state.pan3dY = 0;
+    if (map3d) map3d.resetCamera();
     state.svgZoom = 1.0;
     state.svgPanX = 0;
     state.svgPanY = 0;
@@ -1962,6 +2121,8 @@
         state.panX = mx - (mx - state.panX) * ratio;
         state.panY = my - (my - state.panY) * ratio;
       }
+    } else if (state.view === "3dworld" && map3d) {
+      map3d.zoom(factor);
     } else if (state.view === "3d") {
       state.zoom3d = Math.max(0.45, Math.min(4.5, state.zoom3d * factor));
     } else if (state.view === "svg") {
@@ -2065,20 +2226,20 @@
 
     // Canvas pointer drag / zoom / route click
     canvasWrap.addEventListener("contextmenu", (e) => {
-      if (state.view === "3d") e.preventDefault();
+      if (state.view === "3d" || state.view === "3dworld") e.preventDefault();
     });
 
     canvasWrap.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".stage-float-tools, .focus-hud")) return;
       state.dragging = true;
       state.dragMode =
-        state.view === "3d" && (e.button === 2 || e.button === 1 || e.shiftKey)
+        (state.view === "3d" || state.view === "3dworld") && (e.button === 2 || e.button === 1 || e.shiftKey)
           ? "pan"
           : "orbit";
       state.dragMoved = false;
       state.lastPtr = [e.clientX, e.clientY];
       canvasWrap.classList.add("dragging");
-      canvasWrap.setPointerCapture(e.pointerId);
+      try { canvasWrap.setPointerCapture(e.pointerId); } catch {}
     });
 
     canvasWrap.addEventListener("pointermove", (e) => {
@@ -2094,6 +2255,9 @@
       if (state.view === "blueprint") {
         state.panX += dx;
         state.panY += dy;
+      } else if (state.view === "3dworld" && map3d) {
+        if (state.dragMode === "pan") map3d.pan(dx, dy);
+        else map3d.orbit(dx, dy);
       } else if (state.view === "3d") {
         if (state.dragMode === "pan") {
           state.pan3dX += dx;
@@ -2190,14 +2354,17 @@
       state.liveBots = !state.liveBots;
       $("#btnBotsToggle2d").classList.toggle("active", state.liveBots);
       $("#btnBotsToggle3d").classList.toggle("active", state.liveBots);
+      $("#btnBotsToggleWorld")?.classList.toggle("active", state.liveBots);
     };
     $("#btnBotsToggle2d").addEventListener("click", toggleBots);
     $("#btnBotsToggle3d").addEventListener("click", toggleBots);
+    $("#btnBotsToggleWorld")?.addEventListener("click", toggleBots);
 
     $("#paletteGroup").addEventListener("click", (e) => {
       const b = e.target.closest(".pill-btn");
       if (!b) return;
       state.palette = b.dataset.pal;
+      if (map3d) map3d.setPalette(state.palette);
       $$("#paletteGroup .pill-btn").forEach((x) => x.classList.toggle("active", x === b));
     });
 
@@ -2207,9 +2374,30 @@
       $("#explodeVal").textContent = `${v}%`;
     });
 
-    $("#btnAutoOrbit").addEventListener("click", (e) => {
+    const toggleOrbit = () => {
       state.autoOrbit = !state.autoOrbit;
-      e.currentTarget.classList.toggle("active", state.autoOrbit);
+      if (map3d) map3d.autoOrbit = state.autoOrbit;
+      $("#btnAutoOrbit").classList.toggle("active", state.autoOrbit);
+      $("#btnAutoOrbitWorld")?.classList.toggle("active", state.autoOrbit);
+    };
+    $("#btnAutoOrbit").addEventListener("click", toggleOrbit);
+    $("#btnAutoOrbitWorld")?.addEventListener("click", toggleOrbit);
+
+    $("#world3dStyleGroup")?.addEventListener("click", (e) => {
+      const b = e.target.closest(".pill-btn");
+      if (!b || !map3d) return;
+      map3d.style = Number(b.dataset.style);
+      $$("#world3dStyleGroup .pill-btn").forEach((x) => x.classList.toggle("active", x === b));
+    });
+    $("#btn3dCutaway")?.addEventListener("click", (e) => {
+      if (!map3d) return;
+      map3d.cutaway = !map3d.cutaway;
+      e.currentTarget.classList.toggle("active", map3d.cutaway);
+    });
+    $("#btn3dRoofs")?.addEventListener("click", (e) => {
+      if (!map3d) return;
+      map3d.showRoofs = !map3d.showRoofs;
+      e.currentTarget.classList.toggle("active", map3d.showRoofs);
     });
 
     $("#xrayAxisGroup").addEventListener("click", (e) => {
@@ -2470,16 +2658,29 @@
       }, 1500);
     });
 
-    // Keyboard shortcuts
+    // Keyboard shortcuts + WASD 3D fly camera
+    const FLY_KEYS = new Set(["w", "a", "s", "d", "q", "e", "arrowup", "arrowdown", "arrowleft", "arrowright"]);
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !$("#exportModal").hidden && !expState.running) {
         closeExportModal();
         return;
       }
       if (e.target.matches("input, select, textarea")) return;
-      if (e.key === "r" || e.key === "R") resetViewCamera();
+      const k = e.key.toLowerCase();
+      if (state.view === "3dworld" && map3d && FLY_KEYS.has(k)) {
+        if (k.startsWith("arrow")) e.preventDefault();
+        map3d.keys.add(k);
+        return;
+      }
+      if (k === "r") resetViewCamera();
       if (e.key === "+" || e.key === "=") zoomBy(1.25);
       if (e.key === "-") zoomBy(0.8);
+    });
+    window.addEventListener("keyup", (e) => {
+      if (map3d) map3d.keys.delete(e.key.toLowerCase());
+    });
+    window.addEventListener("blur", () => {
+      if (map3d) map3d.keys.clear();
     });
   }
 
@@ -2651,6 +2852,9 @@
     grad.addColorStop(1, "#060a13");
     octx.fillStyle = grad;
     octx.fillRect(0, 0, out.width, out.height);
+    if (state.view === "3dworld" && webgl3dCanvas && !webgl3dCanvas.hidden) {
+      octx.drawImage(webgl3dCanvas, 0, 0, out.width, out.height);
+    }
     octx.drawImage(stageCanvas, 0, 0);
     const pngBlob = await new Promise((res) => out.toBlob(res, "image/png"));
     const lvTag = state.activeLevel >= 0 ? `_L${state.activeLevel + 1}` : "";
