@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -53,8 +53,12 @@
             <span class="pill-count" id="pillCountAll">—</span>
           </button>
           <button type="button" role="tab" aria-selected="false" data-scope="main" class="scope-pill">
-            <span class="dot dot-main"></span>Main · UT99 AI Toolkit
+            <span class="dot dot-main"></span>Portal Home · /
             <span class="pill-count" id="pillCountMain">—</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-scope="toolkit" class="scope-pill">
+            <span class="dot dot-toolkit"></span>UT99 AI Toolkit
+            <span class="pill-count" id="pillCountToolkit">—</span>
           </button>
           <button type="button" role="tab" aria-selected="false" data-scope="race" class="scope-pill">
             <span class="dot dot-race"></span>50 Caps, One Race
@@ -147,11 +151,12 @@
       <div class="panel-head">
         <div>
           <p class="kicker">PAGE COMPARISON · CLICK ANY CARD TO FILTER DASHBOARD</p>
-          <h2 id="pagesTitle">All 8 Properties Head-to-Head</h2>
+          <h2 id="pagesTitle">All 9 Properties Head-to-Head</h2>
         </div>
-        <div class="share-bar-wrap" id="shareBarWrap" title="Traffic share across your eight pages">
+        <div class="share-bar-wrap" id="shareBarWrap" title="Traffic share across your nine properties">
           <div class="share-bar">
             <span class="sb-main" id="sbMain" style="width:0%"></span>
+            <span class="sb-toolkit" id="sbToolkit" style="width:0%"></span>
             <span class="sb-race" id="sbRace" style="width:0%"></span>
             <span class="sb-atlas" id="sbAtlas" style="width:0%"></span>
             <span class="sb-bots" id="sbBots" style="width:0%"></span>
@@ -166,12 +171,12 @@
       </div>
 
       <div class="page-cards" id="pageCards">
-        <!-- Main Page Card -->
+        <!-- Portal Home Card -->
         <article class="page-card page-main" data-scope-card="main" tabindex="0">
           <div class="pc-head">
             <div>
-              <span class="pc-tag">MAIN LANDING · /</span>
-              <h3>UT99 AI Toolkit</h3>
+              <span class="pc-tag">PORTAL HOME · /</span>
+              <h3>bustacell Portal</h3>
             </div>
             <span class="delta-badge" id="cardDeltaMain">—</span>
           </div>
@@ -184,6 +189,27 @@
             <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgMain">—</strong></div>
             <div class="pc-stat"><span>Peak day</span><strong id="cardPeakMain">—</strong></div>
             <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefMain">—</strong></div>
+          </div>
+        </article>
+
+        <!-- UT99 AI Toolkit Card -->
+        <article class="page-card page-toolkit" data-scope-card="toolkit" tabindex="0">
+          <div class="pc-head">
+            <div>
+              <span class="pc-tag">FLAGSHIP · /toolkit/</span>
+              <h3>UT99 AI Toolkit</h3>
+            </div>
+            <span class="delta-badge" id="cardDeltaToolkit">—</span>
+          </div>
+          <div class="pc-metrics">
+            <div class="pc-big" id="cardCountToolkit">—</div>
+            <div class="pc-share" id="cardShareToolkit">—% of site</div>
+          </div>
+          <div class="pc-spark" id="cardSparkToolkit" aria-hidden="true"></div>
+          <div class="pc-foot">
+            <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgToolkit">—</strong></div>
+            <div class="pc-stat"><span>Peak day</span><strong id="cardPeakToolkit">—</strong></div>
+            <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefToolkit">—</strong></div>
           </div>
         </article>
 
@@ -361,7 +387,8 @@
 
       <div class="series-toggles" id="seriesToggles">
         <label class="series-chip"><input type="checkbox" data-series="total" checked><span class="swatch sw-total"></span>Total Site</label>
-        <label class="series-chip"><input type="checkbox" data-series="main" checked><span class="swatch sw-main"></span>Main Page</label>
+        <label class="series-chip"><input type="checkbox" data-series="main" checked><span class="swatch sw-main"></span>Portal Home</label>
+        <label class="series-chip"><input type="checkbox" data-series="toolkit" checked><span class="swatch sw-toolkit"></span>UT99 AI Toolkit</label>
         <label class="series-chip"><input type="checkbox" data-series="race" checked><span class="swatch sw-race"></span>50 Caps, One Race</label>
         <label class="series-chip"><input type="checkbox" data-series="atlas" checked><span class="swatch sw-atlas"></span>Map Atlas (UT99/2004)</label>
         <label class="series-chip"><input type="checkbox" data-series="bots" checked><span class="swatch sw-bots"></span>UT99 Bot Lab</label>
@@ -588,7 +615,7 @@
   </footer>
 
   <script src="world-paths.js"></script>
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=5" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>

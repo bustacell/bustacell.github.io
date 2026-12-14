@@ -13,20 +13,22 @@
   const DEFAULT_TOKEN = 'x78uub73lyqjkgkbwkq51fss13xj4qxkvkc4k20xt8b2df8o5f';
 
   const PAGES = {
-    main:     { key: 'main',     label: 'Main · UT99 AI Toolkit', short: 'Main Page', color: '#f4b740', fillClass: '',            ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
-    race:     { key: 'race',     label: '50 Caps, One Race',      short: '50 Caps',   color: '#ff5a48', fillClass: 'fill-race',   ramp: ['#162033', '#7a2c26', '#ff5a48', '#ffa397'] },
-    atlas:    { key: 'atlas',    label: 'Map Atlas (UT99/2004)',  short: 'Map Atlas', color: '#52d3ff', fillClass: 'fill-cyan',   ramp: ['#162033', '#1c5d78', '#52d3ff', '#b4eeff'] },
-    bots:     { key: 'bots',     label: 'UT99 Bot Lab',           short: 'Bot Lab',   color: '#ff8c38', fillClass: 'fill-bots',   ramp: ['#162033', '#7a441a', '#ff8c38', '#ffc89b'] },
-    sounds:   { key: 'sounds',   label: 'UT99 Audio Lab',         short: 'Audio Lab', color: '#f472b6', fillClass: 'fill-sounds', ramp: ['#162033', '#783459', '#f472b6', '#fbcfe8'] },
-    discords: { key: 'discords', label: 'UT99 Discord Directory', short: 'Discords',  color: '#6c7aff', fillClass: 'fill-discords', ramp: ['#162033', '#313a85', '#6c7aff', '#c4cbff'] },
-    youtube:  { key: 'youtube',  label: 'YouTube Telemetry',      short: 'YouTube',   color: '#3ddc97', fillClass: 'fill-green',  ramp: ['#162033', '#1a6646', '#3ddc97', '#a7f3d0'] },
-    insights: { key: 'insights', label: 'Insights Observatory',   short: 'Insights',  color: '#a78bfa', fillClass: 'fill-violet', ramp: ['#162033', '#4f3a8a', '#a78bfa', '#ddd6fe'] },
-    other:    { key: 'other',    label: 'Other Paths',            short: 'Other',     color: '#64748b', fillClass: '',            ramp: ['#162033', '#3b4a62', '#64748b', '#cbd5e1'] },
-    total:    { key: 'total',    label: 'Total Site',             short: 'Total',     color: '#e8edf8', fillClass: '',            ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
+    main:     { key: 'main',     label: 'Portal Home · /',        short: 'Portal Home', color: '#2dd4bf', fillClass: 'fill-portal', ramp: ['#162033', '#155e59', '#2dd4bf', '#99f6e4'] },
+    toolkit:  { key: 'toolkit',  label: 'UT99 AI Toolkit',        short: 'AI Toolkit',  color: '#f4b740', fillClass: '',            ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
+    race:     { key: 'race',     label: '50 Caps, One Race',      short: '50 Caps',     color: '#ff5a48', fillClass: 'fill-race',   ramp: ['#162033', '#7a2c26', '#ff5a48', '#ffa397'] },
+    atlas:    { key: 'atlas',    label: 'Map Atlas (UT99/2004)',  short: 'Map Atlas',   color: '#52d3ff', fillClass: 'fill-cyan',   ramp: ['#162033', '#1c5d78', '#52d3ff', '#b4eeff'] },
+    bots:     { key: 'bots',     label: 'UT99 Bot Lab',           short: 'Bot Lab',     color: '#ff8c38', fillClass: 'fill-bots',   ramp: ['#162033', '#7a441a', '#ff8c38', '#ffc89b'] },
+    sounds:   { key: 'sounds',   label: 'UT99 Audio Lab',         short: 'Audio Lab',   color: '#f472b6', fillClass: 'fill-sounds', ramp: ['#162033', '#783459', '#f472b6', '#fbcfe8'] },
+    discords: { key: 'discords', label: 'UT99 Discord Directory', short: 'Discords',    color: '#6c7aff', fillClass: 'fill-discords', ramp: ['#162033', '#313a85', '#6c7aff', '#c4cbff'] },
+    youtube:  { key: 'youtube',  label: 'YouTube Telemetry',      short: 'YouTube',     color: '#3ddc97', fillClass: 'fill-green',  ramp: ['#162033', '#1a6646', '#3ddc97', '#a7f3d0'] },
+    insights: { key: 'insights', label: 'Insights Observatory',   short: 'Insights',    color: '#a78bfa', fillClass: 'fill-violet', ramp: ['#162033', '#4f3a8a', '#a78bfa', '#ddd6fe'] },
+    other:    { key: 'other',    label: 'Other Paths',            short: 'Other',       color: '#64748b', fillClass: '',            ramp: ['#162033', '#3b4a62', '#64748b', '#cbd5e1'] },
+    total:    { key: 'total',    label: 'Total Site',             short: 'Total',       color: '#e8edf8', fillClass: '',            ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
   };
 
   const AUDIT_TARGETS = [
-    { name: 'Main Page (UT99 AI Toolkit)', path: '/',                  url: '../',                  expectTracked: true },
+    { name: 'Portal Home',                 path: '/',                  url: '../',                  expectTracked: true },
+    { name: 'UT99 AI Toolkit',             path: '/toolkit/',          url: '../toolkit/',          expectTracked: true },
     { name: '50 Caps, One Race',           path: '/50-caps-one-race/', url: '../50-caps-one-race/', expectTracked: true },
     { name: 'Map Atlas Hub',               path: '/map-atlas/',        url: '../map-atlas/',        expectTracked: true },
     { name: 'UT99 Map Atlas',              path: '/map-atlas/ut99/',   url: '../map-atlas/ut99/',   expectTracked: true },
@@ -41,10 +43,10 @@
   const state = {
     token: DEFAULT_TOKEN,
     range: '30d',
-    scope: 'all',          // 'all' | 'main' | 'race' | 'atlas' | 'bots' | 'sounds' | 'discords' | 'youtube' | 'insights'
+    scope: 'all',          // 'all' | 'main' | 'toolkit' | 'race' | 'atlas' | 'bots' | 'sounds' | 'discords' | 'youtube' | 'insights'
     chartMode: 'lines',    // 'lines' | 'stacked' | 'bars'
     chartGran: 'auto',     // 'auto' | 'hourly' | 'daily' | 'cumulative'
-    visibleSeries: { total: true, main: true, race: true, atlas: true, bots: true, sounds: true, discords: true, youtube: true, insights: true, other: true },
+    visibleSeries: { total: true, main: true, toolkit: true, race: true, atlas: true, bots: true, sounds: true, discords: true, youtube: true, insights: true, other: true },
     tzMode: 'local',       // 'local' | 'utc'
     refTab: 'sources',     // 'sources' | 'channels'
     techTab: 'systems',    // 'systems' | 'browsers' | 'sizes' | 'languages'
@@ -91,10 +93,11 @@
     if (!p.startsWith('/')) p = '/' + p;
     p = p.replace(/\/index\.html?$/, '/');
     if (p === '/' || p === '') return 'main';
+    if (p === '/toolkit' || p.startsWith('/toolkit/') || p === '/ut99-ai-toolkit' || p.startsWith('/ut99-ai-toolkit/')) return 'toolkit';
     if (p === '/50-caps-one-race' || p.startsWith('/50-caps-one-race/')) return 'race';
     if (p === '/map-atlas' || p.startsWith('/map-atlas/')) return 'atlas';
     if (p === '/bots' || p.startsWith('/bots/')) return 'bots';
-    if (p === '/sounds' || p.startsWith('/sounds/')) return 'sounds';
+    if (p === '/sounds' || p.startsWith('/sounds/') || p === '/audio' || p.startsWith('/audio/')) return 'sounds';
     if (p === '/discords' || p.startsWith('/discords/')) return 'discords';
     if (p === '/youtube' || p.startsWith('/youtube/')) return 'youtube';
     if (p === '/insights' || p.startsWith('/insights/')) return 'insights';
@@ -215,6 +218,7 @@
 
     const buckets = {
       main: mkBucket('main'),
+      toolkit: mkBucket('toolkit'),
       race: mkBucket('race'),
       atlas: mkBucket('atlas'),
       bots: mkBucket('bots'),
@@ -259,10 +263,10 @@
         }
       });
     } else {
-      buckets.total.count = buckets.main.count + buckets.race.count + buckets.atlas.count + buckets.bots.count + buckets.sounds.count + buckets.discords.count + buckets.youtube.count + buckets.insights.count + buckets.other.count;
+      buckets.total.count = buckets.main.count + buckets.toolkit.count + buckets.race.count + buckets.atlas.count + buckets.bots.count + buckets.sounds.count + buckets.discords.count + buckets.youtube.count + buckets.insights.count + buckets.other.count;
       days.forEach((_, idx) => {
         const t = buckets.total.daily[idx];
-        ['main', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights', 'other'].forEach((k) => {
+        ['main', 'toolkit', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights', 'other'].forEach((k) => {
           t.count += buckets[k].daily[idx].count;
           for (let hr = 0; hr < 24; hr++) t.hourly[hr] += buckets[k].daily[idx].hourly[hr];
         });
@@ -401,7 +405,7 @@
   async function loadPerPageTopRefs(seq) {
     if (!state.token || !state.buckets) return;
     const { start, end } = state.rangeWindow;
-    for (const k of ['main', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights']) {
+    for (const k of ['main', 'toolkit', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights']) {
       if (seq !== state.syncSeq) return;
       const b = state.buckets[k];
       if (!b || !b.count || !b.rawPaths.length) { state.pageTopRefs[k] = 'No visits yet'; continue; }
@@ -587,11 +591,12 @@
     const b = state.buckets;
     const activeBucket = state.scope === 'all' ? b.total : b[state.scope];
     const daysCount = Math.max(1, b.days.length);
-    const pageSum = b.main.count + b.race.count + b.atlas.count + b.bots.count + b.sounds.count + b.discords.count + b.youtube.count + b.insights.count + b.other.count;
+    const pageSum = b.main.count + b.toolkit.count + b.race.count + b.atlas.count + b.bots.count + b.sounds.count + b.discords.count + b.youtube.count + b.insights.count + b.other.count;
 
     // Scope pills counts
     $('#pillCountAll').textContent = fmtNum(b.total.count);
     $('#pillCountMain').textContent = fmtNum(b.main.count);
+    $('#pillCountToolkit').textContent = fmtNum(b.toolkit.count);
     $('#pillCountRace').textContent = fmtNum(b.race.count);
     $('#pillCountAtlas').textContent = fmtNum(b.atlas.count);
     $('#pillCountBots').textContent = fmtNum(b.bots.count);
@@ -641,6 +646,7 @@
     // Share proportion bar
     const denom = Math.max(1, pageSum);
     $('#sbMain').style.width     = (b.main.count     / denom * 100).toFixed(2) + '%';
+    $('#sbToolkit').style.width  = (b.toolkit.count  / denom * 100).toFixed(2) + '%';
     $('#sbRace').style.width     = (b.race.count     / denom * 100).toFixed(2) + '%';
     $('#sbAtlas').style.width    = (b.atlas.count    / denom * 100).toFixed(2) + '%';
     $('#sbBots').style.width     = (b.bots.count     / denom * 100).toFixed(2) + '%';
@@ -650,7 +656,8 @@
     $('#sbInsights').style.width = (b.insights.count / denom * 100).toFixed(2) + '%';
     $('#sbOther').style.width    = (b.other.count    / denom * 100).toFixed(2) + '%';
     $('#shareLegend').innerHTML = [
-      `<span style="color:var(--gold)">● Main ${fmtPct(b.main.count, pageSum)}</span>`,
+      `<span style="color:var(--portal)">● Portal ${fmtPct(b.main.count, pageSum)}</span>`,
+      `<span style="color:var(--gold)">● Toolkit ${fmtPct(b.toolkit.count, pageSum)}</span>`,
       `<span style="color:var(--race)">● 50 Caps ${fmtPct(b.race.count, pageSum)}</span>`,
       `<span style="color:var(--cyan)">● Atlas ${fmtPct(b.atlas.count, pageSum)}</span>`,
       `<span style="color:var(--bots)">● Bots ${fmtPct(b.bots.count, pageSum)}</span>`,
@@ -664,6 +671,7 @@
     // Per-Page Cards
     const cardMap = [
       ['main',     'Main',     PAGES.main.color],
+      ['toolkit',  'Toolkit',  PAGES.toolkit.color],
       ['race',     'Race',     PAGES.race.color],
       ['atlas',    'Atlas',    PAGES.atlas.color],
       ['bots',     'Bots',     PAGES.bots.color],
@@ -721,6 +729,7 @@
               : `${String(h).padStart(2, '0')}h`,
             dayLabel: day.slice(5),
             main:     b.main.daily[i].hourly[h]     || 0,
+            toolkit:  b.toolkit.daily[i].hourly[h]  || 0,
             race:     b.race.daily[i].hourly[h]     || 0,
             atlas:    b.atlas.daily[i].hourly[h]    || 0,
             bots:     b.bots.daily[i].hourly[h]     || 0,
@@ -740,6 +749,7 @@
           label: day,
           shortLabel: day.slice(5),
           main:     b.main.daily[i].count     || 0,
+          toolkit:  b.toolkit.daily[i].count  || 0,
           race:     b.race.daily[i].count     || 0,
           atlas:    b.atlas.daily[i].count    || 0,
           bots:     b.bots.daily[i].count     || 0,
@@ -754,7 +764,7 @@
     }
 
     if (gran === 'cumulative') {
-      const acc = { main: 0, race: 0, atlas: 0, bots: 0, sounds: 0, discords: 0, youtube: 0, insights: 0, other: 0, total: 0 };
+      const acc = { main: 0, toolkit: 0, race: 0, atlas: 0, bots: 0, sounds: 0, discords: 0, youtube: 0, insights: 0, other: 0, total: 0 };
       pts.forEach((p) => {
         for (const k of Object.keys(acc)) { acc[k] += p[k]; p[k] = acc[k]; }
       });
@@ -778,7 +788,7 @@
     const plotW = W - pad.left - pad.right;
     const plotH = H - pad.top - pad.bottom;
 
-    const pageKeys = ['main', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights'].concat(state.buckets.other.count > 0 ? ['other'] : []);
+    const pageKeys = ['main', 'toolkit', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights'].concat(state.buckets.other.count > 0 ? ['other'] : []);
     const activePageKeys = pageKeys.filter((k) => state.visibleSeries[k]);
     const showTotal = state.visibleSeries.total && state.chartMode === 'lines';
 
@@ -802,7 +812,7 @@
     const yOf = (v) => pad.top + plotH - (v / yMax) * plotH;
 
     let out = `<defs>`;
-    ['main', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights', 'other', 'total'].forEach((k) => {
+    ['main', 'toolkit', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights', 'other', 'total'].forEach((k) => {
       out += `<linearGradient id="cg-${k}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="${PAGES[k].color}" stop-opacity=".30"/>
         <stop offset="100%" stop-color="${PAGES[k].color}" stop-opacity=".02"/>
@@ -1336,7 +1346,7 @@
     $('#ghForks').textContent = fmtNum(forks);
     $('#ghTotalDl').textContent = fmtNum(totalDls);
 
-    const mainVisits = state.buckets ? state.buckets.main.count : 0;
+    const mainVisits = state.buckets ? (state.buckets.main.count + state.buckets.toolkit.count) : 0;
     if (mainVisits > 0 && totalDls > 0) {
       const conv = ((totalDls / mainVisits) * 100);
       $('#ghConvRate').textContent = (conv > 99 ? '>99%' : conv.toFixed(1) + '%');
@@ -1375,9 +1385,10 @@
     if (state.buckets) {
       const b = state.buckets;
       const pages = [
-        { k: 'main',     label: 'Main Page (UT99 AI Toolkit)', c: b.main.count,     d: computeHalfDelta(b.main.daily) },
+        { k: 'main',     label: 'Portal Home (/)',             c: b.main.count,     d: computeHalfDelta(b.main.daily) },
+        { k: 'toolkit',  label: 'UT99 AI Toolkit (/toolkit/)', c: b.toolkit.count,  d: computeHalfDelta(b.toolkit.daily) },
         { k: 'race',     label: '50 Caps, One Race',           c: b.race.count,     d: computeHalfDelta(b.race.daily) },
-        { k: 'atlas',    label: 'UT99 Map Atlas',              c: b.atlas.count,    d: computeHalfDelta(b.atlas.daily) },
+        { k: 'atlas',    label: 'Map Atlas (UT99/2004)',       c: b.atlas.count,    d: computeHalfDelta(b.atlas.daily) },
         { k: 'bots',     label: 'UT99 Bot Lab',                c: b.bots.count,     d: computeHalfDelta(b.bots.daily) },
         { k: 'sounds',   label: 'UT99 Audio Lab',              c: b.sounds.count,   d: computeHalfDelta(b.sounds.daily) },
         { k: 'discords', label: 'UT99 Discord Directory',      c: b.discords.count, d: computeHalfDelta(b.discords.daily) },
@@ -1391,7 +1402,7 @@
         signals.push({
           ico: '🏆', cls: '',
           title: `Traffic leader: ${leader.label}`,
-          body: `Captures ${fmtPct(leader.c, pageSum)} (${fmtNum(leader.c)} hits) of tracked visits across your 8 properties in this ${state.range.toUpperCase()} window.`,
+          body: `Captures ${fmtPct(leader.c, pageSum)} (${fmtNum(leader.c)} hits) of tracked visits across your 9 properties in this ${state.range.toUpperCase()} window.`,
         });
       }
 
@@ -1465,7 +1476,7 @@
       const totDls = (u99?.totalDownloads || 0) + (u04?.totalDownloads || 0);
       const totStars = (u99?.repo.stargazers_count || 0) + (u04?.repo.stargazers_count || 0);
       const totRels = (u99?.releases.length || 0) + (u04?.releases.length || 0);
-      const mainV = state.buckets ? state.buckets.main.count : 0;
+      const mainV = state.buckets ? (state.buckets.main.count + state.buckets.toolkit.count) : 0;
       signals.push({
         ico: '📦', cls: 'green',
         title: `${fmtNum(totDls)} toolkit ZIP downloads · ★ ${fmtNum(totStars)} stars (UT99 + UT2004)`,
@@ -1625,6 +1636,7 @@
         pages: state.buckets ? {
           total: state.buckets.total.count,
           main: state.buckets.main.count,
+          toolkit: state.buckets.toolkit.count,
           race: state.buckets.race.count,
           atlas: state.buckets.atlas.count,
           bots: state.buckets.bots.count,
