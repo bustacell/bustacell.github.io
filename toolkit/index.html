@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UT99 AI Toolkit · Unreal Tournament × Claude Code</title>
+<meta name="description" content="An AI toolkit for Unreal Tournament 99: let Claude Code turn your demos into frag movies, render Blender scenes from the game's own assets and build maps from code.">
+<meta name="theme-color" content="#05070c">
+<link rel="canonical" href="https://bustacell.github.io/toolkit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UT99 AI Toolkit">
+<meta property="og:description" content="Frag movies from your demos, Blender films from the game's own assets, maps built from code. Driven by Claude Code.">
+<meta property="og:image" content="https://bustacell.github.io/assets/img/og.jpg">
+<meta property="og:url" content="https://bustacell.github.io/toolkit/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=2">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
+<link rel="stylesheet" href="../assets/css/portal-nav.css?v=1">
+<link rel="preload" as="image" href="../assets/img/hero.jpg">
+</head>
+<body data-portal-page="toolkit" data-portal-root="../">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-left">
+    <a class="brand" href="#top" aria-label="UT99 AI Toolkit, back to top">
+      <img class="brand-mark" src="../assets/img/logo-96.png" alt="" width="32" height="32">
+      <span>UT99 <b>AI Toolkit</b></span>
+    </a>
+    <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+      <span class="pnav-gem" aria-hidden="true"></span>
+      <span class="pnav-label">Portals</span>
+      <span class="pnav-caret" aria-hidden="true">▾</span>
+    </button>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#modules">Modules</a>
+    <a href="#how">How it works</a>
+    <a href="#films">Films</a>
+    <a href="#releases">Releases</a>
+    <a href="#start">Get started</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-right">
+    <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Command Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+    <a class="btn btn-ghost btn-sm" data-repo-link href="https://github.com/bustacell/ut99-ai-toolkit">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="eyebrow-row reveal">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Unreal Tournament 1999 <span class="x">×</span> Claude Code</p>
+      <span class="eyebrow-ver" id="hero-ver-badge">MIT Open Source</span>
+    </div>
+    <h1 id="hero-title" class="reveal">UT99 <span class="chrome">AI Toolkit</span></h1>
+    <p class="lead reveal">Tools, game-side code and battle-tested recipes that let an AI agent work with the 1999 classic:
+      turn your demos into <em>frag movies</em>, render <em>films from the game's own assets</em>, build
+      <em>maps from code</em> and compile <em>UnrealScript mods</em>. You describe it. Claude does the rest.</p>
+    <div class="cta reveal">
+      <a class="btn btn-primary" id="dl-latest" data-dl-latest href="https://github.com/bustacell/ut99-ai-toolkit/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download the toolkit</span>
+      </a>
+      <a class="btn btn-ghost" href="#how">See how it works</a>
+      <a class="btn btn-ghost" href="#releases">Releases</a>
+    </div>
+    <p class="hero-meta reveal" id="hero-meta" aria-live="polite">Free · MIT licensed · bring your own copy of UT99</p>
+
+    <div class="hero-cmds reveal" aria-label="Jump to interactive session preview">
+      <span class="hero-cmds-label">Try a workflow</span>
+      <button type="button" class="cmd-jump" data-jump-session="0" style="--cmd-accent: var(--gold)"><i aria-hidden="true"></i>/frag-movie</button>
+      <button type="button" class="cmd-jump" data-jump-session="1" style="--cmd-accent: var(--cyan)"><i aria-hidden="true"></i>/blender-studio</button>
+      <button type="button" class="cmd-jump" data-jump-session="2" style="--cmd-accent: var(--red)"><i aria-hidden="true"></i>/mapgen</button>
+      <button type="button" class="cmd-jump" data-jump-session="3" style="--cmd-accent: var(--green)"><i aria-hidden="true"></i>/ut-mod</button>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#modules" aria-label="Scroll to the modules"><span></span></a>
+  <p class="hero-credit">Nine stock maps as museum models, rendered in Blender with the toolkit.</p>
+</section>
+
+<!-- TELEMETRY STRIP -->
+<section class="strip" aria-label="At a glance">
+  <div class="strip-item reveal"><b>4</b><span>Slash-Command Modules</span></div>
+  <div class="strip-item reveal"><b>0</b><span>Game Files Shipped</span></div>
+  <div class="strip-item reveal"><b id="strip-ver">MIT</b><span>Latest Open Release</span></div>
+  <div class="strip-item reveal"><b>1</b><span>Prompt To Start</span></div>
+</section>
+
+<!-- MODULES -->
+<section class="section" id="modules" aria-labelledby="modules-title">
+  <header class="section-head reveal">
+    <p class="kicker">What's inside</p>
+    <h2 id="modules-title">Four modules. One agent.</h2>
+    <p class="sub">Each module ships with the traps already solved and written down, so the agent doesn't have to find them again.</p>
+  </header>
+
+  <div class="modules">
+    <article class="module reveal" style="--accent: var(--gold)">
+      <a class="module-img yt" href="https://www.youtube.com/watch?v=cGU7SHQWTK8" target="_blank" rel="noopener" aria-label="Watch ONE TAKE on YouTube (opens in a new tab)">
+        <img src="../assets/img/film-one-take.jpg" alt="ONE TAKE: a highlight filmed as one continuous camera move, zero cuts" loading="lazy" width="960" height="540">
+        <span class="yt-badge" aria-hidden="true">▶ Watch on YouTube</span>
+        <span class="module-meta-pill" aria-hidden="true">OBS · 32× SCAN · −14 LUFS</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">01 · Demo Director</p>
+        <h3>Frag movies from your demos</h3>
+        <p>Plays your <code>.dem</code> files inside the real game, finds the best moments, films them with scripted cameras, records with OBS and cuts to UT's own soundtrack, on the beat.</p>
+        <ul class="ticks">
+          <li>Shock combos, air kills, multi-kills, caps, flag saves</li>
+          <li>Chase, orbit and shock-ball cams, crane shots</li>
+          <li>Bullet time in-engine, one-take films, headshots</li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="0">/frag-movie</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: var(--cyan)">
+      <a class="module-img yt" href="https://www.youtube.com/watch?v=pKKiVRNFYP4" target="_blank" rel="noopener" aria-label="Watch The Cleaner on YouTube (opens in a new tab)">
+        <img src="../assets/img/film-cleaner.jpg" alt="THE CLEANER: an animated Blender short with a UT character mopping a combo burn off a wall" loading="lazy" width="960" height="540">
+        <span class="yt-badge" aria-hidden="true">▶ Watch on YouTube</span>
+        <span class="module-meta-pill" aria-hidden="true">BLENDER 5 · CYCLES · .UMX</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">02 · Blender Studio</p>
+        <h3>Films from the game's own assets</h3>
+        <p>Extracts maps, character meshes, animations, skins, voices and music from your install and renders scripted scenes in Blender, no game recording needed.</p>
+        <ul class="ticks">
+          <li>Skits, animated shorts, fake trailers</li>
+          <li>Maps as holograms or museum miniatures</li>
+          <li>9:16 Shorts and thumbnails from the same renders</li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="1">/blender-studio</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: var(--red)">
+      <a class="module-img yt" href="https://www.youtube.com/watch?v=xW-zzuxrJZA" target="_blank" rel="noopener" aria-label="Watch the Lumen map film on YouTube (opens in a new tab)">
+        <img src="../assets/img/film-lumen.jpg" alt="Lumen: a domed CTF map generated from Python code" loading="lazy" width="960" height="540">
+        <span class="yt-badge" aria-hidden="true">▶ Watch on YouTube</span>
+        <span class="module-meta-pill" aria-hidden="true">PYTHON · UCC BUILD · BOT TEST</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">03 · Map Generation</p>
+        <h3>Maps from code</h3>
+        <p>Designs a UT99 map as a Python program, compiles it with the game's own tools, no UnrealEd GUI, then checks it with scripted screenshots and bot playtests.</p>
+        <ul class="ticks">
+          <li>Brushes, lights, paths and flags as code</li>
+          <li>Tuned with numbers from your own demos</li>
+          <li>Bots grab and capture to prove it plays</li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="2">/mapgen</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: var(--green)">
+      <a class="module-img yt" href="https://youtu.be/q_0QLPgdxqE" target="_blank" rel="noopener" aria-label="Watch What UT99 Bots Actually Think (built with DDMind mutator) on YouTube (opens in a new tab)">
+        <img src="https://i.ytimg.com/vi/q_0QLPgdxqE/maxresdefault.jpg" alt="What Unreal Tournament Bots Actually Think: DDMind UnrealScript mutator telemetry" loading="lazy" width="960" height="540">
+        <span class="yt-badge" aria-hidden="true">▶ Watch on YouTube</span>
+        <span class="module-meta-pill" aria-hidden="true">UNREALSCRIPT · UCC MAKE · RELEASE ZIP</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">04 · Mod Builder · NEW</p>
+        <h3>Mutators &amp; game types from scratch</h3>
+        <p>Scaffolds a UT99 UnrealScript package (<code>.uc</code> + <code>.int</code>), compiles it with UT's own <code>ucc make</code>, tests it from UT's menus and log, and packs a player-ready release ZIP.</p>
+        <ul class="ticks">
+          <li>Mutators, custom HUDs, console classes &amp; full game types (e.g. <code>DDMind</code>, <code>UTSoccer</code>)</li>
+          <li>Safe <code>Build-UTPackage.ps1</code> with automatic <code>.u.prev</code> rollback</li>
+          <li>Release ZIP with dependency check &amp; binary private-data scan</li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="3">/ut-mod</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- UT2004 AI Toolkit Sister Project Banner (Exclusively on the UT99 AI Toolkit page) -->
+  <aside class="sister-banner reveal" aria-label="UT2004 AI Toolkit sister project">
+    <div class="sister-copy">
+      <p class="sister-kicker"><span class="sister-dot" aria-hidden="true"></span>NEW · SISTER REPOSITORY · UNREAL ENGINE 2</p>
+      <h3>Also available: <span>UT2004 AI Toolkit</span></h3>
+      <p>Building for Unreal Tournament 2004? Check out the dedicated UE2 sister toolkit — direct <code>.ut2</code> Map Atlas floor plans (BSP, StaticMeshes, TerrainInfo &amp; Onslaught link setups) and Python map generation through UnrealEd.</p>
+    </div>
+    <div class="sister-actions">
+      <a class="btn btn-primary btn-sm" href="https://github.com/bustacell/ut2004-ai-toolkit" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+        UT2004 AI Toolkit ↗
+      </a>
+      <a class="btn btn-ghost btn-sm" href="../map-atlas/ut2004/">UT2004 Map Atlas →</a>
+    </div>
+  </aside>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="how" aria-labelledby="how-title">
+  <header class="section-head reveal">
+    <p class="kicker">How it works</p>
+    <h2 id="how-title">You direct. The agent works the game.</h2>
+    <p class="sub">Open the folder in Claude Code and say what you want. The agent drives UT99, OBS, FFmpeg and Blender, and asks before it changes anything outside the toolkit.</p>
+  </header>
+
+  <div class="term-wrap reveal">
+    <div class="term-tabs" role="tablist" aria-label="Example sessions">
+      <button role="tab" aria-selected="true" aria-controls="term" id="tab-0" data-session="0">/frag-movie</button>
+      <button role="tab" aria-selected="false" aria-controls="term" id="tab-1" data-session="1" tabindex="-1">/blender-studio</button>
+      <button role="tab" aria-selected="false" aria-controls="term" id="tab-2" data-session="2" tabindex="-1">/mapgen</button>
+      <button role="tab" aria-selected="false" aria-controls="term" id="tab-3" data-session="3" tabindex="-1">/ut-mod</button>
+    </div>
+    <div class="term" id="term" role="tabpanel" aria-labelledby="tab-0" aria-live="polite">
+      <div class="term-bar">
+        <div class="term-bar-left" aria-hidden="true"><i></i><i></i><i></i><span>claude · ut99-ai-toolkit</span></div>
+        <div class="term-bar-actions">
+          <button type="button" class="term-action" id="btnTermReplay" title="Replay session">↻ Replay</button>
+          <button type="button" class="term-action" id="btnTermCopy" title="Copy slash command">Copy cmd</button>
+        </div>
+      </div>
+      <pre class="term-body" id="term-body"></pre>
+    </div>
+    <p class="term-note">Illustrative session; numbers vary with your demos and maps.</p>
+  </div>
+
+  <ol class="steps">
+    <li class="reveal"><b>Scan</b><span>UT plays every demo at 32× and logs positions, shots, combos, kills and flags.</span></li>
+    <li class="reveal"><b>Find</b><span>Moments are scored by skill, not kill count; your own deaths and spawn kills count against them.</span></li>
+    <li class="reveal"><b>Direct</b><span>The agent proposes concepts; you pick the taste: HUD or clean, cameras, music, length.</span></li>
+    <li class="reveal"><b>Render</b><span>Scripted cameras, OBS capture, a beat-synced edit at −14 LUFS. Resumable after any interruption.</span></li>
+  </ol>
+</section>
+
+<!-- FILMS -->
+<section class="section" id="films" aria-labelledby="films-title">
+  <header class="section-head reveal" style="margin-bottom:24px;">
+    <p class="kicker">Made with it</p>
+    <h2 id="films-title">Real films, made by the toolkit</h2>
+    <p class="sub">Every full-length video below came out of a conversation with the agent, from demo scans, map files, UnrealScript mods and the game's own assets. So did <em>ONE TAKE</em>, <em>The Cleaner</em>, <em>Lumen</em> and <em>DDMind</em> above.</p>
+  </header>
+
+  <div class="films-bar reveal">
+    <div class="film-filters" role="group" aria-label="Filter films by module">
+      <button type="button" class="film-filter is-active" data-film-filter="all">All (12)</button>
+      <button type="button" class="film-filter" data-film-filter="overview">Toolkit Deep Dives</button>
+      <button type="button" class="film-filter" data-film-filter="demo">Demo Director</button>
+      <button type="button" class="film-filter" data-film-filter="blender">Blender Studio</button>
+      <button type="button" class="film-filter" data-film-filter="telemetry">Telemetry &amp; Atlas</button>
+    </div>
+    <p class="yt-note"><span class="yt-dot" aria-hidden="true">▶</span> Full-length videos (no Shorts) · opens on <b>YouTube</b>.</p>
+  </div>
+
+  <ul class="films">
+    <li class="film reveal" data-cat="overview blender" data-mod="Deep Dive · New"><a class="film-in yt" href="https://youtu.be/pVoRZnE0t-c" target="_blank" rel="noopener" aria-label="UT AI Toolkits Deep Dive with Brock and Malcolm: watch on YouTube (opens in a new tab)"><img src="https://i.ytimg.com/vi/pVoRZnE0t-c/maxresdefault.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>UT AI Toolkits Deep Dive</b><span>Brock &amp; Malcolm break down the full Unreal Tournament AI toolkits</span></span></a></li>
+    <li class="film reveal" data-cat="overview demo blender" data-mod="Toolkit Showcase"><a class="film-in yt" href="https://youtu.be/RVXOkfPsVSM" target="_blank" rel="noopener" aria-label="UT99 AI Toolkit: What It Is and What It Can Do: watch on YouTube (opens in a new tab)"><img src="https://i.ytimg.com/vi/RVXOkfPsVSM/maxresdefault.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>UT99 AI Toolkit: What It Can Do</b><span>A complete walkthrough of demos, Blender studio, maps &amp; mods</span></span></a></li>
+    <li class="film reveal" data-cat="telemetry" data-mod="Telemetry · 4K Video"><a class="film-in yt" href="https://youtu.be/TXgNVBIFwrQ" target="_blank" rel="noopener" aria-label="What 50 UT Flag Runs Look Like Starting Together: watch on YouTube (opens in a new tab)"><img src="https://i.ytimg.com/vi/TXgNVBIFwrQ/maxresdefault.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>50 Caps, One Race (4K)</b><span>150 real flag captures aligned to t = 0 across three classic arenas</span></span></a></li>
+    <li class="film reveal" data-cat="blender" data-mod="Blender Studio"><a class="film-in yt" href="https://youtu.be/EpPYrVocMkk" target="_blank" rel="noopener" aria-label="Unreal Tournament Taunts, Taken Literally Vol. 3: watch on YouTube (opens in a new tab)"><img src="https://i.ytimg.com/vi/EpPYrVocMkk/maxresdefault.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>Literal Voice Pack Vol. 3</b><span>Classic UT99 taunts animated literally with extracted meshes &amp; voices</span></span></a></li>
+    <li class="film reveal" data-cat="telemetry" data-mod="Map Atlas · Video"><a class="film-in yt" href="https://youtu.be/DHQ3SvJ3xsE" target="_blank" rel="noopener" aria-label="You Asked: Floor Plans of Every UT99 Map: watch on YouTube (opens in a new tab)"><img src="https://i.ytimg.com/vi/DHQ3SvJ3xsE/maxresdefault.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>Floor Plans of Every UT99 Map</b><span>How the toolkit turns compiled .unr files into architectural sheets</span></span></a></li>
+    <li class="film reveal" data-cat="blender" data-mod="Blender Studio"><a class="film-in yt" href="https://www.youtube.com/watch?v=BqP4sO4hHD0" target="_blank" rel="noopener" aria-label="Miniatures: watch on YouTube (opens in a new tab)"><img src="../assets/img/film-miniatures.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>Museum Miniatures</b><span>Stock maps as museum models, one take, no cuts</span></span></a></li>
+    <li class="film reveal" data-cat="demo blender" data-mod="Demo Director + Blender"><a class="film-in yt" href="https://www.youtube.com/watch?v=E7gZROo5vC8" target="_blank" rel="noopener" aria-label="The Making-of: watch on YouTube (opens in a new tab)"><img src="../assets/img/film-makingof.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>The Making-of</b><span>"I typed /frag-movie and went to bed": one overnight AI run</span></span></a></li>
+    <li class="film reveal" data-cat="blender" data-mod="Blender Studio"><a class="film-in yt" href="https://www.youtube.com/watch?v=VeCLbVU9kgs" target="_blank" rel="noopener" aria-label="Ghost Arenas: watch on YouTube (opens in a new tab)"><img src="../assets/img/film-ghost-arenas.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>Ghost Arenas</b><span>Old demos turned into holograms, one combo replayed per map</span></span></a></li>
+    <li class="film reveal" data-cat="demo" data-mod="Demo Director"><a class="film-in yt" href="https://www.youtube.com/watch?v=CD8UzX_4SW4" target="_blank" rel="noopener" aria-label="slomo 0: watch on YouTube (opens in a new tab)"><img src="../assets/img/film-slomo0.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>slomo 0</b><span>Frags frozen in time in-engine while the camera keeps flying</span></span></a></li>
+    <li class="film reveal" data-cat="demo" data-mod="Demo Director"><a class="film-in yt" href="https://www.youtube.com/watch?v=w7oxTWLyjRQ" target="_blank" rel="noopener" aria-label="HEAD SHOT: watch on YouTube (opens in a new tab)"><img src="../assets/img/film-headshot.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>HEAD SHOT</b><span>The UT99 sniper finally fires a real bullet, in bullet time</span></span></a></li>
+    <li class="film reveal" data-cat="demo" data-mod="Documentary"><a class="film-in yt" href="https://youtu.be/dzfXXVy_eas" target="_blank" rel="noopener" aria-label="PLANET UNREAL nature documentary: watch on YouTube (opens in a new tab)"><img src="https://i.ytimg.com/vi/dzfXXVy_eas/maxresdefault.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>PLANET UNREAL</b><span>A nature documentary observing UT99 players in the wild</span></span></a></li>
+    <li class="film reveal" data-cat="blender" data-mod="Blender Studio"><a class="film-in yt" href="https://www.youtube.com/watch?v=g2xWddakbQE" target="_blank" rel="noopener" aria-label="Toast Edition: watch on YouTube (opens in a new tab)"><img src="../assets/img/film-toast.jpg" alt="" loading="lazy" width="960" height="540"><span class="yt-badge" aria-hidden="true">▶ YouTube</span><span class="film-cap"><b>Toast Edition</b><span>A fake trailer built from community voice bites</span></span></a></li>
+  </ul>
+  <p class="more reveal"><a class="btn btn-ghost btn-sm" href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener"><span class="yt-dot" aria-hidden="true">▶</span> More films on the YouTube channel <span class="ext" aria-hidden="true">↗</span></a></p>
+</section>
+
+<!-- RELEASES -->
+<section class="section" id="releases" aria-labelledby="releases-title">
+  <header class="section-head reveal">
+    <p class="kicker">Releases</p>
+    <h2 id="releases-title">Every update, one ZIP</h2>
+    <p class="sub">Each change to the toolkit is published as a ready-to-use ZIP. Unzip it anywhere, no Git needed.</p>
+  </header>
+  <div class="releases reveal" id="release-list" aria-live="polite">
+    <div class="rel rel-skeleton" aria-hidden="true"></div>
+    <div class="rel rel-skeleton" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- GET STARTED -->
+<section class="section start" id="start" aria-labelledby="start-title">
+  <header class="section-head reveal">
+    <p class="kicker">Get started</p>
+    <h2 id="start-title">From zero to first movie</h2>
+  </header>
+  <div class="start-grid">
+    <ol class="howto">
+      <li class="reveal"><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path like <code>C:\UTDD</code>, or clone it:</p>
+        <div class="copy"><code id="clone-cmd">git clone https://github.com/bustacell/ut99-ai-toolkit.git C:\UTDD</code><button type="button" data-copy="clone-cmd" aria-label="Copy the clone command">Copy</button></div></div></li>
+      <li class="reveal"><span class="n">2</span><div><b>Open it in Claude Code</b><p>Start <code>claude</code> in the folder. It reads the docs, checks what's missing and offers to install it, portable on an external drive if you like.</p></div></li>
+      <li class="reveal"><span class="n">3</span><div><b>Say what you want</b><p><code>/frag-movie</code> for your demos, <code>/blender-studio</code> for a Blender film, <code>/mapgen</code> for a map, <code>/ut-mod</code> for an UnrealScript mutator or game type—or just describe what you want. You approve every download and every change outside the folder.</p></div></li>
+    </ol>
+    <aside class="needs reveal" aria-label="Requirements">
+      <h3>You need</h3>
+      <ul>
+        <li><b>Unreal Tournament (1999)</b> your own copy, with the free OldUnreal 469 patch</li>
+        <li><b>Windows 10/11</b> for game recording; the Blender part also runs on Linux</li>
+        <li><b>Claude Code</b> to drive it, or run every step by hand</li>
+        <li><b>OBS, FFmpeg, Python, PowerShell 7</b>; <b>Blender 5</b> for the studio</li>
+      </ul>
+      <p class="fine">No game content is included. Maps, textures, sounds and music are read from <em>your</em> install at run time and never redistributed.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <header class="section-head reveal">
+    <p class="kicker">FAQ</p>
+    <h2 id="faq-title">Questions</h2>
+  </header>
+  <div class="faq-list">
+    <details class="reveal"><summary>Does it work with my demos?</summary><p>Any UT99 demo you recorded yourself. It was built on ComboGib CTF and also handles DM, InstaGib and normal weapons. First-person views of you need demos you recorded as a player.</p></details>
+    <details class="reveal"><summary>Do I need to know Blender, UnrealEd or coding?</summary><p>No. The agent writes and runs the scripts; you review style frames and drafts and say what to change. Everything is also documented if you want to run it yourself.</p></details>
+    <details class="reveal"><summary>Is game content included?</summary><p>No. The repository ships code and documentation only. Unreal Tournament and its content are © Epic Games and Digital Extremes; you need your own copy.</p></details>
+    <details class="reveal"><summary>Can I use it without Claude Code?</summary><p>Yes. Every step is a PowerShell or Python command, documented in the README and in <code>docs/</code>. The agent just makes it a conversation.</p></details>
+  </div>
+
+  <!-- CLOSING CTA -->
+  <aside class="closing-cta reveal" aria-label="Download the UT99 AI Toolkit">
+    <div>
+      <h2>Ready to direct your first UT99 film?</h2>
+      <p>Grab the latest ready-to-run ZIP, open it in Claude Code, and type <code>/frag-movie</code>, <code>/blender-studio</code>, <code>/mapgen</code>, or <code>/ut-mod</code>.</p>
+    </div>
+    <div class="closing-actions">
+      <a class="btn btn-primary" data-dl-latest href="https://github.com/bustacell/ut99-ai-toolkit/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download Latest ZIP</span>
+      </a>
+      <a class="btn btn-ghost" data-repo-link href="https://github.com/bustacell/ut99-ai-toolkit">View on GitHub ↗</a>
+    </div>
+  </aside>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <p class="foot-brand"><img src="../assets/img/logo-96.png" alt="" width="26" height="26" class="foot-logo">UT99 <b>AI Toolkit</b></p>
+      <div class="foot-links">
+        <a href="../">← bustacell Portal</a>
+        <a data-repo-link href="https://github.com/bustacell/ut99-ai-toolkit">UT99 on GitHub ↗</a>
+        <a href="https://github.com/bustacell/ut2004-ai-toolkit" target="_blank" rel="noopener">UT2004 on GitHub ↗</a>
+        <a href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </div>
+    <p class="fine">Made by <a href="https://github.com/bustacell">bustacell</a> · code under the MIT license · Unreal and Unreal Tournament are trademarks of Epic Games, Inc. Claude and Claude Code are products of Anthropic. Fan project, not affiliated with or endorsed by either.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js?v=3" defer></script>
+<script src="../assets/js/portal-nav.js?v=1" defer></script>
+<script data-goatcounter="https://bustacell.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

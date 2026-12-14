@@ -1,4 +1,6 @@
-/* UT99 AI Toolkit landing page: live releases from the GitHub API, an illustrative terminal, scroll reveals. */
+/* UT99 AI Toolkit landing page: live GitHub releases, interactive Claude Code terminal,
+ * film category filters, quick-command jumps, scroll reveals.
+ */
 (() => {
   'use strict';
   document.documentElement.classList.remove('no-js');
@@ -11,7 +13,7 @@
 
   /* ---- nav: solid on scroll, active section ---- */
   const nav = $('.nav');
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+  const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 24);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
   const links = $$('.nav nav a');
@@ -28,14 +30,19 @@
   const rev = $$('.reveal');
   if (reduce || !('IntersectionObserver' in window)) rev.forEach((el) => el.classList.add('in'));
   else {
+    // Reveal above-the-fold hero items immediately so nothing ever waits on scroll
+    $$('.hero .reveal, .strip .reveal').forEach((el, idx) => {
+      el.style.transitionDelay = idx * 45 + 'ms';
+      requestAnimationFrame(() => el.classList.add('in'));
+    });
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       const sibs = $$('.reveal', e.target.parentElement);
-      e.target.style.transitionDelay = Math.min(sibs.indexOf(e.target), 6) * 70 + 'ms';
+      e.target.style.transitionDelay = Math.min(sibs.indexOf(e.target), 4) * 50 + 'ms';
       e.target.classList.add('in');
       io.unobserve(e.target);
-    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    rev.forEach((el) => io.observe(el));
+    }), { rootMargin: '0px 0px 80px 0px', threshold: 0.01 });
+    rev.forEach((el) => { if (!el.classList.contains('in')) io.observe(el); });
   }
 
   /* ---- copy buttons ---- */
@@ -48,46 +55,72 @@
 
   /* ---- illustrative terminal sessions ---- */
   const SESSIONS = [
-    [
-      ['u', '> /frag-movie'],
-      ['s', '● Found 42 demos · scanning at 32× (UT owns the screen meanwhile)'],
-      ['s', '● 318 moments: 61 shock combos, 22 air kills, 9 flag saves'],
-      ['d', '  ranked by skill · own deaths and spawn kills count against a moment'],
-      ['p', '? Three concepts: GRAVITY (air kills only) · COMBO KING · ONE TAKE'],
-      ['u', '> GRAVITY, clean HUD, Skyward'],
-      ['s', '● Beat grid 148 BPM · 58 shots planned · scripted cameras'],
-      ['s', '● Recording with OBS · resumable, finished shots are reused'],
-      ['ok', '✓ gravity.mp4 · 2:44 · cut on the beat · −14 LUFS'],
-    ],
-    [
-      ['u', '> /blender-studio a silent short on DM-Deck16][: a janitor mops a combo burn off the wall'],
-      ['s', '● Extracting the map, the Commando mesh, animations and sounds from your UT'],
-      ['s', '● Blocking the shots · measuring every grip so hands really hold the mop'],
-      ['p', '? Style frames ready, take a look before the long render'],
-      ['u', '> Love it. Warmer light on the crate wall'],
-      ['s', '● Cycles 1080p, denoised · frames resume after a reboot'],
-      ['s', '● Score, foley and the original UT sounds mixed to −14 LUFS'],
-      ['ok', '✓ the-cleaner_2160p.mp4 · 3 thumbnails · title, description, tags'],
-    ],
-    [
-      ['u', '> /mapgen an indoor CTF map for ComboGib, a domed atrium in the middle'],
-      ['s', '● Writing the map as Python: brushes, lights, paths, flags'],
-      ['s', '● Distances tuned with your demos: typical flag runs and shot lengths'],
-      ['s', '● ucc build → CTF-MyMap.unr (no UnrealEd)'],
-      ['s', '● Screenshots from fixed spots · frame-rate check'],
-      ['s', '● Bot playtest: 4 bots · flags grabbed and captured'],
-      ['ok', '✓ CTF-MyMap.unr is ready to play'],
-    ],
+    {
+      cmd: '/frag-movie',
+      lines: [
+        ['u', '> /frag-movie'],
+        ['s', '● Found 42 demos · scanning at 32× (UT owns the screen meanwhile)'],
+        ['s', '● 318 moments: 61 shock combos, 22 air kills, 9 flag saves'],
+        ['d', '  ranked by skill · own deaths and spawn kills count against a moment'],
+        ['p', '? Three concepts: GRAVITY (air kills only) · COMBO KING · ONE TAKE'],
+        ['u', '> GRAVITY, clean HUD, Skyward'],
+        ['s', '● Beat grid 148 BPM · 58 shots planned · scripted cameras'],
+        ['s', '● Recording with OBS · resumable, finished shots are reused'],
+        ['ok', '✓ gravity.mp4 · 2:44 · cut on the beat · −14 LUFS'],
+      ],
+    },
+    {
+      cmd: '/blender-studio',
+      lines: [
+        ['u', '> /blender-studio a silent short on DM-Deck16][: a janitor mops a combo burn off the wall'],
+        ['s', '● Extracting the map, the Commando mesh, animations and sounds from your UT'],
+        ['s', '● Blocking the shots · measuring every grip so hands really hold the mop'],
+        ['p', '? Style frames ready, take a look before the long render'],
+        ['u', '> Love it. Warmer light on the crate wall'],
+        ['s', '● Cycles 1080p, denoised · frames resume after a reboot'],
+        ['s', '● Score, foley and the original UT sounds mixed to −14 LUFS'],
+        ['ok', '✓ the-cleaner_2160p.mp4 · 3 thumbnails · title, description, tags'],
+      ],
+    },
+    {
+      cmd: '/mapgen',
+      lines: [
+        ['u', '> /mapgen an indoor CTF map for ComboGib, a domed atrium in the middle'],
+        ['s', '● Writing the map as Python: brushes, lights, paths, flags'],
+        ['s', '● Distances tuned with your demos: typical flag runs and shot lengths'],
+        ['s', '● ucc build → CTF-MyMap.unr (no UnrealEd)'],
+        ['s', '● Screenshots from fixed spots · frame-rate check'],
+        ['s', '● Bot playtest: 4 bots · flags grabbed and captured'],
+        ['ok', '✓ CTF-MyMap.unr is ready to play'],
+      ],
+    },
+    {
+      cmd: '/ut-mod',
+      lines: [
+        ['u', '> /ut-mod build a Low Gravity Plus mutator with air-control boost'],
+        ['s', '● New-UTMod.ps1 → ut\\LowGravPlus\\Classes\\LowGravPlus.uc + .int'],
+        ['s', '● Writing UnrealScript 1 mutator (ModifyPlayer + CheckReplacement)'],
+        ['s', '● Build-UTPackage.ps1 → ucc make compiles LowGravPlus.u (0 warnings)'],
+        ['s', '● Testing from UT99 menu with -FORCELOGFLUSH · UnrealTournament.log clean'],
+        ['s', '● Pack-UTRelease.ps1 → release_check.py verified deps & private-data scan'],
+        ['ok', '✓ output\\release\\LowGravPlus.zip ready for UT99 & UnrealArchive'],
+      ],
+    },
   ];
+
   const body = $('#term-body');
   const tabs = $$('.term-tabs [role="tab"]');
+  const btnReplay = $('#btnTermReplay');
+  const btnCopyCmd = $('#btnTermCopy');
+  let activeSession = 0;
   let run = 0;
   let started = false;
 
   const line = (kind, text) => `<span class="${kind}">${esc(text)}</span>\n`;
   async function play(i) {
+    activeSession = i;
     const id = ++run;
-    const lines = SESSIONS[i];
+    const lines = SESSIONS[i].lines;
     if (reduce) { body.innerHTML = lines.map(([k, t]) => line(k, t)).join(''); return; }
     body.innerHTML = '';
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -103,19 +136,21 @@
         for (let c = 0; c < t.length; c++) {
           if (id !== run) return;
           span.textContent = t.slice(0, c + 1);
-          await wait(t[c] === ' ' ? 12 : 26);
+          await wait(t[c] === ' ' ? 10 : 22);
         }
-        await wait(380);
+        await wait(320);
       } else {
         span.textContent = t;
-        await wait(k === 'ok' ? 200 : 520);
+        await wait(k === 'ok' ? 180 : 440);
       }
       caret.remove();
       body.appendChild(document.createTextNode('\n'));
     }
     if (id === run) { const c = document.createElement('span'); c.className = 'caret'; body.appendChild(c); }
   }
+
   function select(i, focus) {
+    started = true;
     tabs.forEach((t, k) => {
       const on = k === i;
       t.setAttribute('aria-selected', on);
@@ -125,6 +160,7 @@
     $('#term').setAttribute('aria-labelledby', 'tab-' + i);
     play(i);
   }
+
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(i));
     t.addEventListener('keydown', (e) => {
@@ -132,19 +168,64 @@
       if (d) { e.preventDefault(); select((i + d + tabs.length) % tabs.length, true); }
     });
   });
-  if ('IntersectionObserver' in window) {
+
+  if (btnReplay) btnReplay.addEventListener('click', () => play(activeSession));
+  if (btnCopyCmd) {
+    btnCopyCmd.addEventListener('click', async () => {
+      const cmd = SESSIONS[activeSession].cmd;
+      try {
+        await navigator.clipboard.writeText(cmd);
+        btnCopyCmd.textContent = 'Copied ' + cmd;
+        btnCopyCmd.classList.add('done');
+      } catch {
+        btnCopyCmd.textContent = cmd;
+      }
+      setTimeout(() => {
+        btnCopyCmd.textContent = 'Copy cmd';
+        btnCopyCmd.classList.remove('done');
+      }, 1800);
+    });
+  }
+
+  // Hero quick-command pills + module "You say" buttons jump to terminal and play that session
+  $$('[data-jump-session]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.jumpSession) || 0;
+      const how = $('#how');
+      if (how) how.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      select(idx);
+    });
+  });
+
+  if ('IntersectionObserver' in window && $('#term')) {
     new IntersectionObserver((es, o) => {
       if (es[0].isIntersecting && !started) { started = true; play(0); o.disconnect(); }
-    }, { threshold: 0.3 }).observe($('#term'));
-  } else play(0);
+    }, { threshold: 0.28 }).observe($('#term'));
+  } else if ($('#term')) play(0);
 
-  /* ---- releases (live from GitHub; the repo may still be private) ---- */
+  /* ---- film category filters ---- */
+  const filterBtns = $$('[data-film-filter]');
+  const filmCards = $$('.films .film');
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filmFilter;
+      filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      filmCards.forEach((li) => {
+        const cats = (li.dataset.cat || '').split(' ');
+        li.hidden = cat !== 'all' && !cats.includes(cat);
+        if (!li.hidden) li.classList.add('in');
+      });
+    });
+  });
+
+  /* ---- releases (live from GitHub) ---- */
   const list = $('#release-list');
   const meta = $('#hero-meta');
-  const dl = $('#dl-latest');
+  const dlBtns = $$('[data-dl-latest]');
+  const verBadge = $('#hero-ver-badge');
+  const stripVer = $('#strip-ver');
   const fmtSize = (b) => (b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB');
   const fmtDate = (s) => new Date(s).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' });
-  // "What's new" bullets of a release body (written by the export: one line per change), without PR numbers
   const news = (body) => {
     const m = /###\s*What's new\s*\n([\s\S]*?)(?:\n###|$)/i.exec((body || '').replace(/\r/g, ''));
     return m ? m[1].split('\n').map((l) => l.replace(/^\s*[-*]\s+/, '').replace(/\s*\(#\d+\)\s*$/, '').trim())
@@ -154,16 +235,18 @@
   function preview() {
     list.innerHTML = `<div class="rel-empty"><b>Private preview</b>The toolkit is being polished in private.
       Releases appear here, live, the moment the repository goes public.</div>`;
-    dl.classList.add('is-preview');
-    dl.querySelector('span').textContent = 'Coming soon';
-    dl.setAttribute('aria-disabled', 'true');
-    dl.addEventListener('click', (e) => e.preventDefault());
-    meta.textContent = 'Free · MIT licensed · public release coming soon';
+    dlBtns.forEach((dl) => {
+      dl.classList.add('is-preview');
+      const sp = dl.querySelector('span');
+      if (sp) sp.textContent = 'Coming soon';
+      dl.setAttribute('aria-disabled', 'true');
+      dl.addEventListener('click', (e) => e.preventDefault());
+    });
+    if (meta) meta.textContent = 'Free · MIT licensed · public release coming soon';
     $$('[data-repo-link]').forEach((a) => { a.href = 'https://github.com/bustacell'; });
   }
 
   function render(rels) {
-    // the API order is not reliably newest-first (same-day releases came back oldest first): sort explicitly
     rels = rels.filter((r) => !r.draft && !r.prerelease)
       .sort((a, b) => new Date(b.published_at) - new Date(a.published_at)).slice(0, 5);
     if (!rels.length) return preview();
@@ -180,13 +263,17 @@
     }).join('') + `<p class="fine"><a href="${REPO_URL}/releases">All releases on GitHub →</a></p>`;
     const top = rels[0];
     const zip = (top.assets || []).find((a) => a.name.endsWith('.zip'));
-    if (zip) { dl.href = zip.browser_download_url; dl.querySelector('span').textContent = 'Download the toolkit'; }
-    meta.innerHTML = `Latest <b>${esc(top.tag_name)}</b> · ${fmtDate(top.published_at)}${zip ? ' · ' + fmtSize(zip.size) : ''} · MIT · bring your own UT99`;
+    if (zip) {
+      dlBtns.forEach((dl) => { dl.href = zip.browser_download_url; });
+    }
+    if (verBadge) verBadge.textContent = `Latest ${top.tag_name}`;
+    if (stripVer) stripVer.textContent = top.tag_name;
+    if (meta) meta.innerHTML = `Latest <b>${esc(top.tag_name)}</b> · ${fmtDate(top.published_at)}${zip ? ' · ' + fmtSize(zip.size) : ''} · MIT · bring your own UT99`;
   }
 
   const KEY = 'ut99kit-releases';
   let cached = null;
-  try { cached = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { /* storage may be blocked */ }
+  try { cached = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { /* ignore */ }
   if (cached && Date.now() - cached.t < 10 * 60 * 1000) render(cached.d);
   else fetch(`https://api.github.com/repos/${REPO}/releases?per_page=6`, { headers: { Accept: 'application/vnd.github+json' } })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
