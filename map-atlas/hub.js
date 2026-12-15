@@ -1,10 +1,10 @@
-/* Map Atlas Hub — Dual-Era Loader, Ambient Scanner, Cross-Era Search & Classic Remakes */
+/* Map Atlas Hub — Tri-Era Loader (UT99 · UT2004 · UT4), Ambient Scanner, Cross-Era Search & Classics Evolution */
 (() => {
   "use strict";
 
   const $ = (s, r = document) => r.querySelector(s);
   const fmtInt = (n) => Number(n || 0).toLocaleString("en-US");
-  const uuToM = (uu) => (uu / 52.5).toFixed(0);
+  const uuToM = (uu, era = "UT99") => (uu / (era === "UT4" ? 100.0 : 52.5)).toFixed(0);
   const esc = (s) =>
     String(s ?? "")
       .replace(/&/g, "&amp;")
@@ -22,7 +22,7 @@
       .map(([x, y, cat, tm]) => {
         const col = cat === "flag" ? (TEAM_COL[tm] || "#ff5263")
           : cat === "powerup" ? "#ec5cdc"
-          : cat === "controlpoint" ? "#84f55a"
+          : cat === "controlpoint" ? "#3ee6a8"
           : cat === "objective" ? "#3ee6a8"
           : "#ffbe3b";
         const r = cat === "flag" || cat === "controlpoint" || cat === "objective" ? 6.2 : 4;
@@ -32,7 +32,7 @@
     return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${paths}${marks}</svg>`;
   }
 
-  // Hero ambient scanner cycling UT99 & UT2004 icons
+  // Hero ambient scanner cycling UT99, UT2004 & UT4 icons
   const heroCanvas = $("#heroCanvas");
   const heroCtx = heroCanvas.getContext("2d");
   const scannerMaps = [];
@@ -54,7 +54,7 @@
 
     if (heroVisible && scannerMaps.length) {
       heroClock += dt;
-      const period = 6.5;
+      const period = 6.2;
       const idx = Math.floor(heroClock / period) % scannerMaps.length;
       const localT = (heroClock % period) / period;
       const { map, era, col } = scannerMaps[idx];
@@ -113,32 +113,37 @@
     window.addEventListener("resize", resizeHero);
     new IntersectionObserver((e) => (heroVisible = e[0].isIntersecting), { threshold: 0.02 }).observe($(".hero"));
 
-    const [cat99, cat04] = await Promise.all([
+    const [cat99, cat04, cat4] = await Promise.all([
       fetch("ut99/data/catalog.json").then((r) => r.json()),
       fetch("ut2004/data/catalog.json").then((r) => r.json()),
+      fetch("ut4/data/catalog.json").then((r) => r.json()),
     ]);
 
     const by99 = new Map(cat99.maps.map((m) => [m.id, m]));
     const by04 = new Map(cat04.maps.map((m) => [m.id, m]));
+    const by4 = new Map(cat4.maps.map((m) => [m.id, m]));
 
-    // Populate scanner alternating UT99 & UT2004 icons
+    // Populate scanner cycling UT99, UT2004 & UT4 icons
     const scanOrder = [
       [by99.get("ctf-face"), "UT99", "#52d3ff"],
       [by04.get("ons-torlan"), "UT2004", "#f4b740"],
+      [by4.get("dm-outpost23"), "UT4", "#3ee6a8"],
       [by99.get("dm-deck16-2"), "UT99", "#52d3ff"],
       [by04.get("dm-rankin"), "UT2004", "#f4b740"],
+      [by4.get("ctf-face"), "UT4", "#3ee6a8"],
       [by99.get("dm-morpheus"), "UT99", "#52d3ff"],
       [by04.get("as-convoy"), "UT2004", "#f4b740"],
+      [by4.get("fr-fort"), "UT4", "#3ee6a8"],
     ];
     for (const [map, era, col] of scanOrder) {
       if (map) scannerMaps.push({ map, era, col });
     }
 
     // Combined KPIs
-    $("#combMaps").textContent = fmtInt(cat99.totals.maps + cat04.totals.maps);
-    $("#combSvgs").textContent = fmtInt(cat99.totals.svgs + cat04.totals.svgs);
-    $("#combThings").textContent = fmtInt(cat99.totals.things + cat04.totals.things);
-    $("#combLinks").textContent = fmtInt(cat99.totals.navLinks + cat04.totals.navLinks);
+    $("#combMaps").textContent = fmtInt(cat99.totals.maps + cat04.totals.maps + cat4.totals.maps);
+    $("#combSvgs").textContent = fmtInt(cat99.totals.svgs + cat04.totals.svgs + cat4.totals.svgs);
+    $("#combThings").textContent = fmtInt(cat99.totals.things + cat04.totals.things + cat4.totals.things);
+    $("#combLinks").textContent = fmtInt(cat99.totals.navLinks + cat04.totals.navLinks + cat4.totals.navLinks);
 
     // UT99 Portal KPIs & preview thumbs
     $("#kpi99Maps").textContent = fmtInt(cat99.totals.maps);
@@ -174,70 +179,126 @@
       )
       .join("");
 
-    // Classic Remakes Side-by-Side Comparison
-    const pairs = [
-      { label: "Facing Worlds", a: "ctf-face", b: "ctf-faceclassic" },
-      { label: "Deck 16 → Deck 17", a: "dm-deck16-2", b: "dm-deck17" },
-      { label: "Morpheus", a: "dm-morpheus", b: "dm-morpheus3" },
-      { label: "Curse", a: "dm-curse-2", b: "dm-curse4" },
-      { label: "Phobos Moon", a: "dm-phobos", b: "dm-phobos2" },
-      { label: "HyperBlast", a: "dm-hyperblast", b: "dm-hyperblast2" },
-    ];
-    $("#remakeGrid").innerHTML = pairs
-      .map(({ label, a, b }) => {
-        const m99 = by99.get(a);
-        const m04 = by04.get(b);
-        if (!m99 || !m04) return "";
-        const ratio = m99.areaM2 ? (m04.areaM2 / m99.areaM2).toFixed(2) + "× area" : "";
-        return `
-          <article class="remake-card">
-            <div class="remake-head">
-              <span class="remake-title">${esc(label)}</span>
-              <span class="remake-delta">${ratio} · UE1 → UE2</span>
-            </div>
-            <div class="remake-pair">
-              <a class="remake-half" href="ut99/#map=${m99.id}">
-                <div class="remake-svg">${buildThumbSvg(m99, "#52d3ff")}</div>
-                <div class="remake-name-row">
-                  <span class="remake-map">${esc(m99.name)}</span>
-                  <span class="uni-era e99">UT99</span>
-                </div>
-                <div class="remake-metrics">
-                  <span>${fmtInt(m99.areaM2)} m²</span>
-                  <span>ΔZ ${uuToM(m99.dims[2])} m</span>
-                  <span>${m99.levels}L</span>
-                </div>
-              </a>
-              <a class="remake-half" href="ut2004/#map=${m04.id}">
-                <div class="remake-svg">${buildThumbSvg(m04, "#f4b740")}</div>
-                <div class="remake-name-row">
-                  <span class="remake-map">${esc(m04.name)}</span>
-                  <span class="uni-era e04">UT2004</span>
-                </div>
-                <div class="remake-metrics">
-                  <span>${fmtInt(m04.areaM2)} m²</span>
-                  <span>ΔZ ${uuToM(m04.dims[2])} m</span>
-                  <span>${m04.levels}L</span>
-                </div>
-              </a>
-            </div>
-          </article>`;
-      })
+    // UT4 Portal KPIs & preview thumbs
+    $("#kpi4Maps").textContent = fmtInt(cat4.totals.maps);
+    $("#kpi4Svgs").textContent = fmtInt(cat4.totals.svgs);
+    $("#kpi4Things").textContent = fmtInt(cat4.totals.things);
+    $("#kpi4Links").textContent = fmtInt(cat4.totals.navLinks);
+    $("#thumbs4").innerHTML = ["dm-outpost23", "ctf-face", "dm-chill"]
+      .map((id) => by4.get(id))
+      .filter(Boolean)
+      .map(
+        (m) => `
+        <a class="pthumb" href="ut4/#map=${m.id}" title="Inspect ${esc(m.name)} in UT4 Map Atlas">
+          ${buildThumbSvg(m, "#3ee6a8")}
+          <span>${esc(m.name)}</span>
+        </a>`
+      )
       .join("");
 
-    // Unified Cross-Era Search across all 183 maps
+    // Classic Remakes — Tri-Era Trilogies + Cross-Era Pairs
+    const renderHalf = (m, era, href, col, badgeCls) => `
+      <a class="remake-half" href="${href}">
+        <div class="remake-svg">${buildThumbSvg(m, col)}</div>
+        <div class="remake-name-row">
+          <span class="remake-map">${esc(m.name)}</span>
+          <span class="uni-era ${badgeCls}">${era}</span>
+        </div>
+        <div class="remake-metrics">
+          <span>${fmtInt(m.areaM2)} m²</span>
+          <span>ΔZ ${uuToM(m.dims[2], era)} m</span>
+          <span>${m.levels}L</span>
+        </div>
+      </a>`;
+
+    const trilogies = [
+      { label: "Facing Worlds · Trilogy", a: by99.get("ctf-face"), b: by04.get("ctf-faceclassic"), c: by4.get("ctf-face") },
+      { label: "Deck 16 → Deck 17 → DeckTest · Trilogy", a: by99.get("dm-deck16-2"), b: by04.get("dm-deck17"), c: by4.get("dm-decktest") },
+    ];
+
+    const pairs = [
+      { label: "Pistola Battle Grounds", tag: "UE2 → UE4", items: [
+        { m: by04.get("ctf-bp2-pistola"), era: "UT2004", href: "ut2004/#map=ctf-bp2-pistola", col: "#f4b740", cls: "e04" },
+        { m: by4.get("ctf-pistola"), era: "UT4", href: "ut4/#map=ctf-pistola", col: "#3ee6a8", cls: "e4" },
+      ]},
+      { label: "Morpheus", tag: "UE1 → UE2", items: [
+        { m: by99.get("dm-morpheus"), era: "UT99", href: "ut99/#map=dm-morpheus", col: "#52d3ff", cls: "e99" },
+        { m: by04.get("dm-morpheus3"), era: "UT2004", href: "ut2004/#map=dm-morpheus3", col: "#f4b740", cls: "e04" },
+      ]},
+      { label: "Curse", tag: "UE1 → UE2", items: [
+        { m: by99.get("dm-curse-2"), era: "UT99", href: "ut99/#map=dm-curse-2", col: "#52d3ff", cls: "e99" },
+        { m: by04.get("dm-curse4"), era: "UT2004", href: "ut2004/#map=dm-curse4", col: "#f4b740", cls: "e04" },
+      ]},
+      { label: "Phobos Moon", tag: "UE1 → UE2", items: [
+        { m: by99.get("dm-phobos"), era: "UT99", href: "ut99/#map=dm-phobos", col: "#52d3ff", cls: "e99" },
+        { m: by04.get("dm-phobos2"), era: "UT2004", href: "ut2004/#map=dm-phobos2", col: "#f4b740", cls: "e04" },
+      ]},
+    ];
+
+    const trioHtml = trilogies
+      .filter((t) => t.a && t.b && t.c)
+      .map(
+        (t) => `
+          <article class="remake-card is-trilogy">
+            <div class="remake-head">
+              <span class="remake-title">${esc(t.label)}</span>
+              <span class="remake-delta">UE1 (1999) → UE2 (2004) → UE4 (Pre-Alpha)</span>
+            </div>
+            <div class="remake-pair is-trio">
+              ${renderHalf(t.a, "UT99", `ut99/#map=${t.a.id}`, "#52d3ff", "e99")}
+              ${renderHalf(t.b, "UT2004", `ut2004/#map=${t.b.id}`, "#f4b740", "e04")}
+              ${renderHalf(t.c, "UT4", `ut4/#map=${t.c.id}`, "#3ee6a8", "e4")}
+            </div>
+          </article>`
+      )
+      .join("");
+
+    const pairHtml = pairs
+      .filter((p) => p.items.every((x) => x.m))
+      .map(
+        (p) => `
+          <article class="remake-card">
+            <div class="remake-head">
+              <span class="remake-title">${esc(p.label)}</span>
+              <span class="remake-delta">${esc(p.tag)}</span>
+            </div>
+            <div class="remake-pair">
+              ${p.items.map((x) => renderHalf(x.m, x.era, x.href, x.col, x.cls)).join("")}
+            </div>
+          </article>`
+      )
+      .join("");
+
+    $("#remakeGrid").innerHTML = trioHtml + pairHtml;
+
+    // Unified Cross-Era Search across all 215 maps
     const allMaps = [
       ...cat99.maps.map((m) => ({
         ...m,
         era: "UT99",
+        eraCls: "e99",
+        cardCls: "",
+        strokeCol: "#52d3ff",
         href: `ut99/#map=${m.id}`,
-        hay: `ut99 1999 ${m.name} ${m.title} ${m.author} ${m.mode} ${m.song} ${(m.weaponList || []).join(" ")}`.toLowerCase(),
+        hay: `ut99 1999 ${m.name} ${m.title} ${m.author} ${m.mode} ${m.song || ""} ${(m.weaponList || []).join(" ")}`.toLowerCase(),
       })),
       ...cat04.maps.map((m) => ({
         ...m,
         era: "UT2004",
+        eraCls: "e04",
+        cardCls: "is-ut2k4",
+        strokeCol: "#f4b740",
         href: `ut2004/#map=${m.id}`,
-        hay: `ut2004 2004 ${m.name} ${m.title} ${m.author} ${m.mode} ${m.song} ${(m.weaponList || []).join(" ")} ${(m.vehicleList || []).join(" ")}`.toLowerCase(),
+        hay: `ut2004 2004 ${m.name} ${m.title} ${m.author} ${m.mode} ${m.song || ""} ${(m.weaponList || []).join(" ")} ${(m.vehicleList || []).join(" ")}`.toLowerCase(),
+      })),
+      ...cat4.maps.map((m) => ({
+        ...m,
+        era: "UT4",
+        eraCls: "e4",
+        cardCls: "is-ut4",
+        strokeCol: "#3ee6a8",
+        href: `ut4/#map=${m.id}`,
+        hay: `ut4 ue4 pre-alpha flag run blitz ${m.name} ${m.title} ${m.author} ${m.mode} ${m.edition || ""} ${(m.weaponList || []).join(" ")}`.toLowerCase(),
       })),
     ];
 
@@ -254,17 +315,17 @@
       }
       const hits = allMaps.filter((m) => m.hay.includes(q)).slice(0, 12);
       if (!hits.length) {
-        resBox.innerHTML = `<div style="grid-column:1/-1;padding:18px;color:var(--muted);font-family:var(--mono);font-size:12px;">No UT99 or UT2004 arenas match "${esc(inp.value)}".</div>`;
+        resBox.innerHTML = `<div style="grid-column:1/-1;padding:18px;color:var(--muted);font-family:var(--mono);font-size:12px;">No UT99, UT2004, or UT4 arenas match "${esc(inp.value)}".</div>`;
         return;
       }
       resBox.innerHTML = hits
         .map(
           (m) => `
-          <a class="uni-card ${m.era === "UT2004" ? "is-ut2k4" : ""}" href="${m.href}">
-            <div class="uni-svg">${buildThumbSvg(m, m.era === "UT2004" ? "#f4b740" : "#52d3ff")}</div>
+          <a class="uni-card ${m.cardCls}" href="${m.href}">
+            <div class="uni-svg">${buildThumbSvg(m, m.strokeCol)}</div>
             <div class="uni-info">
               <div class="uni-top">
-                <span class="uni-era ${m.era === "UT2004" ? "e04" : "e99"}">${m.era}</span>
+                <span class="uni-era ${m.eraCls}">${m.era}</span>
                 <span class="uni-name">${esc(m.name)}</span>
               </div>
               <div class="uni-sub">${esc(m.title)} · ${fmtInt(m.areaM2)} m² · ${m.mode}</div>

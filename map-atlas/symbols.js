@@ -1,4 +1,4 @@
-/* Shared UT99 & UT2004 Map Atlas — Unified Distinct Symbol Library
+/* Shared UT99, UT2004 & UT4 Map Atlas — Unified Distinct Symbol Library
  * Declarative vector primitives in normalized [-1, +1] icon space so the exact same
  * crisp symbols render on the 2D Blueprint Canvas AND inside the Symbol Legend panel.
  */
@@ -68,10 +68,10 @@
       if (cls === "rocketlauncher" || cls === "ut_eightball" || cls === "eightball") {
         return { key: "wpn_rocket", group: "weapons", color: "#ff5e5e", radius: 7.2, legendName: "Rocket Launcher" };
       }
-      if (cls === "sniperrifle" && game === "ut2004") {
-        return { key: "wpn_lightning", group: "weapons", color: "#5ce8ff", radius: 7.2, legendName: "Lightning Gun" };
+      if ((cls === "sniperrifle" && game === "ut2004") || cls === "lightningrifle") {
+        return { key: "wpn_lightning", group: "weapons", color: "#5ce8ff", radius: 7.2, legendName: cls === "lightningrifle" ? "Lightning Rifle" : "Lightning Gun" };
       }
-      if (cls === "classicsniperrifle" || cls === "sniperrifle" || cls === "rifle") {
+      if (cls === "classicsniperrifle" || cls === "sniperrifle" || cls === "sniper" || cls === "rifle") {
         return { key: "wpn_sniper", group: "weapons", color: "#e8f1ff", radius: 7.0, legendName: "Sniper Rifle" };
       }
       if (cls === "linkgun" || cls === "pulsegun") {
@@ -89,8 +89,8 @@
       if (cls === "onsavril") {
         return { key: "wpn_avril", group: "weapons", color: "#ff844b", radius: 7.2, legendName: "AVRiL" };
       }
-      if (cls === "onsgrenadelauncher") {
-        return { key: "wpn_grenade", group: "weapons", color: "#e8b85a", radius: 7.0, legendName: "Grenade Launcher" };
+      if (cls === "onsgrenadelauncher" || cls === "grenadelauncher") {
+        return { key: "wpn_grenade", group: "weapons", color: "#e8b85a", radius: 7.0, legendName: cls === "grenadelauncher" ? "Bio-Grenade Launcher" : "Grenade Launcher" };
       }
       if (cls === "onsminelayer") {
         return { key: "wpn_mines", group: "weapons", color: "#ff7597", radius: 7.2, legendName: "Mine Layer" };
@@ -125,10 +125,10 @@
     }
 
     if (c === "health") {
-      if (s === "KEG" || cls.includes("superhealth") || cls === "healthpack") {
+      if (s === "KEG" || cls.includes("superhealth") || cls === "healthpack" || cls === "health_large") {
         return { key: "hlth_keg", group: "pickups", color: "#5cdc8c", radius: 7.4, legendName: "Big Keg O' Health (+100)" };
       }
-      if (cls.includes("minihealth") || cls.includes("vial")) {
+      if (cls.includes("minihealth") || cls.includes("vial") || cls === "health_small") {
         return { key: "hlth_vial", group: "pickups", color: "#6ef2c4", radius: 4.8, legendName: "Health Vial (+5)" };
       }
       return { key: "hlth_pack", group: "pickups", color: "#5cdc8c", radius: 5.5, legendName: it.l || "Health Pack" };
@@ -145,11 +145,14 @@
     }
 
     if (c === "powerup") {
-      if (cls.includes("invisib") || cls.includes("stealth")) {
+      if (cls.includes("invis") || cls.includes("stealth")) {
         return { key: "pwr_invis", group: "pickups", color: "#b59eff", radius: 7.8, legendName: "Invisibility" };
       }
       if (cls.includes("jumpboot")) {
-        return { key: "pwr_boots", group: "pickups", color: "#ff8ae2", radius: 7.8, legendName: "AntiGrav Boots" };
+        return { key: "pwr_boots", group: "pickups", color: "#ff8ae2", radius: 7.8, legendName: game === "ut4" ? "Jump Boots" : "AntiGrav Boots" };
+      }
+      if (cls.includes("berserk")) {
+        return { key: "pwr_berserk", group: "pickups", color: "#ff6b4a", radius: 8.0, legendName: "Berserk" };
       }
       return { key: "pwr_udamage", group: "pickups", color: "#ec5cdc", radius: 8.2, legendName: "Damage Amplifier" };
     }
@@ -495,6 +498,13 @@
           { t: "poly", pts: [[-0.56, 0.56], [0, -0.06], [0.56, 0.56]], stroke: col, sw: 0.24, close: false },
         ];
 
+      case "pwr_berserk":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.24, fill: col, alpha: 0.18 },
+          { t: "circle", x: 0, y: 0, r: 1.0, fill: INK, stroke: col, sw: 0.2 },
+          { t: "poly", pts: [[0.14, -0.78], [-0.46, 0.06], [0.02, 0.06], [-0.14, 0.78], [0.46, -0.06], [-0.02, -0.06]], fill: col },
+        ];
+
       // ---------- AMMO / ADRENALINE ----------
       case "ammo_mag":
         return [
@@ -694,6 +704,28 @@
     }
 
     if (spec.key === "nav_jump") {
+      if (tf && it.to && (!lev || !zInLevel || zInLevel(it.to[2], lev))) {
+        const [tx, ty] = tf.toScreen(it.to[0], it.to[1]);
+        const sdx = tx - x, sdy = ty - y;
+        const slen = Math.hypot(sdx, sdy);
+        if (slen > 6) {
+          c.save();
+          c.setLineDash([3, 5]);
+          c.beginPath();
+          c.moveTo(x, y);
+          c.lineTo(tx, ty);
+          c.strokeStyle = "rgba(255, 150, 60, 0.72)";
+          c.lineWidth = 1.6;
+          c.stroke();
+          c.restore();
+        }
+        c.save();
+        c.translate(x, y);
+        c.rotate(slen > 1 ? Math.atan2(sdy, sdx) + Math.PI / 2 : 0);
+        drawPrimitivesCanvas(c, getPrimitives(spec), r);
+        c.restore();
+        return;
+      }
       const k = it.k || [0, -1, 400];
       const h = Math.hypot(k[0], k[1]);
       const dx = h > 1 ? k[0] / h : 0;

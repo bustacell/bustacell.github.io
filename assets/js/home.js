@@ -430,13 +430,14 @@
   let dragY = 0;
   const mapDetailCache = new Map();
 
-  async function fetchMapDetail(mapId) {
-    if (mapDetailCache.has(mapId)) return mapDetailCache.get(mapId);
+  async function fetchMapDetail(mapId, era = "ut99") {
+    const key = `${era}:${mapId}`;
+    if (mapDetailCache.has(key)) return mapDetailCache.get(key);
     try {
-      const res = await fetch(`map-atlas/ut99/data/maps/${mapId}.json`);
+      const res = await fetch(`map-atlas/${era}/data/maps/${mapId}.json`);
       if (!res.ok) return null;
       const detail = await res.json();
-      mapDetailCache.set(mapId, detail);
+      mapDetailCache.set(key, detail);
       return detail;
     } catch {
       return null;
@@ -823,7 +824,14 @@
   /* =========================================================================
    * 4. ACT III — ARCHIVAL BLUEPRINT PLATE (REAL SVG + JSON + UU CROSSHAIR)
    * ========================================================================= */
-  const ATLAS_ORDER = ["dm-deck16-2", "ctf-face", "dm-morpheus", "ctf-lavagiant", "ctf-coret", "as-hispeed"];
+  const ATLAS_TABS = [
+    ["ut99", "dm-deck16-2"],
+    ["ut99", "ctf-face"],
+    ["ut99", "dm-morpheus"],
+    ["ut2004", "ons-torlan"],
+    ["ut4", "dm-outpost23"],
+    ["ut4", "ctf-face"],
+  ];
   const plateEl = $("#blueprintPlate");
   const plateViewport = $("#plateViewport");
   const atlasImg = $("#atlasSvgImg");
@@ -832,39 +840,49 @@
   const coordPill = $("#plateCoordPill");
   let activePlateDetail = null;
 
-  async function loadAtlasPlate(mapId) {
-    const idx = Math.max(0, ATLAS_ORDER.indexOf(mapId));
-    $$("[data-atlas-map]").forEach((b) => b.classList.toggle("is-active", b.dataset.atlasMap === mapId));
-    if (atlasImg) {
-      atlasImg.style.opacity = "0.2";
-      atlasImg.src = `map-atlas/ut99/svg/${mapId}/all.svg`;
-      atlasImg.onload = () => { atlasImg.style.opacity = "1"; };
-    }
-    const detail = await fetchMapDetail(mapId);
+  async function loadAtlasPlate(mapId, era = "ut99") {
+    const idx = Math.max(0, ATLAS_TABS.findIndex(([e, m]) => e === era && m === mapId));
+    $$("[data-atlas-map]").forEach((b) =>
+      b.classList.toggle("is-active", b.dataset.atlasMap === mapId && (b.dataset.atlasEra || "ut99") === era)
+    );
+    const detail = await fetchMapDetail(mapId, era);
     if (!detail) return;
     activePlateDetail = detail;
 
+    const svgFile = detail.svgs?.[0]?.file || `svg/${mapId}/all.svg`;
     if (atlasImg) {
+      atlasImg.style.opacity = "0.2";
+      atlasImg.src = `map-atlas/${era}/${svgFile}`;
+      atlasImg.onload = () => { atlasImg.style.opacity = "1"; };
       atlasImg.alt = `Extracted architectural vector floor plan of ${detail.name || mapId}`;
     }
+    const unit = era === "ut4" ? "cm" : "UU";
+    const eraTag = era.toUpperCase();
     const num = String(idx + 1).padStart(2, "0");
-    if ($("#atlasCode")) $("#atlasCode").textContent = `PLATE ${num} // ${(detail.name || mapId).toUpperCase()}`;
+    if ($("#atlasCode")) $("#atlasCode").textContent = `PLATE ${num} // ${eraTag} · ${(detail.name || mapId).toUpperCase()}`;
     if ($("#atlasAuthor")) $("#atlasAuthor").textContent = `${detail.author || "Epic Games"} · Players ${detail.players || "—"}`;
     if ($("#specDims") && Array.isArray(detail.dims)) {
-      $("#specDims").textContent = detail.dims.map((n) => Math.round(n).toLocaleString("en-US")).join(" × ") + " UU";
+      $("#specDims").textContent = detail.dims.map((n) => Math.round(n).toLocaleString("en-US")).join(" × ") + " " + unit;
     }
     if ($("#specArea")) $("#specArea").textContent = detail.areaM2 ? `${Math.round(detail.areaM2).toLocaleString("en-US")} m²` : "—";
     if ($("#specThings")) $("#specThings").textContent = `${(detail.things || []).length} Actors`;
     if ($("#specNav")) {
-      const nodes = detail.nav?.nodes?.length || 0;
-      const edges = detail.nav?.edges?.length || 0;
-      $("#specNav").textContent = `${nodes} Nodes · ${edges} Edges`;
+      if (era === "ut4" && detail.utPathLinks) {
+        $("#specNav").textContent = `${detail.navPolys || 0} Polys · ${Number(detail.utPathLinks).toLocaleString("en-US")} UTPath`;
+      } else {
+        const nodes = detail.nav?.nodes?.length || 0;
+        const edges = detail.nav?.edges?.length || 0;
+        $("#specNav").textContent = `${nodes} Nodes · ${edges} Edges`;
+      }
     }
-    if ($("#specSong")) $("#specSong").textContent = detail.song || "—";
-    if ($("#specInspectLink")) $("#specInspectLink").href = `map-atlas/ut99/#map=${encodeURIComponent(mapId)}`;
+    if ($("#specSongLabel")) $("#specSongLabel").textContent = era === "ut4" ? "ARCHIVE TIER" : "SOUNDTRACK";
+    if ($("#specSong")) $("#specSong").textContent = detail.song || detail.edition || "—";
+    if ($("#specInspectLink")) $("#specInspectLink").href = `map-atlas/${era}/#map=${encodeURIComponent(mapId)}`;
   }
 
-  $$("[data-atlas-map]").forEach((b) => b.addEventListener("click", () => loadAtlasPlate(b.dataset.atlasMap)));
+  $$("[data-atlas-map]").forEach((b) =>
+    b.addEventListener("click", () => loadAtlasPlate(b.dataset.atlasMap, b.dataset.atlasEra || "ut99"))
+  );
   $$("[data-plate-finish]").forEach((b) =>
     b.addEventListener("click", () => {
       const finish = b.dataset.plateFinish;
@@ -892,7 +910,7 @@
       }
     });
   }
-  loadAtlasPlate("dm-deck16-2");
+  loadAtlasPlate("dm-deck16-2", "ut99");
 
   /* =========================================================================
    * 5. ACT IV — 50 CAPS, ONE RACE (2D TACTICAL + 3D ELEVATION ISOMETRIC)

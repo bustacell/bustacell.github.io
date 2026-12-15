@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bustacell · UT99 AI Toolkit &amp; Interactive Unreal Observatory</title>
-<meta name="description" content="Home of the open-source UT99 AI Toolkit for Claude Code plus interactive Unreal Tournament browser labs: 183 2D/3D map blueprints, 150 synchronized 3D flag runs, 67 WebGL bots, and all 27 original .umx soundtracks.">
+<meta name="description" content="Home of the open-source UT99 AI Toolkit for Claude Code plus interactive Unreal Tournament browser labs: 215 2D/3D map blueprints across UT99, UT2004 &amp; UT4, 150 synchronized 3D flag runs, 67 WebGL bots, and all 27 original .umx soundtracks.">
 <meta name="theme-color" content="#070709">
 <link rel="canonical" href="https://bustacell.github.io/">
 <meta property="og:type" content="website">
@@ -185,7 +185,7 @@
     <div class="ticker-track">
       <span><b>01</b> UT99 AI TOOLKIT · MIT OPEN SOURCE</span>
       <span class="tk-sep">/</span>
-      <span><b>183</b> 2D &amp; 3D ARCHITECTURAL MAP ARENAS</span>
+      <span><b>215</b> 2D &amp; 3D ARCHITECTURAL MAP ARENAS</span>
       <span class="tk-sep">/</span>
       <span><b>150</b> SYNCHRONIZED COMBOGIB FLAG RUNS</span>
       <span class="tk-sep">/</span>
@@ -200,7 +200,7 @@
       <!-- Duplicated for seamless marquee -->
       <span><b>01</b> UT99 AI TOOLKIT · MIT OPEN SOURCE</span>
       <span class="tk-sep">/</span>
-      <span><b>183</b> 2D &amp; 3D ARCHITECTURAL MAP ARENAS</span>
+      <span><b>215</b> 2D &amp; 3D ARCHITECTURAL MAP ARENAS</span>
       <span class="tk-sep">/</span>
       <span><b>150</b> SYNCHRONIZED COMBOGIB FLAG RUNS</span>
       <span class="tk-sep">/</span>
@@ -367,16 +367,17 @@
     <header class="act-header reveal">
       <div class="act-index">
         <span class="act-num">02</span>
-        <span class="act-tag">ARCHITECTURAL CAD · 64 UT99 + 119 UT2004 ARENAS</span>
+        <span class="act-tag">ARCHITECTURAL CAD · 64 UT99 + 119 UT2004 + 32 UT4 ARENAS</span>
       </div>
       <div class="act-title-row">
         <h2 class="act-title" id="atlas-heading">
-          Map Atlas<span class="serif-accent"> — <em>every corridor, drafted from BSP.</em></span>
+          Map Atlas<span class="serif-accent"> — <em>every corridor, across three eras.</em></span>
         </h2>
         <div class="act-actions">
           <a class="vellum-btn-solid" href="map-atlas/">Open Map Atlas →</a>
           <a class="vellum-btn" href="map-atlas/ut99/">UT99 (64)</a>
           <a class="vellum-btn" href="map-atlas/ut2004/">UT2004 (119)</a>
+          <a class="vellum-btn" href="map-atlas/ut4/">UT4 (32)</a>
         </div>
       </div>
     </header>
@@ -385,12 +386,12 @@
       <!-- Plate Control Bar -->
       <div class="plate-toolbar">
         <div class="plate-tabs" role="tablist" aria-label="Select architectural floor plan">
-          <button type="button" class="plate-tab is-active" data-atlas-map="dm-deck16-2">DM-Deck16][</button>
-          <button type="button" class="plate-tab" data-atlas-map="ctf-face">CTF-Face</button>
-          <button type="button" class="plate-tab" data-atlas-map="dm-morpheus">DM-Morpheus</button>
-          <button type="button" class="plate-tab" data-atlas-map="ctf-lavagiant">CTF-LavaGiant</button>
-          <button type="button" class="plate-tab" data-atlas-map="ctf-coret">CTF-Coret</button>
-          <button type="button" class="plate-tab" data-atlas-map="as-hispeed">AS-HiSpeed</button>
+          <button type="button" class="plate-tab is-active" data-atlas-map="dm-deck16-2" data-atlas-era="ut99">DM-Deck16][</button>
+          <button type="button" class="plate-tab" data-atlas-map="ctf-face" data-atlas-era="ut99">CTF-Face</button>
+          <button type="button" class="plate-tab" data-atlas-map="dm-morpheus" data-atlas-era="ut99">DM-Morpheus</button>
+          <button type="button" class="plate-tab" data-atlas-map="ons-torlan" data-atlas-era="ut2004">ONS-Torlan (04)</button>
+          <button type="button" class="plate-tab" data-atlas-map="dm-outpost23" data-atlas-era="ut4">DM-Outpost23 (UT4)</button>
+          <button type="button" class="plate-tab" data-atlas-map="ctf-face" data-atlas-era="ut4">CTF-Face (UT4)</button>
         </div>
         <div class="plate-finish-group" role="group" aria-label="Plate paper finish">
           <button type="button" class="finish-btn is-active" data-plate-finish="vellum">Drafting Vellum</button>
@@ -439,7 +440,7 @@
           <strong class="ledger-v" id="specNav">251 Nodes · 558 Edges</strong>
         </div>
         <div class="ledger-cell">
-          <span class="ledger-k">SOUNDTRACK</span>
+          <span class="ledger-k" id="specSongLabel">SOUNDTRACK</span>
           <strong class="ledger-v" id="specSong">Go Down</strong>
         </div>
         <div class="ledger-cell is-cta">
@@ -734,7 +735,7 @@
         </div>
         <div>
           <span class="fcol-label">BROWSER LABS</span>
-          <a href="map-atlas/">Map Atlas (183)</a>
+          <a href="map-atlas/">Map Atlas (215)</a>
           <a href="50-caps-one-race/">50 Caps, One Race</a>
           <a href="bots/">UT99 Bot Lab (67)</a>
           <a href="sounds/">Audio Lab (27 .umx)</a>
@@ -757,8 +758,8 @@
 
 <script src="map-atlas/map3d.js?v=1" defer></script>
 <script src="bots/webgl.js?v=2" defer></script>
-<script src="assets/js/portal-nav.js?v=1" defer></script>
-<script src="assets/js/home.js?v=4" defer></script>
+<script src="assets/js/portal-nav.js?v=2" defer></script>
+<script src="assets/js/home.js?v=5" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>
