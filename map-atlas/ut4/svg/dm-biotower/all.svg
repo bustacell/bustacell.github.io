@@ -450,12 +450,12 @@
 <text x="802.6" y="1055.4" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#b4c8ff" opacity="1.000" text-anchor="middle" dominant-baseline="central" letter-spacing="0.90" stroke="#090e18" stroke-width="2.0" paint-order="stroke" stroke-linejoin="round">LIFT +1185</text>
 <polygon points="608.6,83.0 639.9,77.3 645.5,108.6 614.3,114.3" fill="#28324a" stroke="#b4c8ff" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="0.900"/>
 <text x="627.1" y="121.3" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#b4c8ff" opacity="1.000" text-anchor="middle" dominant-baseline="central" letter-spacing="0.90" stroke="#090e18" stroke-width="2.0" paint-order="stroke" stroke-linejoin="round">LIFT +1185</text>
-<polyline points="696.4,425.9 665.9,258.3" fill="none" stroke="#ff963c" stroke-width="1.10" stroke-linejoin="round" stroke-linecap="round" opacity="0.700" stroke-dasharray="2.0,3.5"/>
-<polyline points="701.5,429.1 696.0,424.0 692.6,430.7" fill="none" stroke="#ff963c" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polyline points="700.7,424.6 695.2,419.5 691.8,426.3" fill="none" stroke="#ff963c" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polyline points="752.6,735.2 783.0,902.8" fill="none" stroke="#ff963c" stroke-width="1.10" stroke-linejoin="round" stroke-linecap="round" opacity="0.700" stroke-dasharray="2.0,3.5"/>
-<polyline points="747.4,732.0 752.9,737.1 756.3,730.4" fill="none" stroke="#ff963c" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polyline points="748.2,736.5 753.7,741.6 757.1,734.8" fill="none" stroke="#ff963c" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
+<polyline points="696.4,425.9 726.8,593.6" fill="none" stroke="#ff963c" stroke-width="1.10" stroke-linejoin="round" stroke-linecap="round" opacity="0.700" stroke-dasharray="2.0,3.5"/>
+<polyline points="691.2,422.8 696.7,427.9 700.1,421.2" fill="none" stroke="#ff963c" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
+<polyline points="692.0,427.2 697.5,432.3 700.9,425.6" fill="none" stroke="#ff963c" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
+<polyline points="752.6,735.2 722.1,567.5" fill="none" stroke="#ff963c" stroke-width="1.10" stroke-linejoin="round" stroke-linecap="round" opacity="0.700" stroke-dasharray="2.0,3.5"/>
+<polyline points="757.7,738.3 752.2,733.2 748.9,739.9" fill="none" stroke="#ff963c" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
+<polyline points="756.9,733.9 751.4,728.8 748.0,735.5" fill="none" stroke="#ff963c" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
 <polygon points="749.4,834.5 753.9,834.5 753.9,839.0 749.4,839.0" fill="#96aac8" stroke="#090e18" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.900"/>
 <polygon points="782.3,828.5 786.8,828.5 786.8,833.0 782.3,833.0" fill="#96aac8" stroke="#090e18" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.900"/>
 <polygon points="963.1,518.7 967.6,518.7 967.6,523.2 963.1,523.2" fill="#96aac8" stroke="#090e18" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.900"/>

@@ -450,9 +450,9 @@
 <polyline points="549.3,363.7 574.9,377.0" fill="none" stroke="#b4c8ff" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="0.450"/>
 <polyline points="561.7,359.8 570.9,364.6" fill="none" stroke="#b4c8ff" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round" opacity="0.450"/>
 <text x="561.1" y="393.8" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#b4c8ff" opacity="1.000" text-anchor="middle" dominant-baseline="central" letter-spacing="0.90" stroke="#090e18" stroke-width="2.0" paint-order="stroke" stroke-linejoin="round">LIFT +405</text>
-<polyline points="1236.3,717.9 1303.2,752.7" fill="none" stroke="#ff963c" stroke-width="1.10" stroke-linejoin="round" stroke-linecap="round" opacity="0.700" stroke-dasharray="2.0,3.5"/>
-<polyline points="1230.7,720.1 1238.1,718.8 1234.9,712.1" fill="none" stroke="#ff963c" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
-<polyline points="1234.7,722.1 1242.1,720.9 1238.8,714.2" fill="none" stroke="#ff963c" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
+<polyline points="1236.3,717.9 1169.4,683.1" fill="none" stroke="#ff963c" stroke-width="1.10" stroke-linejoin="round" stroke-linecap="round" opacity="0.700" stroke-dasharray="2.0,3.5"/>
+<polyline points="1242.0,715.8 1234.6,717.0 1237.8,723.8" fill="none" stroke="#ff963c" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
+<polyline points="1238.0,713.7 1230.6,714.9 1233.8,721.7" fill="none" stroke="#ff963c" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" opacity="1.000"/>
 <polygon points="721.1,196.4 725.6,196.4 725.6,200.9 721.1,200.9" fill="#96aac8" stroke="#090e18" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.900"/>
 <polygon points="485.2,934.9 489.7,934.9 489.7,939.4 485.2,939.4" fill="#96aac8" stroke="#090e18" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.900"/>
 <polygon points="953.8,243.9 958.3,243.9 958.3,248.4 953.8,248.4" fill="#96aac8" stroke="#090e18" stroke-width="0.60" stroke-linejoin="round" stroke-linecap="round" opacity="0.900"/>
