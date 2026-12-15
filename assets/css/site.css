@@ -327,6 +327,17 @@ h3 { margin: 0; font: 700 22px/1.2 var(--display); letter-spacing: .005em; }
 .sister-copy h3 span { color: var(--gold); }
 .sister-copy p:last-child { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
 .sister-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sister-banner.sister-ut4 {
+  margin-top: 16px;
+  border-color: rgba(62, 230, 168, 0.36);
+  background:
+    radial-gradient(110% 120% at 95% 0%, rgba(82, 211, 255, 0.1), transparent 55%),
+    radial-gradient(90% 120% at 0% 100%, rgba(62, 230, 168, 0.12), transparent 55%),
+    linear-gradient(160deg, rgba(16, 24, 38, 0.94) 0%, rgba(7, 11, 20, 0.96) 100%);
+}
+.sister-banner.sister-ut4 .sister-kicker { color: #7df5c7; }
+.sister-banner.sister-ut4 .sister-dot { background: #3ee6a8; box-shadow: 0 0 10px #3ee6a8; }
+.sister-banner.sister-ut4 .sister-copy h3 span { color: #3ee6a8; }
 
 /* ---------- terminal ---------- */
 .term-wrap { position: relative; }

@@ -1046,10 +1046,10 @@
 
     const isIso = raceProj === "iso";
 
-    // Projection function (Unreal left-handed V-axis mirrored properly!)
+    // Projection function (Unreal left-handed: +u forward/right, +v runner's right/screen-down, +w up)
     function proj(u, v, alt = 0) {
       const nu = (u - uMin) / uSpan - 0.5;
-      const nv = (vMax - v) / vSpan - 0.5; // mirrored V
+      const nv = (v - vMin) / vSpan - 0.5;
       const nw = (alt - wMin) / wSpan;
       if (!isIso) {
         const pad = 34 * dpr;
