@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UT4 AI Toolkit · bustacell</title>
+<meta name="description" content="Describe a duel arena and walk through it in 3D without installing the game. Try experimental editor import with the UT4 editor.">
+<link rel="canonical" href="https://bustacell.github.io/toolkit/ut4/">
+
+<link rel="icon" href="../../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=2">
+<link rel="stylesheet" href="../../assets/css/site.css?v=8">
+<link rel="stylesheet" href="../../assets/css/portal-nav.css?v=2">
+
+<link rel="stylesheet" href="../../assets/css/toolkits.css">
+</head>
+<body class="family ut4" data-portal-page="toolkit" data-portal-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="family-bar">
+  <a href="../../"><img width="30" height="30" src="../../assets/img/logo-96.png" alt=""> bustacell</a>
+  <button class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false">Portals ▾</button>
+</header>
+<nav class="games" aria-label="AI toolkits"><a href="../">All toolkits</a><a href="../ut99/">UT99</a><a href="../ut2004/">UT2004</a><a href="../ut4/" aria-current="page">UT4</a></nav>
+<main id="main">
+
+<section class="intro">
+  <div>
+    <div class="edition">Unreal Engine 4 · Pre-alpha</div>
+    <h1>UT4 <span>AI Toolkit</span></h1>
+    <p>Describe a duel arena and walk through it in 3D without installing the game. Try experimental editor import with the UT4 editor.</p>
+    <div class="choices">
+  <a class="launch" href="#start">Start here →</a>
+  <a data-zip="ut4" href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">Download ZIP ↓</a>
+  <a href="https://github.com/bustacell/ut4-ai-toolkit">GitHub ↗</a>
+</div>
+  </div>
+  <figure class="screen">
+  <a data-film="tFaiDSGwIsg" href="https://youtu.be/tFaiDSGwIsg" aria-label="Play Introducing the UT4 AI Toolkit | From One Prompt to a Duel Arena">
+    <img width="640" height="360" src="https://i.ytimg.com/vi/tFaiDSGwIsg/hqdefault.jpg" alt="">
+    <span aria-hidden="true">▶</span>
+  </a>
+  <figcaption><a href="https://youtu.be/tFaiDSGwIsg">Introducing the UT4 AI Toolkit | From One Prompt to a Duel Arena ↗</a></figcaption>
+</figure>
+</section>
+<section class="sample">
+  <div>
+    <div class="edition">Map Atlas</div>
+    <h2>Inside DM-Outpost23</h2>
+    <p>Switch floors in DM-Outpost23 to trace the routes between rooms. Open the atlas to explore the navigation mesh and see how bots use lifts.</p>
+    <div class="plans" role="group" aria-label="Map preview">
+      <button data-plan="dm-outpost23/all" aria-pressed="true">Both floors</button>
+      <button data-plan="dm-outpost23/L1" aria-pressed="false">Level 1</button>
+      <button data-plan="dm-outpost23/L2" aria-pressed="false">Level 2</button>
+    </div>
+    <a data-atlas href="../../map-atlas/ut4/#map=dm-outpost23">Open interactive atlas →</a>
+  </div>
+  <img data-preview src="../../map-atlas/ut4/svg/dm-outpost23/all.svg" alt="Both floors floor plan">
+</section>
+<section class="section start" id="start" aria-labelledby="start-title">
+  <header class="section-head">
+    <p class="kicker">Start here</p>
+    <h2 id="start-title">Get started with UT4</h2>
+    <p class="start-sub">Allow about 15 minutes for your first run with Claude Code.</p>
+  </header>
+  <div class="start-grid">
+    <ol class="howto">
+      <li><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UTToolkit</code>.</p>
+
+
+        <p><a class="btn btn-ghost btn-sm" href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">UT4 AI Toolkit ZIP ↓</a></p></div></li>
+      <li><span class="n">2</span><div><b>Install Python</b><p>Open PowerShell (Start, type <code>powershell</code>, Enter), run this, then close and reopen PowerShell:</p>
+        <div class="copy"><code id="py-cmd">winget install Python.Python.3.12</code><button type="button" data-copy="py-cmd" aria-label="Copy the Python install command">Copy</button></div></div></li>
+      <li><span class="n">3</span><div><b>Install Claude Code</b><p>Use the “Code” tab of the Claude desktop app, or install the command line version and sign in (needs a paid Claude plan or an API account; <a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>):</p>
+        <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div></div></li>
+      <li><span class="n">4</span><div><b>Open the folder and type <code>/start</code></b><p>In the desktop app pick the toolkit folder; on the command line run <code>claude</code> inside it. Then:</p>
+        <div class="copy"><code id="start-cmd">/start</code><button type="button" data-copy="start-cmd" aria-label="Copy the start command">Copy</button></div>
+
+
+        <p>The agent checks your setup, builds the example arena DM-Parallax and lets you walk it in 3D. No game needed for that. It asks before it installs anything.</p></div></li>
+    </ol>
+    <aside class="needs" aria-label="Requirements and prompts">
+
+
+      <div>
+        <h3>You need</h3>
+        <ul>
+          <li><b>Windows 10/11</b>. That's it for building and walking arenas</li>
+          <li>Optional: your own <b>UT4 pre-alpha</b> install and editor, for the map atlas and editor import (experimental)</li>
+        </ul>
+        <h3>Then try</h3>
+        <ul class="prompts">
+          <li><code>/map-gen Build a duel arena around a frozen waterfall</code></li>
+          <li><code>/map-gen Make DM-Parallax bigger and let me walk it</code></li>
+          <li><code>/map-atlas Show me DM-Chill and its strongest items</code></li>
+        </ul>
+        <p class="fine">Full guide · <a href="https://github.com/bustacell/ut4-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">START-HERE.md ↗</a></p>
+      </div>
+      <p class="fine">No game content is included. Maps, textures, sounds and music are read from <em>your</em> install at run time and never redistributed.</p>
+    </aside>
+  </div>
+</section>
+</main>
+<script src="../../assets/js/toolkits.js" defer></script>
+<script src="../../assets/js/portal-nav.js?v=3" defer></script>
+<script data-goatcounter="https://bustacell.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -306,39 +306,6 @@ h3 { margin: 0; font: 700 22px/1.2 var(--display); letter-spacing: .005em; }
 }
 .say-try { font: 500 11px/1 var(--mono); color: var(--accent); opacity: .85; }
 
-/* ---------- UT2004 sister toolkit nudge (ONLY on /toolkit/) ---------- */
-.sister-banner {
-  margin-top: 26px; padding: 26px 28px; border-radius: 18px;
-  border: 1px solid rgba(244, 183, 64, 0.36);
-  background:
-    radial-gradient(110% 120% at 95% 0%, rgba(132, 245, 90, 0.1), transparent 55%),
-    radial-gradient(90% 120% at 0% 100%, rgba(244, 183, 64, 0.12), transparent 55%),
-    rgba(13, 18, 29, .92);
-  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-  position: relative;
-}
-.sister-copy { max-width: 650px; }
-.sister-kicker {
-  margin: 0 0 8px; display: inline-flex; align-items: center; gap: 8px;
-  font: 600 11px/1 var(--mono); letter-spacing: .12em; color: var(--gold-2);
-}
-.sister-dot { width: 7px; height: 7px; border-radius: 50%; background: #84f55a; box-shadow: 0 0 10px #84f55a; }
-.sister-copy h3 { margin: 0 0 8px; font: 700 24px/1.15 var(--display); }
-.sister-copy h3 span { color: var(--gold); }
-.sister-copy p:last-child { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
-.sister-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.sister-banner.sister-ut4 {
-  margin-top: 16px;
-  border-color: rgba(62, 230, 168, 0.36);
-  background:
-    radial-gradient(110% 120% at 95% 0%, rgba(82, 211, 255, 0.1), transparent 55%),
-    radial-gradient(90% 120% at 0% 100%, rgba(62, 230, 168, 0.12), transparent 55%),
-    linear-gradient(160deg, rgba(16, 24, 38, 0.94) 0%, rgba(7, 11, 20, 0.96) 100%);
-}
-.sister-banner.sister-ut4 .sister-kicker { color: #7df5c7; }
-.sister-banner.sister-ut4 .sister-dot { background: #3ee6a8; box-shadow: 0 0 10px #3ee6a8; }
-.sister-banner.sister-ut4 .sister-copy h3 span { color: #3ee6a8; }
-
 /* ---------- terminal ---------- */
 .term-wrap { position: relative; }
 .term-wrap::before {
@@ -558,22 +525,6 @@ a.film-in:hover { color: var(--text); }
 .needs .prompts code { white-space: normal; font-size: 12.5px; }
 .start-sub { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; }
 
-/* game picker: shows the steps, prompts and download of one toolkit */
-.game-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 22px; }
-.game-pick-label { font: 600 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-right: 4px; }
-.game-pick button {
-  font: 700 16px/1 var(--display); color: var(--muted); padding: 11px 20px; border-radius: 10px; cursor: pointer;
-  border: 1px solid var(--line-2); background: rgba(255,255,255,.03); transition: color .18s, border-color .18s, background .18s;
-}
-.game-pick button:hover { color: var(--text); border-color: rgba(244,183,64,.5); }
-.game-pick button[aria-pressed="true"] { color: #10131a; background: var(--gold); border-color: var(--gold); }
-.game-anchor { display: block; height: 0; scroll-margin-top: 90px; }
-.game-only { display: none; }
-#start[data-game="ut99"] .game-only[data-for="ut99"],
-#start[data-game="ut2004"] .game-only[data-for="ut2004"],
-#start[data-game="ut4"] .game-only[data-for="ut4"],
-.no-js .game-only { display: block; }
-.no-js .game-pick { display: none; }
 .fine { font-size: 13px; color: var(--dim); }
 
 /* ---------- faq ---------- */
