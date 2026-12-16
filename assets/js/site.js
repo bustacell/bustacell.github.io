@@ -45,6 +45,25 @@
     rev.forEach((el) => { if (!el.classList.contains('in')) io.observe(el); });
   }
 
+  /* ---- start here: game picker (#start?game=ut4 or #start-ut4 preselects) ---- */
+  const startSec = $('#start');
+  if (startSec) {
+    const pick = (game) => {
+      startSec.dataset.game = game;
+      $$('[data-game-pick]', startSec).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.gamePick === game)));
+    };
+    $$('[data-game-pick]', startSec).forEach((b) => b.addEventListener('click', () => pick(b.dataset.gamePick)));
+    const m = location.hash.match(/^#start-(ut99|ut2004|ut4)$/) || location.search.match(/[?&]game=(ut99|ut2004|ut4)/);
+    if (m) pick(m[1]);
+    // content above (images, live releases) can push the section down after the jump: land on it again
+    if (location.hash.startsWith('#start')) {
+      window.addEventListener('load', () => setTimeout(() => {
+        const t = document.getElementById(location.hash.slice(1));
+        if (t) t.scrollIntoView({ block: 'start' });
+      }, 400));
+    }
+  }
+
   /* ---- copy buttons ---- */
   $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     const text = $('#' + b.dataset.copy).textContent;

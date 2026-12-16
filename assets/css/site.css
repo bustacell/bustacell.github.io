@@ -553,6 +553,27 @@ a.film-in:hover { color: var(--text); }
 }
 .needs li b { color: var(--text); font-weight: 600; }
 .needs .fine { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.needs h3 + ul + h3 { margin-top: 24px; }
+.needs .prompts { gap: 10px; }
+.needs .prompts code { white-space: normal; font-size: 12.5px; }
+.start-sub { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; }
+
+/* game picker: shows the steps, prompts and download of one toolkit */
+.game-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 22px; }
+.game-pick-label { font: 600 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-right: 4px; }
+.game-pick button {
+  font: 700 16px/1 var(--display); color: var(--muted); padding: 11px 20px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--line-2); background: rgba(255,255,255,.03); transition: color .18s, border-color .18s, background .18s;
+}
+.game-pick button:hover { color: var(--text); border-color: rgba(244,183,64,.5); }
+.game-pick button[aria-pressed="true"] { color: #10131a; background: var(--gold); border-color: var(--gold); }
+.game-anchor { display: block; height: 0; scroll-margin-top: 90px; }
+.game-only { display: none; }
+#start[data-game="ut99"] .game-only[data-for="ut99"],
+#start[data-game="ut2004"] .game-only[data-for="ut2004"],
+#start[data-game="ut4"] .game-only[data-for="ut4"],
+.no-js .game-only { display: block; }
+.no-js .game-pick { display: none; }
 .fine { font-size: 13px; color: var(--dim); }
 
 /* ---------- faq ---------- */

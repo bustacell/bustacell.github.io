@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/tokens.css?v=2">
-<link rel="stylesheet" href="../assets/css/site.css?v=6">
+<link rel="stylesheet" href="../assets/css/site.css?v=7">
 <link rel="stylesheet" href="../assets/css/portal-nav.css?v=2">
 <link rel="preload" as="image" href="../assets/img/hero.jpg">
 </head>
@@ -43,7 +43,7 @@
     <a href="#how">How it works</a>
     <a href="#films">Films</a>
     <a href="#releases">Releases</a>
-    <a href="#start">Get started</a>
+    <a href="#start">Start here</a>
     <a href="#faq">FAQ</a>
   </nav>
   <div class="nav-right">
@@ -317,26 +317,81 @@
 </section>
 
 <!-- GET STARTED -->
-<section class="section start" id="start" aria-labelledby="start-title">
+<section class="section start" id="start" data-game="ut99" aria-labelledby="start-title">
   <header class="section-head reveal">
-    <p class="kicker">Get started</p>
-    <h2 id="start-title">From zero to first movie</h2>
+    <p class="kicker">Start here</p>
+    <h2 id="start-title">New to AI agents? From zero to your first result</h2>
+    <p class="start-sub">No coding needed: you type what you want in plain English, the agent runs the tools. About 15 minutes.</p>
   </header>
+  <span id="start-ut99" class="game-anchor"></span><span id="start-ut2004" class="game-anchor"></span><span id="start-ut4" class="game-anchor"></span>
+  <div class="game-pick reveal" role="group" aria-label="Pick your game">
+    <span class="game-pick-label">Your game</span>
+    <button type="button" data-game-pick="ut99" aria-pressed="true">UT99</button>
+    <button type="button" data-game-pick="ut2004" aria-pressed="false">UT2004</button>
+    <button type="button" data-game-pick="ut4" aria-pressed="false">UT4</button>
+  </div>
   <div class="start-grid">
     <ol class="howto">
-      <li class="reveal"><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path like <code>C:\UTDD</code>, or clone it:</p>
-        <div class="copy"><code id="clone-cmd">git clone https://github.com/bustacell/ut99-ai-toolkit.git C:\UTDD</code><button type="button" data-copy="clone-cmd" aria-label="Copy the clone command">Copy</button></div></div></li>
-      <li class="reveal"><span class="n">2</span><div><b>Open it in Claude Code</b><p>Start <code>claude</code> in the folder. It reads the docs, checks what's missing and offers to install it, portable on an external drive if you like.</p></div></li>
-      <li class="reveal"><span class="n">3</span><div><b>Say what you want</b><p><code>/frag-movie</code> for your demos, <code>/blender-studio</code> for a Blender film, <code>/mapgen</code> for a map, <code>/ut-mod</code> for an UnrealScript mutator or game type—or just describe what you want. You approve every download and every change outside the folder.</p></div></li>
+      <li class="reveal"><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UTToolkit</code>.</p>
+        <p class="game-only" data-for="ut99"><a class="btn btn-ghost btn-sm" data-dl-latest href="https://github.com/bustacell/ut99-ai-toolkit/releases/latest">UT99 AI Toolkit ZIP ↓</a></p>
+        <p class="game-only" data-for="ut2004"><a class="btn btn-ghost btn-sm" href="https://github.com/bustacell/ut2004-ai-toolkit/releases/latest">UT2004 AI Toolkit ZIP ↓</a></p>
+        <p class="game-only" data-for="ut4"><a class="btn btn-ghost btn-sm" href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">UT4 AI Toolkit ZIP ↓</a></p></div></li>
+      <li class="reveal"><span class="n">2</span><div><b>Install Python</b><p>Open PowerShell (Start, type <code>powershell</code>, Enter), run this, then close and reopen PowerShell:</p>
+        <div class="copy"><code id="py-cmd">winget install Python.Python.3.12</code><button type="button" data-copy="py-cmd" aria-label="Copy the Python install command">Copy</button></div></div></li>
+      <li class="reveal"><span class="n">3</span><div><b>Install Claude Code</b><p>Use the “Code” tab of the Claude desktop app, or install the command line version and sign in (needs a paid Claude plan or an API account; <a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>):</p>
+        <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div></div></li>
+      <li class="reveal"><span class="n">4</span><div><b>Open the folder and type <code>/start</code></b><p>In the desktop app pick the toolkit folder; on the command line run <code>claude</code> inside it. Then:</p>
+        <div class="copy"><code id="start-cmd">/start</code><button type="button" data-copy="start-cmd" aria-label="Copy the start command">Copy</button></div>
+        <p class="game-only" data-for="ut99">The agent checks your setup, finds UT, draws a floor plan of CTF-Face and asks what you want to make. It asks before it installs anything.</p>
+        <p class="game-only" data-for="ut2004">The agent checks your setup, finds UT2004 and draws a floor plan of DM-Rankin with items, spawns and bot paths. It asks before it installs anything.</p>
+        <p class="game-only" data-for="ut4">The agent checks your setup, builds the example arena DM-Parallax and lets you walk it in 3D. No game needed for that. It asks before it installs anything.</p></div></li>
     </ol>
-    <aside class="needs reveal" aria-label="Requirements">
-      <h3>You need</h3>
-      <ul>
-        <li><b>Unreal Tournament (1999)</b> your own copy, with the free OldUnreal 469 patch</li>
-        <li><b>Windows 10/11</b> for game recording; the Blender part also runs on Linux</li>
-        <li><b>Claude Code</b> to drive it, or run every step by hand</li>
-        <li><b>OBS, FFmpeg, Python, PowerShell 7</b>; <b>Blender 5</b> for the studio</li>
-      </ul>
+    <aside class="needs reveal" aria-label="Requirements and prompts">
+      <div class="game-only" data-for="ut99">
+        <h3>You need</h3>
+        <ul>
+          <li><b>Unreal Tournament (1999)</b>, your own copy, with the free OldUnreal 469 patch</li>
+          <li><b>Windows 10/11</b>; frag movies also need OBS and FFmpeg (the agent sets them up with you)</li>
+          <li>Use a <b>separate copy of UT</b> or back it up: everything except the floor plans changes the install</li>
+        </ul>
+        <h3>Then try</h3>
+        <ul class="prompts">
+          <li><code>/frag-movie Make a two-minute highlight movie from my best demos</code></li>
+          <li><code>/mapgen Build a small CTF map with a sniper tower in the middle</code></li>
+          <li><code>/blender-studio Render Deck16 as a museum model</code></li>
+          <li><code>/ut-mod Make a low-gravity shock rifle mutator</code></li>
+        </ul>
+        <p class="fine">Full guide: <a href="https://github.com/bustacell/ut99-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">START-HERE.md ↗</a></p>
+      </div>
+      <div class="game-only" data-for="ut2004">
+        <h3>You need</h3>
+        <ul>
+          <li><b>Unreal Tournament 2004</b>, your own install</li>
+          <li><b>Windows 10/11</b></li>
+          <li>Floor plans only read the game; generated maps are written into its <code>Maps</code> folder</li>
+        </ul>
+        <h3>Then try</h3>
+        <ul class="prompts">
+          <li><code>/map-atlas Draw ONS-Torlan and show me the power nodes</code></li>
+          <li><code>/map-gen Build a two-level deathmatch map in a flooded factory</code></li>
+          <li><code>/bot-film Let eight bots play my new map and cut the best 30 seconds</code></li>
+        </ul>
+        <p class="fine">Full guide: <a href="https://github.com/bustacell/ut2004-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">START-HERE.md ↗</a></p>
+      </div>
+      <div class="game-only" data-for="ut4">
+        <h3>You need</h3>
+        <ul>
+          <li><b>Windows 10/11</b>. That's it for building and walking arenas</li>
+          <li>Optional: your own <b>UT4 pre-alpha</b> install and editor, for the map atlas and editor import (experimental)</li>
+        </ul>
+        <h3>Then try</h3>
+        <ul class="prompts">
+          <li><code>/map-gen Build a duel arena around a frozen waterfall</code></li>
+          <li><code>/map-gen Make DM-Parallax bigger and let me walk it</code></li>
+          <li><code>/map-atlas Show me DM-Chill and its strongest items</code></li>
+        </ul>
+        <p class="fine">Full guide: <a href="https://github.com/bustacell/ut4-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">START-HERE.md ↗</a></p>
+      </div>
       <p class="fine">No game content is included. Maps, textures, sounds and music are read from <em>your</em> install at run time and never redistributed.</p>
     </aside>
   </div>
@@ -359,7 +414,7 @@
   <aside class="closing-cta reveal" aria-label="Download the UT99 AI Toolkit">
     <div>
       <h2>Ready to direct your first UT99 film?</h2>
-      <p>Grab the latest ready-to-run ZIP, open it in Claude Code, and type <code>/frag-movie</code>, <code>/blender-studio</code>, <code>/mapgen</code>, or <code>/ut-mod</code>.</p>
+      <p>Grab the latest ready-to-run ZIP, open it in Claude Code, and type <code>/start</code>. Then <code>/frag-movie</code>, <code>/blender-studio</code>, <code>/mapgen</code>, or <code>/ut-mod</code>.</p>
     </div>
     <div class="closing-actions">
       <a class="btn btn-primary" data-dl-latest href="https://github.com/bustacell/ut99-ai-toolkit/releases/latest">
@@ -388,7 +443,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=3" defer></script>
+<script src="../assets/js/site.js?v=4" defer></script>
 <script src="../assets/js/portal-nav.js?v=1" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
