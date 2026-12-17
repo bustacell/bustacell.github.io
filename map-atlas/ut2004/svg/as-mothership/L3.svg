@@ -35,10 +35,6 @@
 <path d="M2070.9,926.2L2090.7,1050.7L2084.2,1051.8L2114.5,1241.8L2116.8,1241.4L2168.1,1170.7L2177.8,1231.7L2498.8,1180.5L2448.7,866L2070.9,926.2Z M614.2,1158.4L658.7,1438L1036.6,1377.8L1002.8,1165.9L1009.3,1164.9L998.5,1097.2L614.2,1158.4Z" fill="none" stroke="#e2eaf5" stroke-width="2.4" opacity="0.950"/>
 <path d="M1632.2,987.5L1456.1,1016.2L1456.3,1017.5L1489.8,1222.8L1665.9,1194L1665.7,1192.8L1632.2,987.5Z" fill="#28324a" stroke="#9696a0" stroke-width="2" opacity="0.900"/>
 <path d="M1528.9,1004.3L1649.2,1091.6 M1554.5,1000.2L1645,1065.8 M1580,996L1640.8,1040.1 M1605.6,991.8L1636.6,1014.3 M1631.1,987.6L1632.4,988.6" fill="none" stroke="#9696a0" stroke-width="1" opacity="0.450"/>
-<circle cx="877.1" cy="1215.7" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="2216.2" cy="1001.5" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="2216.2" cy="1001.5" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="877.1" cy="1215.7" r="3" fill="#6ec8ff" opacity="0.600"/>
 <path d="M3084.4,143L3084.4,2161" fill="none" stroke="#3c4a62" stroke-width="1.4"/>
 <text x="3206" y="163" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="20.0" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="hanging" letter-spacing="7.00">UT2004 MAP ATLAS</text>
 <text x="3206" y="217" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="72.0" font-weight="bold" fill="#e2eaf5" text-anchor="start" dominant-baseline="hanging">AS-MOTHERSHIP</text>
@@ -52,8 +48,6 @@
 <path d="M3230,581.2L3741.1,581.2L3717.1,607.2L3206,607.2Z" fill="#223046" stroke="#788caa" stroke-width="1.2"/>
 <text x="3755.1" y="594.2" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="16.0" font-weight="normal" fill="#6e7e96" text-anchor="start" dominant-baseline="central" letter-spacing="2.24">LEVEL 1</text>
 <text x="3206" y="651.2" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="17.0" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="hanging" letter-spacing="5.44">SYMBOL LEGEND</text>
-<path d="M3208,710.7L3238.5,710.7" fill="none" stroke="#6ec8ff" stroke-width="2.8" opacity="0.850"/>
-<text x="3255.2" y="710.7" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="18.0" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.44">BOT PATHS</text>
 <text x="3206" y="1987" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="16.0" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="hanging" letter-spacing="5.12">FLOOR HEIGHT</text>
 <path d="M3206,2021L3221.7,2021L3221.7,2036L3206,2036Z" fill="#16485c"/>
 <path d="M3221.2,2021L3236.9,2021L3236.9,2036L3221.2,2036Z" fill="#184b5e"/>

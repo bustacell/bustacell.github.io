@@ -467,22 +467,6 @@
 <path d="M874.8,1253.9L915.8,1283.6 M900.4,1249.7L911.6,1257.9" fill="none" stroke="#9696a0" stroke-width="1" opacity="0.450"/>
 <path d="M2211.7,1041.4L2174.1,1047.5L2167.3,1048.6L2178.1,1114.4L2215.7,1108.3L2222.5,1107.2L2211.7,1041.4Z" fill="#28324a" stroke="#9696a0" stroke-width="2" opacity="0.900"/>
 <path d="M2177.2,1047L2217.4,1076.2 M2202.8,1042.9L2213.2,1050.4" fill="none" stroke="#9696a0" stroke-width="1" opacity="0.450"/>
-<path d="M456.9,1366.2L1543.2,1181.7 M2628.3,1019.8L1543.2,1181.7 M1543.2,1181.7L2129.2,1203.4 M2129.2,1203.4L1543.2,1181.7 M1543.2,1181.7L2094.6,986.2 M2094.6,986.2L1543.2,1181.7 M1543.2,1181.7L954.3,1164 M954.3,1164L1543.2,1181.7 M1543.2,1181.7L990,1381.6 M990,1381.6L1543.2,1181.7" fill="none" stroke="#6ec8ff" stroke-width="1.2" opacity="0.350"/>
-<circle cx="1543.2" cy="1181.7" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="2628.3" cy="1019.8" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="456.9" cy="1366.2" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="2129.2" cy="1203.4" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="2094.6" cy="986.2" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="954.3" cy="1164" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="990" cy="1381.6" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="990" cy="1381.6" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="2129.2" cy="1203.4" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="2094.6" cy="986.2" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="954.3" cy="1164" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="2129.2" cy="1203.4" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="2094.6" cy="986.2" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="954.3" cy="1164" r="3" fill="#6ec8ff" opacity="0.600"/>
-<circle cx="990" cy="1381.6" r="3" fill="#6ec8ff" opacity="0.600"/>
 <circle cx="990" cy="1381.6" r="12" fill="#090e18" stroke="#ffb366" stroke-width="3.4"/>
 <path d="M1003.6,1374.5L975.7,1389" fill="none" stroke="#ffb366" stroke-width="3.1"/>
 <path d="M996.8,1394.6L983.2,1368.6" fill="none" stroke="#ffb366" stroke-width="2.2"/>
@@ -517,8 +501,6 @@
 <path d="M3223.5,694.4L3223.5,727" fill="none" stroke="#ffb366" stroke-width="2.5"/>
 <circle cx="3223.5" cy="710.7" r="5" fill="#ffb366"/>
 <text x="3255.2" y="710.7" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="18.0" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.44">TURRET</text>
-<path d="M3208,760.7L3238.5,760.7" fill="none" stroke="#6ec8ff" stroke-width="2.8" opacity="0.850"/>
-<text x="3255.2" y="760.7" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="18.0" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.44">BOT PATHS</text>
 <text x="3206" y="1987" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="16.0" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="hanging" letter-spacing="5.12">FLOOR HEIGHT</text>
 <path d="M3206,2021L3221.7,2021L3221.7,2036L3206,2036Z" fill="#16485c"/>
 <path d="M3221.2,2021L3236.9,2021L3236.9,2036L3221.2,2036Z" fill="#184b5e"/>
