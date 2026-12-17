@@ -1,4 +1,4 @@
-/* Unreal Tournament AI Toolkits — Shared Product Page Runtime (UT99 · UT2004 · UT4)
+/* Unreal Tournament AI Toolkits — Shared Product Page Runtime (UT99 · UT2003 · UT2004 · UT4)
  * Drives live GitHub releases, interactive Claude Code / Codex terminal,
  * film category filters, inline YouTube embeds, Map Atlas SVG switcher, and scroll reveals.
  */
@@ -61,6 +61,55 @@
             ['s', '● Testing from UT99 menu with -FORCELOGFLUSH · UnrealTournament.log clean'],
             ['s', '● Pack-UTRelease.ps1 → release_check.py verified deps & private-data scan'],
             ['ok', '✓ output\\release\\LowGravPlus.zip ready for UT99 & UnrealArchive'],
+          ],
+        },
+      ],
+    },
+    ut2003: {
+      repo: 'bustacell/ut2003-ai-toolkit',
+      metaSuffix: 'MIT · bring your own UT2003',
+      sessions: [
+        {
+          cmd: '/map-atlas',
+          lines: [
+            ['u', '> /map-atlas Draw BR-Anubis and CTF-Face3 and compare their routes'],
+            ['s', '● Reading UT2003 v120/121 .ut2 packages + StaticMeshes\\*.usx + TerrainInfo'],
+            ['s', '● Filtering standable faces near NavigationPoints · dropping ceiling beams & sky rings'],
+            ['s', '● Extracted Bombing Run ball spawn, goals, CTF flag bases, weapons & ReachSpecs'],
+            ['s', '● atlas_draw.py → crisp PNG + SVG blueprints + interactive site catalog'],
+            ['ok', '✓ All 53 playable UT2003 Stock & Bonus Pack arenas exported'],
+          ],
+        },
+        {
+          cmd: '/map-gen',
+          lines: [
+            ['u', '> /map-gen Build a two-level industrial deathmatch arena with a Shock Rifle bridge'],
+            ['s', '● Authoring convex CSG brushes, world-aligned textures, lights & PathNodes via t3d.py'],
+            ['s', '● Writing output\\mapgen\\DM-AIFoundry.t3d'],
+            ['s', '● Build-Map.ps1 → UnrealEd EXEC (MAP IMPORT · BSP · PATHS DEFINE · LIGHT APPLY)'],
+            ['s', '● map_atlas.py DM-AIFoundry --paths · verifying floor connectivity & bot routes'],
+            ['ok', '✓ DM-AIFoundry.ut2 built, path-checked & ready in UT2003'],
+          ],
+        },
+        {
+          cmd: '/bot-film',
+          lines: [
+            ['u', '> /bot-film Let six bots play DM-Asbestos and cut the best 45 seconds'],
+            ['s', '● Build-ForgeCam.ps1 · ForgeCam.u director mutator compiled in System\\'],
+            ['d', '  director auto-starts the match and spawns bots (UT2003 holds for human ready)'],
+            ['s', '● Film-Map.ps1 -Map DM-Asbestos -Seconds 180 -Bots 6 -Skill 6'],
+            ['s', '● film_pick.py → scoring active firefights & cutting top moments to reel.mp4'],
+            ['ok', '✓ reel.mp4 · 1080p highlight reel ready from UT2003 bot match'],
+          ],
+        },
+        {
+          cmd: '/start',
+          lines: [
+            ['u', '> /start'],
+            ['s', '● Checking Python 3.12, Pillow & shapely'],
+            ['s', '● Found UT2003 install → saved ut2003Root to config.json (read-only)'],
+            ['s', '● Extracting DM-Asbestos.ut2 · BSP + StaticMeshes + pickups + ReachSpecs'],
+            ['ok', '✓ output\\atlas\\DM-Asbestos\\DM-Asbestos.png opened — what shall we build next?'],
           ],
         },
       ],

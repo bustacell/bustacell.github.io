@@ -5,8 +5,8 @@ Public web presence of the **UT99 AI Toolkit** (https://github.com/bustacell/ut9
 ## Sites
 
 - `/` — **bustacell Portal & Interactive Unreal Observatory** (`index.html`, `assets/css/home.css`, `assets/js/home.js`): live WebGL 3D `.m3d.gz` UT99 arena hero, flagship UT99 AI Toolkit entry, playable real-data Bento command deck, and `~` / `⌘K` UT99 Warp Console. Legacy deep anchors (`/#modules`, `/#releases`, `/#start`, …) forward cleanly to `/toolkit/`.
-- `/toolkit/` — AI toolkit hub with dedicated `ut99/`, `ut2004/` and `ut4/` pages. Legacy section links and the `/ut99-ai-toolkit/` alias still resolve to UT99.
-- `/map-atlas/` — **UT99 & UT2004 Map Atlas**: interactive 2D blueprints, 3D WebGL architectural views, bot navigation meshes, and batch SVG/PNG exports for 64 UT99 + 119 UT2004 arenas.
+- `/toolkit/` (alias `/toolkits/`) — AI toolkit hub with dedicated `ut99/`, `ut2003/`, `ut2004/` and `ut4/` pages, plus upcoming roadmap slots for **Unreal (1998)** and **UT3 (2007)**. Legacy section links and the `/ut99-ai-toolkit/` alias still resolve to UT99.
+- `/map-atlas/` — **Unreal Tournament Map Atlas**: interactive 2D blueprints, 3D WebGL architectural views, bot navigation meshes, and batch SVG/PNG exports for 268 official arenas (64 UT99 + 53 UT2003 + 119 UT2004 + 32 UT4), with Unreal (1998) & UT3 incoming.
 - `/50-caps-one-race/` — **50 Caps, One Race**: interactive 3D telemetry replay and 150-capture archive across `CTF-w00tabulousFixed`, `CTF-Bolt_HE`, and `CTF-DukuCB3(nw)`.
 - `/bots/` — **UT99 Bot Yearbook & Mind Lab**: real-time WebGL 3D studio for all 67 core UT99 characters (5 animated `LodMesh` classes + skins), live `DDMind` Loque vs. Xan telemetry replay on `DM-Deck16][`, interactive UnrealScript Brain Lab, and 32-bot `ChallengeBotInfo` comparator.
 - `/sounds/` (alias `/audio/`) — **UT99 Audio Observatory & Sound Lab**: 27 decoded `.umx` tracker soundtracks with real waveforms & Map Atlas links, interactive Announcer Kill-Streak Sequencer, all 5 UT99 Voice Packs (201 lines), Weapon Foley Bench, and live Web Audio FFT analyzer with Hardcore 1.1× speed & Arena Reverb.

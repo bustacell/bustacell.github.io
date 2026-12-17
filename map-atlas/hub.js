@@ -1,4 +1,4 @@
-/* Map Atlas Hub — Tri-Era Loader (UT99 · UT2004 · UT4), Ambient Scanner, Cross-Era Search & Classics Evolution */
+/* Map Atlas Hub — Multi-Era Loader (UT99 · UT2003 · UT2004 · UT4), Ambient Scanner, Cross-Era Search & Classics Evolution */
 (() => {
   "use strict";
 
@@ -32,7 +32,7 @@
     return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${paths}${marks}</svg>`;
   }
 
-  // Hero ambient scanner cycling UT99, UT2004 & UT4 icons
+  // Hero ambient scanner cycling UT99, UT2003, UT2004 & UT4 icons
   const heroCanvas = $("#heroCanvas");
   const heroCtx = heroCanvas.getContext("2d");
   const scannerMaps = [];
@@ -54,7 +54,7 @@
 
     if (heroVisible && scannerMaps.length) {
       heroClock += dt;
-      const period = 6.2;
+      const period = 6.0;
       const idx = Math.floor(heroClock / period) % scannerMaps.length;
       const localT = (heroClock % period) / period;
       const { map, era, col } = scannerMaps[idx];
@@ -113,37 +113,42 @@
     window.addEventListener("resize", resizeHero);
     new IntersectionObserver((e) => (heroVisible = e[0].isIntersecting), { threshold: 0.02 }).observe($(".hero"));
 
-    const [cat99, cat04, cat4] = await Promise.all([
+    const [cat99, cat03, cat04, cat4] = await Promise.all([
       fetch("ut99/data/catalog.json").then((r) => r.json()),
+      fetch("ut2003/data/catalog.json").then((r) => r.json()),
       fetch("ut2004/data/catalog.json").then((r) => r.json()),
       fetch("ut4/data/catalog.json").then((r) => r.json()),
     ]);
 
     const by99 = new Map(cat99.maps.map((m) => [m.id, m]));
+    const by03 = new Map(cat03.maps.map((m) => [m.id, m]));
     const by04 = new Map(cat04.maps.map((m) => [m.id, m]));
     const by4 = new Map(cat4.maps.map((m) => [m.id, m]));
 
-    // Populate scanner cycling UT99, UT2004 & UT4 icons
+    // Populate scanner cycling UT99 (Gold), UT2003 (Violet), UT2004 (Blue) & UT4 (Emerald)
     const scanOrder = [
-      [by99.get("ctf-face"), "UT99", "#52d3ff"],
-      [by04.get("ons-torlan"), "UT2004", "#f4b740"],
-      [by4.get("dm-outpost23"), "UT4", "#3ee6a8"],
-      [by99.get("dm-deck16-2"), "UT99", "#52d3ff"],
-      [by04.get("dm-rankin"), "UT2004", "#f4b740"],
-      [by4.get("ctf-face"), "UT4", "#3ee6a8"],
-      [by99.get("dm-morpheus"), "UT99", "#52d3ff"],
-      [by04.get("as-convoy"), "UT2004", "#f4b740"],
-      [by4.get("fr-fort"), "UT4", "#3ee6a8"],
+      [by99.get("ctf-face"), "UT99", "#f4b740"],
+      [by03.get("dm-asbestos"), "UT2003", "#b57dff"],
+      [by04.get("ons-torlan"), "UT2004", "#38b6ff"],
+      [by4.get("dm-outpost23"), "UT4", "#2ee68a"],
+      [by99.get("dm-deck16-2"), "UT99", "#f4b740"],
+      [by03.get("br-anubis"), "UT2003", "#b57dff"],
+      [by04.get("dm-rankin"), "UT2004", "#38b6ff"],
+      [by4.get("ctf-face"), "UT4", "#2ee68a"],
+      [by03.get("ctf-face3"), "UT2003", "#b57dff"],
+      [by99.get("dm-morpheus"), "UT99", "#f4b740"],
+      [by04.get("as-convoy"), "UT2004", "#38b6ff"],
+      [by4.get("fr-fort"), "UT4", "#2ee68a"],
     ];
     for (const [map, era, col] of scanOrder) {
       if (map) scannerMaps.push({ map, era, col });
     }
 
-    // Combined KPIs
-    $("#combMaps").textContent = fmtInt(cat99.totals.maps + cat04.totals.maps + cat4.totals.maps);
-    $("#combSvgs").textContent = fmtInt(cat99.totals.svgs + cat04.totals.svgs + cat4.totals.svgs);
-    $("#combThings").textContent = fmtInt(cat99.totals.things + cat04.totals.things + cat4.totals.things);
-    $("#combLinks").textContent = fmtInt(cat99.totals.navLinks + cat04.totals.navLinks + cat4.totals.navLinks);
+    // Combined KPIs across all 4 live eras
+    $("#combMaps").textContent = fmtInt(cat99.totals.maps + cat03.totals.maps + cat04.totals.maps + cat4.totals.maps);
+    $("#combSvgs").textContent = fmtInt(cat99.totals.svgs + cat03.totals.svgs + cat04.totals.svgs + cat4.totals.svgs);
+    $("#combThings").textContent = fmtInt(cat99.totals.things + cat03.totals.things + cat04.totals.things + cat4.totals.things);
+    $("#combLinks").textContent = fmtInt(cat99.totals.navLinks + cat03.totals.navLinks + cat04.totals.navLinks + cat4.totals.navLinks);
 
     // UT99 Portal KPIs & preview thumbs
     $("#kpi99Maps").textContent = fmtInt(cat99.totals.maps);
@@ -156,7 +161,24 @@
       .map(
         (m) => `
         <a class="pthumb" href="ut99/#map=${m.id}" title="Inspect ${esc(m.name)} in UT99 Map Atlas">
-          ${buildThumbSvg(m, "#52d3ff")}
+          ${buildThumbSvg(m, "#f4b740")}
+          <span>${esc(m.name)}</span>
+        </a>`
+      )
+      .join("");
+
+    // UT2003 Portal KPIs & preview thumbs
+    $("#kpi03Maps").textContent = fmtInt(cat03.totals.maps);
+    $("#kpi03Svgs").textContent = fmtInt(cat03.totals.svgs);
+    $("#kpi03Things").textContent = fmtInt(cat03.totals.things);
+    $("#kpi03Links").textContent = fmtInt(cat03.totals.navLinks);
+    $("#thumbs03").innerHTML = ["dm-asbestos", "ctf-face3", "br-anubis"]
+      .map((id) => by03.get(id))
+      .filter(Boolean)
+      .map(
+        (m) => `
+        <a class="pthumb" href="ut2003/#map=${m.id}" title="Inspect ${esc(m.name)} in UT2003 Map Atlas">
+          ${buildThumbSvg(m, "#b57dff")}
           <span>${esc(m.name)}</span>
         </a>`
       )
@@ -173,7 +195,7 @@
       .map(
         (m) => `
         <a class="pthumb" href="ut2004/#map=${m.id}" title="Inspect ${esc(m.name)} in UT2004 Map Atlas">
-          ${buildThumbSvg(m, "#f4b740")}
+          ${buildThumbSvg(m, "#38b6ff")}
           <span>${esc(m.name)}</span>
         </a>`
       )
@@ -190,13 +212,13 @@
       .map(
         (m) => `
         <a class="pthumb" href="ut4/#map=${m.id}" title="Inspect ${esc(m.name)} in UT4 Map Atlas">
-          ${buildThumbSvg(m, "#3ee6a8")}
+          ${buildThumbSvg(m, "#2ee68a")}
           <span>${esc(m.name)}</span>
         </a>`
       )
       .join("");
 
-    // Classic Remakes — Tri-Era Trilogies + Cross-Era Pairs
+    // Classic Remakes — Quad-Era Facing Worlds + Tri-Era Trilogies + Cross-Era Pairs
     const renderHalf = (m, era, href, col, badgeCls) => `
       <a class="remake-half" href="${href}">
         <div class="remake-svg">${buildThumbSvg(m, col)}</div>
@@ -211,43 +233,70 @@
         </div>
       </a>`;
 
-    const trilogies = [
-      { label: "Facing Worlds · Trilogy", a: by99.get("ctf-face"), b: by04.get("ctf-faceclassic"), c: by4.get("ctf-face") },
-      { label: "Deck 16 → Deck 17 → DeckTest · Trilogy", a: by99.get("dm-deck16-2"), b: by04.get("dm-deck17"), c: by4.get("dm-decktest") },
+    const multiEra = [
+      {
+        label: "Facing Worlds · Four Generations",
+        tag: "UE1 (1999) → UE2 (2002) → UE2 (2004) → UE4 (Pre-Alpha)",
+        cls: "is-quad",
+        items: [
+          { m: by99.get("ctf-face"), era: "UT99", href: "ut99/#map=ctf-face", col: "#f4b740", cls: "e99" },
+          { m: by03.get("ctf-face3"), era: "UT2003", href: "ut2003/#map=ctf-face3", col: "#b57dff", cls: "e03" },
+          { m: by04.get("ctf-faceclassic"), era: "UT2004", href: "ut2004/#map=ctf-faceclassic", col: "#38b6ff", cls: "e04" },
+          { m: by4.get("ctf-face"), era: "UT4", href: "ut4/#map=ctf-face", col: "#2ee68a", cls: "e4" },
+        ],
+      },
+      {
+        label: "Deck 16 → Deck 17 → DeckTest · Trilogy",
+        tag: "UE1 (1999) → UE2 (2004) → UE4 (Pre-Alpha)",
+        cls: "is-trio",
+        items: [
+          { m: by99.get("dm-deck16-2"), era: "UT99", href: "ut99/#map=dm-deck16-2", col: "#f4b740", cls: "e99" },
+          { m: by04.get("dm-deck17"), era: "UT2004", href: "ut2004/#map=dm-deck17", col: "#38b6ff", cls: "e04" },
+          { m: by4.get("dm-decktest"), era: "UT4", href: "ut4/#map=dm-decktest", col: "#2ee68a", cls: "e4" },
+        ],
+      },
+      {
+        label: "Curse · Trilogy (Curse][ → Curse3 → Curse4)",
+        tag: "UE1 (1999) → UE2 (2002) → UE2 (2004)",
+        cls: "is-trio",
+        items: [
+          { m: by99.get("dm-curse-2"), era: "UT99", href: "ut99/#map=dm-curse-2", col: "#f4b740", cls: "e99" },
+          { m: by03.get("dm-curse3"), era: "UT2003", href: "ut2003/#map=dm-curse3", col: "#b57dff", cls: "e03" },
+          { m: by04.get("dm-curse4"), era: "UT2004", href: "ut2004/#map=dm-curse4", col: "#38b6ff", cls: "e04" },
+        ],
+      },
     ];
 
     const pairs = [
+      { label: "Lava Giant", tag: "UE1 (1999) → UE2 (2002)", items: [
+        { m: by99.get("ctf-lavagiant"), era: "UT99", href: "ut99/#map=ctf-lavagiant", col: "#f4b740", cls: "e99" },
+        { m: by03.get("ctf-de-lavagiant2"), era: "UT2003", href: "ut2003/#map=ctf-de-lavagiant2", col: "#b57dff", cls: "e03" },
+      ]},
+      { label: "Orbital Station", tag: "UE1 (1999) → UE2 (2002)", items: [
+        { m: by99.get("ctf-orbital"), era: "UT99", href: "ut99/#map=ctf-orbital", col: "#f4b740", cls: "e99" },
+        { m: by03.get("ctf-orbital2"), era: "UT2003", href: "ut2003/#map=ctf-orbital2", col: "#b57dff", cls: "e03" },
+      ]},
       { label: "Pistola Battle Grounds", tag: "UE2 → UE4", items: [
-        { m: by04.get("ctf-bp2-pistola"), era: "UT2004", href: "ut2004/#map=ctf-bp2-pistola", col: "#f4b740", cls: "e04" },
-        { m: by4.get("ctf-pistola"), era: "UT4", href: "ut4/#map=ctf-pistola", col: "#3ee6a8", cls: "e4" },
+        { m: by04.get("ctf-bp2-pistola"), era: "UT2004", href: "ut2004/#map=ctf-bp2-pistola", col: "#38b6ff", cls: "e04" },
+        { m: by4.get("ctf-pistola"), era: "UT4", href: "ut4/#map=ctf-pistola", col: "#2ee68a", cls: "e4" },
       ]},
       { label: "Morpheus", tag: "UE1 → UE2", items: [
-        { m: by99.get("dm-morpheus"), era: "UT99", href: "ut99/#map=dm-morpheus", col: "#52d3ff", cls: "e99" },
-        { m: by04.get("dm-morpheus3"), era: "UT2004", href: "ut2004/#map=dm-morpheus3", col: "#f4b740", cls: "e04" },
-      ]},
-      { label: "Curse", tag: "UE1 → UE2", items: [
-        { m: by99.get("dm-curse-2"), era: "UT99", href: "ut99/#map=dm-curse-2", col: "#52d3ff", cls: "e99" },
-        { m: by04.get("dm-curse4"), era: "UT2004", href: "ut2004/#map=dm-curse4", col: "#f4b740", cls: "e04" },
-      ]},
-      { label: "Phobos Moon", tag: "UE1 → UE2", items: [
-        { m: by99.get("dm-phobos"), era: "UT99", href: "ut99/#map=dm-phobos", col: "#52d3ff", cls: "e99" },
-        { m: by04.get("dm-phobos2"), era: "UT2004", href: "ut2004/#map=dm-phobos2", col: "#f4b740", cls: "e04" },
+        { m: by99.get("dm-morpheus"), era: "UT99", href: "ut99/#map=dm-morpheus", col: "#f4b740", cls: "e99" },
+        { m: by04.get("dm-morpheus3"), era: "UT2004", href: "ut2004/#map=dm-morpheus3", col: "#38b6ff", cls: "e04" },
       ]},
     ];
 
-    const trioHtml = trilogies
-      .filter((t) => t.a && t.b && t.c)
+    const multiHtml = multiEra
+      .filter((t) => t.items.every((x) => x.m))
       .map(
         (t) => `
           <article class="remake-card is-trilogy">
             <div class="remake-head">
               <span class="remake-title">${esc(t.label)}</span>
-              <span class="remake-delta">UE1 (1999) → UE2 (2004) → UE4 (Pre-Alpha)</span>
+              <span class="remake-delta">${esc(t.tag)}</span>
             </div>
-            <div class="remake-pair is-trio">
-              ${renderHalf(t.a, "UT99", `ut99/#map=${t.a.id}`, "#52d3ff", "e99")}
-              ${renderHalf(t.b, "UT2004", `ut2004/#map=${t.b.id}`, "#f4b740", "e04")}
-              ${renderHalf(t.c, "UT4", `ut4/#map=${t.c.id}`, "#3ee6a8", "e4")}
+            <div class="remake-pair ${t.cls}">
+              ${t.items.map((x) => renderHalf(x.m, x.era, x.href, x.col, x.cls)).join("")}
             </div>
           </article>`
       )
@@ -269,34 +318,43 @@
       )
       .join("");
 
-    $("#remakeGrid").innerHTML = trioHtml + pairHtml;
+    $("#remakeGrid").innerHTML = multiHtml + pairHtml;
 
-    // Unified Cross-Era Search across all 215 maps
+    // Unified Cross-Era Search across all 268 maps
     const allMaps = [
       ...cat99.maps.map((m) => ({
         ...m,
         era: "UT99",
         eraCls: "e99",
         cardCls: "",
-        strokeCol: "#52d3ff",
+        strokeCol: "#f4b740",
         href: `ut99/#map=${m.id}`,
         hay: `ut99 1999 ${m.name} ${m.title} ${m.author} ${m.mode} ${m.song || ""} ${(m.weaponList || []).join(" ")}`.toLowerCase(),
+      })),
+      ...cat03.maps.map((m) => ({
+        ...m,
+        era: "UT2003",
+        eraCls: "e03",
+        cardCls: "is-ut2k3",
+        strokeCol: "#b57dff",
+        href: `ut2003/#map=${m.id}`,
+        hay: `ut2003 2002 2003 bombing run double domination ${m.name} ${m.title} ${m.author} ${m.mode} ${m.edition || ""} ${m.song || ""} ${(m.weaponList || []).join(" ")}`.toLowerCase(),
       })),
       ...cat04.maps.map((m) => ({
         ...m,
         era: "UT2004",
         eraCls: "e04",
         cardCls: "is-ut2k4",
-        strokeCol: "#f4b740",
+        strokeCol: "#38b6ff",
         href: `ut2004/#map=${m.id}`,
-        hay: `ut2004 2004 ${m.name} ${m.title} ${m.author} ${m.mode} ${m.song || ""} ${(m.weaponList || []).join(" ")} ${(m.vehicleList || []).join(" ")}`.toLowerCase(),
+        hay: `ut2004 2004 ${m.name} ${m.title} ${m.author} ${m.mode} ${m.edition || ""} ${m.song || ""} ${(m.weaponList || []).join(" ")} ${(m.vehicleList || []).join(" ")}`.toLowerCase(),
       })),
       ...cat4.maps.map((m) => ({
         ...m,
         era: "UT4",
         eraCls: "e4",
         cardCls: "is-ut4",
-        strokeCol: "#3ee6a8",
+        strokeCol: "#2ee68a",
         href: `ut4/#map=${m.id}`,
         hay: `ut4 ue4 pre-alpha flag run blitz ${m.name} ${m.title} ${m.author} ${m.mode} ${m.edition || ""} ${(m.weaponList || []).join(" ")}`.toLowerCase(),
       })),
@@ -315,7 +373,7 @@
       }
       const hits = allMaps.filter((m) => m.hay.includes(q)).slice(0, 12);
       if (!hits.length) {
-        resBox.innerHTML = `<div style="grid-column:1/-1;padding:18px;color:var(--muted);font-family:var(--mono);font-size:12px;">No UT99, UT2004, or UT4 arenas match "${esc(inp.value)}".</div>`;
+        resBox.innerHTML = `<div style="grid-column:1/-1;padding:18px;color:var(--muted);font-family:var(--mono);font-size:12px;">No UT99, UT2003, UT2004, or UT4 arenas match "${esc(inp.value)}".</div>`;
         return;
       }
       resBox.innerHTML = hits

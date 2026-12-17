@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UT2003 AI Toolkit · Unreal Tournament 2003 × Claude Code</title>
+<meta name="description" content="An open-source AI toolkit for Unreal Tournament 2003: extract architectural blueprints for all 53 Stock &amp; Bonus Pack maps, generate Python CSG arenas through UnrealEd, and film bot highlight reels with ForgeCam.">
+<meta name="theme-color" content="#b57dff">
+<link rel="canonical" href="https://bustacell.github.io/toolkit/ut2003/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UT2003 AI Toolkit · Unreal Tournament 2003 × Claude Code">
+<meta property="og:description" content="Extract 53 architectural floor plans straight from UT2003 .ut2 binaries, generate Python CSG arenas headless through UnrealEd, and direct bot highlight reels with ForgeCam.">
+<meta property="og:image" content="https://bustacell.github.io/toolkit/ut2003/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://bustacell.github.io/toolkit/ut2003/">
+<meta name="twitter:image" content="https://bustacell.github.io/toolkit/ut2003/img/og.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=2">
+<link rel="stylesheet" href="../../assets/css/site.css?v=12">
+<link rel="stylesheet" href="../../assets/css/portal-nav.css?v=3">
+<link rel="stylesheet" href="../../assets/css/toolkits.css?v=6">
+<link rel="preload" as="image" href="../../map-atlas/ut2003/svg/dm-asbestos/L1.svg">
+</head>
+<body class="theme-ut2003" data-toolkit="ut2003" data-portal-page="toolkit-ut2003" data-portal-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-left">
+    <a class="brand" href="#top" aria-label="UT2003 AI Toolkit, back to top">
+      <img class="brand-mark" src="../../assets/img/logo-96.png" alt="" width="32" height="32">
+      <span>UT2003 <b>AI Toolkit</b></span>
+    </a>
+    <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+      <span class="pnav-gem" aria-hidden="true"></span>
+      <span class="pnav-label">Portals</span>
+      <span class="pnav-caret" aria-hidden="true">▾</span>
+    </button>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#modules">Modules</a>
+    <a href="#atlas">Map Atlas</a>
+    <a href="#how">How it works</a>
+    <a href="#releases">Releases</a>
+    <a href="#start">Start here</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-right">
+    <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Command Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+    <a class="btn btn-ghost btn-sm" data-repo-link href="https://github.com/bustacell/ut2003-ai-toolkit" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<div class="era-bar" role="navigation" aria-label="Unreal Tournament AI Toolkits">
+  <div class="era-bar-inner">
+    <div class="era-tabs">
+      <a class="era-tab is-hub" href="../"><i aria-hidden="true"></i>All Toolkits</a>
+      <a class="era-tab is-unreal is-soon" href="../#horizon"><i aria-hidden="true"></i>Unreal <span>Soon</span></a>
+      <a class="era-tab is-ut99" href="../ut99/"><i aria-hidden="true"></i>UT99 <span>UE1 · Flagship</span></a>
+      <a class="era-tab is-ut2003" href="./" aria-current="page"><i aria-hidden="true"></i>UT2003 <span>UE2 · NEW</span></a>
+      <a class="era-tab is-ut2004" href="../ut2004/"><i aria-hidden="true"></i>UT2004 <span>UE2</span></a>
+      <a class="era-tab is-ut3 is-soon" href="../#horizon"><i aria-hidden="true"></i>UT3 <span>Soon</span></a>
+      <a class="era-tab is-ut4" href="../ut4/"><i aria-hidden="true"></i>UT4 <span>UE4</span></a>
+    </div>
+    <span class="era-bar-meta">UE2 · v120/v121 .UT2 / FORGECAM · <a href="../../map-atlas/ut2003/">53-MAP ATLAS ↗</a></span>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="eyebrow-row reveal">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Unreal Tournament 2003 <span class="x">×</span> Claude Code</p>
+      <span class="eyebrow-ver" id="hero-ver-badge">Early Public Preview · MIT</span>
+    </div>
+    <h1 id="hero-title" class="reveal">UT2003 <span class="chrome">AI Toolkit</span></h1>
+    <p class="lead reveal">
+      The Unreal Tournament 2003 sister of the UT99 and UT2004 AI Toolkits. Extract <em>all 53 playable Stock &amp; Bonus Pack arenas</em>
+      straight from v120/v121 <code>.ut2</code> binaries, compile <em>Python CSG arenas</em> through UnrealEd without touching a mouse,
+      and direct <em>automated bot highlight reels</em> with <code>ForgeCam</code>.
+    </p>
+    <div class="cta reveal">
+      <a class="btn btn-primary" id="dl-latest" data-dl-latest href="https://github.com/bustacell/ut2003-ai-toolkit/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download UT2003 ZIP</span>
+      </a>
+      <a class="btn btn-ghost" href="#start">Start here</a>
+      <a class="btn btn-ghost" href="../../map-atlas/ut2003/">53-Map Atlas →</a>
+    </div>
+    <p class="hero-meta reveal" id="hero-meta" aria-live="polite">Free · MIT licensed · early public preview · bring your own copy of UT2003</p>
+
+    <div class="hero-cmds reveal" aria-label="Jump to interactive session preview">
+      <span class="hero-cmds-label">Try a workflow</span>
+      <button type="button" class="cmd-jump" data-jump-session="0" style="--cmd-accent: #b57dff"><i aria-hidden="true"></i>/map-atlas</button>
+      <button type="button" class="cmd-jump" data-jump-session="1" style="--cmd-accent: var(--cyan)"><i aria-hidden="true"></i>/map-gen</button>
+      <button type="button" class="cmd-jump" data-jump-session="2" style="--cmd-accent: var(--red)"><i aria-hidden="true"></i>/bot-film</button>
+      <button type="button" class="cmd-jump" data-jump-session="3" style="--cmd-accent: var(--green)"><i aria-hidden="true"></i>/start</button>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#modules" aria-label="Scroll to the modules"><span></span></a>
+  <p class="hero-credit">Binary UE2 (v120/v121) floor plans, StaticMeshes &amp; TerrainInfo extracted straight from your install.</p>
+</section>
+
+<!-- TELEMETRY STRIP -->
+<section class="strip" aria-label="At a glance">
+  <div class="strip-item reveal"><b>4</b><span>Claude Code Skills</span></div>
+  <div class="strip-item reveal"><b>53</b><span>Official Maps Mapped</span></div>
+  <div class="strip-item reveal"><b id="strip-ver">MIT</b><span>Latest Release</span></div>
+  <div class="strip-item reveal"><b>0</b><span>Game Files Shipped</span></div>
+</section>
+
+<!-- MODULES -->
+<section class="section" id="modules" aria-labelledby="modules-title">
+  <header class="section-head reveal">
+    <p class="kicker">What's inside</p>
+    <h2 id="modules-title">Blueprints, Python maps &amp; bot films for UT2003.</h2>
+    <p class="sub">Built specifically around UT2003's v120/v121 binary packages (<code>.ut2</code>, <code>.usx</code>, <code>TerrainInfo</code>), UnrealEd's command bar, and UT2003's match-start quirks.</p>
+  </header>
+
+  <div class="modules">
+    <article class="module reveal" style="--accent: #b57dff">
+      <a class="module-img yt" href="../../map-atlas/ut2003/" aria-label="Open the interactive UT2003 Map Atlas">
+        <img src="../../map-atlas/ut2003/img/og.jpg?v=2" alt="UT2003 Map Atlas architectural floor plans across 53 official maps" loading="lazy" width="960" height="540">
+        <span class="yt-badge" style="background:#b57dff;color:#120624;" aria-hidden="true">↗ Open Atlas</span>
+        <span class="module-meta-pill" aria-hidden="true">v120/v121 BSP · .USX MESHES · G16 TERRAIN</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">01 · Binary UE2 Map Atlas</p>
+        <h3>All 53 playable UT2003 arenas straight from <code>.ut2</code></h3>
+        <p>Reads compiled binary packages directly without opening UnrealEd: level BSP, blocking <code>StaticMeshActor</code>s from <code>.usx</code> libraries, G16 <code>TerrainInfo</code> heightmaps, lifts, and every <code>ReachSpec</code>.</p>
+        <ul class="ticks">
+          <li>All 4 UT2003 modes: DM, CTF flag bases, Bombing Run ball &amp; goals (<code>xBombDelivery</code>), Double Domination A/B</li>
+          <li>Standable-surface filter drops ceiling beams, lava lakes &amp; rotating sky rings automatically</li>
+          <li>Exports crisp PNG/SVG blueprints plus interactive WebGL site data via <code>site_export.py</code></li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="0">/map-atlas</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: var(--cyan)">
+      <a class="module-img yt" href="#how" aria-label="Preview UT2003 map generation workflow">
+        <img src="../../map-atlas/ut2003/svg/dm-asbestos/L1.svg" alt="UT2003 architectural floor plan preview" loading="lazy" width="960" height="540" style="object-fit:contain;padding:18px;background:radial-gradient(ellipse 80% 80% at 50% 50%,#1b1512,#060a12);">
+        <span class="yt-badge" style="background:var(--cyan);color:#03111a;" aria-hidden="true">Python → .ut2</span>
+        <span class="module-meta-pill" aria-hidden="true">T3D.PY · ARENA.PY · UNREALED EXEC</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">02 · Python Map Generation</p>
+        <h3>Write arenas in Python, compile via UnrealEd</h3>
+        <p><code>t3d.py</code> and <code>arena.py</code> author convex CSG brushes with world-aligned textures, lighting, pickups, and <code>PathNode</code> networks — built into playable <code>.ut2</code> files automatically.</p>
+        <ul class="ticks">
+          <li><code>Build-Map.ps1</code> drives UnrealEd's command bar via window messages (<code>EXEC</code>) with zero mouse/keyboard hijacking</li>
+          <li>Runs <code>MAP IMPORT</code>, CSG, BSP, <code>PATHS DEFINE</code>, and lighting, then saves and closes the editor</li>
+          <li>Verify every fresh build immediately with <code>map_atlas.py DM-MyMap --paths</code></li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="1">/map-gen</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: var(--red)">
+      <a class="module-img yt" href="#how" aria-label="Preview UT2003 Bot Film Director workflow">
+        <img src="../../map-atlas/ut2003/svg/br-anubis/L1.svg" alt="BR-Anubis floor plan for UT2003 Bot Film" loading="lazy" width="960" height="540" style="object-fit:contain;padding:18px;background:radial-gradient(ellipse 80% 80% at 50% 50%,#1f1216,#060a12);">
+        <span class="yt-badge" style="background:#ff5a48;color:#fff;" aria-hidden="true">ForgeCam.u</span>
+        <span class="module-meta-pill" aria-hidden="true">AUTO-START BOT MATCH · FILM_PICK.PY</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">03 · Bot Film Director</p>
+        <h3>Auto-started bot matches &amp; highlight reels</h3>
+        <p>UT2003 holds a match until a human player clicks Ready — which a spectator never does. <code>ForgeCam.u</code> solves that automatically, starts the match, adds bots, and directs camera cuts to the hottest fights.</p>
+        <ul class="ticks">
+          <li><code>Build-ForgeCam.ps1</code> compiles the director mutator once into your install</li>
+          <li><code>Film-Map.ps1</code> records the game window across multiple configurable bot matches</li>
+          <li><code>film_pick.py</code> scores takes and cuts the best moments into a tight highlight <code>reel.mp4</code></li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="2">/bot-film</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: var(--green)">
+      <a class="module-img yt" href="#start" aria-label="Jump to the UT2003 Start Here guide">
+        <img src="../../map-atlas/ut2003/svg/ctf-face3/all.svg" alt="CTF-Face3 extracted architectural floor plan" loading="lazy" width="960" height="540" style="object-fit:contain;padding:18px;background:radial-gradient(ellipse 80% 80% at 50% 50%,#102022,#060a12);">
+        <span class="yt-badge" style="background:#3ddc97;color:#04150e;" aria-hidden="true">↓ 15-Min Setup</span>
+        <span class="module-meta-pill" aria-hidden="true">READ-ONLY ATLAS · PYTHON 3.12 · CLAUDE CODE</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">04 · Guided Onboarding</p>
+        <h3>From zero to your first floor plan in 15 minutes</h3>
+        <p>Unzip the toolkit, open it in Claude Code, and type <code>/start</code>. The agent checks Python, finds your UT2003 folder, and draws a floor plan of <code>DM-Asbestos</code> with items, spawns, and bot paths.</p>
+        <ul class="ticks">
+          <li><code>/map-atlas</code> is 100% read-only — works even with Windows Smart App Control enabled</li>
+          <li>Generated maps write into your <code>Maps\</code> folder (use a separate copy to keep your install pristine)</li>
+          <li>Every tool also runs standalone from PowerShell via <code>python tools/start.py</code></li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="3">/start</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- INTERACTIVE MAP ATLAS BLUEPRINT PREVIEW -->
+<section class="section" id="atlas" aria-labelledby="atlas-title">
+  <div class="atlas-band reveal">
+    <div>
+      <p class="kicker">Live UE2 Extraction</p>
+      <h2 id="atlas-title">All 53 playable UT2003 arenas, decoded</h2>
+      <p>Switch between four iconic UT2003 arenas below — Cliff Bleszinski's industrial <code>DM-Asbestos</code>, Bombing Run classic <code>BR-Anubis</code>, vertical <code>CTF-Face3</code>, and Double Domination landmark <code>DOM-SunTemple</code>.</p>
+      <div class="plan-tabs" role="group" aria-label="Choose a UT2003 blueprint preview">
+        <button type="button" class="plan-btn" data-plan="dm-asbestos/L1" data-map-id="dm-asbestos" data-plan-meta="DM-Asbestos · BSP + StaticMesh · Flagship DM" aria-pressed="true">DM-Asbestos</button>
+        <button type="button" class="plan-btn" data-plan="br-anubis/L1" data-map-id="br-anubis" data-plan-meta="BR-Anubis · Bombing Run Ball &amp; Goals · Temple" aria-pressed="false">BR-Anubis</button>
+        <button type="button" class="plan-btn" data-plan="ctf-face3/all" data-map-id="ctf-face3" data-plan-meta="CTF-Face3 · Twin Towers · All Elevation Bands" aria-pressed="false">CTF-Face3</button>
+        <button type="button" class="plan-btn" data-plan="dom-suntemple/L1" data-map-id="dom-suntemple" data-plan-meta="DOM-SunTemple · Double Domination A/B Points" aria-pressed="false">DOM-SunTemple</button>
+      </div>
+      <div class="hub-actions">
+        <a class="btn btn-primary btn-sm" data-atlas href="../../map-atlas/ut2003/#map=dm-asbestos">Inspect in UT2003 Atlas →</a>
+        <a class="btn btn-ghost btn-sm" href="../../map-atlas/ut2003/">Browse all 53 maps ↗</a>
+      </div>
+    </div>
+    <div class="plan-stage">
+      <img data-preview data-svg-base="../../map-atlas/ut2003/svg/" src="../../map-atlas/ut2003/svg/dm-asbestos/L1.svg" alt="DM-Asbestos architectural floor plan">
+      <span class="plan-stage-tag" data-plan-tag>DM-Asbestos · BSP + StaticMesh · Flagship DM</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="how" aria-labelledby="how-title">
+  <header class="section-head reveal">
+    <p class="kicker">How it works</p>
+    <h2 id="how-title">Read binary packages. Forge maps. Film bots.</h2>
+    <p class="sub">Open the toolkit folder in Claude Code and talk in plain English. The agent runs the UT2003 binary parser, drives UnrealEd headless, verifies bot paths, and directs ForgeCam takes.</p>
+  </header>
+
+  <div class="term-wrap reveal">
+    <div class="term-tabs" role="tablist" aria-label="Example UT2003 sessions">
+      <button role="tab" aria-selected="true" aria-controls="term" id="tab-0" data-session="0">/map-atlas</button>
+      <button role="tab" aria-selected="false" aria-controls="term" id="tab-1" data-session="1" tabindex="-1">/map-gen</button>
+      <button role="tab" aria-selected="false" aria-controls="term" id="tab-2" data-session="2" tabindex="-1">/bot-film</button>
+      <button role="tab" aria-selected="false" aria-controls="term" id="tab-3" data-session="3" tabindex="-1">/start</button>
+    </div>
+    <div class="term" id="term" role="tabpanel" aria-labelledby="tab-0" aria-live="polite">
+      <div class="term-bar">
+        <div class="term-bar-left" aria-hidden="true"><i></i><i></i><i></i><span>claude · ut2003-ai-toolkit</span></div>
+        <div class="term-bar-actions">
+          <button type="button" class="term-action" id="btnTermReplay" title="Replay session">↻ Replay</button>
+          <button type="button" class="term-action" id="btnTermCopy" title="Copy slash command">Copy cmd</button>
+        </div>
+      </div>
+      <pre class="term-body" id="term-body"></pre>
+    </div>
+    <p class="term-note">Illustrative session; timings and actor counts vary with your scene and UT2003 install.</p>
+  </div>
+
+  <ol class="steps">
+    <li class="reveal"><b>Inspect</b><span>Read any <code>.ut2</code> directly via <code>atlas_read.py</code> — BSP, StaticMeshes, G16 terrain &amp; <code>ReachSpec</code> links.</span></li>
+    <li class="reveal"><b>Author</b><span>Write parametric CSG rooms, lighting, pickups &amp; <code>PathNode</code> grids in Python (<code>t3d.py</code> / <code>arena.py</code>).</span></li>
+    <li class="reveal"><b>Compile</b><span><code>Build-Map.ps1</code> feeds <code>EXEC</code> commands to UnrealEd automatically — CSG, BSP, paths &amp; lighting saved cleanly.</span></li>
+    <li class="reveal"><b>Film</b><span><code>ForgeCam.u</code> auto-starts the bot match, follows the action, and <code>film_pick.py</code> cuts the best moments.</span></li>
+  </ol>
+</section>
+
+<!-- RELEASES -->
+<section class="section" id="releases" aria-labelledby="releases-title">
+  <header class="section-head reveal">
+    <p class="kicker">Releases</p>
+    <h2 id="releases-title">Every update, one ZIP</h2>
+    <p class="sub">Each update to <code>ut2003-ai-toolkit</code> publishes a ready-to-unzip release package automatically — no Git required.</p>
+  </header>
+  <div class="releases reveal" id="release-list" aria-live="polite">
+    <div class="rel rel-skeleton" aria-hidden="true"></div>
+    <div class="rel rel-skeleton" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- GET STARTED -->
+<section class="section start" id="start" aria-labelledby="start-title">
+  <header class="section-head">
+    <p class="kicker">Start here</p>
+    <h2 id="start-title">Get started with UT2003</h2>
+    <p class="start-sub">Allow about 15 minutes for your first run with Claude Code — from zero to your first extracted floor plan of <code>DM-Asbestos</code>.</p>
+  </header>
+  <div class="start-grid">
+    <ol class="howto">
+      <li><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UT2003Toolkit</code>.</p>
+        <p><a class="btn btn-ghost btn-sm" data-dl-latest href="https://github.com/bustacell/ut2003-ai-toolkit/releases/latest">UT2003 AI Toolkit ZIP ↓</a></p>
+      </div></li>
+      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell (Start, type <code>powershell</code>, Enter), run this, then close and reopen PowerShell:</p>
+        <div class="copy"><code id="py-cmd">winget install Python.Python.3.12</code><button type="button" data-copy="py-cmd" aria-label="Copy the Python install command">Copy</button></div>
+      </div></li>
+      <li><span class="n">3</span><div><b>Install Claude Code</b><p>Use the “Code” tab of the Claude desktop app, or install the command-line version and sign in (needs a paid Claude plan or an API account; <a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>):</p>
+        <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div>
+      </div></li>
+      <li><span class="n">4</span><div><b>Open the folder and type <code>/start</code></b><p>In the desktop app pick the toolkit folder; on the command line run <code>claude</code> inside it. Then:</p>
+        <div class="copy"><code id="start-cmd">/start</code><button type="button" data-copy="start-cmd" aria-label="Copy the start command">Copy</button></div>
+        <p>The agent checks Python, finds your UT2003 folder, and draws a floor plan of <code>DM-Asbestos</code> with items, spawns, and bot paths. It asks before installing anything.</p>
+      </div></li>
+    </ol>
+    <aside class="needs" aria-label="Requirements and prompts">
+      <div>
+        <h3>You need</h3>
+        <ul>
+          <li><b>Unreal Tournament 2003</b>, your own install on Windows 10/11</li>
+          <li>Floor plans only read the game; generated maps write into its <code>Maps\</code> folder — use a separate copy if you want yours untouched</li>
+          <li><b>Windows 11 note:</b> Smart App Control blocks 2003 game binaries (Map Atlas still works read-only; map building &amp; bot films require Smart App Control off)</li>
+        </ul>
+        <h3>Then try</h3>
+        <ul class="prompts">
+          <li><code>/map-atlas Draw BR-Anubis and tell me the shortest ball routes to each goal</code></li>
+          <li><code>/map-atlas Draw CTF-Face3 and CTF-Citadel and compare their routes</code></li>
+          <li><code>/map-gen Build a small two-level deathmatch map with a shock rifle on a bridge</code></li>
+          <li><code>/bot-film Let eight bots play my new map and cut the best 30 seconds</code></li>
+        </ul>
+        <p class="fine">Full guide · <a href="https://github.com/bustacell/ut2003-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">START-HERE.md ↗</a></p>
+      </div>
+      <p class="fine">No game content is included. Maps, static meshes and textures are read from <em>your</em> install at run time and never redistributed.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <header class="section-head reveal">
+    <p class="kicker">FAQ</p>
+    <h2 id="faq-title">Questions</h2>
+  </header>
+  <div class="faq-list">
+    <details class="reveal"><summary>How does UT2003 differ from UT2004 under the hood?</summary><p>UT2003 uses UE2 package versions 120 (retail) and 121 (patch/bonus pack), whereas UT2004 uses 127/128. UT2003's BSP node record carries 16 extra bytes right after <code>ExclusiveSphereBound</code> — <code>ue2geo.py</code> handles this cleanly so every stock and bonus-pack <code>.ut2</code> decodes accurately. In matches, UT2003 also waits for a human player to click Ready, so <code>ForgeCam.u</code> starts the match and spawns bots itself.</p></details>
+    <details class="reveal"><summary>Why does Windows 11 Smart App Control matter for UT2003?</summary><p>Windows 11 Smart App Control blocks the 2003 unsigned executables (<code>UT2003.exe</code>, <code>UnrealEd.exe</code>, and <code>ucc.exe</code> exit silently with no log). The <b>Map Atlas</b> only reads your files in Python and works either way; map building and bot filming require Smart App Control switched off (Windows Security → App &amp; browser control), which is your choice to make.</p></details>
+    <details class="reveal"><summary>Why does map building briefly open UnrealEd?</summary><p>UT2003's <code>ucc</code> cannot build maps directly, so <code>Build-Map.ps1</code> launches UnrealEd, sends <code>EXEC &lt;command file&gt;</code> straight to its command bar via Windows messages (no mouse or keyboard hijacking), runs CSG, BSP, <code>PATHS DEFINE</code> and lighting, saves the map, and closes UnrealEd automatically.</p></details>
+    <details class="reveal"><summary>Can I use it without Claude Code?</summary><p>Yes. Every tool runs standalone from PowerShell or Python — run <code>python tools/start.py</code> to verify your install and print the exact CLI commands documented in the README.</p></details>
+    <details class="reveal"><summary>What is still in progress?</summary><p>UT2003 AI Toolkit is an early public preview: <code>arena.py</code> (BSP + stock actors) is tested on UT2003, while the forge generator (<code>forge*.py</code>) and photo-to-map came over from UT2004 and still need UT2003-specific static mesh/texture themes, alongside level-split tuning for stacked rooms and terrain maps.</p></details>
+  </div>
+
+  <!-- CLOSING CTA -->
+  <aside class="closing-cta reveal" aria-label="Download the UT2003 AI Toolkit">
+    <div>
+      <h2>Ready to explore UT2003 with an AI agent?</h2>
+      <p>Grab the latest ZIP, open the folder in Claude Code, and type <code>/start</code>. Then explore <code>/map-atlas</code>, <code>/map-gen</code>, or <code>/bot-film</code>.</p>
+    </div>
+    <div class="closing-actions">
+      <a class="btn btn-primary" data-dl-latest href="https://github.com/bustacell/ut2003-ai-toolkit/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download Latest ZIP</span>
+      </a>
+      <a class="btn btn-ghost" data-repo-link href="https://github.com/bustacell/ut2003-ai-toolkit" target="_blank" rel="noopener">View on GitHub ↗</a>
+    </div>
+  </aside>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <p class="foot-brand"><img src="../../assets/img/logo-96.png" alt="" width="26" height="26" class="foot-logo">UT2003 <b>AI Toolkit</b></p>
+      <div class="foot-links">
+        <a href="../../">← bustacell Portal</a>
+        <a href="../">All Toolkits</a>
+        <a href="../ut99/">UT99</a>
+        <a href="../ut2004/">UT2004</a>
+        <a href="../ut4/">UT4</a>
+        <a data-repo-link href="https://github.com/bustacell/ut2003-ai-toolkit" target="_blank" rel="noopener">UT2003 on GitHub ↗</a>
+        <a href="../../map-atlas/ut2003/">UT2003 Map Atlas →</a>
+      </div>
+    </div>
+    <p class="fine">Made by <a href="https://github.com/bustacell">bustacell</a> · code under the MIT license · Unreal and Unreal Tournament 2003 are trademarks of Epic Games, Inc. Claude and Claude Code are products of Anthropic. Fan project, not affiliated with or endorsed by either.</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js?v=7" defer></script>
+<script src="../../assets/js/portal-nav.js?v=6" defer></script>
+<script data-goatcounter="https://bustacell.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

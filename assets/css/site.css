@@ -13,26 +13,37 @@
   --tk-hero-pos: 70% 58%;
 }
 
+body.theme-ut2003 {
+  --tk-accent: #b57dff;
+  --tk-accent-2: #dcc2ff;
+  --tk-accent-dark: #8a4be8;
+  --tk-accent-ink: #120624;
+  --tk-accent-rgb: 181, 125, 255;
+  --tk-hero-img: url(../../map-atlas/ut2003/svg/dm-asbestos/L1.svg);
+  --tk-hero-pos: 82% 52%;
+}
+
 body.theme-ut2004 {
-  --tk-accent: var(--cyan);
-  --tk-accent-2: var(--cyan-2);
-  --tk-accent-dark: #229fd6;
-  --tk-accent-ink: #03111a;
-  --tk-accent-rgb: 82, 211, 255;
+  --tk-accent: #38b6ff;
+  --tk-accent-2: #8ad7ff;
+  --tk-accent-dark: #1488d8;
+  --tk-accent-ink: #03111c;
+  --tk-accent-rgb: 56, 182, 255;
   --tk-hero-img: url(../../map-atlas/ut2004/svg/dm-rankin/L1.svg);
   --tk-hero-pos: 82% 52%;
 }
 
 body.theme-ut4 {
-  --tk-accent: #3ee6a8;
-  --tk-accent-2: #8ef7cf;
-  --tk-accent-dark: #1eb87e;
-  --tk-accent-ink: #03150e;
-  --tk-accent-rgb: 62, 230, 168;
+  --tk-accent: #2ee68a;
+  --tk-accent-2: #8df7c3;
+  --tk-accent-dark: #17b86a;
+  --tk-accent-ink: #03170d;
+  --tk-accent-rgb: 46, 230, 138;
   --tk-hero-img: url(../../map-atlas/ut4/svg/dm-outpost23/all.svg);
   --tk-hero-pos: 82% 52%;
 }
 
+body.theme-ut2003 .hero-bg,
 body.theme-ut2004 .hero-bg,
 body.theme-ut4 .hero-bg {
   inset: 6% -2% 4% 38%;

@@ -48,7 +48,7 @@ code { font-family: var(--mono); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 12px;
 }
 
 .brand {
@@ -80,11 +80,11 @@ code { font-family: var(--mono); }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
 }
 
 .nav-links a {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--muted);
   letter-spacing: 0.02em;
@@ -96,7 +96,12 @@ code { font-family: var(--mono); }
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
+}
+.topbar-actions .btn-sm {
+  padding: 6px 10px;
+  font-size: 12px;
+  gap: 5px;
 }
 
 /* ==================== BUTTONS ==================== */

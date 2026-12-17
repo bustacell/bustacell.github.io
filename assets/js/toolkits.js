@@ -1,5 +1,5 @@
-/* Unreal Tournament AI Toolkits — Tri-Era Hub Runtime (/toolkit/)
- * Loads live GitHub release telemetry across UT99, UT2004 & UT4,
+/* Unreal Tournament AI Toolkits — Multi-Era Hub Runtime (/toolkit/)
+ * Loads live GitHub release telemetry across UT99, UT2003, UT2004 & UT4,
  * powers the Quick-Start game picker, copy buttons, inline YouTube players & reveals.
  */
 (() => {
@@ -103,9 +103,9 @@
     });
   });
 
-  /* ---- Live GitHub Release Telemetry across UT99, UT2004 & UT4 ---- */
-  const REPOS = ['ut99', 'ut2004', 'ut4'];
-  const CACHE_KEY = 'utkits-hub-gh-v1';
+  /* ---- Live GitHub Release Telemetry across UT99, UT2003, UT2004 & UT4 ---- */
+  const REPOS = ['ut99', 'ut2003', 'ut2004', 'ut4'];
+  const CACHE_KEY = 'utkits-hub-gh-v2';
 
   function applyTelemetry(data) {
     let totalDls = 0;

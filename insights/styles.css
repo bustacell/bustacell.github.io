@@ -793,6 +793,7 @@ h3 {
 .bar-fill.fill-violet { background: linear-gradient(90deg, rgba(167, 139, 250, .22), rgba(167, 139, 250, .06)); }
 .bar-fill.fill-green { background: linear-gradient(90deg, rgba(61, 220, 151, .18), rgba(61, 220, 151, .05)); }
 .bar-fill.fill-emerald { background: linear-gradient(90deg, rgba(62, 230, 168, .22), rgba(62, 230, 168, .06)); }
+.bar-fill.fill-amber { background: linear-gradient(90deg, rgba(255, 138, 61, .22), rgba(255, 138, 61, .06)); }
 .bar-fill.fill-bots { background: linear-gradient(90deg, rgba(255, 140, 56, .20), rgba(255, 140, 56, .06)); }
 .bar-fill.fill-sounds { background: linear-gradient(90deg, rgba(244, 114, 182, .20), rgba(244, 114, 182, .06)); }
 .bar-fill.fill-discords { background: linear-gradient(90deg, rgba(108, 122, 255, .22), rgba(108, 122, 255, .06)); }
@@ -1071,13 +1072,13 @@ h3 {
   .scope-range-readout { margin-left: 0; }
 }
 
-/* Tri-repo GitHub telemetry (UT99 + UT2004 + UT4) */
+/* Multi-repo GitHub telemetry (UT99 + UT2003 + UT2004 + UT4 + Incoming Unreal/UT3) */
 .gh-head-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .gh-repo-compare {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .gh-repo-card {
   padding: 9px 11px;
@@ -1087,22 +1088,47 @@ h3 {
   cursor: pointer;
   transition: border-color .16s ease, background .16s ease;
 }
+.gh-repo-card.is-ut2k3 {
+  background: rgba(181, 125, 255, .06);
+  border-color: rgba(181, 125, 255, .30);
+}
 .gh-repo-card.is-ut2k4 {
-  background: rgba(82, 211, 255, .05);
-  border-color: rgba(82, 211, 255, .26);
+  background: rgba(56, 182, 255, .06);
+  border-color: rgba(56, 182, 255, .28);
 }
 .gh-repo-card.is-ut4 {
-  background: rgba(62, 230, 168, .05);
-  border-color: rgba(62, 230, 168, .26);
+  background: rgba(46, 230, 138, .06);
+  border-color: rgba(46, 230, 138, .28);
 }
 .gh-repo-card:hover { background: rgba(255, 255, 255, .06); }
 .gh-repo-card.active { box-shadow: 0 0 0 1px var(--gold); border-color: var(--gold); }
-.gh-repo-card.is-ut2k4.active { box-shadow: 0 0 0 1px var(--cyan); border-color: var(--cyan); }
-.gh-repo-card.is-ut4.active { box-shadow: 0 0 0 1px #3ee6a8; border-color: #3ee6a8; }
+.gh-repo-card.is-ut2k3.active { box-shadow: 0 0 0 1px #b57dff; border-color: #b57dff; }
+.gh-repo-card.is-ut2k4.active { box-shadow: 0 0 0 1px #38b6ff; border-color: #38b6ff; }
+.gh-repo-card.is-ut4.active { box-shadow: 0 0 0 1px #2ee68a; border-color: #2ee68a; }
 .gh-rc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font: 700 12px/1.2 var(--mono); color: var(--text); }
 .gh-rc-top strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gh-rc-top span { color: var(--gold-2); flex-shrink: 0; }
 .gh-rc-meta { margin-top: 5px; font: 500 10.5px/1.25 var(--mono); color: var(--muted); }
+.gh-incoming-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.gh-soon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px dashed rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .02);
+  font: 500 10.5px/1.1 var(--mono);
+  color: var(--dim);
+}
+.gh-soon-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
+.gh-soon-pill.is-unreal i { background: #7fe3c8; }
+.gh-soon-pill.is-ut3 i { background: #ff7b29; }
 .gh-rel-badge {
   display: inline-block;
   margin-right: 6px;
@@ -1112,6 +1138,7 @@ h3 {
   background: rgba(244, 183, 64, .18);
   color: var(--gold-2);
 }
-.gh-rel-badge.u04 { background: rgba(82, 211, 255, .16); color: var(--cyan-2); }
-.gh-rel-badge.u4  { background: rgba(62, 230, 168, .18); color: #8ef7cf; }
+.gh-rel-badge.u03 { background: rgba(181, 125, 255, .20); color: #dcc2ff; }
+.gh-rel-badge.u04 { background: rgba(56, 182, 255, .18); color: #8ad7ff; }
+.gh-rel-badge.u4  { background: rgba(46, 230, 138, .18); color: #8df7c3; }
 @media (max-width: 720px) { .gh-repo-compare { grid-template-columns: 1fr; } }

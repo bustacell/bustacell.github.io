@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UT4 AI Toolkit · Unreal Tournament 4 × Claude Code &amp; Codex</title>
 <meta name="description" content="An open-source AI toolkit for Unreal Tournament 4 (pre-alpha): describe a duel arena, generate UE4 .t3d actor text with automated clearance checks, walk it in a standalone OpenGL 3D trial without installing UT4, and extract Detour NavMesh blueprints across all 32 official maps.">
-<meta name="theme-color" content="#05070c">
+<meta name="theme-color" content="#2ee68a">
 <link rel="canonical" href="https://bustacell.github.io/toolkit/ut4/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="UT4 AI Toolkit · Unreal Tournament 4 × Claude Code &amp; Codex">
 <meta property="og:description" content="Describe a UT4 duel arena and walk through it in 3D without installing the game — plus Detour v7 NavMesh blueprints and WebGL 3D slabs for all 32 official UT4 arenas.">
-<meta property="og:image" content="https://bustacell.github.io/map-atlas/ut4/img/og.jpg">
+<meta property="og:image" content="https://bustacell.github.io/toolkit/ut4/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://bustacell.github.io/toolkit/ut4/">
+<meta name="twitter:image" content="https://bustacell.github.io/toolkit/ut4/img/og.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
@@ -19,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=2">
-<link rel="stylesheet" href="../../assets/css/site.css?v=10">
-<link rel="stylesheet" href="../../assets/css/portal-nav.css?v=2">
-<link rel="stylesheet" href="../../assets/css/toolkits.css?v=3">
+<link rel="stylesheet" href="../../assets/css/site.css?v=12">
+<link rel="stylesheet" href="../../assets/css/portal-nav.css?v=3">
+<link rel="stylesheet" href="../../assets/css/toolkits.css?v=6">
 <link rel="preload" as="image" href="../../map-atlas/ut4/svg/dm-outpost23/all.svg">
 </head>
 <body class="theme-ut4" data-toolkit="ut4" data-portal-page="toolkit-ut4" data-portal-root="../../">
@@ -61,9 +64,12 @@
   <div class="era-bar-inner">
     <div class="era-tabs">
       <a class="era-tab is-hub" href="../"><i aria-hidden="true"></i>All Toolkits</a>
+      <a class="era-tab is-unreal is-soon" href="../#horizon"><i aria-hidden="true"></i>Unreal <span>Soon</span></a>
       <a class="era-tab is-ut99" href="../ut99/"><i aria-hidden="true"></i>UT99 <span>UE1 · Flagship</span></a>
+      <a class="era-tab is-ut2003" href="../ut2003/"><i aria-hidden="true"></i>UT2003 <span>UE2 · NEW</span></a>
       <a class="era-tab is-ut2004" href="../ut2004/"><i aria-hidden="true"></i>UT2004 <span>UE2</span></a>
-      <a class="era-tab is-ut4" href="./" aria-current="page"><i aria-hidden="true"></i>UT4 <span>UE4 Pre-Alpha</span></a>
+      <a class="era-tab is-ut3 is-soon" href="../#horizon"><i aria-hidden="true"></i>UT3 <span>Soon</span></a>
+      <a class="era-tab is-ut4" href="./" aria-current="page"><i aria-hidden="true"></i>UT4 <span>UE4</span></a>
     </div>
     <span class="era-bar-meta">UE4 · .T3D / OPENGL 3.3 / DETOUR V7 · <a href="../../map-atlas/ut4/">32-MAP ATLAS ↗</a></span>
   </div>
@@ -394,6 +400,7 @@
         <a href="../../">← bustacell Portal</a>
         <a href="../">All Toolkits</a>
         <a href="../ut99/">UT99</a>
+        <a href="../ut2003/">UT2003</a>
         <a href="../ut2004/">UT2004</a>
         <a data-repo-link href="https://github.com/bustacell/ut4-ai-toolkit" target="_blank" rel="noopener">UT4 on GitHub ↗</a>
         <a href="../../map-atlas/ut4/">UT4 Map Atlas →</a>
@@ -404,8 +411,8 @@
   </div>
 </footer>
 
-<script src="../../assets/js/site.js?v=6" defer></script>
-<script src="../../assets/js/portal-nav.js?v=4" defer></script>
+<script src="../../assets/js/site.js?v=7" defer></script>
+<script src="../../assets/js/portal-nav.js?v=6" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>
