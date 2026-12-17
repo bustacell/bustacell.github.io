@@ -1,11 +1,168 @@
-/* UT99 AI Toolkit landing page: live GitHub releases, interactive Claude Code terminal,
- * film category filters, quick-command jumps, scroll reveals.
+/* Unreal Tournament AI Toolkits — Shared Product Page Runtime (UT99 · UT2004 · UT4)
+ * Drives live GitHub releases, interactive Claude Code / Codex terminal,
+ * film category filters, inline YouTube embeds, Map Atlas SVG switcher, and scroll reveals.
  */
 (() => {
   'use strict';
   document.documentElement.classList.remove('no-js');
-  const REPO = 'bustacell/ut99-ai-toolkit';
+
+  const TOOLKIT = document.body.dataset.toolkit || 'ut99';
+  const CONFIGS = {
+    ut99: {
+      repo: 'bustacell/ut99-ai-toolkit',
+      metaSuffix: 'MIT · bring your own UT99',
+      sessions: [
+        {
+          cmd: '/frag-movie',
+          lines: [
+            ['u', '> /frag-movie'],
+            ['s', '● Found 42 demos · scanning at 32× (UT owns the screen meanwhile)'],
+            ['s', '● 318 moments: 61 shock combos, 22 air kills, 9 flag saves'],
+            ['d', '  ranked by skill · own deaths and spawn kills count against a moment'],
+            ['p', '? Three concepts: GRAVITY (air kills only) · COMBO KING · ONE TAKE'],
+            ['u', '> GRAVITY, clean HUD, Skyward'],
+            ['s', '● Beat grid 148 BPM · 58 shots planned · scripted cameras'],
+            ['s', '● Recording with OBS · resumable, finished shots are reused'],
+            ['ok', '✓ gravity.mp4 · 2:44 · cut on the beat · −14 LUFS'],
+          ],
+        },
+        {
+          cmd: '/blender-studio',
+          lines: [
+            ['u', '> /blender-studio a silent short on DM-Deck16][: a janitor mops a combo burn off the wall'],
+            ['s', '● Extracting the map, the Commando mesh, animations and sounds from your UT'],
+            ['s', '● Blocking the shots · measuring every grip so hands really hold the mop'],
+            ['p', '? Style frames ready, take a look before the long render'],
+            ['u', '> Love it. Warmer light on the crate wall'],
+            ['s', '● Cycles 1080p, denoised · frames resume after a reboot'],
+            ['s', '● Score, foley and the original UT sounds mixed to −14 LUFS'],
+            ['ok', '✓ the-cleaner_2160p.mp4 · 3 thumbnails · title, description, tags'],
+          ],
+        },
+        {
+          cmd: '/mapgen',
+          lines: [
+            ['u', '> /mapgen an indoor CTF map for ComboGib, a domed atrium in the middle'],
+            ['s', '● Writing the map as Python: brushes, lights, paths, flags'],
+            ['s', '● Distances tuned with your demos: typical flag runs and shot lengths'],
+            ['s', '● ucc build → CTF-MyMap.unr (no UnrealEd)'],
+            ['s', '● Screenshots from fixed spots · frame-rate check'],
+            ['s', '● Bot playtest: 4 bots · flags grabbed and captured'],
+            ['ok', '✓ CTF-MyMap.unr is ready to play'],
+          ],
+        },
+        {
+          cmd: '/ut-mod',
+          lines: [
+            ['u', '> /ut-mod build a Low Gravity Plus mutator with air-control boost'],
+            ['s', '● New-UTMod.ps1 → ut\\LowGravPlus\\Classes\\LowGravPlus.uc + .int'],
+            ['s', '● Writing UnrealScript 1 mutator (ModifyPlayer + CheckReplacement)'],
+            ['s', '● Build-UTPackage.ps1 → ucc make compiles LowGravPlus.u (0 warnings)'],
+            ['s', '● Testing from UT99 menu with -FORCELOGFLUSH · UnrealTournament.log clean'],
+            ['s', '● Pack-UTRelease.ps1 → release_check.py verified deps & private-data scan'],
+            ['ok', '✓ output\\release\\LowGravPlus.zip ready for UT99 & UnrealArchive'],
+          ],
+        },
+      ],
+    },
+    ut2004: {
+      repo: 'bustacell/ut2004-ai-toolkit',
+      metaSuffix: 'MIT · bring your own UT2004',
+      sessions: [
+        {
+          cmd: '/map-gen',
+          lines: [
+            ['u', '> /map-gen Rebuild this courtyard photo as a playable UT2004 DM map'],
+            ['s', '● photo_scene.py · LSD vanishing points → f, yaw, horizon shift & eye height'],
+            ['s', '● Fitting stairs, pillars & rafters by least squares · overlay verified'],
+            ['s', '● Writing convex CSG brushes, custom .utx paint & PathNodes → DM-PhotoCourt.t3d'],
+            ['s', '● Build-Map.ps1 → UnrealEd EXEC (MAP IMPORT · BSP · PATHS DEFINE · LIGHT APPLY)'],
+            ['s', '● map_atlas.py DM-PhotoCourt --paths · 0 isolated islands · Shoot-Map.ps1 matched'],
+            ['ok', '✓ DM-PhotoCourt.ut2 built, path-checked & side-by-side verified'],
+          ],
+        },
+        {
+          cmd: '/bot-film',
+          lines: [
+            ['u', '> /bot-film Let eight bots play DM-PhotoCourt and cut the best 45 seconds'],
+            ['s', '● ForgeCam.u ready in System\\ · 6 room Notes tagged ForgeFilm'],
+            ['s', '● Film-Map.ps1 -Bots 8 -Skill 7 -Pov 0.55 -Sound · ddagrab 60 fps + WASAPI loopback'],
+            ['d', '  director scores every bot (sees enemy +5, firing +3) · POV, drone & fixed room cuts'],
+            ['s', '● Recorded 3 takes · contact sheets verified (0 wall-clipped frames)'],
+            ['s', '● film_pick.py → matching 1.1× UT2004 TimeDilation cuts to wall-clock audio'],
+            ['ok', '✓ reel.mp4 · 1920×1080 · 60 fps · highlight reel + reel_sheet.png ready'],
+          ],
+        },
+        {
+          cmd: '/map-atlas',
+          lines: [
+            ['u', '> /map-atlas Draw ONS-Torlan and show every PowerNode link and vehicle'],
+            ['s', '● Reading ONS-Torlan.ut2 + StaticMeshes\\*.usx + G16 TerrainInfo heightmap'],
+            ['s', '● Filtering standable faces near NavigationPoints · dropping ceiling beams'],
+            ['s', '● Extracted 2 PowerCores, 7 PowerNodes, default link graph & 26 VehicleFactories'],
+            ['s', '● atlas_draw.py → crisp PNG + SVG blueprints with ReachSpec bot paths'],
+            ['ok', '✓ output\\atlas\\ONS-Torlan\\ONS-Torlan.svg + interactive site data exported'],
+          ],
+        },
+        {
+          cmd: '/start',
+          lines: [
+            ['u', '> /start'],
+            ['s', '● Checking Python 3.12, Pillow, shapely & opencv-python'],
+            ['s', '● Found UT2004 install → saved ut2004Root to config.json (read-only)'],
+            ['s', '● Extracting DM-Rankin.ut2 · BSP + StaticMeshes + pickups + ReachSpecs'],
+            ['ok', '✓ output\\atlas\\DM-Rankin\\DM-Rankin.png opened — what shall we build next?'],
+          ],
+        },
+      ],
+    },
+    ut4: {
+      repo: 'bustacell/ut4-ai-toolkit',
+      metaSuffix: 'MIT · 3D arena trial runs without UT4',
+      sessions: [
+        {
+          cmd: '/map-gen',
+          lines: [
+            ['u', '> /map-gen Build a sci-fi duel arena around a suspended reactor with 4 ramps to high routes'],
+            ['s', '● Authoring tools/mapgen/reactor_duel.py using t3d.Level (cm, Z-up)'],
+            ['s', '● Enforcing 216 cm vertical & 46 cm lateral clearance across all 4 ramps'],
+            ['s', '● forge.py --design reactor_duel.py → DM-Reactor.t3d + DM-Reactor.layout.json'],
+            ['s', '● check_layout.py · 6 spawns → 15/15 pickups reachable · 0 blocked routes'],
+            ['s', '● Launching standalone OpenGL 3.3 layout trial (WASD + mouselook, no UT4 needed)'],
+            ['ok', '✓ DM-Reactor ready to walk in 3D + UE4 T3D exported for experimental editor import'],
+          ],
+        },
+        {
+          cmd: '/map-atlas',
+          lines: [
+            ['u', '> /map-atlas Show me DM-Outpost23 and DM-Chill with their strongest pickups and bot routes'],
+            ['s', '● Reading UE4 .pak archive · decoding Detour v7 Recast NavMesh tiles'],
+            ['s', '● Clustering floor height bands (L1, L2) · reading UTLevelSummary metadata'],
+            ['s', '● Extracting weapons, Shield Belt, UDamage, lifts & native UTPathNode jump-pad links'],
+            ['s', '● site_export.py → 95 SVG/PNG pairs + quantized WebGL 3D .m3d.gz slabs'],
+            ['ok', '✓ output\\atlas\\index.html ready — 32 official UT4 arenas indexed'],
+          ],
+        },
+        {
+          cmd: '/start',
+          lines: [
+            ['u', '> /start'],
+            ['s', '● Checking Python 3.12 & optional OpenGL 3.3 preview packages (moderngl, pygame-ce)'],
+            ['s', '● Running forge.py → building example duel arena DM-Parallax'],
+            ['s', '● playtest.py DM-Parallax.layout.json --test · 15/15 route markers verified'],
+            ['s', '● Creating Play-Parallax.cmd · launching 3D walk-through (no UT4 install required)'],
+            ['ok', '✓ DM-Parallax opened in 3D — describe your own arena to build next'],
+          ],
+        },
+      ],
+    },
+  };
+
+  const CFG = CONFIGS[TOOLKIT] || CONFIGS.ut99;
+  const REPO = CFG.repo;
   const REPO_URL = 'https://github.com/' + REPO;
+  const SESSIONS = CFG.sessions;
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -17,7 +174,7 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
   const links = $$('.nav nav a');
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && links.length) {
     const spy = new IntersectionObserver((es) => {
       es.forEach((e) => {
         if (e.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
@@ -30,7 +187,6 @@
   const rev = $$('.reveal');
   if (reduce || !('IntersectionObserver' in window)) rev.forEach((el) => el.classList.add('in'));
   else {
-    // Reveal above-the-fold hero items immediately so nothing ever waits on scroll
     $$('.hero .reveal, .strip .reveal').forEach((el, idx) => {
       el.style.transitionDelay = idx * 45 + 'ms';
       requestAnimationFrame(() => el.classList.add('in'));
@@ -46,76 +202,61 @@
   }
 
   if (location.hash === '#start') {
-    // content above (images, live releases) can push the section down after the jump: land on it again
-      window.addEventListener('load', () => setTimeout(() => {
-        const t = document.getElementById(location.hash.slice(1));
-        if (t) t.scrollIntoView({ block: 'start' });
-      }, 400));
+    window.addEventListener('load', () => setTimeout(() => {
+      const t = document.getElementById('start');
+      if (t) t.scrollIntoView({ block: 'start' });
+    }, 350));
   }
 
   /* ---- copy buttons ---- */
   $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    const text = $('#' + b.dataset.copy).textContent;
-    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; b.classList.add('done'); }
+    const target = $('#' + b.dataset.copy);
+    if (!target) return;
+    try { await navigator.clipboard.writeText(target.textContent); b.textContent = 'Copied'; b.classList.add('done'); }
     catch { b.textContent = 'Select & copy'; }
     setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
   }));
 
-  /* ---- illustrative terminal sessions ---- */
-  const SESSIONS = [
-    {
-      cmd: '/frag-movie',
-      lines: [
-        ['u', '> /frag-movie'],
-        ['s', '● Found 42 demos · scanning at 32× (UT owns the screen meanwhile)'],
-        ['s', '● 318 moments: 61 shock combos, 22 air kills, 9 flag saves'],
-        ['d', '  ranked by skill · own deaths and spawn kills count against a moment'],
-        ['p', '? Three concepts: GRAVITY (air kills only) · COMBO KING · ONE TAKE'],
-        ['u', '> GRAVITY, clean HUD, Skyward'],
-        ['s', '● Beat grid 148 BPM · 58 shots planned · scripted cameras'],
-        ['s', '● Recording with OBS · resumable, finished shots are reused'],
-        ['ok', '✓ gravity.mp4 · 2:44 · cut on the beat · −14 LUFS'],
-      ],
-    },
-    {
-      cmd: '/blender-studio',
-      lines: [
-        ['u', '> /blender-studio a silent short on DM-Deck16][: a janitor mops a combo burn off the wall'],
-        ['s', '● Extracting the map, the Commando mesh, animations and sounds from your UT'],
-        ['s', '● Blocking the shots · measuring every grip so hands really hold the mop'],
-        ['p', '? Style frames ready, take a look before the long render'],
-        ['u', '> Love it. Warmer light on the crate wall'],
-        ['s', '● Cycles 1080p, denoised · frames resume after a reboot'],
-        ['s', '● Score, foley and the original UT sounds mixed to −14 LUFS'],
-        ['ok', '✓ the-cleaner_2160p.mp4 · 3 thumbnails · title, description, tags'],
-      ],
-    },
-    {
-      cmd: '/mapgen',
-      lines: [
-        ['u', '> /mapgen an indoor CTF map for ComboGib, a domed atrium in the middle'],
-        ['s', '● Writing the map as Python: brushes, lights, paths, flags'],
-        ['s', '● Distances tuned with your demos: typical flag runs and shot lengths'],
-        ['s', '● ucc build → CTF-MyMap.unr (no UnrealEd)'],
-        ['s', '● Screenshots from fixed spots · frame-rate check'],
-        ['s', '● Bot playtest: 4 bots · flags grabbed and captured'],
-        ['ok', '✓ CTF-MyMap.unr is ready to play'],
-      ],
-    },
-    {
-      cmd: '/ut-mod',
-      lines: [
-        ['u', '> /ut-mod build a Low Gravity Plus mutator with air-control boost'],
-        ['s', '● New-UTMod.ps1 → ut\\LowGravPlus\\Classes\\LowGravPlus.uc + .int'],
-        ['s', '● Writing UnrealScript 1 mutator (ModifyPlayer + CheckReplacement)'],
-        ['s', '● Build-UTPackage.ps1 → ucc make compiles LowGravPlus.u (0 warnings)'],
-        ['s', '● Testing from UT99 menu with -FORCELOGFLUSH · UnrealTournament.log clean'],
-        ['s', '● Pack-UTRelease.ps1 → release_check.py verified deps & private-data scan'],
-        ['ok', '✓ output\\release\\LowGravPlus.zip ready for UT99 & UnrealArchive'],
-      ],
-    },
-  ];
+  /* ---- inline YouTube click-to-play cinema embeds ---- */
+  $$('[data-film]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const player = document.createElement('iframe');
+      player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(link.dataset.film) + '?autoplay=1';
+      player.title = link.getAttribute('aria-label') || 'YouTube video player';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      link.replaceWith(player);
+      player.focus();
+    });
+  });
 
+  /* ---- interactive Map Atlas SVG blueprint switcher ---- */
+  const planBtns = $$('[data-plan]');
+  if (planBtns.length) {
+    const preview = $('[data-preview]');
+    const atlasLink = $('[data-atlas]');
+    const planTag = $('[data-plan-tag]');
+    const atlasBase = preview ? preview.dataset.svgBase : '';
+    planBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (preview && atlasBase) {
+          preview.src = atlasBase + btn.dataset.plan + '.svg';
+          preview.alt = (btn.dataset.label || btn.textContent) + ' architectural floor plan';
+        }
+        if (atlasLink && btn.dataset.mapId) {
+          atlasLink.hash = 'map=' + btn.dataset.mapId;
+        }
+        if (planTag) {
+          planTag.textContent = btn.dataset.planMeta || btn.textContent;
+        }
+        planBtns.forEach((o) => o.setAttribute('aria-pressed', String(o === btn)));
+      });
+    });
+  }
+
+  /* ---- illustrative terminal sessions ---- */
   const body = $('#term-body');
   const tabs = $$('.term-tabs [role="tab"]');
   const btnReplay = $('#btnTermReplay');
@@ -126,6 +267,7 @@
 
   const line = (kind, text) => `<span class="${kind}">${esc(text)}</span>\n`;
   async function play(i) {
+    if (!body || !SESSIONS[i]) return;
     activeSession = i;
     const id = ++run;
     const lines = SESSIONS[i].lines;
@@ -144,12 +286,12 @@
         for (let c = 0; c < t.length; c++) {
           if (id !== run) return;
           span.textContent = t.slice(0, c + 1);
-          await wait(t[c] === ' ' ? 10 : 22);
+          await wait(t[c] === ' ' ? 9 : 20);
         }
-        await wait(320);
+        await wait(300);
       } else {
         span.textContent = t;
-        await wait(k === 'ok' ? 180 : 440);
+        await wait(k === 'ok' ? 180 : 400);
       }
       caret.remove();
       body.appendChild(document.createTextNode('\n'));
@@ -158,6 +300,7 @@
   }
 
   function select(i, focus) {
+    if (!SESSIONS[i]) return;
     started = true;
     tabs.forEach((t, k) => {
       const on = k === i;
@@ -165,7 +308,8 @@
       t.tabIndex = on ? 0 : -1;
       if (on && focus) t.focus();
     });
-    $('#term').setAttribute('aria-labelledby', 'tab-' + i);
+    const term = $('#term');
+    if (term) term.setAttribute('aria-labelledby', 'tab-' + i);
     play(i);
   }
 
@@ -180,7 +324,7 @@
   if (btnReplay) btnReplay.addEventListener('click', () => play(activeSession));
   if (btnCopyCmd) {
     btnCopyCmd.addEventListener('click', async () => {
-      const cmd = SESSIONS[activeSession].cmd;
+      const cmd = SESSIONS[activeSession]?.cmd || '/start';
       try {
         await navigator.clipboard.writeText(cmd);
         btnCopyCmd.textContent = 'Copied ' + cmd;
@@ -195,7 +339,6 @@
     });
   }
 
-  // Hero quick-command pills + module "You say" buttons jump to terminal and play that session
   $$('[data-jump-session]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.jumpSession) || 0;
@@ -208,7 +351,7 @@
   if ('IntersectionObserver' in window && $('#term')) {
     new IntersectionObserver((es, o) => {
       if (es[0].isIntersecting && !started) { started = true; play(0); o.disconnect(); }
-    }, { threshold: 0.28 }).observe($('#term'));
+    }, { threshold: 0.25 }).observe($('#term'));
   } else if ($('#term')) play(0);
 
   /* ---- film category filters ---- */
@@ -234,41 +377,35 @@
   const stripVer = $('#strip-ver');
   const fmtSize = (b) => (b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB');
   const fmtDate = (s) => new Date(s).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' });
-  const news = (body) => {
-    const m = /###\s*What's new\s*\n([\s\S]*?)(?:\n###|$)/i.exec((body || '').replace(/\r/g, ''));
+  const news = (bodyText) => {
+    const m = /###\s*What's new\s*\n([\s\S]*?)(?:\n###|$)/i.exec((bodyText || '').replace(/\r/g, ''));
     return m ? m[1].split('\n').map((l) => l.replace(/^\s*[-*]\s+/, '').replace(/\s*\(#\d+\)\s*$/, '').trim())
       .filter(Boolean).slice(0, 3) : [];
   };
 
-  function preview() {
-    list.innerHTML = `<div class="rel-empty"><b>Private preview</b>The toolkit is being polished in private.
-      Releases appear here, live, the moment the repository goes public.</div>`;
-    dlBtns.forEach((dl) => {
-      dl.classList.add('is-preview');
-      const sp = dl.querySelector('span');
-      if (sp) sp.textContent = 'Coming soon';
-      dl.setAttribute('aria-disabled', 'true');
-      dl.addEventListener('click', (e) => e.preventDefault());
-    });
-    if (meta) meta.textContent = 'Free · MIT licensed · public release coming soon';
-    $$('[data-repo-link]').forEach((a) => { a.href = 'https://github.com/bustacell'; });
+  function fallback() {
+    if (list) {
+      list.innerHTML = `<div class="rel-empty"><b>Latest release on GitHub</b>GitHub API rate limit reached or offline — download the latest ZIP directly from <a href="${REPO_URL}/releases/latest" target="_blank" rel="noopener">${REPO}/releases ↗</a>.</div>`;
+    }
   }
 
   function render(rels) {
-    rels = rels.filter((r) => !r.draft && !r.prerelease)
+    rels = (rels || []).filter((r) => !r.draft && !r.prerelease)
       .sort((a, b) => new Date(b.published_at) - new Date(a.published_at)).slice(0, 5);
-    if (!rels.length) return preview();
-    list.innerHTML = rels.map((r, i) => {
-      const zip = (r.assets || []).find((a) => a.name.endsWith('.zip'));
-      const href = zip ? zip.browser_download_url : r.html_url;
-      const size = zip ? ' · ' + fmtSize(zip.size) : '';
-      return `<article class="rel${i === 0 ? ' latest' : ''}">
-        <span class="rel-badge">${i === 0 ? 'Latest' : 'Earlier'}</span>
-        <div class="rel-main"><b>${esc(r.name || r.tag_name)}</b><span>${esc(r.tag_name)} · ${fmtDate(r.published_at)}${size}</span>${
-          news(r.body).map((n) => `<em class="rel-new">${esc(n).replace(/`([^`]+)`/g, '<code>$1</code>')}</em>`).join('')}</div>
-        <a class="btn ${i === 0 ? 'btn-primary' : 'btn-ghost'} btn-sm" href="${esc(href)}">${zip ? 'Download ZIP' : 'View'}</a>
-      </article>`;
-    }).join('') + `<p class="fine"><a href="${REPO_URL}/releases">All releases on GitHub →</a></p>`;
+    if (!rels.length) return fallback();
+    if (list) {
+      list.innerHTML = rels.map((r, i) => {
+        const zip = (r.assets || []).find((a) => a.name.endsWith('.zip'));
+        const href = zip ? zip.browser_download_url : r.html_url;
+        const size = zip ? ' · ' + fmtSize(zip.size) : '';
+        return `<article class="rel${i === 0 ? ' latest' : ''}">
+          <span class="rel-badge">${i === 0 ? 'Latest' : 'Earlier'}</span>
+          <div class="rel-main"><b>${esc(r.name || r.tag_name)}</b><span>${esc(r.tag_name)} · ${fmtDate(r.published_at)}${size}</span>${
+            news(r.body).map((n) => `<em class="rel-new">${esc(n).replace(/`([^`]+)`/g, '<code>$1</code>')}</em>`).join('')}</div>
+          <a class="btn ${i === 0 ? 'btn-primary' : 'btn-ghost'} btn-sm" href="${esc(href)}">${zip ? 'Download ZIP' : 'View'}</a>
+        </article>`;
+      }).join('') + `<p class="fine"><a href="${REPO_URL}/releases" target="_blank" rel="noopener">All releases on GitHub →</a></p>`;
+    }
     const top = rels[0];
     const zip = (top.assets || []).find((a) => a.name.endsWith('.zip'));
     if (zip) {
@@ -276,15 +413,15 @@
     }
     if (verBadge) verBadge.textContent = `Latest ${top.tag_name}`;
     if (stripVer) stripVer.textContent = top.tag_name;
-    if (meta) meta.innerHTML = `Latest <b>${esc(top.tag_name)}</b> · ${fmtDate(top.published_at)}${zip ? ' · ' + fmtSize(zip.size) : ''} · MIT · bring your own UT99`;
+    if (meta) meta.innerHTML = `Latest <b>${esc(top.tag_name)}</b> · ${fmtDate(top.published_at)}${zip ? ' · ' + fmtSize(zip.size) : ''} · ${CFG.metaSuffix}`;
   }
 
-  const KEY = 'ut99kit-releases';
+  const KEY = `utkit-releases-${TOOLKIT}`;
   let cached = null;
   try { cached = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { /* ignore */ }
   if (cached && Date.now() - cached.t < 10 * 60 * 1000) render(cached.d);
   else fetch(`https://api.github.com/repos/${REPO}/releases?per_page=6`, { headers: { Accept: 'application/vnd.github+json' } })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((d) => { try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d })); } catch { /* ignore */ } render(d); })
-    .catch(preview);
+    .catch(fallback);
 })();

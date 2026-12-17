@@ -3,20 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unreal Tournament AI Toolkits · bustacell</title>
-<meta name="description" content="Make films, build maps and study arenas with Claude Code in UT99, UT2004 and UT4.">
+<title>Unreal Tournament AI Toolkits · UT99, UT2004 &amp; UT4 × Claude Code</title>
+<meta name="description" content="Open-source AI toolkits for Unreal Tournament 99, UT2004, and UT4: cut frag movies from demos, render Blender shorts, turn photos into playable maps, walk generated 3D arenas, and extract 215 architectural floor plans.">
+<meta name="theme-color" content="#05070c">
 <link rel="canonical" href="https://bustacell.github.io/toolkit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unreal Tournament AI Toolkits · UT99, UT2004 &amp; UT4">
+<meta property="og:description" content="Three generations of Unreal Tournament, one AI-agent workflow. Cut frag movies, generate maps from Python or photos, and study 215 official arenas.">
+<meta property="og:image" content="https://bustacell.github.io/assets/img/og.jpg">
+<meta property="og:url" content="https://bustacell.github.io/toolkit/">
+<meta name="twitter:card" content="summary_large_image">
 <script>
-  // Old product links used this directory for every game.
-  const hash = location.hash;
-  const game = hash.match(/^#start-(ut99|ut2004|ut4)$/)?.[1] ||
-    new URLSearchParams(location.search || hash.split('?')[1]).get('game');
-  const known = ['ut99','ut2004','ut4'].includes(game);
-  if (known || (hash && !['#top','#main'].includes(hash))) {
-    const setup = hash.startsWith('#start');
-    const page = known && (setup || !hash) ? game : 'ut99';
-    location.replace(page + '/' + location.search + (setup ? '#start' : hash));
-  }
+  // Preserve legacy deep links from when /toolkit/ served UT99 directly,
+  // plus /start/?game=<era> and /toolkit/#start-<era> direct jumps.
+  (function () {
+    const hash = location.hash;
+    const game = hash.match(/^#start-(ut99|ut2004|ut4)$/)?.[1] ||
+      new URLSearchParams(location.search || hash.split('?')[1]).get('game');
+    const known = ['ut99', 'ut2004', 'ut4'].includes(game);
+    const hubAnchors = ['#top', '#main', '#compare', '#showcase', '#start'];
+    if (known) {
+      const setup = hash.startsWith('#start');
+      location.replace(game + '/' + location.search + (setup ? '#start' : (hash && !hubAnchors.includes(hash) ? hash : '')));
+    } else if (hash && !hubAnchors.includes(hash)) {
+      location.replace('ut99/' + location.search + hash);
+    }
+  })();
 </script>
 <link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -24,58 +36,449 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/tokens.css?v=2">
-<link rel="stylesheet" href="../assets/css/site.css?v=8">
+<link rel="stylesheet" href="../assets/css/site.css?v=10">
 <link rel="stylesheet" href="../assets/css/portal-nav.css?v=2">
-
-<link rel="stylesheet" href="../assets/css/toolkits.css">
+<link rel="stylesheet" href="../assets/css/toolkits.css?v=3">
+<link rel="preload" as="image" href="../assets/img/hero.jpg">
 </head>
-<body class="family " data-portal-page="toolkit" data-portal-root="../">
+<body data-portal-page="toolkit" data-portal-root="../">
 <a class="skip" href="#main">Skip to content</a>
-<header class="family-bar">
-  <a href="../"><img width="30" height="30" src="../assets/img/logo-96.png" alt=""> bustacell</a>
-  <button class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false">Portals ▾</button>
+
+<header class="nav" id="top">
+  <div class="nav-left">
+    <a class="brand" href="../" aria-label="bustacell Portal Home">
+      <img class="brand-mark" src="../assets/img/logo-96.png" alt="" width="32" height="32">
+      <span>UT <b>AI Toolkits</b></span>
+    </a>
+    <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+      <span class="pnav-gem" aria-hidden="true"></span>
+      <span class="pnav-label">Portals</span>
+      <span class="pnav-caret" aria-hidden="true">▾</span>
+    </button>
+  </div>
+  <nav aria-label="Hub sections">
+    <a href="#toolkits">Toolkits</a>
+    <a href="#compare">Compare</a>
+    <a href="#showcase">Showcase</a>
+    <a href="#start">Start here</a>
+  </nav>
+  <div class="nav-right">
+    <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Command Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/bustacell" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+      GitHub
+    </a>
+  </div>
 </header>
-<nav class="games" aria-label="AI toolkits"><a href="./" aria-current="page">All toolkits</a><a href="./ut99/">UT99</a><a href="./ut2004/">UT2004</a><a href="./ut4/">UT4</a></nav>
+
+<div class="era-bar" role="navigation" aria-label="Unreal Tournament AI Toolkits">
+  <div class="era-bar-inner">
+    <div class="era-tabs">
+      <a class="era-tab is-hub" href="./" aria-current="page"><i aria-hidden="true"></i>All Toolkits</a>
+      <a class="era-tab is-ut99" href="ut99/"><i aria-hidden="true"></i>UT99 <span>UE1 · Flagship</span></a>
+      <a class="era-tab is-ut2004" href="ut2004/"><i aria-hidden="true"></i>UT2004 <span>UE2</span></a>
+      <a class="era-tab is-ut4" href="ut4/"><i aria-hidden="true"></i>UT4 <span>UE4 Pre-Alpha</span></a>
+    </div>
+    <span class="era-bar-meta">MIT OPEN SOURCE · <a href="../map-atlas/">215-MAP ATLAS ↗</a></span>
+  </div>
+</div>
+
 <main id="main">
 
-<h1>Unreal Tournament <span>AI Toolkits</span></h1>
-<article class="feature">
-  <div class="edition">Flagship · Unreal Engine 1</div>
-  <h2>UT99</h2>
-  <p>Cut a frag movie from a replay, animate a Blender short with the original game assets or build a map from code.</p>
-  <div class="choices">
-  <a class="launch" href="ut99/">Explore UT99 →</a>
-  <a data-zip="ut99" href="https://github.com/bustacell/ut99-ai-toolkit/releases/latest">Download ZIP ↓</a>
+<!-- HUB HERO + TRI-ERA SHOWCASE -->
+<section class="hub-hero" id="toolkits" aria-labelledby="hub-title">
+  <div class="hub-hero-bg" aria-hidden="true"></div>
+  <div class="hub-hero-grid" aria-hidden="true"></div>
+  <div class="hub-hero-inner">
+    <div class="eyebrow-row reveal">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Three Generations <span class="x">×</span> Claude Code &amp; Codex</p>
+      <span class="eyebrow-ver">MIT Open Source · 0 Game Files Shipped</span>
+    </div>
+    <h1 id="hub-title" class="hub-title reveal">
+      Unreal Tournament
+      <span class="tri-grad">AI Toolkits.</span>
+    </h1>
+    <p class="hub-lead reveal">
+      One open-source workflow spanning <em>UE1</em>, <em>UE2</em>, and <em>UE4</em>. Each toolkit lives in its own clean repository built around its engine's real file formats: cut frag movies from demos, animate Blender shorts from stock assets, rebuild photos into playable maps, walk generated duel arenas in 3D, and extract architectural blueprints across 215 official maps.
+    </p>
 
-</div>
-</article>
-<div class="pair">
-  <article class="ut2004">
-    <img src="../map-atlas/ut2004/svg/dm-rankin/L1.svg" alt="">
-    <div class="edition">Unreal Engine 2</div>
-    <h2>UT2004</h2>
-    <p>Turn a photograph into a playable map, send in the bots and cut a highlight reel from the match..</p>
-    <div class="choices">
-  <a class="launch" href="ut2004/">Explore UT2004 →</a>
-  <a data-zip="ut2004" href="https://github.com/bustacell/ut2004-ai-toolkit/releases/latest">Download ZIP ↓</a>
+    <!-- FLAGSHIP UT99 CARD -->
+    <article class="hub-flagship reveal" style="--card-accent: var(--gold)">
+      <div class="hub-flagship-grid">
+        <div>
+          <div class="hub-top-row">
+            <span class="hub-era-pill">Flagship · 1999 · Unreal Engine 1 (.unr)</span>
+            <span class="hub-ver-pill" data-ver="ut99">MIT Release</span>
+          </div>
+          <h2>UT99 <span>AI Toolkit</span></h2>
+          <p class="hub-desc">
+            The complete Unreal Tournament 1999 production suite. Scan <code>.dem</code> replays at 32× for beat-synced frag movies, render Blender 5 Cycles shorts straight from extracted game assets, compile maps from Python without UnrealEd, and ship UnrealScript mutators.
+          </p>
+          <div class="hub-cmds" aria-label="UT99 slash commands">
+            <span class="hub-cmd">/frag-movie</span>
+            <span class="hub-cmd">/blender-studio</span>
+            <span class="hub-cmd">/mapgen</span>
+            <span class="hub-cmd">/ut-mod</span>
+            <span class="hub-cmd">/start</span>
+          </div>
+          <div class="hub-actions">
+            <a class="btn btn-primary" href="ut99/">Explore UT99 Toolkit →</a>
+            <a class="btn btn-ghost" data-zip="ut99" href="https://github.com/bustacell/ut99-ai-toolkit/releases/latest">Download ZIP ↓</a>
+            <a class="btn btn-ghost" href="../map-atlas/ut99/">64-Map Atlas ↗</a>
+          </div>
+        </div>
+        <div class="hub-mini-stats" aria-label="UT99 highlights">
+          <div class="hub-stat"><b>4</b><span>Full Modules</span></div>
+          <div class="hub-stat"><b data-dls="ut99">MIT</b><span>ZIP Downloads</span></div>
+          <div class="hub-stat"><b>64</b><span>Arenas Mapped</span></div>
+          <div class="hub-stat"><b>12+</b><span>Toolkit Films</span></div>
+        </div>
+      </div>
+    </article>
 
-</div>
-  </article>
-  <article class="ut4">
-    <img src="../map-atlas/ut4/svg/dm-outpost23/all.svg" alt="">
-    <div class="edition">Unreal Engine 4 · Pre-alpha</div>
-    <h2>UT4</h2>
-    <p>Describe a duel arena and walk through it in 3D without installing the game.</p>
-    <div class="choices">
-  <a class="launch" href="ut4/">Explore UT4 →</a>
-  <a data-zip="ut4" href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">Download ZIP ↓</a>
+    <!-- SISTER TOOLKITS DECK (UT2004 + UT4) -->
+    <div class="hub-sisters">
+      <!-- UT2004 -->
+      <article class="hub-card is-ut2004 reveal">
+        <div class="hub-card-media">
+          <img class="hub-art" src="../map-atlas/ut2004/svg/dm-rankin/L1.svg" alt="UT2004 DM-Rankin vector floor plan" width="640" height="360">
+          <div class="hub-card-media-overlay">
+            <div class="hub-card-badge-row">
+              <span class="hub-era-pill">2004 · Unreal Engine 2 (.ut2)</span>
+              <span class="hub-ver-pill" data-ver="ut2004">Early Preview</span>
+            </div>
+            <div class="hub-card-title-lock">
+              <h2>UT2004 <span>AI Toolkit</span></h2>
+            </div>
+          </div>
+        </div>
+        <div class="hub-card-body">
+          <p>
+            Turn a real photograph into a playable <code>.ut2</code> map using vanishing-point camera fitting, build Python CSG arenas headless through UnrealEd, send in bots directed by <code>ForgeCam</code> at 60 fps, and extract blueprints across all 119 official Stock, ECE &amp; Bonus Pack maps.
+          </p>
+          <div class="hub-card-kpis">
+            <div class="hub-ckpi"><b>119</b><span>Maps Atlas</span></div>
+            <div class="hub-ckpi"><b data-dls="ut2004">MIT</b><span>ZIP DLs</span></div>
+            <div class="hub-ckpi"><b>60 fps</b><span>Bot Film</span></div>
+          </div>
+          <div class="hub-cmds" aria-label="UT2004 slash commands">
+            <span class="hub-cmd">/map-gen</span>
+            <span class="hub-cmd">/bot-film</span>
+            <span class="hub-cmd">/map-atlas</span>
+            <span class="hub-cmd">/start</span>
+          </div>
+          <div class="hub-actions">
+            <a class="btn btn-era" href="ut2004/">Explore UT2004 →</a>
+            <a class="btn btn-ghost" data-zip="ut2004" href="https://github.com/bustacell/ut2004-ai-toolkit/releases/latest">Download ZIP ↓</a>
+            <a class="btn btn-ghost" href="../map-atlas/ut2004/">Atlas ↗</a>
+          </div>
+        </div>
+      </article>
 
-</div>
-  </article>
-</div>
+      <!-- UT4 -->
+      <article class="hub-card is-ut4 reveal">
+        <div class="hub-card-media">
+          <img class="hub-art" src="../map-atlas/ut4/svg/dm-outpost23/all.svg" alt="UT4 DM-Outpost23 Detour NavMesh vector floor plan" width="640" height="360">
+          <div class="hub-card-media-overlay">
+            <div class="hub-card-badge-row">
+              <span class="hub-era-pill">Pre-Alpha · Unreal Engine 4 (.pak)</span>
+              <span class="hub-ver-pill" data-ver="ut4">Early Preview</span>
+            </div>
+            <div class="hub-card-title-lock">
+              <h2>UT4 <span>AI Toolkit</span></h2>
+            </div>
+          </div>
+        </div>
+        <div class="hub-card-body">
+          <p>
+            Describe a duel arena in plain English, forge UE4 <code>.t3d</code> actor text with automated 40 cm clearance &amp; route verification, and walk through your design in a standalone OpenGL 3D trial — <em>no UT4 install needed</em> — plus extract Detour v7 NavMesh blueprints for all 32 official maps.
+          </p>
+          <div class="hub-card-kpis">
+            <div class="hub-ckpi"><b>0 GB</b><span>Game Needed</span></div>
+            <div class="hub-ckpi"><b data-dls="ut4">MIT</b><span>ZIP DLs</span></div>
+            <div class="hub-ckpi"><b>32</b><span>UE4 Maps</span></div>
+          </div>
+          <div class="hub-cmds" aria-label="UT4 slash commands">
+            <span class="hub-cmd">/map-gen</span>
+            <span class="hub-cmd">/map-atlas</span>
+            <span class="hub-cmd">/start</span>
+            <span class="hub-cmd">Claude &amp; Codex</span>
+          </div>
+          <div class="hub-actions">
+            <a class="btn btn-era" href="ut4/">Explore UT4 →</a>
+            <a class="btn btn-ghost" data-zip="ut4" href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">Download ZIP ↓</a>
+            <a class="btn btn-ghost" href="../map-atlas/ut4/">Atlas ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMBINED LIVE TELEMETRY STRIP -->
+<section class="strip" aria-label="Combined toolkit metrics">
+  <div class="strip-item reveal"><b>3</b><span>Unreal Generations</span></div>
+  <div class="strip-item reveal"><b id="hubTotalDls">—</b><span>Live GitHub ZIP DLs</span></div>
+  <div class="strip-item reveal"><b>215</b><span>Mapped Official Arenas</span></div>
+  <div class="strip-item reveal"><b id="hubTotalRels">MIT</b><span>Published Releases</span></div>
+</section>
+
+<!-- CAPABILITY MATRIX -->
+<section class="section" id="compare" aria-labelledby="compare-title">
+  <header class="section-head reveal">
+    <p class="kicker">Tri-Era Architecture</p>
+    <h2 id="compare-title">Which toolkit fits what you want to build?</h2>
+    <p class="sub">Each generation uses its own binary formats and engine pipeline — kept cleanly separate so every recipe stays crisp and reliable.</p>
+  </header>
+
+  <div class="matrix-wrap reveal">
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th class="col-ut99">UT99 AI Toolkit</th>
+          <th class="col-ut2004">UT2004 AI Toolkit</th>
+          <th class="col-ut4">UT4 AI Toolkit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Engine &amp; Maturity</th>
+          <td>Unreal Engine 1 (<code>.unr</code>)<br><span class="m-badge is-gold">Flagship · Full Suite</span></td>
+          <td>Unreal Engine 2 (<code>.ut2</code>)<br><span class="m-badge is-cyan">Early Public Preview</span></td>
+          <td>Unreal Engine 4 (<code>.pak</code>)<br><span class="m-badge is-yes">Early Public Preview</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Map Generation</th>
+          <td>Python CSG → headless <code>ucc build</code> + bot capture playtest</td>
+          <td>Python CSG + <strong>Photo-to-Map</strong> (vanishing-point camera fit) → UnrealEd command bar</td>
+          <td>Prompt-to-arena Python → UE4 <code>.t3d</code> + route verifier + <strong>standalone 3D trial</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Filming &amp; Media</th>
+          <td><strong>Demo Director</strong> (32× scan, OBS, beat-cut) + <strong>Blender 5 Studio</strong></td>
+          <td><strong>ForgeCam Bot Film</strong> (POV, drone &amp; room cams, 60 fps ddagrab + highlight picker)</td>
+          <td>First-person OpenGL 3.3 walk-through (<code>Play-Parallax.cmd</code>); editor import experimental</td>
+        </tr>
+        <tr>
+          <th scope="row">Map Atlas</th>
+          <td><strong>64 arenas</strong> · pure BSP, lifts, teleporters, ReachSpecs</td>
+          <td><strong>119 arenas</strong> · BSP + StaticMeshes + TerrainInfo + Onslaught links &amp; vehicles</td>
+          <td><strong>32 arenas</strong> · Detour v7 NavMesh, WebGL 3D slabs, Flag Run &amp; <code>UTPathNode</code></td>
+        </tr>
+        <tr>
+          <th scope="row">Modding</th>
+          <td><code>/ut-mod</code> · UnrealScript <code>.uc</code> + <code>ucc make</code> + release packager</td>
+          <td><code>ForgeCam.u</code> director mutator builder</td>
+          <td>Source-only Python &amp; UE4 actor text</td>
+        </tr>
+        <tr>
+          <th scope="row">Game Required?</th>
+          <td>Your own UT99 + OldUnreal 469 patch</td>
+          <td>Your own UT2004 install</td>
+          <td><strong>Optional</strong> — map gen &amp; 3D walk-through run without UT4 installed</td>
+        </tr>
+        <tr>
+          <th scope="row">AI Agents</th>
+          <td>Claude Code (<code>/start</code>, <code>/frag-movie</code>, <code>/blender-studio</code>, <code>/mapgen</code>, <code>/ut-mod</code>)</td>
+          <td>Claude Code (<code>/start</code>, <code>/map-gen</code>, <code>/bot-film</code>, <code>/map-atlas</code>)</td>
+          <td>Claude Code (<code>/start</code>, <code>/map-gen</code>, <code>/map-atlas</code>) &amp; Codex (<code>$start</code>…)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SHOWCASE FILMS ACROSS ALL 3 ERAS -->
+<section class="section" id="showcase" aria-labelledby="showcase-title">
+  <header class="section-head reveal">
+    <p class="kicker">See them in action</p>
+    <h2 id="showcase-title">Three eras on screen</h2>
+    <p class="sub">Click any film to play it right here, or jump into an era's dedicated page for interactive terminal sessions and live GitHub releases.</p>
+  </header>
+
+  <div class="cinema-grid is-three">
+    <article class="video-card reveal" style="--tk-accent: var(--gold); --tk-accent-2: var(--gold-2); --tk-accent-rgb: 244, 183, 64;">
+      <div class="video-frame">
+        <a data-film="pVoRZnE0t-c" href="https://youtu.be/pVoRZnE0t-c" aria-label="Play UT AI Toolkits Deep Dive with Brock &amp; Malcolm">
+          <img width="640" height="360" src="https://i.ytimg.com/vi/pVoRZnE0t-c/maxresdefault.jpg" alt="UT AI Toolkits Deep Dive with Brock and Malcolm" loading="lazy">
+          <span class="play-pill" aria-hidden="true">▶</span>
+        </a>
+      </div>
+      <div class="video-meta">
+        <span class="video-kicker">All Eras · Deep Dive</span>
+        <h3>Brock &amp; Malcolm Break Down the Toolkits</h3>
+        <p>A full-family walkthrough of how the AI toolkits read game binaries, build maps, and direct films.</p>
+        <a class="video-link" href="ut99/">Open UT99 Toolkit →</a>
+      </div>
+    </article>
+
+    <article class="video-card reveal" style="--tk-accent: var(--cyan); --tk-accent-2: var(--cyan-2); --tk-accent-rgb: 82, 211, 255;">
+      <div class="video-frame">
+        <a data-film="80h37p4kuDc" href="https://youtu.be/80h37p4kuDc" aria-label="Play I Turned a Photo into a UT2004 Map">
+          <img width="640" height="360" src="https://i.ytimg.com/vi/80h37p4kuDc/hqdefault.jpg" alt="I Turned a Photo into a UT2004 Map" loading="lazy">
+          <span class="play-pill" aria-hidden="true">▶</span>
+        </a>
+      </div>
+      <div class="video-meta">
+        <span class="video-kicker">UT2004 · Photo-to-Map + Bot Film</span>
+        <h3>I Turned a Photo into a UT2004 Map</h3>
+        <p>Vanishing-point camera reconstruction, headless UnrealEd CSG compilation, and ForgeCam bot highlights.</p>
+        <a class="video-link" href="ut2004/">Open UT2004 Toolkit →</a>
+      </div>
+    </article>
+
+    <article class="video-card reveal" style="--tk-accent: #3ee6a8; --tk-accent-2: #8ef7cf; --tk-accent-rgb: 62, 230, 168;">
+      <div class="video-frame">
+        <a data-film="tFaiDSGwIsg" href="https://youtu.be/tFaiDSGwIsg" aria-label="Play Introducing the UT4 AI Toolkit | From One Prompt to a Duel Arena">
+          <img width="640" height="360" src="https://i.ytimg.com/vi/tFaiDSGwIsg/hqdefault.jpg" alt="Introducing the UT4 AI Toolkit: From One Prompt to a Duel Arena" loading="lazy">
+          <span class="play-pill" aria-hidden="true">▶</span>
+        </a>
+      </div>
+      <div class="video-meta">
+        <span class="video-kicker">UT4 · Prompt-to-Arena</span>
+        <h3>From One Prompt to a UT4 Duel Arena</h3>
+        <p>Generate DM-Parallax from Python, verify every jump &amp; pickup route, and walk the arena in 3D.</p>
+        <a class="video-link" href="ut4/">Open UT4 Toolkit →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- QUICK START PICKER (#start) -->
+<section class="section start" id="start" aria-labelledby="start-title">
+  <header class="section-head reveal">
+    <p class="kicker">Start here · ~15 minutes</p>
+    <h2 id="start-title">Pick your Unreal Tournament &amp; type <code>/start</code></h2>
+    <p class="start-sub">New to AI coding agents? Every toolkit shares the same four steps — download one ZIP, install Python &amp; Claude Code, open the folder, and run <code>/start</code>.</p>
+  </header>
+
+  <div class="picker-tabs reveal" role="tablist" aria-label="Choose a game for quick start">
+    <button type="button" class="picker-tab" role="tab" aria-selected="true" data-pick-game="ut99" style="--pick-color: var(--gold)"><i aria-hidden="true"></i>UT99 (1999)</button>
+    <button type="button" class="picker-tab" role="tab" aria-selected="false" tabindex="-1" data-pick-game="ut2004" style="--pick-color: var(--cyan)"><i aria-hidden="true"></i>UT2004 (2004)</button>
+    <button type="button" class="picker-tab" role="tab" aria-selected="false" tabindex="-1" data-pick-game="ut4" style="--pick-color: #3ee6a8"><i aria-hidden="true"></i>UT4 (No game needed)</button>
+  </div>
+
+  <!-- UT99 Quick Start -->
+  <div class="start-grid picker-panel" data-pick-panel="ut99">
+    <ol class="howto">
+      <li><span class="n">1</span><div><b>Download the UT99 ZIP</b><p>Unzip to a short path without spaces, like <code>C:\UTToolkit</code>.</p>
+        <p><a class="btn btn-ghost btn-sm" data-zip="ut99" data-zip-label="keep" href="https://github.com/bustacell/ut99-ai-toolkit/releases/latest">UT99 AI Toolkit ZIP ↓</a> <a class="btn btn-ghost btn-sm" href="ut99/#start">Full UT99 Guide →</a></p>
+      </div></li>
+      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell, run this, then close and reopen PowerShell:</p>
+        <div class="copy"><code id="hub-py-99">winget install Python.Python.3.12</code><button type="button" data-copy="hub-py-99">Copy</button></div>
+      </div></li>
+      <li><span class="n">3</span><div><b>Install Claude Code</b><p>Use the Code tab of the Claude desktop app or run in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>):</p>
+        <div class="copy"><code id="hub-cc-99">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="hub-cc-99">Copy</button></div>
+      </div></li>
+      <li><span class="n">4</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Checks your setup, finds UT99, draws a floor plan of <code>CTF-Face</code>, and asks what you want to create.</p>
+        <div class="copy"><code id="hub-st-99">/start</code><button type="button" data-copy="hub-st-99">Copy</button></div>
+      </div></li>
+    </ol>
+    <aside class="needs">
+      <h3>UT99 Requirements</h3>
+      <ul>
+        <li><b>Unreal Tournament (1999)</b> with the free OldUnreal 469 patch</li>
+        <li><b>Windows 10/11</b> (OBS &amp; FFmpeg for frag movies; Blender for shorts)</li>
+        <li>Use a <b>separate copy or backup</b> of UT99 when compiling maps or mods</li>
+      </ul>
+      <h3>Try right after <code>/start</code></h3>
+      <ul class="prompts">
+        <li><code>/frag-movie Make a 2-minute highlight movie from my best demos</code></li>
+        <li><code>/blender-studio Render DM-Deck16][ as a museum miniature</code></li>
+        <li><code>/mapgen Build a compact CTF map with a central sniper spire</code></li>
+      </ul>
+      <p class="fine"><a href="https://github.com/bustacell/ut99-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">Read UT99 START-HERE.md ↗</a></p>
+    </aside>
+  </div>
+
+  <!-- UT2004 Quick Start -->
+  <div class="start-grid picker-panel" data-pick-panel="ut2004" hidden style="--tk-accent: var(--cyan); --tk-accent-2: var(--cyan-2); --tk-accent-rgb: 82, 211, 255;">
+    <ol class="howto">
+      <li><span class="n">1</span><div><b>Download the UT2004 ZIP</b><p>Unzip to a short path without spaces, like <code>C:\UT2004Toolkit</code>.</p>
+        <p><a class="btn btn-ghost btn-sm" data-zip="ut2004" data-zip-label="keep" href="https://github.com/bustacell/ut2004-ai-toolkit/releases/latest">UT2004 AI Toolkit ZIP ↓</a> <a class="btn btn-ghost btn-sm" href="ut2004/#start">Full UT2004 Guide →</a></p>
+      </div></li>
+      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell, run this, then close and reopen PowerShell:</p>
+        <div class="copy"><code id="hub-py-04">winget install Python.Python.3.12</code><button type="button" data-copy="hub-py-04">Copy</button></div>
+      </div></li>
+      <li><span class="n">3</span><div><b>Install Claude Code</b><p>Use the Code tab of the Claude desktop app or run in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>):</p>
+        <div class="copy"><code id="hub-cc-04">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="hub-cc-04">Copy</button></div>
+      </div></li>
+      <li><span class="n">4</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Checks your setup, finds your UT2004 install, and draws a floor plan of <code>DM-Rankin</code> with items, spawns, and bot paths.</p>
+        <div class="copy"><code id="hub-st-04">/start</code><button type="button" data-copy="hub-st-04">Copy</button></div>
+      </div></li>
+    </ol>
+    <aside class="needs">
+      <h3>UT2004 Requirements</h3>
+      <ul>
+        <li><b>Unreal Tournament 2004</b>, your own install on Windows 10/11</li>
+        <li>Map Atlas only reads your install; generated maps write into <code>Maps\</code></li>
+        <li>Keep UnrealEd closed during map builds (the script drives it automatically)</li>
+      </ul>
+      <h3>Try right after <code>/start</code></h3>
+      <ul class="prompts">
+        <li><code>/map-atlas Draw ONS-Torlan and show every PowerNode link</code></li>
+        <li><code>/map-gen Build a two-level flooded factory deathmatch map</code></li>
+        <li><code>/bot-film Let eight bots play my map and cut the best 30 seconds</code></li>
+      </ul>
+      <p class="fine"><a href="https://github.com/bustacell/ut2004-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">Read UT2004 START-HERE.md ↗</a></p>
+    </aside>
+  </div>
+
+  <!-- UT4 Quick Start -->
+  <div class="start-grid picker-panel" data-pick-panel="ut4" hidden style="--tk-accent: #3ee6a8; --tk-accent-2: #8ef7cf; --tk-accent-rgb: 62, 230, 168;">
+    <ol class="howto">
+      <li><span class="n">1</span><div><b>Download the UT4 ZIP</b><p>Unzip to a short path without spaces, like <code>C:\UT4Toolkit</code>.</p>
+        <p><a class="btn btn-ghost btn-sm" data-zip="ut4" data-zip-label="keep" href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">UT4 AI Toolkit ZIP ↓</a> <a class="btn btn-ghost btn-sm" href="ut4/#start">Full UT4 Guide →</a></p>
+      </div></li>
+      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell, run this, then close and reopen PowerShell:</p>
+        <div class="copy"><code id="hub-py-4">winget install Python.Python.3.12</code><button type="button" data-copy="hub-py-4">Copy</button></div>
+      </div></li>
+      <li><span class="n">3</span><div><b>Install Claude Code (or Codex)</b><p>Works with Claude Code (<code>/start</code>) or OpenAI Codex (<code>$start</code>):</p>
+        <div class="copy"><code id="hub-cc-4">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="hub-cc-4">Copy</button></div>
+      </div></li>
+      <li><span class="n">4</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Builds the example duel arena <code>DM-Parallax</code> and opens a standalone 3D walk-through — no UT4 install needed.</p>
+        <div class="copy"><code id="hub-st-4">/start</code><button type="button" data-copy="hub-st-4">Copy</button></div>
+      </div></li>
+    </ol>
+    <aside class="needs">
+      <h3>UT4 Requirements</h3>
+      <ul>
+        <li><b>Windows 10/11 + OpenGL 3.3</b> — that's all you need to generate &amp; walk 3D arenas</li>
+        <li><b>Optional:</b> your own UT4 pre-alpha install &amp; editor for the 32-map atlas and experimental editor import</li>
+      </ul>
+      <h3>Try right after <code>/start</code></h3>
+      <ul class="prompts">
+        <li><code>/map-gen Build a duel arena around a frozen waterfall with a hidden armor</code></li>
+        <li><code>/map-gen Make DM-Parallax bigger and let me walk it</code></li>
+        <li><code>/map-atlas Show me DM-Chill and its strongest pickups</code></li>
+      </ul>
+      <p class="fine"><a href="https://github.com/bustacell/ut4-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">Read UT4 START-HERE.md ↗</a></p>
+    </aside>
+  </div>
+</section>
+
 </main>
-<script src="../assets/js/toolkits.js" defer></script>
-<script src="../assets/js/portal-nav.js?v=3" defer></script>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <p class="foot-brand"><img src="../assets/img/logo-96.png" alt="" width="26" height="26" class="foot-logo">UT <b>AI Toolkits</b></p>
+      <div class="foot-links">
+        <a href="../">← bustacell Portal</a>
+        <a href="ut99/">UT99 Toolkit</a>
+        <a href="ut2004/">UT2004 Toolkit</a>
+        <a href="ut4/">UT4 Toolkit</a>
+        <a href="../map-atlas/">Map Atlas (215) →</a>
+        <a href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </div>
+    <p class="fine">Made by <a href="https://github.com/bustacell">bustacell</a> · code under the MIT license · No game content is included; all maps, meshes, sounds and music are read from your own installs at runtime. Unreal and Unreal Tournament are trademarks of Epic Games, Inc. Fan project, not affiliated with or endorsed by Epic Games or Anthropic.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/toolkits.js?v=2" defer></script>
+<script src="../assets/js/portal-nav.js?v=4" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

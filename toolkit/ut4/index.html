@@ -3,109 +3,409 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UT4 AI Toolkit · bustacell</title>
-<meta name="description" content="Describe a duel arena and walk through it in 3D without installing the game. Try experimental editor import with the UT4 editor.">
+<title>UT4 AI Toolkit · Unreal Tournament 4 × Claude Code &amp; Codex</title>
+<meta name="description" content="An open-source AI toolkit for Unreal Tournament 4 (pre-alpha): describe a duel arena, generate UE4 .t3d actor text with automated clearance checks, walk it in a standalone OpenGL 3D trial without installing UT4, and extract Detour NavMesh blueprints across all 32 official maps.">
+<meta name="theme-color" content="#05070c">
 <link rel="canonical" href="https://bustacell.github.io/toolkit/ut4/">
-
+<meta property="og:type" content="website">
+<meta property="og:title" content="UT4 AI Toolkit · Unreal Tournament 4 × Claude Code &amp; Codex">
+<meta property="og:description" content="Describe a UT4 duel arena and walk through it in 3D without installing the game — plus Detour v7 NavMesh blueprints and WebGL 3D slabs for all 32 official UT4 arenas.">
+<meta property="og:image" content="https://bustacell.github.io/map-atlas/ut4/img/og.jpg">
+<meta property="og:url" content="https://bustacell.github.io/toolkit/ut4/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=2">
-<link rel="stylesheet" href="../../assets/css/site.css?v=8">
+<link rel="stylesheet" href="../../assets/css/site.css?v=10">
 <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=2">
-
-<link rel="stylesheet" href="../../assets/css/toolkits.css">
+<link rel="stylesheet" href="../../assets/css/toolkits.css?v=3">
+<link rel="preload" as="image" href="../../map-atlas/ut4/svg/dm-outpost23/all.svg">
 </head>
-<body class="family ut4" data-portal-page="toolkit" data-portal-root="../../">
+<body class="theme-ut4" data-toolkit="ut4" data-portal-page="toolkit-ut4" data-portal-root="../../">
 <a class="skip" href="#main">Skip to content</a>
-<header class="family-bar">
-  <a href="../../"><img width="30" height="30" src="../../assets/img/logo-96.png" alt=""> bustacell</a>
-  <button class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false">Portals ▾</button>
+
+<header class="nav" id="top">
+  <div class="nav-left">
+    <a class="brand" href="#top" aria-label="UT4 AI Toolkit, back to top">
+      <img class="brand-mark" src="../../assets/img/logo-96.png" alt="" width="32" height="32">
+      <span>UT4 <b>AI Toolkit</b></span>
+    </a>
+    <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+      <span class="pnav-gem" aria-hidden="true"></span>
+      <span class="pnav-label">Portals</span>
+      <span class="pnav-caret" aria-hidden="true">▾</span>
+    </button>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#modules">Modules</a>
+    <a href="#atlas">Map Atlas</a>
+    <a href="#how">How it works</a>
+    <a href="#films">Films</a>
+    <a href="#releases">Releases</a>
+    <a href="#start">Start here</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-right">
+    <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Command Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+    <a class="btn btn-ghost btn-sm" data-repo-link href="https://github.com/bustacell/ut4-ai-toolkit" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+      GitHub
+    </a>
+  </div>
 </header>
-<nav class="games" aria-label="AI toolkits"><a href="../">All toolkits</a><a href="../ut99/">UT99</a><a href="../ut2004/">UT2004</a><a href="../ut4/" aria-current="page">UT4</a></nav>
+
+<div class="era-bar" role="navigation" aria-label="Unreal Tournament AI Toolkits">
+  <div class="era-bar-inner">
+    <div class="era-tabs">
+      <a class="era-tab is-hub" href="../"><i aria-hidden="true"></i>All Toolkits</a>
+      <a class="era-tab is-ut99" href="../ut99/"><i aria-hidden="true"></i>UT99 <span>UE1 · Flagship</span></a>
+      <a class="era-tab is-ut2004" href="../ut2004/"><i aria-hidden="true"></i>UT2004 <span>UE2</span></a>
+      <a class="era-tab is-ut4" href="./" aria-current="page"><i aria-hidden="true"></i>UT4 <span>UE4 Pre-Alpha</span></a>
+    </div>
+    <span class="era-bar-meta">UE4 · .T3D / OPENGL 3.3 / DETOUR V7 · <a href="../../map-atlas/ut4/">32-MAP ATLAS ↗</a></span>
+  </div>
+</div>
+
 <main id="main">
 
-<section class="intro">
-  <div>
-    <div class="edition">Unreal Engine 4 · Pre-alpha</div>
-    <h1>UT4 <span>AI Toolkit</span></h1>
-    <p>Describe a duel arena and walk through it in 3D without installing the game. Try experimental editor import with the UT4 editor.</p>
-    <div class="choices">
-  <a class="launch" href="#start">Start here →</a>
-  <a data-zip="ut4" href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">Download ZIP ↓</a>
-  <a href="https://github.com/bustacell/ut4-ai-toolkit">GitHub ↗</a>
-</div>
-  </div>
-  <figure class="screen">
-  <a data-film="tFaiDSGwIsg" href="https://youtu.be/tFaiDSGwIsg" aria-label="Play Introducing the UT4 AI Toolkit | From One Prompt to a Duel Arena">
-    <img width="640" height="360" src="https://i.ytimg.com/vi/tFaiDSGwIsg/hqdefault.jpg" alt="">
-    <span aria-hidden="true">▶</span>
-  </a>
-  <figcaption><a href="https://youtu.be/tFaiDSGwIsg">Introducing the UT4 AI Toolkit | From One Prompt to a Duel Arena ↗</a></figcaption>
-</figure>
-</section>
-<section class="sample">
-  <div>
-    <div class="edition">Map Atlas</div>
-    <h2>Inside DM-Outpost23</h2>
-    <p>Switch floors in DM-Outpost23 to trace the routes between rooms. Open the atlas to explore the navigation mesh and see how bots use lifts.</p>
-    <div class="plans" role="group" aria-label="Map preview">
-      <button data-plan="dm-outpost23/all" aria-pressed="true">Both floors</button>
-      <button data-plan="dm-outpost23/L1" aria-pressed="false">Level 1</button>
-      <button data-plan="dm-outpost23/L2" aria-pressed="false">Level 2</button>
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="eyebrow-row reveal">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Unreal Tournament 4 Pre-Alpha <span class="x">×</span> Claude Code &amp; Codex</p>
+      <span class="eyebrow-ver" id="hero-ver-badge">Early Public Preview · MIT</span>
     </div>
-    <a data-atlas href="../../map-atlas/ut4/#map=dm-outpost23">Open interactive atlas →</a>
+    <h1 id="hero-title" class="reveal">UT4 <span class="chrome">AI Toolkit</span></h1>
+    <p class="lead reveal">
+      Describe an original duel arena in plain English, generate <em>UE4 <code>.t3d</code> actor text</em> with automated
+      clearance &amp; pickup-route verification, and <em>walk through your arena in 3D right away — without installing UT4</em>.
+      Add your own pre-alpha install to unlock the <em>32-map Detour v7 NavMesh Atlas</em> and experimental editor import.
+    </p>
+    <div class="cta reveal">
+      <a class="btn btn-primary" id="dl-latest" data-dl-latest href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download UT4 ZIP</span>
+      </a>
+      <a class="btn btn-ghost" href="#start">Start here</a>
+      <a class="btn btn-ghost" href="../../map-atlas/ut4/">32-Map Atlas →</a>
+    </div>
+    <p class="hero-meta reveal" id="hero-meta" aria-live="polite">Free · MIT licensed · early public preview · 3D arena trial runs with zero game install</p>
+
+    <div class="hero-cmds reveal" aria-label="Jump to interactive session preview">
+      <span class="hero-cmds-label">Try a workflow</span>
+      <button type="button" class="cmd-jump" data-jump-session="0" style="--cmd-accent: #3ee6a8"><i aria-hidden="true"></i>/map-gen</button>
+      <button type="button" class="cmd-jump" data-jump-session="1" style="--cmd-accent: var(--cyan)"><i aria-hidden="true"></i>/map-atlas</button>
+      <button type="button" class="cmd-jump" data-jump-session="2" style="--cmd-accent: var(--gold)"><i aria-hidden="true"></i>/start</button>
+    </div>
   </div>
-  <img data-preview src="../../map-atlas/ut4/svg/dm-outpost23/all.svg" alt="Both floors floor plan">
+  <a class="scroll-cue" href="#modules" aria-label="Scroll to the modules"><span></span></a>
+  <p class="hero-credit">Detour v7 NavMesh floor plans, WebGL 3D slabs &amp; standalone OpenGL arena forging.</p>
 </section>
+
+<!-- TELEMETRY STRIP -->
+<section class="strip" aria-label="At a glance">
+  <div class="strip-item reveal"><b>0 GB</b><span>Game Needed For 3D Trial</span></div>
+  <div class="strip-item reveal"><b>32</b><span>Official UT4 Maps Mapped</span></div>
+  <div class="strip-item reveal"><b id="strip-ver">MIT</b><span>Latest Release</span></div>
+  <div class="strip-item reveal"><b>2</b><span>AI Agents (Claude &amp; Codex)</span></div>
+</section>
+
+<!-- MODULES -->
+<section class="section" id="modules" aria-labelledby="modules-title">
+  <header class="section-head reveal">
+    <p class="kicker">What's inside</p>
+    <h2 id="modules-title">Prompt-to-arena forging, 3D walk-through &amp; UE4 NavMesh Atlas.</h2>
+    <p class="sub">Built cleanly around Unreal Engine 4's centimeter coordinates, Detour v7 NavMesh binaries, and an honest verification report so you always know what is verified vs. experimental.</p>
+  </header>
+
+  <div class="modules modules-3">
+    <article class="module reveal" style="--accent: #3ee6a8">
+      <div class="module-img">
+        <a data-film="tFaiDSGwIsg" href="https://youtu.be/tFaiDSGwIsg" aria-label="Play Introducing the UT4 AI Toolkit | From One Prompt to a Duel Arena" style="position:relative;display:block;width:100%;height:100%;">
+          <img src="https://i.ytimg.com/vi/tFaiDSGwIsg/hqdefault.jpg" alt="Introducing the UT4 AI Toolkit: From One Prompt to a Duel Arena" loading="lazy" width="960" height="540">
+          <span class="yt-badge" aria-hidden="true">▶ Play Film</span>
+          <span class="module-meta-pill" aria-hidden="true">PYTHON · UE4 T3D · ROUTE CHECK</span>
+        </a>
+      </div>
+      <div class="module-body">
+        <p class="module-tag">01 · Prompt-to-Arena Generator</p>
+        <h3>Design original UE4 arenas in Python</h3>
+        <p>Describe player count, landmarks, vertical routes, and contested armor — the agent authors a <code>t3d.Level</code> generator (starting from <code>DM-Parallax</code>) and emits editable UE4 <code>.t3d</code> + layout JSON.</p>
+        <ul class="ticks">
+          <li><code>check_layout.py</code> verifies 216 cm vertical &amp; 46 cm lateral clearance on a 40 cm grid</li>
+          <li>Optional <code>--logo</code> inlays a custom high-contrast emblem onto the east pier</li>
+          <li>Honest scope: UT4 Editor import &amp; cooking remain experimental (<a href="https://github.com/bustacell/ut4-ai-toolkit/blob/main/docs/verification.md" target="_blank" rel="noopener">test report ↗</a>)</li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="0">/map-gen</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: var(--gold)">
+      <a class="module-img yt" href="#start" aria-label="Jump to the UT4 standalone 3D trial quick start">
+        <img src="../../map-atlas/ut4/svg/dm-outpost23/all.svg" alt="UT4 multi-level arena navigation floor plan" loading="lazy" width="960" height="540" style="object-fit:contain;padding:18px;background:radial-gradient(ellipse 80% 80% at 50% 50%,#0b2620,#060a12);">
+        <span class="yt-badge" style="background:#3ee6a8;color:#03150e;" aria-hidden="true">Zero Install</span>
+        <span class="module-meta-pill" aria-hidden="true">OPENGL 3.3 · MODERNGL · PLAY-PARALLAX.CMD</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">02 · Standalone 3D Layout Trial</p>
+        <h3>Walk your arena in first person immediately</h3>
+        <p>Run <code>forge.py --preview</code> or double-click <code>Play-Parallax.cmd</code> to walk the generated layout in a lightweight OpenGL 3.3 renderer — no Unreal Tournament 4 install or editor needed.</p>
+        <ul class="ticks">
+          <li>WASD movement, mouselook, Shift run, Tab to cycle spawns, R to reset</li>
+          <li>15 timed route markers test ramp sightlines, flow, and upper-deck loops</li>
+          <li><code>playtest.py --test</code> also runs automated headless reachability checks</li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="2">/start</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: var(--cyan)">
+      <a class="module-img yt" href="../../map-atlas/ut4/" aria-label="Open the interactive UT4 Map Atlas">
+        <img src="../../map-atlas/ut4/img/og.jpg" alt="UT4 Map Atlas Detour NavMesh blueprints across 32 official maps" loading="lazy" width="960" height="540">
+        <span class="yt-badge" style="background:var(--cyan);color:#03111a;" aria-hidden="true">↗ Open Atlas</span>
+        <span class="module-meta-pill" aria-hidden="true">DETOUR V7 · UTPATHNODE · 95 SVGS</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">03 · UE4 .pak Map Atlas</p>
+        <h3>All 32 official UT4 arenas decoded</h3>
+        <p>Reads UE4 <code>.pak</code> archives directly to decode Detour v7 Recast NavMesh tiles, <code>UTLevelSummary</code> metadata, lifts, Flag Run objectives, and native <code>UTPathNode</code> bot jump-pad &amp; wall-dodge links.</p>
+        <ul class="ticks">
+          <li>Exports 95 crisp PNG/SVG height-band sheets plus quantized WebGL 3D <code>.m3d.gz</code> slabs</li>
+          <li><code>query.py</code> answers spatial questions like nearest armor, UDamage, or health</li>
+          <li>Powers the live 32-map interactive UT4 Map Atlas right on this site</li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="1">/map-atlas</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- INTERACTIVE MAP ATLAS BLUEPRINT PREVIEW -->
+<section class="section" id="atlas" aria-labelledby="atlas-title">
+  <div class="atlas-band reveal">
+    <div>
+      <p class="kicker">Live UE4 NavMesh Extraction</p>
+      <h2 id="atlas-title">Inside DM-Outpost23, CTF-Face &amp; Flag Run</h2>
+      <p>Switch floors and arenas below to inspect Detour v7 navigation slabs, pickup placements, lifts, and jump-pad trajectories extracted straight from UT4's compiled <code>.pak</code> files.</p>
+      <div class="plan-tabs" role="group" aria-label="Choose a UT4 blueprint preview">
+        <button type="button" class="plan-btn" data-plan="dm-outpost23/all" data-map-id="dm-outpost23" data-plan-meta="DM-Outpost23 · All Floors · Detour v7 NavMesh" aria-pressed="true">Outpost23 · All</button>
+        <button type="button" class="plan-btn" data-plan="dm-outpost23/L1" data-map-id="dm-outpost23" data-plan-meta="DM-Outpost23 · Level 1 · Lower Deck &amp; Lifts" aria-pressed="false">Outpost23 · L1</button>
+        <button type="button" class="plan-btn" data-plan="dm-outpost23/L2" data-map-id="dm-outpost23" data-plan-meta="DM-Outpost23 · Level 2 · Upper Bridges &amp; Armor" aria-pressed="false">Outpost23 · L2</button>
+        <button type="button" class="plan-btn" data-plan="ctf-face/all" data-map-id="ctf-face" data-plan-meta="CTF-Face · 6 Elevation Bands · Twin Towers" aria-pressed="false">CTF-Face</button>
+        <button type="button" class="plan-btn" data-plan="dm-chill/all" data-map-id="dm-chill" data-plan-meta="DM-Chill · Multi-Level Duel Blueprint" aria-pressed="false">DM-Chill</button>
+        <button type="button" class="plan-btn" data-plan="fr-fort/L1" data-map-id="fr-fort" data-plan-meta="FR-Fort · Flag Run Rally &amp; Delivery Routes" aria-pressed="false">FR-Fort</button>
+      </div>
+      <div class="hub-actions">
+        <a class="btn btn-primary btn-sm" data-atlas href="../../map-atlas/ut4/#map=dm-outpost23">Inspect in UT4 Atlas →</a>
+        <a class="btn btn-ghost btn-sm" href="../../map-atlas/ut4/">Browse all 32 maps ↗</a>
+      </div>
+    </div>
+    <div class="plan-stage">
+      <img data-preview data-svg-base="../../map-atlas/ut4/svg/" src="../../map-atlas/ut4/svg/dm-outpost23/all.svg" alt="DM-Outpost23 architectural floor plan">
+      <span class="plan-stage-tag" data-plan-tag>DM-Outpost23 · All Floors · Detour v7 NavMesh</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="how" aria-labelledby="how-title">
+  <header class="section-head reveal">
+    <p class="kicker">How it works</p>
+    <h2 id="how-title">One prompt. Verified routes. Walkable in 3D.</h2>
+    <p class="sub">Works with <em>Claude Code</em> (<code>/start</code>, <code>/map-gen</code>, <code>/map-atlas</code>) and <em>OpenAI Codex</em> (<code>$start</code>, <code>$map-gen</code>, <code>$map-atlas</code>). No separate AI API key inside the generator.</p>
+  </header>
+
+  <div class="term-wrap reveal">
+    <div class="term-tabs" role="tablist" aria-label="Example UT4 sessions">
+      <button role="tab" aria-selected="true" aria-controls="term" id="tab-0" data-session="0">/map-gen</button>
+      <button role="tab" aria-selected="false" aria-controls="term" id="tab-1" data-session="1" tabindex="-1">/map-atlas</button>
+      <button role="tab" aria-selected="false" aria-controls="term" id="tab-2" data-session="2" tabindex="-1">/start</button>
+    </div>
+    <div class="term" id="term" role="tabpanel" aria-labelledby="tab-0" aria-live="polite">
+      <div class="term-bar">
+        <div class="term-bar-left" aria-hidden="true"><i></i><i></i><i></i><span>claude / codex · ut4-ai-toolkit</span></div>
+        <div class="term-bar-actions">
+          <button type="button" class="term-action" id="btnTermReplay" title="Replay session">↻ Replay</button>
+          <button type="button" class="term-action" id="btnTermCopy" title="Copy slash command">Copy cmd</button>
+        </div>
+      </div>
+      <pre class="term-body" id="term-body"></pre>
+    </div>
+    <p class="term-note">Illustrative session; works identically with Codex using <code>$map-gen</code>, <code>$map-atlas</code>, and <code>$start</code>.</p>
+  </div>
+
+  <ol class="steps">
+    <li class="reveal"><b>Brief</b><span>Describe the duel flow, landmarks, height differences, and contested pickups in plain English.</span></li>
+    <li class="reveal"><b>Forge</b><span>The agent writes clean Python geometry with <code>t3d.Level</code> (cm, Z-up) and emits matched <code>.t3d</code> + layout JSON.</span></li>
+    <li class="reveal"><b>Verify</b><span><code>check_layout.py</code> and <code>playtest.py --test</code> validate 216 cm headroom, ramp slopes, and every spawn-to-pickup path.</span></li>
+    <li class="reveal"><b>Walk</b><span>Launch the OpenGL 3.3 trial immediately with <code>forge.py --preview</code>, iterate in plain words, or export for the UT4 Editor.</span></li>
+  </ol>
+</section>
+
+<!-- FILMS -->
+<section class="section" id="films" aria-labelledby="films-title">
+  <header class="section-head reveal">
+    <p class="kicker">Made with it</p>
+    <h2 id="films-title">UT4 AI Toolkit on screen</h2>
+    <p class="sub">Watch a duel arena forged from a single prompt, plus the full-family Brock &amp; Malcolm toolkit breakdown.</p>
+  </header>
+
+  <div class="cinema-grid">
+    <article class="video-card reveal">
+      <div class="video-frame">
+        <a data-film="tFaiDSGwIsg" href="https://youtu.be/tFaiDSGwIsg" aria-label="Play Introducing the UT4 AI Toolkit | From One Prompt to a Duel Arena">
+          <img width="640" height="360" src="https://i.ytimg.com/vi/tFaiDSGwIsg/hqdefault.jpg" alt="Introducing the UT4 AI Toolkit: From One Prompt to a Duel Arena" loading="lazy">
+          <span class="play-pill" aria-hidden="true">▶</span>
+        </a>
+      </div>
+      <div class="video-meta">
+        <span class="video-kicker">UT4 · Launch Showcase</span>
+        <h3>Introducing the UT4 AI Toolkit | From One Prompt to a Duel Arena</h3>
+        <p>From a single prompt to DM-Parallax: clearance plots, 15 route markers, inlaid pier mark, and the live 3D walk-through.</p>
+        <a class="video-link" href="https://youtu.be/tFaiDSGwIsg" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+      </div>
+    </article>
+
+    <article class="video-card reveal">
+      <div class="video-frame">
+        <a data-film="pVoRZnE0t-c" href="https://youtu.be/pVoRZnE0t-c" aria-label="Play UT AI Toolkits Deep Dive with Brock &amp; Malcolm">
+          <img width="640" height="360" src="https://i.ytimg.com/vi/pVoRZnE0t-c/maxresdefault.jpg" alt="UT AI Toolkits Deep Dive with Brock and Malcolm" loading="lazy">
+          <span class="play-pill" aria-hidden="true">▶</span>
+        </a>
+      </div>
+      <div class="video-meta">
+        <span class="video-kicker">Cross-Era · Deep Dive</span>
+        <h3>UT AI Toolkits Deep Dive with Brock &amp; Malcolm</h3>
+        <p>How the UT99, UT2004, and UT4 toolkits share one philosophy while respecting each engine's real file formats.</p>
+        <a class="video-link" href="https://youtu.be/pVoRZnE0t-c" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- RELEASES -->
+<section class="section" id="releases" aria-labelledby="releases-title">
+  <header class="section-head reveal">
+    <p class="kicker">Releases</p>
+    <h2 id="releases-title">Every update, one ZIP</h2>
+    <p class="sub">Each update to <code>ut4-ai-toolkit</code> publishes a clean source-only ZIP automatically — unzip anywhere and start forging.</p>
+  </header>
+  <div class="releases reveal" id="release-list" aria-live="polite">
+    <div class="rel rel-skeleton" aria-hidden="true"></div>
+    <div class="rel rel-skeleton" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- GET STARTED -->
 <section class="section start" id="start" aria-labelledby="start-title">
   <header class="section-head">
     <p class="kicker">Start here</p>
     <h2 id="start-title">Get started with UT4</h2>
-    <p class="start-sub">Allow about 15 minutes for your first run with Claude Code.</p>
+    <p class="start-sub">Allow about 15 minutes for your first run with Claude Code or Codex — no UT4 installation required to generate and walk <code>DM-Parallax</code>.</p>
   </header>
   <div class="start-grid">
     <ol class="howto">
-      <li><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UTToolkit</code>.</p>
-
-
-        <p><a class="btn btn-ghost btn-sm" href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">UT4 AI Toolkit ZIP ↓</a></p></div></li>
-      <li><span class="n">2</span><div><b>Install Python</b><p>Open PowerShell (Start, type <code>powershell</code>, Enter), run this, then close and reopen PowerShell:</p>
-        <div class="copy"><code id="py-cmd">winget install Python.Python.3.12</code><button type="button" data-copy="py-cmd" aria-label="Copy the Python install command">Copy</button></div></div></li>
-      <li><span class="n">3</span><div><b>Install Claude Code</b><p>Use the “Code” tab of the Claude desktop app, or install the command line version and sign in (needs a paid Claude plan or an API account; <a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>):</p>
-        <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div></div></li>
-      <li><span class="n">4</span><div><b>Open the folder and type <code>/start</code></b><p>In the desktop app pick the toolkit folder; on the command line run <code>claude</code> inside it. Then:</p>
+      <li><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UT4Toolkit</code>.</p>
+        <p><a class="btn btn-ghost btn-sm" data-dl-latest href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">UT4 AI Toolkit ZIP ↓</a></p>
+      </div></li>
+      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell (Start, type <code>powershell</code>, Enter), run this, then close and reopen PowerShell:</p>
+        <div class="copy"><code id="py-cmd">winget install Python.Python.3.12</code><button type="button" data-copy="py-cmd" aria-label="Copy the Python install command">Copy</button></div>
+      </div></li>
+      <li><span class="n">3</span><div><b>Install Claude Code (or Codex)</b><p>Use the “Code” tab of the Claude desktop app, install Claude Code in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>), or open the folder in OpenAI Codex:</p>
+        <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div>
+      </div></li>
+      <li><span class="n">4</span><div><b>Open the folder and type <code>/start</code></b><p>In Claude Code type <code>/start</code> (or <code>$start</code> in Codex):</p>
         <div class="copy"><code id="start-cmd">/start</code><button type="button" data-copy="start-cmd" aria-label="Copy the start command">Copy</button></div>
-
-
-        <p>The agent checks your setup, builds the example arena DM-Parallax and lets you walk it in 3D. No game needed for that. It asks before it installs anything.</p></div></li>
+        <p>The agent checks Python, builds the example arena <code>DM-Parallax</code>, verifies all 15 markers, and opens the standalone 3D walk-through. It asks before installing anything.</p>
+      </div></li>
     </ol>
     <aside class="needs" aria-label="Requirements and prompts">
-
-
       <div>
         <h3>You need</h3>
         <ul>
-          <li><b>Windows 10/11</b>. That's it for building and walking arenas</li>
-          <li>Optional: your own <b>UT4 pre-alpha</b> install and editor, for the map atlas and editor import (experimental)</li>
+          <li><b>Windows 10/11 + OpenGL 3.3</b> — that's all you need to forge and walk arenas in 3D</li>
+          <li><b>Optional:</b> your own <b>UT4 pre-alpha</b> install &amp; editor for the 32-map atlas and experimental editor import</li>
+          <li>Works with <b>Claude Code</b> (<code>/start</code>) or <b>Codex</b> (<code>$start</code>)</li>
         </ul>
         <h3>Then try</h3>
         <ul class="prompts">
-          <li><code>/map-gen Build a duel arena around a frozen waterfall</code></li>
-          <li><code>/map-gen Make DM-Parallax bigger and let me walk it</code></li>
+          <li><code>/map-gen Build a duel arena around a frozen waterfall with a hidden armor</code></li>
+          <li><code>/map-gen Make DM-Parallax bigger and add a second level, then let me walk it</code></li>
           <li><code>/map-atlas Show me DM-Chill and its strongest items</code></li>
         </ul>
         <p class="fine">Full guide · <a href="https://github.com/bustacell/ut4-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">START-HERE.md ↗</a></p>
       </div>
-      <p class="fine">No game content is included. Maps, textures, sounds and music are read from <em>your</em> install at run time and never redistributed.</p>
+      <p class="fine">No game content or packaged levels are included. Official UT4 maps are read from <em>your</em> install at run time and never redistributed.</p>
     </aside>
   </div>
 </section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <header class="section-head reveal">
+    <p class="kicker">FAQ</p>
+    <h2 id="faq-title">Questions</h2>
+  </header>
+  <div class="faq-list">
+    <details class="reveal"><summary>Do I really not need UT4 installed to try map generation?</summary><p>Correct! Generating UE4 <code>.t3d</code> files, running clearance and route reachability checks, and walking your arena in the standalone OpenGL 3.3 trial (<code>Play-Parallax.cmd</code>) require only Python 3.12 on Windows. You only need a local UT4 pre-alpha install if you want to run the Map Atlas extractor or try experimental editor import.</p></details>
+    <details class="reveal"><summary>What is the current status of UT4 Editor import and cooking?</summary><p>The generator outputs valid UE4 actor text (<code>.t3d</code>) and documents both automated and clipboard editor workflows in <code>docs/editor.md</code>, but end-to-end cooking and an in-game bot match remain unverified on the test machine because Windows Smart App Control blocks the older pre-alpha engine binaries (full transparency in <a href="https://github.com/bustacell/ut4-ai-toolkit/blob/main/docs/verification.md" target="_blank" rel="noopener">docs/verification.md ↗</a>).</p></details>
+    <details class="reveal"><summary>Does it work with Codex as well as Claude Code?</summary><p>Yes — the repository ships matching skills in both <code>.claude/skills/</code> (<code>/start</code>, <code>/map-gen</code>, <code>/map-atlas</code>) and <code>.agents/skills/</code> (<code>$start</code>, <code>$map-gen</code>, <code>$map-atlas</code>). Everything also runs directly via Python CLI commands without any AI agent.</p></details>
+    <details class="reveal"><summary>What is the inlaid pier emblem (<code>--logo</code>)?</summary><p>Pass any square, high-contrast artwork you own to <code>forge.py --logo mark.jpg --preview</code> (or set <code>brandLogo</code> in your local <code>config.json</code>). The 3D trial renders it with mipmapped anisotropic filtering, while the T3D export encodes a portable geometric version onto the east pier.</p></details>
+    <details class="reveal"><summary>How does the UT4 Map Atlas extract 32 arenas?</summary><p>It reads compiled UE4 <code>.pak</code> archives directly, decoding Detour v7 Recast NavMesh tiles into clustered elevation bands, extracting <code>UTLevelSummary</code> metadata, lifts, Flag Run rally/delivery objectives, and native <code>UTPathNode</code> jump-pad and wall-dodge links — then exports SVG/PNG blueprints and quantized WebGL 3D slabs.</p></details>
+  </div>
+
+  <!-- CLOSING CTA -->
+  <aside class="closing-cta reveal" aria-label="Download the UT4 AI Toolkit">
+    <div>
+      <h2>Ready to forge &amp; walk your first UT4 duel arena?</h2>
+      <p>Grab the latest ZIP, open the folder in Claude Code or Codex, and type <code>/start</code>. No UT4 install needed to begin.</p>
+    </div>
+    <div class="closing-actions">
+      <a class="btn btn-primary" data-dl-latest href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download Latest ZIP</span>
+      </a>
+      <a class="btn btn-ghost" data-repo-link href="https://github.com/bustacell/ut4-ai-toolkit" target="_blank" rel="noopener">View on GitHub ↗</a>
+    </div>
+  </aside>
+</section>
+
 </main>
-<script src="../../assets/js/toolkits.js" defer></script>
-<script src="../../assets/js/portal-nav.js?v=3" defer></script>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <p class="foot-brand"><img src="../../assets/img/logo-96.png" alt="" width="26" height="26" class="foot-logo">UT4 <b>AI Toolkit</b></p>
+      <div class="foot-links">
+        <a href="../../">← bustacell Portal</a>
+        <a href="../">All Toolkits</a>
+        <a href="../ut99/">UT99</a>
+        <a href="../ut2004/">UT2004</a>
+        <a data-repo-link href="https://github.com/bustacell/ut4-ai-toolkit" target="_blank" rel="noopener">UT4 on GitHub ↗</a>
+        <a href="../../map-atlas/ut4/">UT4 Map Atlas →</a>
+        <a href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </div>
+    <p class="fine">Made by <a href="https://github.com/bustacell">bustacell</a> · code under the MIT license · Unreal and Unreal Tournament are trademarks of Epic Games, Inc. Claude and Claude Code are products of Anthropic. Fan project, not affiliated with or endorsed by either.</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js?v=6" defer></script>
+<script src="../../assets/js/portal-nav.js?v=4" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>
