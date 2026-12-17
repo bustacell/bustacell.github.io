@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unreal (1998) Map Atlas — All 103 Unreal Gold &amp; Return to Na Pali Floor Plans</title>
+  <meta name="description" content="Interactive 2D/3D architectural floor plans, WebGL 3D views, campaign world maps, monster &amp; item overlays, and batch SVG/PNG exports for all 103 Unreal (1998) &amp; Return to Na Pali maps.">
+  <meta property="og:site_name" content="bustacell · Unreal Map Atlas">
+  <meta property="og:title" content="Unreal (1998) Map Atlas — All 103 Unreal Gold &amp; Return to Na Pali Maps">
+  <meta property="og:description" content="Explore and batch-export SVG/PNG floor plans, WebGL 3D views, campaign world maps, and 1,408 creature spawns across all 103 Unreal (1998) &amp; Return to Na Pali maps.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bustacell.github.io/map-atlas/unreal/">
+  <meta property="og:image" content="https://bustacell.github.io/map-atlas/unreal/img/og.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://bustacell.github.io/map-atlas/unreal/img/og.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Unreal (1998) Map Atlas — 103 Unreal Gold &amp; Return to Na Pali floor plans and WebGL 3D views">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unreal (1998) Map Atlas — All 103 Unreal Gold &amp; Return to Na Pali Maps">
+  <meta name="twitter:description" content="Interactive 2D/3D floor plans, campaign world maps, 1,408 monsters &amp; batch SVG/PNG exports for all 103 Unreal (1998) &amp; Return to Na Pali maps.">
+  <meta name="twitter:image" content="https://bustacell.github.io/map-atlas/unreal/img/og.jpg?v=1">
+  <meta name="theme-color" content="#7fe3c8">
+  <link rel="canonical" href="https://bustacell.github.io/map-atlas/unreal/">
+  <link rel="icon" href="favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=3">
+</head>
+<body class="theme-unreal" data-portal-page="map-atlas-unreal" data-portal-root="../../">
+  <a class="skip" href="#top">Skip to content</a>
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Unreal (1998) Map Atlas">
+        <span class="brand-pulse brand-pulse-unreal" aria-hidden="true"></span>
+        <span class="brand-title">UNREAL <span class="brand-sep">/</span> MAP ATLAS</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#observatory">Observatory</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="#gallery">All 103 Maps</a>
+        <a href="#ledger">Ledger</a>
+        <a href="#toolkit">Toolkit</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+          <span class="pnav-gem" aria-hidden="true"></span>
+          <span class="pnav-label">Portals</span>
+          <span class="pnav-caret" aria-hidden="true">▾</span>
+        </button>
+        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+        <a class="btn btn-ghost btn-sm" href="../" title="Map Atlas Hub (Unreal · UT99 · UT2003 · UT2004 · UT4)">← Atlas Hub</a>
+        <a class="btn btn-glass btn-sm" href="../ut99/" title="Switch to UT99 Map Atlas">UT99</a>
+        <a class="btn btn-glass btn-sm" href="../ut2003/" title="Switch to UT2003 Map Atlas">UT2003</a>
+        <a class="btn btn-glass btn-sm" href="../ut2004/" title="Switch to UT2004 Map Atlas">UT2004</a>
+        <a class="btn btn-glass btn-sm" href="../ut4/" title="Switch to UT4 Map Atlas">UT4</a>
+        <button class="btn btn-ghost btn-sm" id="btnSurpriseTop" type="button" title="Load a random Unreal map">✦ Random</button>
+        <button class="btn btn-unreal btn-sm" id="btnOpenExportTop" type="button" title="Export maps as SVG, PNG, or batch ZIP">⬇ Export</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+        <div class="hero-scrim"></div>
+        <div class="hero-grid-overlay"></div>
+      </div>
+
+      <div class="hero-scan-tag" id="heroScanTag" aria-hidden="true">
+        <span class="ping"><i></i></span>
+        <span id="heroScanText">SCANNING · NYLEVE · NYLEVE'S FALLS</span>
+      </div>
+
+      <div class="wrap hero-content">
+        <div class="hero-eyebrow">
+          <span class="pill-live pill-unreal">UNREAL (1998) MAP ATLAS · UE1</span>
+          <span class="eyebrow-text">UNREAL GOLD + RETURN TO NA PALI · 59 CAMPAIGN + 20 CLASSIC DM + 24 MISC</span>
+        </div>
+
+        <h1 class="hero-title">
+          NA PALI,<br>
+          <span class="title-accent title-accent-unreal">EVERY FLOOR.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Architectural top-down floor plans, live WebGL 3D views, full single-player campaign world maps, monster &amp; Nali overlays, and batch SVG &amp; PNG exports — extracted directly from all 103 compiled <strong>Unreal Gold</strong> &amp; <strong>Return to Na Pali</strong> <code>.unr</code> binaries (from <em>Vortex Rikers</em> and <em>The Sunspire</em> to the original <em>DmDeck16</em> and <em>DmCurse</em>).
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-unreal btn-lg" href="#observatory">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 22 7.5 12 13 2 7.5 12 2"/><polyline points="2 12.5 12 18 22 12.5"/><polyline points="2 17.5 12 23 22 17.5"/></svg>
+            Launch Blueprint Observatory
+          </a>
+          <a class="btn btn-glass btn-lg" href="#campaigns">
+            Campaign World Maps (59 Levels) →
+          </a>
+          <button class="btn btn-ghost btn-lg" id="btnExportHero" type="button">
+            ⬇ Export All (SVG / PNG)
+          </button>
+          <button class="btn btn-ghost btn-lg" id="btnSurpriseHero" type="button">
+            Surprise Me ✦
+          </button>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-stats" aria-label="Unreal Atlas summary statistics">
+            <div class="stat-tile">
+              <div class="stat-label">Unreal Maps Mapped</div>
+              <div class="stat-val" id="heroStatMaps">103</div>
+              <div class="stat-sub">39 Unreal · 20 Na Pali · 20 DM · 24 Misc</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Vector SVG Sheets</div>
+              <div class="stat-val stat-unreal" id="heroStatSvgs">—</div>
+              <div class="stat-sub" id="heroStatLevels">Multi-level splits + 2 campaign sheets</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Cataloged Monsters</div>
+              <div class="stat-val stat-cyan" id="heroStatMonsters">—</div>
+              <div class="stat-sub" id="heroStatThings">8 creature families + 5,163 actors</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Bot Path Links</div>
+              <div class="stat-val" id="heroStatLinks">—</div>
+              <div class="stat-sub">UE1 ReachSpecs extracted</div>
+            </div>
+          </div>
+
+          <div class="hero-venue" aria-label="Powered by Unreal AI Toolkit">
+            <a class="venue-id" href="#toolkit">
+              <span class="ping" aria-hidden="true"><i></i></span>
+              <span class="venue-text">
+                <span class="venue-label">Extracted from Unreal Gold v227 .unr binaries by</span>
+                <span class="venue-name">unreal-ai-toolkit<em> · atlas</em> <b>repo coming soon</b></span>
+              </span>
+            </a>
+            <div class="venue-tags" aria-hidden="true">
+              <span>BSP v60–69</span><span>Campaign Graph</span><span>Monsters</span><span>ReachSpecs</span>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="#toolkit">Toolkit Status →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE BLUEPRINT OBSERVATORY -->
+    <section class="section" id="observatory">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">01 · INTERACTIVE BLUEPRINT OBSERVATORY</div>
+            <h2 class="section-title">Inspect Any Unreal Level in 2D, WebGL 3D &amp; Official SVG</h2>
+          </div>
+          <p class="section-note">
+            Pan and zoom crisp vector blueprints, fly through full WebGL 3D BSP interiors with Dollhouse Cutaway, toggle all 8 monster families &amp; Nali friendlies, trace shortest bot paths, or step level-by-level through both campaigns.
+          </p>
+        </div>
+
+        <!-- FEATURED MAPS + QUICK PICKER -->
+        <div class="obs-picker-bar">
+          <div class="featured-tabs" id="featuredTabs" role="tablist" aria-label="Featured Unreal maps"></div>
+          <div class="quick-select-wrap">
+            <label for="quickMapSelect" class="qs-label">JUMP TO ANY OF 103 MAPS</label>
+            <select id="quickMapSelect" class="qs-select" aria-label="Jump to any Unreal map"></select>
+          </div>
+        </div>
+
+        <!-- MAIN OBSERVATORY GRID -->
+        <div class="observatory-grid">
+          <div class="stage-shell" id="stageShell">
+            <!-- Stage Top HUD -->
+            <div class="stage-hud-top">
+              <div class="stage-arena-id">
+                <span class="mode-badge mode-sp" id="stageModeBadge">SP</span>
+                <div>
+                  <div class="stage-map-name" id="stageMapName">NyLeve</div>
+                  <div class="stage-map-sub" id="stageMapSub">NyLeve's Falls · Juan Pancho 'XceptOne' Eekels</div>
+                </div>
+              </div>
+
+              <div class="stage-view-switch" role="group" aria-label="Viewport mode" id="viewSwitch">
+                <button class="seg-btn active" data-view="blueprint" type="button">Blueprint 2D</button>
+                <button class="seg-btn" data-view="3dworld" type="button">3D View</button>
+                <button class="seg-btn" data-view="3d" type="button">3D Floor Stack</button>
+                <button class="seg-btn" data-view="xray" type="button">Elevation X-Ray</button>
+                <button class="seg-btn" data-view="svg" type="button">Official SVG</button>
+              </div>
+
+              <div class="stage-clock-box">
+                <div class="clock-label">LEVEL FOOTPRINT</div>
+                <div class="clock-val" id="stageDimsVal">—</div>
+                <div class="clock-fin" id="stageLevelStatus">ALL LEVELS</div>
+              </div>
+            </div>
+
+            <!-- Campaign Progression Bar (shown on campaign levels) -->
+            <div class="campaign-bar" id="campaignBar" hidden>
+              <div class="campaign-bar-info">
+                <span class="camp-pill" id="campBarName">UNREAL</span>
+                <span class="camp-step" id="campBarStep">Level 02 of 39</span>
+              </div>
+              <div class="camp-nav-btns" id="campBarNav"></div>
+            </div>
+
+            <!-- Interactive Stage Viewport -->
+            <div class="canvas-wrap" id="canvasWrap">
+              <canvas id="webgl3dCanvas" class="webgl3d-canvas" hidden aria-hidden="true"></canvas>
+              <canvas id="stageCanvas" aria-label="Interactive Unreal map floor plan"></canvas>
+              <div class="svg-viewer-layer" id="svgViewerLayer" hidden>
+                <div class="svg-pan-stage" id="svgPanStage">
+                  <img id="officialSvgImg" alt="Official unreal-ai-toolkit SVG floor plan" draggable="false">
+                </div>
+              </div>
+
+              <!-- Loading veil -->
+              <div class="stage-loading" id="stageLoading" hidden>
+                <div class="loader-ring"></div>
+                <span>Loading BSP geometry…</span>
+              </div>
+
+              <!-- Hover Inspection HUD -->
+              <div class="inspect-tooltip" id="inspectTooltip" hidden></div>
+
+              <!-- Active Pathfinder / Ping Status Banner -->
+              <div class="focus-hud" id="routeHud" hidden>
+                <div class="focus-hud-head">
+                  <span class="focus-dot"></span>
+                  <span class="focus-rank" id="routeTag">BOT ROUTE</span>
+                  <span class="focus-name" id="routeTitle">Click start &amp; target</span>
+                  <button class="focus-clear" id="routeClear" type="button" title="Close route finder" aria-label="Close route finder">×</button>
+                </div>
+                <div class="focus-metrics" id="routeMetrics"></div>
+              </div>
+
+              <!-- Floating Viewport Tools -->
+              <div class="stage-float-tools">
+                <button class="float-tool" id="btnZoomIn" type="button" title="Zoom in (+)">+</button>
+                <button class="float-tool" id="btnZoomOut" type="button" title="Zoom out (-)">−</button>
+                <button class="float-tool" id="btnResetView" type="button" title="Reset camera / fit view (R)">◎</button>
+                <button class="float-tool" id="btnSnapshotPng" type="button" title="Download current viewport as PNG">⬇</button>
+                <button class="float-tool" id="btnFullscreen" type="button" title="Toggle fullscreen">⛶</button>
+              </div>
+
+              <div class="canvas-hint" id="canvasHint">Scroll zoom · Drag pan · Hover inspect · Click chips to ping</div>
+            </div>
+
+            <!-- Stage Control Deck -->
+            <div class="transport-deck">
+              <!-- Context Mode Row -->
+              <div class="deck-context-row" id="deckContextRow">
+                <!-- Blueprint 2D tools -->
+                <div class="ctx-panel" data-ctx="blueprint">
+                  <div class="ctrl-group">
+                    <button class="ctrl-btn ctrl-gold-toggle" id="btnRouteTool" type="button" title="Trace shortest Unreal bot path between two clicked points">
+                      ◈ Bot Route Finder
+                    </button>
+                    <button class="ctrl-btn" id="btnSweepToggle" type="button" title="Toggle tactical radar sweep">
+                      ◌ Radar Sweep
+                    </button>
+                    <button class="ctrl-btn active" id="btnBotsToggle2d" type="button" title="Simulate bots walking the real ReachSpec network">
+                      ● Live AI Bots
+                    </button>
+                  </div>
+                  <div class="ctrl-group">
+                    <span class="ctrl-label">PALETTE</span>
+                    <div class="pill-group" id="paletteGroup">
+                      <button class="pill-btn active" data-pal="atlas" type="button">Atlas</button>
+                      <button class="pill-btn" data-pal="holo" type="button">Holo</button>
+                      <button class="pill-btn" data-pal="thermal" type="button">Thermal</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3D View (Full WebGL Architecture) tools -->
+                <div class="ctx-panel" data-ctx="3dworld" hidden>
+                  <div class="ctrl-group">
+                    <span class="ctrl-label">SHADER</span>
+                    <div class="pill-group" id="world3dStyleGroup">
+                      <button class="pill-btn active" data-style="0" type="button">Studio</button>
+                      <button class="pill-btn" data-style="1" type="button">Hologram</button>
+                      <button class="pill-btn" data-style="2" type="button">Blueprint</button>
+                    </div>
+                  </div>
+                  <div class="ctrl-group">
+                    <button class="ctrl-btn active" id="btn3dCutaway" type="button" title="Dollhouse backface cutaway lets you look straight inside indoor rooms">◫ Cutaway</button>
+                    <button class="ctrl-btn" id="btn3dRoofs" type="button" title="Toggle overhead ceilings and roofs">⌂ Roofs</button>
+                    <button class="ctrl-btn active" id="btnAutoOrbitWorld" type="button">↻ Auto-Orbit</button>
+                    <button class="ctrl-btn active" id="btnBotsToggleWorld" type="button">● Live AI Bots</button>
+                  </div>
+                </div>
+
+                <!-- 3D Stack tools -->
+                <div class="ctx-panel" data-ctx="3d" hidden>
+                  <div class="ctrl-group slider-group">
+                    <label class="ctrl-label" for="explodeSlider">EXPLODE FLOORS</label>
+                    <input type="range" id="explodeSlider" min="0" max="260" value="100" step="5">
+                    <span class="slider-val" id="explodeVal">100%</span>
+                  </div>
+                  <div class="ctrl-group">
+                    <button class="ctrl-btn active" id="btnAutoOrbit" type="button">↻ Auto-Orbit</button>
+                    <button class="ctrl-btn active" id="btnBotsToggle3d" type="button">● Live AI Bots</button>
+                  </div>
+                </div>
+
+                <!-- X-Ray tools -->
+                <div class="ctx-panel" data-ctx="xray" hidden>
+                  <div class="ctrl-group">
+                    <span class="ctrl-label">CUTAWAY AXIS</span>
+                    <div class="pill-group" id="xrayAxisGroup">
+                      <button class="pill-btn active" data-axis="x" type="button">Long Axis (X)</button>
+                      <button class="pill-btn" data-axis="y" type="button">Cross Axis (Y)</button>
+                    </div>
+                  </div>
+                  <div class="ctrl-group">
+                    <button class="ctrl-btn active" id="btnXrayPaths" type="button">Bot Links</button>
+                    <button class="ctrl-btn active" id="btnXrayArcs" type="button">Warp &amp; Jump Arcs</button>
+                  </div>
+                </div>
+
+                <!-- Official SVG tools -->
+                <div class="ctx-panel" data-ctx="svg" hidden>
+                  <div class="ctrl-group">
+                    <span class="ctrl-label">TOOLKIT SHEET</span>
+                    <div class="pill-group" id="svgSheetPills"></div>
+                  </div>
+                  <div class="ctrl-group">
+                    <a class="ctrl-btn ctrl-play" id="btnDownloadSvgBar" href="#" download>⬇ SVG</a>
+                    <button class="ctrl-btn" id="btnDownloadSvgAsPngBar" type="button">⬇ PNG (2K)</button>
+                    <a class="ctrl-btn" id="btnOpenRawSvg" href="#" target="_blank" rel="noopener">Raw ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layer Toggle Strip (for 2D / 3D / X-Ray) -->
+              <div class="layers-row" id="layersRow">
+                <span class="ctrl-label">LAYERS</span>
+                <div class="layer-chips" id="layerChips">
+                  <button class="lchip active" data-layer="floors" type="button"><i style="background:#347886"></i>Floors</button>
+                  <button class="lchip active" data-layer="paths" type="button"><i style="background:#38e2ff"></i>Bot Paths</button>
+                  <button class="lchip active" data-layer="monsters" type="button"><i style="background:#ff5c5c"></i>Monsters</button>
+                  <button class="lchip active" data-layer="friendlies" type="button"><i style="background:#7fe3c8"></i>Nali &amp; Friendlies</button>
+                  <button class="lchip active" data-layer="weapons" type="button"><i style="background:#ffffff"></i>Weapons</button>
+                  <button class="lchip active" data-layer="powerups" type="button"><i style="background:#ec5cdc"></i>Power-ups</button>
+                  <button class="lchip active" data-layer="armor" type="button"><i style="background:#fac446"></i>Armor</button>
+                  <button class="lchip active" data-layer="health" type="button"><i style="background:#5cdc8c"></i>Health</button>
+                  <button class="lchip active" data-layer="specials" type="button"><i style="background:#ffd166"></i>Exits · Tele · Lifts</button>
+                  <button class="lchip active" data-layer="spawns" type="button"><i style="background:#eb4840"></i>Spawns</button>
+                  <button class="lchip" data-layer="ammo" type="button"><i style="background:#96aac8"></i>Ammo</button>
+                  <button class="lchip" data-layer="labels" type="button" title="Toggle on-map text labels"><i style="background:#e2eaf5"></i>Labels</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT TACTICAL INSPECTOR & SYMBOL LEGEND TOWER -->
+          <aside class="inspector-tower" aria-label="Level stack and symbol legend">
+            <div class="tower-head">
+              <div>
+                <div class="tower-title">FLOOR STACK &amp; LEGEND</div>
+                <div class="tower-sub">Slice levels · Click symbol to sonar-ping</div>
+              </div>
+              <span class="tower-count" id="towerLevelBadge">1 LEVEL</span>
+            </div>
+
+            <div class="inspector-body">
+              <!-- Campaign Exit Jumps (shown when map has exits) -->
+              <div class="insp-block" id="inspExitsBlock" hidden>
+                <div class="insp-kicker">
+                  <span>LEVEL EXITS</span>
+                  <span class="insp-meta" id="inspCampMeta">CAMPAIGN</span>
+                </div>
+                <div class="exit-jump-list" id="exitJumpList"></div>
+              </div>
+
+              <!-- Interactive Level Stack Diagram -->
+              <div class="insp-block">
+                <div class="insp-kicker">
+                  <span>ELEVATION BANDS</span>
+                  <span class="insp-meta" id="inspZSpan">—</span>
+                </div>
+                <div class="level-stack" id="levelStack"></div>
+              </div>
+
+              <!-- Interactive Symbol Legend & Manifest (click to sonar ping!) -->
+              <div class="insp-block">
+                <div class="insp-kicker">
+                  <span>SYMBOL LEGEND</span>
+                  <button class="insp-clear-ping" id="btnClearPing" type="button" hidden>Clear Ping ×</button>
+                </div>
+                <div class="manifest-chips" id="manifestChips"></div>
+              </div>
+
+              <!-- Compact Architectural Telemetry -->
+              <div class="insp-block">
+                <div class="insp-kicker"><span>MAP TELEMETRY</span></div>
+                <div class="dossier-grid" id="dossierGrid"></div>
+              </div>
+
+              <!-- Official Toolkit SVG Export Box -->
+              <div class="insp-block insp-svg-box">
+                <div class="insp-kicker">
+                  <span>EXPORT · SVG &amp; PNG</span>
+                  <button class="insp-export-link" id="btnExportMapQuick" type="button">Batch Export…</button>
+                </div>
+                <div class="insp-quick-exports">
+                  <button class="exp-pill-btn" id="btnExportCanvasPng" type="button" title="Save current Observatory view (2D/3D/X-Ray) as PNG">⬇ Current View PNG</button>
+                  <button class="exp-pill-btn unreal" id="btnExportAllQuick" type="button" title="Open Export All (ZIP) dialog">⬇ Export All (ZIP)</button>
+                </div>
+                <div class="svg-dl-list" id="svgDlList"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CAMPAIGN WORLD MAPS (UNREAL + RETURN TO NA PALI) -->
+    <section class="section section-alt" id="campaigns">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">02 · SINGLE-PLAYER CAMPAIGN WORLD MAPS</div>
+            <h2 class="section-title">Unreal (39 Levels) &amp; Return to Na Pali (20 Levels)</h2>
+          </div>
+          <p class="section-note">
+            Every single-player level traced automatically in level-exit order — from waking up aboard the crashed <em>Vortex Rikers</em> to the Skaarj Queen, plus the entire <em>Return to Na Pali</em> mission pack. Click any level to load it in the Observatory or download the full vector campaign poster.
+          </p>
+        </div>
+
+        <div class="camp-toolbar">
+          <div class="scope-tabs" id="campaignTabs" role="tablist" aria-label="Select Unreal campaign">
+            <button class="scope-btn active" data-camp="Unreal" type="button">Unreal (1998) <span>39</span></button>
+            <button class="scope-btn" data-camp="Return to Na Pali" type="button">Return to Na Pali <span>20</span></button>
+          </div>
+          <div class="camp-sheet-acts">
+            <button class="btn btn-glass btn-sm" id="btnToggleCampPoster" type="button">Show Full Campaign SVG Poster</button>
+            <a class="btn btn-unreal btn-sm" id="btnDlCampSvg" href="campaign/Unreal.svg" download="Unreal_Campaign_World_Map.svg">⬇ Campaign SVG</a>
+            <a class="btn btn-ghost btn-sm" id="btnOpenCampSvg" href="campaign/Unreal.svg" target="_blank" rel="noopener">Open Full SVG ↗</a>
+          </div>
+        </div>
+
+        <div class="camp-sheet-card" id="campPosterCard" hidden>
+          <div class="camp-sheet-head">
+            <div>
+              <div class="camp-sheet-title" id="campPosterTitle">Unreal — Campaign World Map</div>
+              <div class="camp-sheet-sub" id="campPosterSub">39 levels in level-exit order · full vector SVG sheet</div>
+            </div>
+            <div class="camp-sheet-acts">
+              <a class="btn btn-unreal btn-sm" id="btnDlCampSvgInner" href="campaign/Unreal.svg" download="Unreal_Campaign_World_Map.svg">⬇ Download SVG</a>
+              <button class="btn btn-ghost btn-sm" id="btnCloseCampPoster" type="button">Hide Poster ×</button>
+            </div>
+          </div>
+          <div class="camp-sheet-preview">
+            <img id="campPosterImg" src="" alt="Unreal Campaign World Map SVG" loading="lazy">
+          </div>
+        </div>
+
+        <div class="camp-chain-grid" id="campChainGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: COMPLETE 103-MAP VISUAL GALLERY -->
+    <section class="section" id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">03 · COMPLETE 103-MAP BLUEPRINT GALLERY</div>
+            <h2 class="section-title">Every Unreal Gold &amp; Return to Na Pali Map</h2>
+          </div>
+          <p class="section-note">
+            Every silhouette below is extracted from the real walkable BSP geometry of the compiled <code>.unr</code> packages (versions 60–69). Filter by campaign, Deathmatch, monster family, designer, or weapon — click any card to inspect it live.
+          </p>
+        </div>
+
+        <div class="ledger-toolbar">
+          <div class="scope-tabs" id="galleryModeTabs" role="tablist" aria-label="Filter maps by campaign or mode">
+            <button class="scope-btn active" data-mode="ALL" type="button">All <span>103</span></button>
+            <button class="scope-btn" data-mode="UNREAL_SP" type="button">Unreal Campaign <span>39</span></button>
+            <button class="scope-btn" data-mode="RTNP_SP" type="button">Return to Na Pali <span>20</span></button>
+            <button class="scope-btn" data-mode="DM" type="button">Deathmatch <span>20</span></button>
+            <button class="scope-btn" data-mode="MISC" type="button">Misc &amp; Intermissions <span>24</span></button>
+          </div>
+
+          <div class="ledger-filters">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="gallerySearch" placeholder="Search map, designer, monster, weapon, song…" autocomplete="off">
+              <button class="search-clear" id="gallerySearchClear" type="button" hidden aria-label="Clear search">×</button>
+            </div>
+            <button class="btn btn-glass btn-sm" id="btnExportGallery" type="button" title="Batch export filtered or all 103 maps as SVG / PNG ZIP">⬇ Export Maps (ZIP)</button>
+          </div>
+        </div>
+
+        <div class="trait-bar">
+          <div class="quick-pills" id="traitPills">
+            <button class="qpill active" data-trait="all" type="button">All</button>
+            <button class="qpill" data-trait="multi" type="button">Multi-Level (2+ Floors)</button>
+            <button class="qpill" data-trait="boss" type="button">Bosses</button>
+            <button class="qpill" data-trait="skaarj" type="button">Skaarj</button>
+            <button class="qpill" data-trait="udamage" type="button">Energy Amp</button>
+            <button class="qpill" data-trait="belt" type="button">Shield Belt</button>
+            <button class="qpill" data-trait="teleporter" type="button">Teleporters</button>
+            <button class="qpill" data-trait="lift" type="button">Lifts</button>
+            <button class="qpill" data-trait="generated" type="button">AI MapGen</button>
+          </div>
+          <span class="gallery-count" id="galleryCount">Showing 103 of 103 Unreal maps</span>
+        </div>
+
+        <div class="blueprint-grid" id="blueprintGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ARCHITECTURAL LEDGER -->
+    <section class="section section-alt" id="ledger">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">04 · COMPLETE ARCHITECTURAL LEDGER</div>
+            <h2 class="section-title">Compare Dimensions, Monsters &amp; Bot Meshes</h2>
+          </div>
+          <p class="section-note">
+            Sort all 103 Unreal Gold &amp; Return to Na Pali maps by floor area, vertical elevation span, multi-level stack depth, monster population, arsenal count, or Unreal Engine 1 bot path complexity.
+          </p>
+        </div>
+
+        <div class="ledger-meta-bar">
+          <span id="ledgerCount">103 Unreal maps (59 campaign · 20 DM · 24 misc)</span>
+          <span class="ledger-tip">Scale: 52.5 Unreal Units ≈ 1 meter · Click any column header to sort</span>
+        </div>
+
+        <div class="table-shell">
+          <table class="ledger-table" id="ledgerTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="mode">Mode <i class="sort-ic"></i></th>
+                <th class="sortable active-sort" data-sort="name">Map <i class="sort-ic">▲</i></th>
+                <th class="sortable" data-sort="author">Designer <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="levels">Lvl <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="areaM2">Area <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="dz">ΔZ <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="monsters">Mons <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="weapons">Wpns <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="thingsTotal">Actors <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="navLinks">Paths <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="song">Music <i class="sort-ic"></i></th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ARCHITECTURAL RECORDS & DESIGNERS -->
+    <section class="section" id="records">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">05 · ARCHITECTURAL RECORDS &amp; DESIGNERS</div>
+            <h2 class="section-title">Extremes of the Unreal (1998) Atlas</h2>
+          </div>
+          <p class="section-note">
+            From the 6-story labyrinth of Nali Castle and the 80-monster climb up The Sunspire to the vast valleys of Na Pali — click any record card to inspect the champion map, or click a designer to filter their work.
+          </p>
+        </div>
+
+        <div class="records-hero-grid" id="recordsHeroGrid"></div>
+
+        <div class="dual-box">
+          <div class="dual-head">
+            <span class="card-kicker">UNREAL (1998) &amp; RETURN TO NA PALI LEVEL DESIGNERS</span>
+            <span class="dual-hint">Click any designer to filter the blueprint gallery above</span>
+          </div>
+          <div class="dual-chips" id="authorChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: HOW THESE BLUEPRINTS WERE MADE (UNREAL AI TOOLKIT COMING SOON) -->
+    <section class="section section-alt venue-section" id="toolkit">
+      <div class="venue-glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="venue-grid">
+          <div class="venue-copy">
+            <div class="kicker">06 · HOW THESE BLUEPRINTS WERE MADE</div>
+            <h2 class="venue-title">Zero UnrealEd.<br><span>Pure UE1 .unr Binary Parsing.</span></h2>
+            <p class="venue-desc">
+              Every floor plan, SVG sheet, WebGL 3D mesh, campaign exit graph, monster coordinate, and ReachSpec path on this page was extracted directly from compiled Unreal Gold &amp; Return to Na Pali <code>.unr</code> packages (versions 60–69, including legacy separate-object BSP databases) using the upcoming <strong>Unreal AI Toolkit</strong>. The public GitHub repository is currently being prepared and is not published yet.
+            </p>
+
+            <div class="venue-ctas">
+              <a class="btn btn-unreal btn-lg" href="../../toolkit/#horizon">
+                See Unreal AI Toolkit Roadmap →
+              </a>
+              <a class="btn btn-glass btn-lg" href="../../toolkit/">
+                Browse 4 Live AI Toolkits
+              </a>
+              <a class="btn btn-ghost btn-lg" href="../">
+                ← Map Atlas Hub
+              </a>
+            </div>
+          </div>
+
+          <aside class="ticket" aria-label="Unreal AI Toolkit publication status">
+            <div class="ticket-radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+
+            <div class="ticket-head">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>UPCOMING OPEN-SOURCE RELEASE · PYTHON · UNREAL 227</span>
+            </div>
+
+            <div class="ticket-brand">unreal-ai-toolkit<em> · atlas</em></div>
+            <div class="ticket-mode">Sister project to UT99, UT2003, UT2004 &amp; UT4 AI Toolkits</div>
+
+            <div class="ticket-ip-k">Repository status</div>
+            <div class="ticket-ip" style="justify-content:space-between;">
+              <code>GitHub repo not published yet</code>
+              <span class="soon-pill">Coming Soon</span>
+            </div>
+
+            <div class="ub" role="region" aria-label="What Unreal AI Toolkit extracts">
+              <div class="ub-bar"><span>BINARY .UNR PARSER</span><span>v60–69 · OLDUNREAL 227</span></div>
+              <div class="ub-row">
+                <span class="ub-name">103 maps · 2 campaigns · 1,408 monsters · 59,879 paths</span>
+              </div>
+            </div>
+
+            <div class="ticket-links">
+              <a href="../../toolkit/#horizon">Toolkit Roadmap →</a>
+              <a href="../ut99/">UT99 Map Atlas →</a>
+              <a href="../ut2003/">UT2003 Map Atlas →</a>
+              <a href="../ut2004/">UT2004 Map Atlas →</a>
+              <a href="../ut4/">UT4 Map Atlas →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <div class="footer-brand">UNREAL (1998) MAP ATLAS</div>
+        <p class="footer-copy">
+          Architectural floor plans, live WebGL 3D views, campaign world maps, and downloadable SVGs for all 103 Unreal Gold &amp; Return to Na Pali maps, extracted with the upcoming <strong>unreal-ai-toolkit</strong> (public GitHub repo coming soon).
+          Also explore <a class="inline-link" href="../ut99/">UT99</a>, <a class="inline-link" href="../ut2003/">UT2003</a>, <a class="inline-link" href="../ut2004/">UT2004</a>, and <a class="inline-link" href="../ut4/">UT4</a> Map Atlases.
+          Unreal &amp; Return to Na Pali are copyright Epic Games, Digital Extremes, and Legend Entertainment. Unofficial fan project.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-ghost btn-sm" href="../">← Atlas Hub</a>
+        <a class="btn btn-glass btn-sm" href="../ut99/">UT99</a>
+        <a class="btn btn-glass btn-sm" href="../ut2003/">UT2003</a>
+        <a class="btn btn-glass btn-sm" href="../ut2004/">UT2004</a>
+        <a class="btn btn-glass btn-sm" href="../ut4/">UT4</a>
+        <a class="btn btn-ghost btn-sm" href="../../toolkit/">AI Toolkits</a>
+        <a class="btn btn-ghost btn-sm" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EXPORT & BATCH DOWNLOAD MODAL -->
+  <div class="modal-backdrop" id="exportModal" hidden role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">UNREAL (1998) MAP ATLAS · EXPORT ENGINE</div>
+          <h3 class="modal-title" id="exportModalTitle">Export Floor Plans (SVG &amp; PNG)</h3>
+        </div>
+        <button class="modal-close" id="btnCloseExport" type="button" aria-label="Close export modal">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="exp-field">
+          <label class="exp-label">1. WHICH MAPS TO EXPORT</label>
+          <div class="exp-seg" id="expScopeGroup">
+            <button class="exp-opt" data-scope="current" type="button">
+              <strong id="expScopeCurName">Current Map</strong>
+              <span id="expScopeCurSub">Active level</span>
+            </button>
+            <button class="exp-opt" data-scope="filtered" type="button">
+              <strong>Filtered View</strong>
+              <span id="expScopeFiltSub">103 maps</span>
+            </button>
+            <button class="exp-opt" data-scope="unreal_sp" type="button">
+              <strong>Unreal Campaign</strong>
+              <span>39 SP levels</span>
+            </button>
+            <button class="exp-opt" data-scope="rtnp_sp" type="button">
+              <strong>Return to Na Pali</strong>
+              <span>20 SP levels</span>
+            </button>
+            <button class="exp-opt" data-scope="dm" type="button">
+              <strong>Classic DM</strong>
+              <span>20 DM arenas</span>
+            </button>
+            <button class="exp-opt active" data-scope="all" type="button">
+              <strong>All 103 Maps</strong>
+              <span>Complete archive</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="exp-row-2">
+          <div class="exp-field">
+            <label class="exp-label">2. FILE FORMAT</label>
+            <div class="exp-seg" id="expFormatGroup">
+              <button class="exp-opt active" data-format="svg" type="button">
+                <strong>SVG</strong>
+                <span>Crisp vector</span>
+              </button>
+              <button class="exp-opt" data-format="png" type="button">
+                <strong>PNG</strong>
+                <span>Raster image</span>
+              </button>
+              <button class="exp-opt" data-format="both" type="button">
+                <strong>SVG + PNG</strong>
+                <span>Both formats</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="exp-field">
+            <label class="exp-label">3. FLOOR SHEETS</label>
+            <div class="exp-seg" id="expSheetsGroup">
+              <button class="exp-opt active" data-sheets="overview" type="button">
+                <strong>1 per Map</strong>
+                <span>Overview sheet</span>
+              </button>
+              <button class="exp-opt" data-sheets="all" type="button">
+                <strong>All Levels</strong>
+                <span>Every L1..Ln + all</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-field" id="expResField" hidden>
+          <label class="exp-label">PNG RESOLUTION</label>
+          <div class="exp-seg" id="expResGroup">
+            <button class="exp-opt active" data-res="2048" type="button">
+              <strong>2048 × 1152</strong>
+              <span>2K crisp (faster)</span>
+            </button>
+            <button class="exp-opt" data-res="3840" type="button">
+              <strong>3840 × 2160</strong>
+              <span>4K ultra</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="exp-summary" id="expSummary">
+          Ready to export official floor plans.
+        </div>
+
+        <div class="exp-progress-wrap" id="expProgressWrap" hidden>
+          <div class="exp-progress-head">
+            <span id="expProgText">Preparing export…</span>
+            <span id="expProgPct">0%</span>
+          </div>
+          <div class="exp-progress-track">
+            <div class="exp-progress-fill" id="expProgFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-ghost btn-sm" id="btnExpSingleViewPng" type="button" title="Download the live Observatory canvas exactly as shown">
+          ⬇ Current View PNG
+        </button>
+        <div class="modal-foot-right">
+          <button class="btn btn-ghost btn-sm" id="btnCancelExport" type="button" hidden>Cancel</button>
+          <button class="btn btn-unreal btn-sm" id="btnStartExport" type="button">⬇ Download Archive</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../symbols.js?v=4" defer></script>
+  <script src="../map3d.js?v=3" defer></script>
+  <script src="app.js?v=1" defer></script>
+  <script src="../../assets/js/portal-nav.js?v=7" defer></script>
+  <script data-goatcounter="https://bustacell.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

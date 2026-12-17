@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4096" height="2304" viewBox="0 0 4096 2304">
+<rect width="100%" height="100%" fill="#090e18"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M-2183.8,-79.4L-1276.2,3805.5 M-1112.1,-329.8L-204.5,3555.2 M-40.4,-580.2L867.2,3304.8 M1031.3,-830.6L1938.9,3054.4 M2103,-1080.9L3010.7,2804 M3174.7,-1331.3L4082.4,2553.7 M-1273,-716L3415.8,-1811.5 M-1022.6,355.7L3666.1,-739.7 M-772.2,1427.4L3916.5,332 M-521.8,2499.1L4166.9,1403.7 M-271.5,3570.8L4417.3,2475.4" fill="none" stroke="#182234" stroke-width="1" opacity="0.550"/>
+<path d="M1861.4,1059.4L1630.6,1113.3L1426,1161.1L1355.6,859.6L1339.9,792.7L1391.2,710L1493.9,544.8L1545.2,462.1L1579.2,524.9L1799.6,932.5L1833.5,995.2L1856.1,1037Z M1355.6,859.6L1426,1161.1L689.2,1333.2L315.1,1244L221.2,842.1L143,507.2L1265.1,774.8L1339.9,792.7Z M1861.4,1059.4L1856.1,1037L1867.4,1057.9Z M2035.1,1802.9L1632.2,1741.6L1559,1730.4L1543.3,1663.4L1527.7,1596.5L1512,1529.5L1496.4,1462.5L1426,1161.1L1630.6,1113.3L1683.5,1171.5L1958.4,1474.6Z M1958.4,1474.6L1683.5,1171.5L1877,1126.3Z M1877,1126.3L1683.5,1171.5L1630.6,1113.3L1861.4,1059.4Z M1426,1161.1L1496.4,1462.5L1512,1529.5L1437.2,1511.6L689.2,1333.2Z M2218.2,1830.7L2035.1,1802.9L1958.4,1474.6L2291.4,1841.9Z M1958.4,1474.6L1877,1126.3L1901.4,1120.6L2229.2,1726.9L2257.5,1779.1L2291.4,1841.9Z M1856.1,1037L1833.5,995.2L1845.7,992.4Z M1845.7,992.4L1833.5,995.2L1799.6,932.5L1830.1,925.4Z" fill="#16485c" stroke="#16485c" stroke-width="0.9"/>
+<path d="M1830.1,925.4L1799.6,932.5L1579.2,524.9L1545.2,462.1L1616.7,465.6L1723.9,470.9Z" fill="#174a5d" stroke="#174a5d" stroke-width="0.9"/>
+<path d="M2229.2,1726.9L1901.4,1120.6L2069.3,1081.4Z" fill="#174a5e" stroke="#174a5e" stroke-width="0.9"/>
+<path d="M2052.7,1014.6L1867.4,1057.9L1856.1,1037L1845.7,992.4L2036.2,947.9Z" fill="#184b5f" stroke="#184b5f" stroke-width="0.9"/>
+<path d="M2019.6,881.1L1830.1,925.4L1723.9,470.9L1920.4,480.5Z" fill="#1b4f63" stroke="#1b4f63" stroke-width="0.9"/>
+<path d="M2257.5,1779.1L2229.2,1726.9L2069.3,1081.4L2453.8,991.6L2446.7,1028.5L2413,1204.9L2361.4,1475.3L2305.5,1767.9L2291.4,1841.9Z" fill="#1c5164" stroke="#1c5164" stroke-width="0.9"/>
+<path d="M2631.7,879.4L2779,845L2927.6,1057.5L2970,1118.2L2913.5,1178.5L2348,1781.6L2291.4,1841.9L2305.5,1767.9L2361.4,1475.3L2413,1204.9L2446.7,1028.5L2453.8,991.6L2467.9,917.6Z" fill="#1d5365" stroke="#1d5365" stroke-width="0.9"/>
+<path d="M2069.3,1081.4L2052.7,1014.6L2363.7,942L2467.9,917.6L2453.8,991.6Z" fill="#20586a" stroke="#20586a" stroke-width="0.9"/>
+<path d="M2363.7,942L2052.7,1014.6L2036.2,947.9L2482,843.7L2467.9,917.6Z" fill="#215a6b" stroke="#215a6b" stroke-width="0.9"/>
+<path d="M2036.2,947.9L2019.6,881.1L2496.2,769.8L2482,843.7Z" fill="#215a6c" stroke="#215a6c" stroke-width="0.9"/>
+<path d="M2019.6,881.1L1920.4,480.5L2474.1,507.5L2545.6,511L2531.5,584.9L2503.2,732.8L2496.2,769.8Z" fill="#266273" stroke="#266273" stroke-width="0.9"/>
+<path d="M2588,571.7L2779,845L2631.7,879.4L2467.9,917.6L2482,843.7L2496.2,769.8L2503.2,732.8L2531.5,584.9L2545.6,511Z" fill="#276374" stroke="#276374" stroke-width="0.9"/>
+<path d="M1761.1,932.7L1794.6,924.8L1828.1,917L1830.1,925.4L1832,933.8L1798.5,941.6L1765,949.4Z M1830.1,925.4L1828.1,917L1895.1,901.4L1897,909.7Z M1877,1126.3L1879,1134.7L1845.5,1142.5L1812,1150.4L1810,1142Z M1877,1126.3L1810,1142L1808.1,1133.6L1841.6,1125.8L1875,1118Z M1877,1126.3L1944,1110.7L1945.9,1119.1L1879,1134.7Z" fill="#2e6e7d" stroke="#2e6e7d" stroke-width="0.9"/>
+<path d="M1912.7,976.7L1979.7,961.1L1995.3,1028.1L1928.3,1043.7Z" fill="#327483" stroke="#327483" stroke-width="0.9"/>
+<path d="M2631.7,879.4L2363.7,942L2324.6,774.5L2592.5,711.9Z M1917.1,1430.4L1919.1,1438.8L1910.7,1440.7L1908.8,1432.4Z M2631.7,879.4L2655.1,979.9L2387.2,1042.5L2363.7,942Z M2235.9,1175.8L2507.4,1220.5L2462.7,1492L2191.2,1447.3Z" fill="#7b8e82" stroke="#7b8e82" stroke-width="0.9"/>
+<path d="M1926.8,1414.9L1929.7,1427.5L1934.6,1448.4L1922,1451.3L1901.1,1456.2L1898.2,1443.7L1896.2,1435.3L1893.3,1422.7Z" fill="#969680" stroke="#969680" stroke-width="0.9"/>
+<path d="M1870.8,986.5L1879.2,984.5L1887.6,982.6L1903.2,1049.6L1894.8,1051.5L1886.5,1053.5Z" fill="#c6aa74" stroke="#c6aa74" stroke-width="0.9"/>
+<path d="M1830.1,925.4L1897,909.7L1912.7,976.7L1879.2,984.5L1845.7,992.4Z M1861.4,1059.4L1894.8,1051.5L1928.3,1043.7L1944,1110.7L1877,1126.3Z" fill="#d6b070" stroke="#d6b070" stroke-width="0.9"/>
+<path d="M1512,1529.5L1559,1730.4L1632.2,1741.6L2030.7,1802.2L2035.1,1802.9L2035.2,1802.9L2218.2,1830.7L2291.4,1841.9L2348,1781.6L2913.5,1178.5L2970,1118.2L2927.6,1057.5L2784.5,852.8L2779,845L2779,845L2779,845L2588,571.7L2545.6,511L2474.1,507.5L1925.2,480.7L1920.4,480.5L1920.4,480.5L1723.9,470.9L1616.7,465.6L1545.2,462.1L1339.9,792.7L143,507.2L315.1,1244L680.1,1331.1L1512,1529.5Z M2052.7,1014.6L2069.3,1081.4L1944,1110.7L1928.3,1043.7L2052.7,1014.6Z M1897,909.7L2019.6,881.1L2036.2,947.9L1912.7,976.7L1897,909.7Z" fill="none" stroke="#e2eaf5" stroke-width="2.4" opacity="0.950"/>
+<circle cx="2337.6" cy="1331.9" r="22.8" fill="#090e18" stroke="#78ffaa" stroke-width="3"/>
+<path d="M2355.2,1327.8L2331.2,1346.3L2334.7,1332.6L2325.5,1321.9Z" fill="#78ffaa"/>
+<path d="M3084.4,143L3084.4,2161" fill="none" stroke="#3c4a62" stroke-width="1.4"/>
+<text x="3206" y="163" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="20.0" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="hanging" letter-spacing="7.00">UNREAL MAP ATLAS</text>
+<text x="3206" y="217" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="72.0" font-weight="bold" fill="#e2eaf5" text-anchor="start" dominant-baseline="hanging">INTER13</text>
+<text x="3206" y="307" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="25.0" font-weight="normal" fill="#e2be78" text-anchor="start" dominant-baseline="hanging" letter-spacing="6.25">FLOOR PLAN</text>
+<text x="3206" y="379" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="17.0" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="hanging" letter-spacing="5.44">SYMBOL LEGEND</text>
+<circle cx="3223.5" cy="438.5" r="18.6" fill="#090e18" stroke="#78ffaa" stroke-width="2.5"/>
+<path d="M3238.2,438.5L3215.7,448.7L3221,438.5L3215.7,428.3Z" fill="#78ffaa"/>
+<text x="3255.2" y="438.5" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="18.0" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.44">LEVEL START</text>
+<text x="3206" y="1987" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="16.0" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="hanging" letter-spacing="5.12">FLOOR HEIGHT</text>
+<path d="M3206,2021L3221.7,2021L3221.7,2036L3206,2036Z" fill="#16485c"/>
+<path d="M3221.2,2021L3236.9,2021L3236.9,2036L3221.2,2036Z" fill="#184b5e"/>
+<path d="M3236.4,2021L3252.2,2021L3252.2,2036L3236.4,2036Z" fill="#194d61"/>
+<path d="M3251.7,2021L3267.4,2021L3267.4,2036L3251.7,2036Z" fill="#1b5063"/>
+<path d="M3266.9,2021L3282.6,2021L3282.6,2036L3266.9,2036Z" fill="#1d5366"/>
+<path d="M3282.1,2021L3297.9,2021L3297.9,2036L3282.1,2036Z" fill="#1f5668"/>
+<path d="M3297.4,2021L3313.1,2021L3313.1,2036L3297.4,2036Z" fill="#20586a"/>
+<path d="M3312.6,2021L3328.3,2021L3328.3,2036L3312.6,2036Z" fill="#225b6d"/>
+<path d="M3327.8,2021L3343.6,2021L3343.6,2036L3327.8,2036Z" fill="#245e6f"/>
+<path d="M3343.1,2021L3358.8,2021L3358.8,2036L3343.1,2036Z" fill="#256172"/>
+<path d="M3358.3,2021L3374.1,2021L3374.1,2036L3358.3,2036Z" fill="#276374"/>
+<path d="M3373.6,2021L3389.3,2021L3389.3,2036L3373.6,2036Z" fill="#296676"/>
+<path d="M3388.8,2021L3404.5,2021L3404.5,2036L3388.8,2036Z" fill="#2b6979"/>
+<path d="M3404,2021L3419.8,2021L3419.8,2036L3404,2036Z" fill="#2c6c7b"/>
+<path d="M3419.3,2021L3435,2021L3435,2036L3419.3,2036Z" fill="#2e6e7e"/>
+<path d="M3434.5,2021L3450.2,2021L3450.2,2036L3434.5,2036Z" fill="#307180"/>
+<path d="M3449.7,2021L3465.5,2021L3465.5,2036L3449.7,2036Z" fill="#317482"/>
+<path d="M3465,2021L3480.7,2021L3480.7,2036L3465,2036Z" fill="#337685"/>
+<path d="M3480.2,2021L3495.9,2021L3495.9,2036L3480.2,2036Z" fill="#387986"/>
+<path d="M3495.4,2021L3511.2,2021L3511.2,2036L3495.4,2036Z" fill="#407c85"/>
+<path d="M3510.7,2021L3526.4,2021L3526.4,2036L3510.7,2036Z" fill="#497e85"/>
+<path d="M3525.9,2021L3541.7,2021L3541.7,2036L3525.9,2036Z" fill="#518184"/>
+<path d="M3541.2,2021L3556.9,2021L3556.9,2036L3541.2,2036Z" fill="#598384"/>
+<path d="M3556.4,2021L3572.1,2021L3572.1,2036L3556.4,2036Z" fill="#628683"/>
+<path d="M3571.6,2021L3587.4,2021L3587.4,2036L3571.6,2036Z" fill="#6a8983"/>
+<path d="M3586.9,2021L3602.6,2021L3602.6,2036L3586.9,2036Z" fill="#728b82"/>
+<path d="M3602.1,2021L3617.8,2021L3617.8,2036L3602.1,2036Z" fill="#7b8e82"/>
+<path d="M3617.3,2021L3633.1,2021L3633.1,2036L3617.3,2036Z" fill="#839081"/>
+<path d="M3632.6,2021L3648.3,2021L3648.3,2036L3632.6,2036Z" fill="#8c9381"/>
+<path d="M3647.8,2021L3663.5,2021L3663.5,2036L3647.8,2036Z" fill="#949580"/>
+<path d="M3663,2021L3678.8,2021L3678.8,2036L3663,2036Z" fill="#9b987f"/>
+<path d="M3678.3,2021L3694,2021L3694,2036L3678.3,2036Z" fill="#a19b7d"/>
+<path d="M3693.5,2021L3709.3,2021L3709.3,2036L3693.5,2036Z" fill="#a89d7b"/>
+<path d="M3708.8,2021L3724.5,2021L3724.5,2036L3708.8,2036Z" fill="#afa07a"/>
+<path d="M3724,2021L3739.7,2021L3739.7,2036L3724,2036Z" fill="#b5a378"/>
+<path d="M3739.2,2021L3755,2021L3755,2036L3739.2,2036Z" fill="#bca577"/>
+<path d="M3754.5,2021L3770.2,2021L3770.2,2036L3754.5,2036Z" fill="#c2a875"/>
+<path d="M3769.7,2021L3785.4,2021L3785.4,2036L3769.7,2036Z" fill="#c9ab73"/>
+<path d="M3784.9,2021L3800.7,2021L3800.7,2036L3784.9,2036Z" fill="#cfad72"/>
+<path d="M3800.2,2021L3815.9,2021L3815.9,2036L3800.2,2036Z" fill="#d6b070"/>
+<text x="3206" y="2053" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="central" letter-spacing="2.70">LOW</text>
+<text x="3815.4" y="2053" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" fill="#8ca0be" text-anchor="end" dominant-baseline="central" letter-spacing="2.70">HIGH</text>
+<path d="M3206,2121L3756.2,2121" fill="none" stroke="#e2eaf5" stroke-width="2.4"/>
+<path d="M3206,2111L3206,2121 M3343.5,2115L3343.5,2121 M3481.1,2115L3481.1,2121 M3618.7,2115L3618.7,2121 M3756.2,2111L3756.2,2121" fill="none" stroke="#e2eaf5" stroke-width="2"/>
+<text x="3206" y="2145" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="14.0" font-weight="normal" fill="#a0b0c8" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="3756.2" y="2145" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="14.0" font-weight="normal" fill="#a0b0c8" text-anchor="middle" dominant-baseline="central" letter-spacing="2.10">256 UU</text>
+</g>
+</svg>

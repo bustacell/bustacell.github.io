@@ -1,4 +1,4 @@
-/* Shared UT99, UT2004 & UT4 Map Atlas — Unified Distinct Symbol Library
+/* Shared Unreal (1998), UT99, UT2003, UT2004 & UT4 Map Atlas — Unified Distinct Symbol Library
  * Declarative vector primitives in normalized [-1, +1] icon space so the exact same
  * crisp symbols render on the 2D Blueprint Canvas AND inside the Symbol Legend panel.
  */
@@ -66,7 +66,7 @@
         return { key: "wpn_flak", group: "weapons", color: "#ffab38", radius: 7.0, legendName: "Flak Cannon" };
       }
       if (cls === "rocketlauncher" || cls === "ut_eightball" || cls === "eightball") {
-        return { key: "wpn_rocket", group: "weapons", color: "#ff5e5e", radius: 7.2, legendName: "Rocket Launcher" };
+        return { key: "wpn_rocket", group: "weapons", color: "#ff5e5e", radius: 7.2, legendName: cls === "eightball" ? "Eightball Launcher" : "Rocket Launcher" };
       }
       if ((cls === "sniperrifle" && game === "ut2004") || cls === "lightningrifle") {
         return { key: "wpn_lightning", group: "weapons", color: "#5ce8ff", radius: 7.2, legendName: cls === "lightningrifle" ? "Lightning Rifle" : "Lightning Gun" };
@@ -84,13 +84,31 @@
         return { key: "wpn_bio", group: "weapons", color: "#a4ff3d", radius: 7.0, legendName: "Bio-Rifle" };
       }
       if (cls === "ripper" || cls === "razorjack") {
-        return { key: "wpn_ripper", group: "weapons", color: "#9ad8ff", radius: 7.0, legendName: "Ripper" };
+        return { key: "wpn_ripper", group: "weapons", color: "#9ad8ff", radius: 7.0, legendName: cls === "razorjack" ? "Razorjack" : "Ripper" };
+      }
+      if (cls === "stinger") {
+        return { key: "wpn_stinger", group: "weapons", color: "#7fe3c8", radius: 7.0, legendName: "Stinger" };
+      }
+      if (cls === "automag") {
+        return { key: "wpn_automag", group: "weapons", color: "#d8e4f5", radius: 6.4, legendName: "AutoMag" };
+      }
+      if (cls === "dispersionpistol") {
+        return { key: "wpn_dispersion", group: "weapons", color: "#6ef2c4", radius: 6.8, legendName: "Dispersion Pistol" };
+      }
+      if (cls === "carifle") {
+        return { key: "wpn_carifle", group: "weapons", color: "#9fd6ff", radius: 7.0, legendName: "Combat Assault Rifle" };
+      }
+      if (cls === "quadshot") {
+        return { key: "wpn_quadshot", group: "weapons", color: "#ffba68", radius: 7.0, legendName: "QuadShot" };
+      }
+      if (cls === "rifleround" || cls === "carifleclip") {
+        return { key: "ammo_mag", group: "pickups", color: "#9bb2d4", radius: 4.4, legendName: cls === "rifleround" ? "Rifle Rounds" : "CAR Clip" };
       }
       if (cls === "onsavril") {
         return { key: "wpn_avril", group: "weapons", color: "#ff844b", radius: 7.2, legendName: "AVRiL" };
       }
       if (cls === "onsgrenadelauncher" || cls === "grenadelauncher") {
-        return { key: "wpn_grenade", group: "weapons", color: "#e8b85a", radius: 7.0, legendName: cls === "grenadelauncher" ? "Bio-Grenade Launcher" : "Grenade Launcher" };
+        return { key: "wpn_grenade", group: "weapons", color: "#e8b85a", radius: 7.0, legendName: game === "ut4" ? "Bio-Grenade Launcher" : "Grenade Launcher" };
       }
       if (cls === "onsminelayer") {
         return { key: "wpn_mines", group: "weapons", color: "#ff7597", radius: 7.2, legendName: "Mine Layer" };
@@ -126,35 +144,78 @@
 
     if (c === "health") {
       if (s === "KEG" || cls.includes("superhealth") || cls === "healthpack" || cls === "health_large") {
-        return { key: "hlth_keg", group: "pickups", color: "#5cdc8c", radius: 7.4, legendName: "Big Keg O' Health (+100)" };
+        return { key: "hlth_keg", group: "pickups", color: "#5cdc8c", radius: 7.4, legendName: game === "unreal" ? "Super Health (+100)" : "Big Keg O' Health (+100)" };
       }
-      if (cls.includes("minihealth") || cls.includes("vial") || cls === "health_small") {
-        return { key: "hlth_vial", group: "pickups", color: "#6ef2c4", radius: 4.8, legendName: "Health Vial (+5)" };
+      if (cls === "nalifruit") {
+        return { key: "hlth_fruit", group: "pickups", color: "#7fe3c8", radius: 5.2, legendName: "Nali Fruit" };
+      }
+      if (cls.includes("minihealth") || cls.includes("vial") || cls === "health_small" || cls === "bandages") {
+        return { key: "hlth_vial", group: "pickups", color: "#6ef2c4", radius: 4.8, legendName: cls === "bandages" ? "Bandages (+5)" : "Health Vial (+5)" };
       }
       return { key: "hlth_pack", group: "pickups", color: "#5cdc8c", radius: 5.5, legendName: it.l || "Health Pack" };
     }
 
     if (c === "armor") {
-      if (cls.includes("supershield") || cls.includes("shieldbelt") || s === "BELT" || s === "+100 SHIELD") {
+      if (cls.includes("supershield") || cls.includes("shieldbelt") || cls === "powershield" || s === "BELT" || s === "+100 SHIELD") {
         return { key: "arm_super", group: "pickups", color: "#ffd147", radius: 7.2, legendName: it.l || "Super Shield" };
       }
       if (cls.includes("thighpads") || s === "PADS") {
         return { key: "arm_pads", group: "pickups", color: "#e6b84c", radius: 6.2, legendName: "Thigh Pads" };
       }
+      if (cls === "toxinsuit" || cls === "asbestossuit") {
+        return { key: "arm_suit", group: "pickups", color: cls === "toxinsuit" ? "#a4ff3d" : "#ff963c", radius: 6.4, legendName: it.l || "Hazard Suit" };
+      }
       return { key: "arm_shield", group: "pickups", color: "#fac446", radius: 6.2, legendName: it.l || "Shield / Armor" };
     }
 
     if (c === "powerup") {
-      if (cls.includes("invis") || cls.includes("stealth")) {
-        return { key: "pwr_invis", group: "pickups", color: "#b59eff", radius: 7.8, legendName: "Invisibility" };
+      if (cls.includes("invis") || cls.includes("stealth") || cls === "cloak") {
+        return { key: "pwr_invis", group: "pickups", color: "#b59eff", radius: 7.8, legendName: cls === "cloak" ? "Cloak" : "Invisibility" };
       }
       if (cls.includes("jumpboot")) {
-        return { key: "pwr_boots", group: "pickups", color: "#ff8ae2", radius: 7.8, legendName: game === "ut4" ? "Jump Boots" : "AntiGrav Boots" };
+        return { key: "pwr_boots", group: "pickups", color: "#ff8ae2", radius: 7.8, legendName: (game === "ut4" || game === "unreal") ? "Jump Boots" : "AntiGrav Boots" };
       }
       if (cls.includes("berserk")) {
         return { key: "pwr_berserk", group: "pickups", color: "#ff6b4a", radius: 8.0, legendName: "Berserk" };
       }
-      return { key: "pwr_udamage", group: "pickups", color: "#ec5cdc", radius: 8.2, legendName: "Damage Amplifier" };
+      if (cls === "weaponpowerup") {
+        return { key: "pwr_upgrade", group: "pickups", color: "#7fe3c8", radius: 7.6, legendName: "Dispersion Upgrade" };
+      }
+      if (cls === "flare" || cls === "flashlight" || cls === "searchlight") {
+        return { key: "pwr_light", group: "pickups", color: "#ffe082", radius: 5.6, legendName: it.l || "Light / Flare" };
+      }
+      if (cls === "translator" || cls === "scubagear" || cls === "seeds" || cls === "forcefield" || cls === "dampener" || cls === "voicebox") {
+        return { key: "pwr_gear", group: "pickups", color: "#6cd4ff", radius: 6.2, legendName: it.l || "Na Pali Gear" };
+      }
+      return { key: "pwr_udamage", group: "pickups", color: "#ec5cdc", radius: 8.2, legendName: cls === "amplifier" ? "Energy Amplifier" : "Damage Amplifier" };
+    }
+
+    if (c === "monster") {
+      const fam = (it.fam || "vermin").toLowerCase();
+      if (fam === "boss") return { key: "mon_boss", group: "creatures", color: "#ff4f64", radius: 10.2, legendName: "Boss (Titan / Warlord / Queen)" };
+      if (fam === "skaarj") return { key: "mon_skaarj", group: "creatures", color: "#ff5c5c", radius: 7.2, legendName: "Skaarj" };
+      if (fam === "brute") return { key: "mon_brute", group: "creatures", color: "#ff8c38", radius: 7.6, legendName: "Brute / Behemoth" };
+      if (fam === "krall") return { key: "mon_krall", group: "creatures", color: "#f4b740", radius: 6.8, legendName: "Krall" };
+      if (fam === "mercenary") return { key: "mon_merc", group: "creatures", color: "#e87088", radius: 7.2, legendName: "Mercenary" };
+      if (fam === "flyer") return { key: "mon_flyer", group: "creatures", color: "#ff9e75", radius: 6.4, legendName: "Flyer (Gasbag / Manta)" };
+      if (fam === "water") return { key: "mon_water", group: "creatures", color: "#52d3ff", radius: 6.4, legendName: "Water Creature (Slith / Devilfish)" };
+      return { key: "mon_vermin", group: "creatures", color: "#e67e5a", radius: 5.5, legendName: "Small Creature (Pupae / Tentacle)" };
+    }
+
+    if (c === "friendly") {
+      return { key: "npc_friendly", group: "creatures", color: "#7fe3c8", radius: 6.4, legendName: "Friendly (Nali / Cow / Rabbit)" };
+    }
+
+    if (c === "spawner") {
+      return { key: "mon_spawner", group: "creatures", color: "#ff6b9a", radius: 7.2, legendName: "Creature Factory" };
+    }
+
+    if (c === "start") {
+      return { key: "obj_start", group: "objectives", color: "#3ee6a8", radius: 9.6, oriented: true, legendName: "Level Start" };
+    }
+
+    if (c === "exit") {
+      return { key: "obj_exit", group: "objectives", color: "#ffd166", radius: 10.6, legendName: "Level Exit" };
     }
 
     if (c === "ammo") {
@@ -343,6 +404,45 @@
           { t: "circle", x: 0, y: 0, r: 0.38, fill: col, stroke: INK, sw: 0.12 },
         ];
 
+      case "wpn_stinger":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.0, fill: INK, stroke: col, sw: 0.18 },
+          { t: "poly", pts: [[0, -0.78], [0.28, -0.05], [0, 0.72], [-0.28, -0.05]], fill: col },
+          { t: "poly", pts: [[-0.58, -0.28], [-0.26, 0.08], [-0.42, 0.56], [-0.72, 0.12]], fill: col, alpha: 0.85 },
+          { t: "poly", pts: [[0.58, -0.28], [0.72, 0.12], [0.42, 0.56], [0.26, 0.08]], fill: col, alpha: 0.85 },
+        ];
+
+      case "wpn_automag":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.0, fill: INK, stroke: col, sw: 0.18 },
+          { t: "poly", pts: [[-0.64, -0.32], [0.68, -0.32], [0.68, 0.06], [0.02, 0.06], [-0.14, 0.62], [-0.52, 0.62], [-0.36, 0.06], [-0.64, 0.06]], fill: col },
+        ];
+
+      case "wpn_dispersion":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.0, fill: INK, stroke: col, sw: 0.18 },
+          { t: "circle", x: 0, y: 0, r: 0.34, fill: col },
+          { t: "arc", x: 0, y: 0, r: 0.68, a0: -0.9, a1: 0.9, stroke: "#ffffff", sw: 0.18 },
+          { t: "arc", x: 0, y: 0, r: 0.68, a0: Math.PI - 0.9, a1: Math.PI + 0.9, stroke: "#ffffff", sw: 0.18 },
+        ];
+
+      case "wpn_carifle":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.0, fill: INK, stroke: col, sw: 0.18 },
+          { t: "line", x1: -0.7, y1: -0.18, x2: 0.72, y2: -0.18, stroke: col, sw: 0.24 },
+          { t: "line", x1: -0.45, y1: 0.22, x2: 0.45, y2: 0.22, stroke: "#ffffff", sw: 0.18 },
+          { t: "line", x1: 0, y1: -0.58, x2: 0, y2: 0.58, stroke: col, sw: 0.14 },
+        ];
+
+      case "wpn_quadshot":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.0, fill: INK, stroke: col, sw: 0.18 },
+          { t: "circle", x: -0.34, y: -0.34, r: 0.24, fill: col },
+          { t: "circle", x: 0.34, y: -0.34, r: 0.24, fill: col },
+          { t: "circle", x: -0.34, y: 0.34, r: 0.24, fill: col },
+          { t: "circle", x: 0.34, y: 0.34, r: 0.24, fill: col },
+        ];
+
       case "wpn_generic":
         return [
           { t: "poly", pts: [[0, -1], [1, 0], [0, 1], [-1, 0]], fill: INK, stroke: col, sw: 0.24 },
@@ -449,6 +549,13 @@
           { t: "rect", x: -0.82, y: -0.28, w: 1.64, h: 0.56, fill: col },
         ];
 
+      case "hlth_fruit":
+        return [
+          { t: "circle", x: 0, y: 0, r: 0.95, fill: INK, stroke: col, sw: 0.2 },
+          { t: "poly", pts: [[0, -0.68], [0.5, 0.04], [0, 0.68], [-0.5, 0.04]], fill: col },
+          { t: "circle", x: 0, y: 0.02, r: 0.18, fill: "#ffffff" },
+        ];
+
       case "hlth_vial":
         return [
           { t: "rect", x: -0.56, y: -0.96, w: 1.12, h: 1.92, rx: 0.46, fill: INK, stroke: col, sw: 0.26 },
@@ -475,6 +582,112 @@
           // twin side-by-side thigh armor plates
           { t: "poly", pts: [[-0.86, -0.72], [-0.14, -0.72], [-0.22, 0.72], [-0.78, 0.44]], fill: col, stroke: INK, sw: 0.14 },
           { t: "poly", pts: [[0.14, -0.72], [0.86, -0.72], [0.78, 0.44], [0.22, 0.72]], fill: col, stroke: INK, sw: 0.14 },
+        ];
+
+      case "arm_suit":
+        return [
+          { t: "poly", pts: regPoly(6, 0.96, Math.PI / 6), fill: INK, stroke: col, sw: 0.22 },
+          { t: "poly", pts: [[-0.48, -0.38], [0.48, -0.38], [0.4, 0.14], [0, 0.56], [-0.4, 0.14]], fill: col },
+        ];
+
+      case "pwr_upgrade":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.2, fill: col, alpha: 0.18 },
+          { t: "poly", pts: [[0, -0.96], [0.96, 0], [0, 0.96], [-0.96, 0]], fill: INK, stroke: col, sw: 0.22 },
+          { t: "poly", pts: [[0, -0.52], [0.48, 0.12], [0.16, 0.12], [0.16, 0.52], [-0.16, 0.52], [-0.16, 0.12], [-0.48, 0.12]], fill: "#ffffff" },
+        ];
+
+      case "pwr_light":
+        return [
+          { t: "circle", x: 0, y: 0, r: 0.95, fill: INK, stroke: col, sw: 0.18 },
+          { t: "poly", pts: starPts(0.72, 0.28, 6), fill: col },
+        ];
+
+      case "pwr_gear":
+        return [
+          { t: "rect", x: -0.88, y: -0.88, w: 1.76, h: 1.76, rx: 0.34, fill: INK, stroke: col, sw: 0.2 },
+          { t: "circle", x: 0, y: 0, r: 0.38, fill: col },
+        ];
+
+      // ---------- UNREAL CREATURES & CAMPAIGN ----------
+      case "mon_boss":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.38, fill: col, alpha: 0.2 },
+          { t: "poly", pts: starPts(1.06, 0.56, 8), fill: INK, stroke: "#ffd166", sw: 0.2 },
+          { t: "circle", x: 0, y: 0, r: 0.44, fill: col },
+          { t: "circle", x: 0, y: 0, r: 0.16, fill: "#ffd166" },
+        ];
+
+      case "mon_skaarj":
+        return [
+          { t: "poly", pts: [[0, -1.04], [0.94, 0], [0, 1.04], [-0.94, 0]], fill: INK, stroke: col, sw: 0.22 },
+          { t: "line", x1: -0.44, y1: -0.36, x2: 0.44, y2: 0.36, stroke: col, sw: 0.22 },
+          { t: "line", x1: 0.44, y1: -0.36, x2: -0.44, y2: 0.36, stroke: col, sw: 0.22 },
+        ];
+
+      case "mon_brute":
+        return [
+          { t: "rect", x: -0.92, y: -0.92, w: 1.84, h: 1.84, rx: 0.22, fill: INK, stroke: col, sw: 0.24 },
+          { t: "rect", x: -0.44, y: -0.44, w: 0.88, h: 0.88, rx: 0.12, fill: col },
+        ];
+
+      case "mon_krall":
+        return [
+          { t: "poly", pts: [[0, -1.0], [0.92, 0.72], [-0.92, 0.72]], fill: INK, stroke: col, sw: 0.22 },
+          { t: "circle", x: 0, y: 0.18, r: 0.28, fill: col },
+        ];
+
+      case "mon_merc":
+        return [
+          { t: "poly", pts: regPoly(6, 0.96, 0), fill: INK, stroke: col, sw: 0.22 },
+          { t: "line", x1: -0.5, y1: 0, x2: 0.5, y2: 0, stroke: "#ffffff", sw: 0.24 },
+        ];
+
+      case "mon_flyer":
+        return [
+          { t: "circle", x: 0, y: 0, r: 0.92, fill: INK, alpha: 0.85 },
+          { t: "poly", pts: [[0, -0.56], [0.96, 0.26], [0.34, 0.16], [0, 0.62], [-0.34, 0.16], [-0.96, 0.26]], fill: col, stroke: INK, sw: 0.14 },
+        ];
+
+      case "mon_water":
+        return [
+          { t: "circle", x: 0, y: 0, r: 0.94, fill: INK, stroke: col, sw: 0.2 },
+          { t: "poly", pts: [[-0.58, 0.14], [-0.2, -0.34], [0.2, 0.34], [0.58, -0.14]], stroke: col, sw: 0.24, close: false },
+        ];
+
+      case "mon_vermin":
+        return [
+          { t: "circle", x: 0, y: 0, r: 0.88, fill: INK, stroke: col, sw: 0.22 },
+          { t: "circle", x: 0, y: -0.3, r: 0.22, fill: col },
+          { t: "circle", x: -0.28, y: 0.24, r: 0.22, fill: col },
+          { t: "circle", x: 0.28, y: 0.24, r: 0.22, fill: col },
+        ];
+
+      case "npc_friendly":
+        return [
+          { t: "circle", x: 0, y: 0, r: 0.96, fill: INK, stroke: col, sw: 0.2 },
+          { t: "circle", x: 0, y: 0, r: 0.42, fill: col },
+        ];
+
+      case "mon_spawner":
+        return [
+          { t: "poly", pts: regPoly(6, 1.0, Math.PI / 6), fill: INK, stroke: col, sw: 0.22, dash: [0.35, 0.22] },
+          { t: "circle", x: 0, y: 0, r: 0.34, fill: col },
+        ];
+
+      case "obj_start":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.38, fill: col, alpha: 0.18 },
+          { t: "circle", x: 0, y: 0, r: 1.0, fill: INK, stroke: col, sw: 0.22 },
+          { t: "poly", pts: [[0.64, 0], [-0.42, 0.52], [-0.18, 0], [-0.42, -0.52]], fill: col },
+        ];
+
+      case "obj_exit":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.44, fill: col, alpha: 0.18 },
+          { t: "circle", x: 0, y: 0, r: 1.0, fill: INK, stroke: col, sw: 0.24 },
+          { t: "circle", x: 0, y: 0, r: 0.56, stroke: "#ffffff", sw: 0.16, dash: [0.3, 0.22] },
+          { t: "poly", pts: [[0.36, 0], [-0.14, 0.32], [-0.14, -0.32]], fill: col },
         ];
 
       // ---------- POWER-UPS ----------
@@ -690,8 +903,9 @@
     const r = (opts.radius || spec.radius) * boost;
 
     // Special map-space dashed connections for teleporters & jump pads
-    if (spec.key === "nav_tele" && tf && it.to && (!lev || !zInLevel || zInLevel(it.to[2], lev))) {
-      const [tx, ty] = tf.toScreen(it.to[0], it.to[1]);
+    const teleDest = Array.isArray(it.to) ? it.to : (it.tx !== undefined && it.ty !== undefined ? [it.tx, it.ty, it.tz ?? it.z] : null);
+    if (spec.key === "nav_tele" && tf && teleDest && (!lev || !zInLevel || zInLevel(teleDest[2], lev))) {
+      const [tx, ty] = tf.toScreen(teleDest[0], teleDest[1]);
       c.save();
       c.beginPath();
       c.setLineDash([5, 5]);
@@ -704,8 +918,8 @@
     }
 
     if (spec.key === "nav_jump") {
-      if (tf && it.to && (!lev || !zInLevel || zInLevel(it.to[2], lev))) {
-        const [tx, ty] = tf.toScreen(it.to[0], it.to[1]);
+      if (tf && teleDest && (!lev || !zInLevel || zInLevel(teleDest[2], lev))) {
+        const [tx, ty] = tf.toScreen(teleDest[0], teleDest[1]);
         const sdx = tx - x, sdy = ty - y;
         const slen = Math.hypot(sdx, sdy);
         if (slen > 6) {
@@ -726,7 +940,7 @@
         c.restore();
         return;
       }
-      const k = it.k || [0, -1, 400];
+      const k = it.k || (it.kx !== undefined ? [it.kx, it.ky || 0, it.kz || 0] : [0, -1, 400]);
       const h = Math.hypot(k[0], k[1]);
       const dx = h > 1 ? k[0] / h : 0;
       const dy = h > 1 ? k[1] / h : -1;

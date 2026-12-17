@@ -1,0 +1,781 @@
+[
+ {
+  "name": "Return to Na Pali",
+  "start": "Intro1",
+  "sheet": "Return_to_Na_Pali",
+  "maps": [
+   {
+    "map": "Intro1",
+    "title": "Intro1",
+    "exits": [
+     "Intro2"
+    ],
+    "monsters": 0,
+    "items": 0
+   },
+   {
+    "map": "Intro2",
+    "title": "Intro2",
+    "exits": [
+     "DuskFalls"
+    ],
+    "monsters": 0,
+    "items": 0
+   },
+   {
+    "map": "DuskFalls",
+    "title": "Edge of Na Pali",
+    "exits": [
+     "Nevec"
+    ],
+    "monsters": 47,
+    "items": 35
+   },
+   {
+    "map": "Nevec",
+    "title": "Neve's Crossing",
+    "exits": [
+     "Eldora"
+    ],
+    "monsters": 23,
+    "items": 18
+   },
+   {
+    "map": "Eldora",
+    "title": "The Eldora Well",
+    "exits": [
+     "Glathriel1"
+    ],
+    "monsters": 30,
+    "items": 12
+   },
+   {
+    "map": "Glathriel1",
+    "title": "Glathriel Village",
+    "exits": [
+     "Glathriel2"
+    ],
+    "monsters": 8,
+    "items": 5
+   },
+   {
+    "map": "Glathriel2",
+    "title": "Glathriel Village",
+    "exits": [
+     "Crashsite"
+    ],
+    "monsters": 41,
+    "items": 37
+   },
+   {
+    "map": "Crashsite",
+    "title": "Approaching UMS Prometheus",
+    "exits": [
+     "Crashsite1"
+    ],
+    "monsters": 14,
+    "items": 7
+   },
+   {
+    "map": "Crashsite1",
+    "title": "UMS Prometheus",
+    "exits": [
+     "Crashsite2"
+    ],
+    "monsters": 34,
+    "items": 29
+   },
+   {
+    "map": "Crashsite2",
+    "title": "Inside UMS Prometheus",
+    "exits": [
+     "SpireLand"
+    ],
+    "monsters": 20,
+    "items": 19
+   },
+   {
+    "map": "SpireLand",
+    "title": "Spire Valley",
+    "exits": [
+     "Nagomi"
+    ],
+    "monsters": 24,
+    "items": 27
+   },
+   {
+    "map": "Nagomi",
+    "title": "Nagomi Passage",
+    "exits": [
+     "Velora"
+    ],
+    "monsters": 20,
+    "items": 34
+   },
+   {
+    "map": "Velora",
+    "title": "Velora Temple",
+    "exits": [
+     "NagomiSun"
+    ],
+    "monsters": 65,
+    "items": 65
+   },
+   {
+    "map": "NagomiSun",
+    "title": "Nagomi Passage",
+    "exits": [
+     "Foundry",
+     "Velora"
+    ],
+    "monsters": 19,
+    "items": 15
+   },
+   {
+    "map": "Foundry",
+    "title": "Foundry Tarydium Plant",
+    "exits": [
+     "Toxic"
+    ],
+    "monsters": 48,
+    "items": 46
+   },
+   {
+    "map": "Toxic",
+    "title": "Bounds of Foundry",
+    "exits": [
+     "Glacena"
+    ],
+    "monsters": 59,
+    "items": 71
+   },
+   {
+    "map": "Glacena",
+    "title": "Watcher of the Skies",
+    "exits": [
+     "Abyss"
+    ],
+    "monsters": 10,
+    "items": 6
+   },
+   {
+    "map": "Abyss",
+    "title": "Gala's Peak",
+    "exits": [
+     "Nalic2"
+    ],
+    "monsters": 46,
+    "items": 12
+   },
+   {
+    "map": "Nalic2",
+    "title": "Escape from Na Pali",
+    "exits": [
+     "End"
+    ],
+    "monsters": 39,
+    "items": 30
+   },
+   {
+    "map": "End",
+    "title": "Nali Castle",
+    "exits": [],
+    "monsters": 0,
+    "items": 0
+   }
+  ],
+  "links": [
+   [
+    "Intro1",
+    "Intro2"
+   ],
+   [
+    "Intro2",
+    "DuskFalls"
+   ],
+   [
+    "DuskFalls",
+    "Nevec"
+   ],
+   [
+    "Nevec",
+    "Eldora"
+   ],
+   [
+    "Eldora",
+    "Glathriel1"
+   ],
+   [
+    "Glathriel1",
+    "Glathriel2"
+   ],
+   [
+    "Glathriel2",
+    "Crashsite"
+   ],
+   [
+    "Crashsite",
+    "Crashsite1"
+   ],
+   [
+    "Crashsite1",
+    "Crashsite2"
+   ],
+   [
+    "Crashsite2",
+    "SpireLand"
+   ],
+   [
+    "SpireLand",
+    "Nagomi"
+   ],
+   [
+    "Nagomi",
+    "Velora"
+   ],
+   [
+    "Velora",
+    "NagomiSun"
+   ],
+   [
+    "NagomiSun",
+    "Foundry"
+   ],
+   [
+    "NagomiSun",
+    "Velora"
+   ],
+   [
+    "Foundry",
+    "Toxic"
+   ],
+   [
+    "Toxic",
+    "Glacena"
+   ],
+   [
+    "Glacena",
+    "Abyss"
+   ],
+   [
+    "Abyss",
+    "Nalic2"
+   ],
+   [
+    "Nalic2",
+    "End"
+   ]
+  ]
+ },
+ {
+  "name": "Unreal",
+  "start": "Vortex2",
+  "sheet": "Unreal",
+  "maps": [
+   {
+    "map": "Vortex2",
+    "title": "Vortex Rikers",
+    "exits": [
+     "NyLeve"
+    ],
+    "monsters": 2,
+    "items": 13
+   },
+   {
+    "map": "NyLeve",
+    "title": "NyLeve's Falls",
+    "exits": [
+     "Dig"
+    ],
+    "monsters": 36,
+    "items": 28
+   },
+   {
+    "map": "Dig",
+    "title": "Rrajigar Mine ",
+    "exits": [
+     "Dug"
+    ],
+    "monsters": 43,
+    "items": 55
+   },
+   {
+    "map": "Dug",
+    "title": "Depths of Rrajigar",
+    "exits": [
+     "Passage"
+    ],
+    "monsters": 21,
+    "items": 21
+   },
+   {
+    "map": "Passage",
+    "title": "Sacred Passage",
+    "exits": [
+     "Chizra"
+    ],
+    "monsters": 10,
+    "items": 18
+   },
+   {
+    "map": "Chizra",
+    "title": "Chizra-Nali Water God",
+    "exits": [
+     "Ceremony"
+    ],
+    "monsters": 58,
+    "items": 99
+   },
+   {
+    "map": "Ceremony",
+    "title": "The Ceremonial Chambers",
+    "exits": [
+     "Dark"
+    ],
+    "monsters": 25,
+    "items": 38
+   },
+   {
+    "map": "Dark",
+    "title": "Dark Arena",
+    "exits": [
+     "Harobed"
+    ],
+    "monsters": 13,
+    "items": 40
+   },
+   {
+    "map": "Harobed",
+    "title": "Harobed Village",
+    "exits": [
+     "TerraLift"
+    ],
+    "monsters": 22,
+    "items": 61
+   },
+   {
+    "map": "TerraLift",
+    "title": "Terraniux Underground",
+    "exits": [
+     "Terraniux"
+    ],
+    "monsters": 10,
+    "items": 21
+   },
+   {
+    "map": "Terraniux",
+    "title": "Terraniux",
+    "exits": [
+     "Noork"
+    ],
+    "monsters": 27,
+    "items": 110
+   },
+   {
+    "map": "Noork",
+    "title": "Noork's Elbow",
+    "exits": [
+     "Ruins"
+    ],
+    "monsters": 24,
+    "items": 26
+   },
+   {
+    "map": "Ruins",
+    "title": "Temple of Vandora",
+    "exits": [
+     "Trench"
+    ],
+    "monsters": 20,
+    "items": 58
+   },
+   {
+    "map": "Trench",
+    "title": "The Trench",
+    "exits": [
+     "IsvKran4"
+    ],
+    "monsters": 3,
+    "items": 17
+   },
+   {
+    "map": "IsvKran4",
+    "title": "ISV-KRAN Deck 4",
+    "exits": [
+     "IsvKran32"
+    ],
+    "monsters": 4,
+    "items": 50
+   },
+   {
+    "map": "IsvKran32",
+    "title": "ISV-KRAN Decks 3 and 2",
+    "exits": [
+     "IsvDeck1"
+    ],
+    "monsters": 18,
+    "items": 40
+   },
+   {
+    "map": "IsvDeck1",
+    "title": "ISVDECK1",
+    "exits": [
+     "SpireVillage"
+    ],
+    "monsters": 15,
+    "items": 44
+   },
+   {
+    "map": "SpireVillage",
+    "title": "SpireVillage",
+    "exits": [
+     "TheSunspire"
+    ],
+    "monsters": 5,
+    "items": 29
+   },
+   {
+    "map": "TheSunspire",
+    "title": "The Sunspire",
+    "exits": [
+     "SkyCaves"
+    ],
+    "monsters": 80,
+    "items": 83
+   },
+   {
+    "map": "SkyCaves",
+    "title": "Gateway To Na Pali",
+    "exits": [
+     "SkyTown"
+    ],
+    "monsters": 19,
+    "items": 26
+   },
+   {
+    "map": "SkyTown",
+    "title": "Na Pali Haven",
+    "exits": [
+     "SkyBase"
+    ],
+    "monsters": 51,
+    "items": 59
+   },
+   {
+    "map": "SkyBase",
+    "title": "Outpost 3J",
+    "exits": [
+     "VeloraEnd"
+    ],
+    "monsters": 20,
+    "items": 26
+   },
+   {
+    "map": "VeloraEnd",
+    "title": "Velora Pass",
+    "exits": [
+     "Bluff"
+    ],
+    "monsters": 3,
+    "items": 9
+   },
+   {
+    "map": "Bluff",
+    "title": "Bluff Eversmoking",
+    "exits": [
+     "DasaPass"
+    ],
+    "monsters": 51,
+    "items": 66
+   },
+   {
+    "map": "DasaPass",
+    "title": "Dasa Mountain Pass",
+    "exits": [
+     "DasaCellars"
+    ],
+    "monsters": 30,
+    "items": 20
+   },
+   {
+    "map": "DasaCellars",
+    "title": "Cellars at Dasa Pass",
+    "exits": [
+     "NaliBoat"
+    ],
+    "monsters": 60,
+    "items": 66
+   },
+   {
+    "map": "NaliBoat",
+    "title": "Serpent Canyon",
+    "exits": [
+     "NaliC"
+    ],
+    "monsters": 10,
+    "items": 10
+   },
+   {
+    "map": "NaliC",
+    "title": "Nali Castle",
+    "exits": [
+     "NaliLord",
+     "nalilord/nalilord-entrance"
+    ],
+    "monsters": 34,
+    "items": 40
+   },
+   {
+    "map": "NaliLord",
+    "title": "Demonlord's Lair",
+    "exits": [
+     "DCrater"
+    ],
+    "monsters": 1,
+    "items": 0
+   },
+   {
+    "map": "DCrater",
+    "title": "DemonCrater",
+    "exits": [
+     "ExtremeBeg"
+    ],
+    "monsters": 15,
+    "items": 15
+   },
+   {
+    "map": "ExtremeBeg",
+    "title": "MotherShip Basement",
+    "exits": [
+     "ExtremeLab"
+    ],
+    "monsters": 3,
+    "items": 5
+   },
+   {
+    "map": "ExtremeLab",
+    "title": "MotherShip Lab",
+    "exits": [
+     "ExtremeCore"
+    ],
+    "monsters": 33,
+    "items": 66
+   },
+   {
+    "map": "ExtremeCore",
+    "title": "MotherShip Core",
+    "exits": [
+     "ExtremeGen"
+    ],
+    "monsters": 24,
+    "items": 91
+   },
+   {
+    "map": "ExtremeGen",
+    "title": "Skaarj Generator",
+    "exits": [
+     "ExtremeDGen"
+    ],
+    "monsters": 3,
+    "items": 15
+   },
+   {
+    "map": "ExtremeDGen",
+    "title": "Illumination",
+    "exits": [
+     "ExtremeDark"
+    ],
+    "monsters": 0,
+    "items": 0
+   },
+   {
+    "map": "ExtremeDark",
+    "title": "The Darkening",
+    "exits": [
+     "ExtremeEnd"
+    ],
+    "monsters": 40,
+    "items": 34
+   },
+   {
+    "map": "ExtremeEnd",
+    "title": "The Source Antechamber",
+    "exits": [
+     "QueenEnd"
+    ],
+    "monsters": 1,
+    "items": 5
+   },
+   {
+    "map": "QueenEnd",
+    "title": "The Source",
+    "exits": [
+     "Endgame"
+    ],
+    "monsters": 15,
+    "items": 39
+   },
+   {
+    "map": "Endgame",
+    "title": "Ending Sequence",
+    "exits": [],
+    "monsters": 0,
+    "items": 0
+   }
+  ],
+  "links": [
+   [
+    "Vortex2",
+    "NyLeve"
+   ],
+   [
+    "NyLeve",
+    "Dig"
+   ],
+   [
+    "Dig",
+    "Dug"
+   ],
+   [
+    "Dug",
+    "Passage"
+   ],
+   [
+    "Passage",
+    "Chizra"
+   ],
+   [
+    "Chizra",
+    "Ceremony"
+   ],
+   [
+    "Ceremony",
+    "Dark"
+   ],
+   [
+    "Dark",
+    "Harobed"
+   ],
+   [
+    "Harobed",
+    "TerraLift"
+   ],
+   [
+    "TerraLift",
+    "Terraniux"
+   ],
+   [
+    "Terraniux",
+    "Noork"
+   ],
+   [
+    "Noork",
+    "Ruins"
+   ],
+   [
+    "Ruins",
+    "Trench"
+   ],
+   [
+    "Trench",
+    "IsvKran4"
+   ],
+   [
+    "IsvKran4",
+    "IsvKran32"
+   ],
+   [
+    "IsvKran32",
+    "IsvDeck1"
+   ],
+   [
+    "IsvDeck1",
+    "SpireVillage"
+   ],
+   [
+    "SpireVillage",
+    "TheSunspire"
+   ],
+   [
+    "TheSunspire",
+    "SkyCaves"
+   ],
+   [
+    "SkyCaves",
+    "SkyTown"
+   ],
+   [
+    "SkyTown",
+    "SkyBase"
+   ],
+   [
+    "SkyBase",
+    "VeloraEnd"
+   ],
+   [
+    "VeloraEnd",
+    "Bluff"
+   ],
+   [
+    "Bluff",
+    "DasaPass"
+   ],
+   [
+    "DasaPass",
+    "DasaCellars"
+   ],
+   [
+    "DasaCellars",
+    "NaliBoat"
+   ],
+   [
+    "NaliBoat",
+    "NaliC"
+   ],
+   [
+    "NaliC",
+    "NaliLord"
+   ],
+   [
+    "NaliLord",
+    "DCrater"
+   ],
+   [
+    "DCrater",
+    "ExtremeBeg"
+   ],
+   [
+    "ExtremeBeg",
+    "ExtremeLab"
+   ],
+   [
+    "ExtremeLab",
+    "ExtremeCore"
+   ],
+   [
+    "ExtremeCore",
+    "ExtremeGen"
+   ],
+   [
+    "ExtremeGen",
+    "ExtremeDGen"
+   ],
+   [
+    "ExtremeDGen",
+    "ExtremeDark"
+   ],
+   [
+    "ExtremeDark",
+    "ExtremeEnd"
+   ],
+   [
+    "ExtremeEnd",
+    "QueenEnd"
+   ],
+   [
+    "QueenEnd",
+    "Endgame"
+   ]
+  ]
+ }
+]
