@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UT4 AI Toolkit · Unreal Tournament 4 × Claude Code &amp; Codex</title>
-<meta name="description" content="An open-source AI toolkit for Unreal Tournament 4 (pre-alpha): describe a duel arena, generate UE4 .t3d actor text with automated clearance checks, walk it in a standalone OpenGL 3D trial without installing UT4, and extract Detour NavMesh blueprints across all 32 official maps.">
+<meta name="description" content="An open-source AI toolkit for Unreal Tournament 4 (pre-alpha): describe a DM or CTF arena, walk it immediately in a standalone OpenGL 3D trial without UT4, build lit playable maps with baked light, bot paths &amp; your logo in the UT4 Editor, and extract Detour NavMesh blueprints across all 32 official maps.">
 <meta name="theme-color" content="#2ee68a">
 <link rel="canonical" href="https://bustacell.github.io/toolkit/ut4/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="UT4 AI Toolkit · Unreal Tournament 4 × Claude Code &amp; Codex">
-<meta property="og:description" content="Describe a UT4 duel arena and walk through it in 3D without installing the game — plus Detour v7 NavMesh blueprints and WebGL 3D slabs for all 32 official UT4 arenas.">
+<meta property="og:description" content="Describe a UT4 DM or CTF arena, walk it in 3D without installing the game, build lit playable maps with baked light &amp; bot paths in the UT4 Editor, and map all 32 official UT4 arenas.">
 <meta property="og:image" content="https://bustacell.github.io/toolkit/ut4/img/og.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -88,9 +88,9 @@
     </div>
     <h1 id="hero-title" class="reveal">UT4 <span class="chrome">AI Toolkit</span></h1>
     <p class="lead reveal">
-      Describe an original duel arena in plain English, generate <em>UE4 <code>.t3d</code> actor text</em> with automated
-      clearance &amp; pickup-route verification, and <em>walk through your arena in 3D right away — without installing UT4</em>.
-      Add your own pre-alpha install to unlock the <em>32-map Detour v7 NavMesh Atlas</em> and experimental editor import.
+      Describe an original <em>Deathmatch or Capture the Flag arena</em> in plain English, walk it in <em>3D right away — without installing UT4</em>,
+      or let <code>/map-gen</code> go all the way to a <em>lit, playable map in the UT4 Editor</em> with rooms from brushes, CTF bases, baked light,
+      bot paths &amp; your own logo — plus the <em>32-map Detour v7 NavMesh Atlas</em>.
     </p>
     <div class="cta reveal">
       <a class="btn btn-primary" id="dl-latest" data-dl-latest href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">
@@ -139,13 +139,13 @@
         </a>
       </div>
       <div class="module-body">
-        <p class="module-tag">01 · Prompt-to-Arena Generator</p>
-        <h3>Design original UE4 arenas in Python</h3>
-        <p>Describe player count, landmarks, vertical routes, and contested armor — the agent authors a <code>t3d.Level</code> generator (starting from <code>DM-Parallax</code>) and emits editable UE4 <code>.t3d</code> + layout JSON.</p>
+        <p class="module-tag">01 · Prompt-to-Arena &amp; UT4 Editor Build · v1.3</p>
+        <h3>Design DM &amp; CTF arenas — all the way to a lit UT4 map</h3>
+        <p>Describe player count, landmarks, vertical routes, or CTF bases — the agent writes a Python <code>t3d.Level</code> generator and takes it into the UT4 Editor with rooms from brushes, baked light, bot paths, and your own logo.</p>
         <ul class="ticks">
-          <li><code>check_layout.py</code> verifies 216 cm vertical &amp; 46 cm lateral clearance on a 40 cm grid</li>
-          <li>Optional <code>--logo</code> inlays a custom high-contrast emblem onto the east pier</li>
-          <li>Honest scope: UT4 Editor import &amp; cooking remain experimental (<a href="https://github.com/bustacell/ut4-ai-toolkit/blob/main/docs/verification.md" target="_blank" rel="noopener">test report ↗</a>)</li>
+          <li><code>check_layout.py</code> verifies 216 cm vertical &amp; 46 cm lateral clearance before import</li>
+          <li><strong>Verified in UT4 Editor:</strong> import, baked lighting, bot navigation &amp; an in-editor bot CTF match tested (<a href="https://github.com/bustacell/ut4-ai-toolkit/blob/main/docs/verification.md" target="_blank" rel="noopener">test report ↗</a>)</li>
+          <li>Optional <code>--logo</code> inlays your own high-contrast mark directly onto the arena</li>
         </ul>
         <div class="say">
           <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="0">/map-gen</button></div>
@@ -258,7 +258,7 @@
     <li class="reveal"><b>Brief</b><span>Describe the duel flow, landmarks, height differences, and contested pickups in plain English.</span></li>
     <li class="reveal"><b>Forge</b><span>The agent writes clean Python geometry with <code>t3d.Level</code> (cm, Z-up) and emits matched <code>.t3d</code> + layout JSON.</span></li>
     <li class="reveal"><b>Verify</b><span><code>check_layout.py</code> and <code>playtest.py --test</code> validate 216 cm headroom, ramp slopes, and every spawn-to-pickup path.</span></li>
-    <li class="reveal"><b>Walk</b><span>Launch the OpenGL 3.3 trial immediately with <code>forge.py --preview</code>, iterate in plain words, or export for the UT4 Editor.</span></li>
+    <li class="reveal"><b>Walk &amp; Build</b><span>Walk it immediately in OpenGL 3.3 (<code>forge.py --preview</code>) or import into the UT4 Editor for baked light, bot paths &amp; bot matches.</span></li>
   </ol>
 </section>
 
@@ -328,15 +328,12 @@
       <li><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UT4Toolkit</code>.</p>
         <p><a class="btn btn-ghost btn-sm" data-dl-latest href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">UT4 AI Toolkit ZIP ↓</a></p>
       </div></li>
-      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell (Start, type <code>powershell</code>, Enter), run this, then close and reopen PowerShell:</p>
-        <div class="copy"><code id="py-cmd">winget install Python.Python.3.12</code><button type="button" data-copy="py-cmd" aria-label="Copy the Python install command">Copy</button></div>
-      </div></li>
-      <li><span class="n">3</span><div><b>Install Claude Code (or Codex)</b><p>Use the “Code” tab of the Claude desktop app, install Claude Code in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>), or open the folder in OpenAI Codex:</p>
+      <li><span class="n">2</span><div><b>Install Claude Code (or Codex)</b><p>Use the “Code” tab of the Claude desktop app, install Claude Code in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>), or open the folder in OpenAI Codex:</p>
         <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div>
       </div></li>
-      <li><span class="n">4</span><div><b>Open the folder and type <code>/start</code></b><p>In Claude Code type <code>/start</code> (or <code>$start</code> in Codex):</p>
+      <li><span class="n">3</span><div><b>Open the folder and type <code>/start</code></b><p>In Claude Code type <code>/start</code> (or <code>$start</code> in Codex):</p>
         <div class="copy"><code id="start-cmd">/start</code><button type="button" data-copy="start-cmd" aria-label="Copy the start command">Copy</button></div>
-        <p>The agent checks Python, builds the example arena <code>DM-Parallax</code>, verifies all 15 markers, and opens the standalone 3D walk-through. It asks before installing anything.</p>
+        <p>The agent checks your PC, installs Python and its packages if they are missing (asking first, no restart needed), builds <code>DM-Parallax</code>, and opens the standalone 3D walk-through.</p>
       </div></li>
     </ol>
     <aside class="needs" aria-label="Requirements and prompts">
@@ -344,7 +341,7 @@
         <h3>You need</h3>
         <ul>
           <li><b>Windows 10/11 + OpenGL 3.3</b> — that's all you need to forge and walk arenas in 3D</li>
-          <li><b>Optional:</b> your own <b>UT4 pre-alpha</b> install &amp; editor for the 32-map atlas and experimental editor import</li>
+          <li><b>Optional:</b> your own <b>UT4 pre-alpha</b> install &amp; editor to build lit DM/CTF maps with baked light &amp; bot paths and extract the 32-map atlas</li>
           <li>Works with <b>Claude Code</b> (<code>/start</code>) or <b>Codex</b> (<code>$start</code>)</li>
         </ul>
         <h3>Then try</h3>
@@ -367,8 +364,8 @@
     <h2 id="faq-title">Questions</h2>
   </header>
   <div class="faq-list">
-    <details class="reveal"><summary>Do I really not need UT4 installed to try map generation?</summary><p>Correct! Generating UE4 <code>.t3d</code> files, running clearance and route reachability checks, and walking your arena in the standalone OpenGL 3.3 trial (<code>Play-Parallax.cmd</code>) require only Python 3.12 on Windows. You only need a local UT4 pre-alpha install if you want to run the Map Atlas extractor or try experimental editor import.</p></details>
-    <details class="reveal"><summary>What is the current status of UT4 Editor import and cooking?</summary><p>The generator outputs valid UE4 actor text (<code>.t3d</code>) and documents both automated and clipboard editor workflows in <code>docs/editor.md</code>, but end-to-end cooking and an in-game bot match remain unverified on the test machine because Windows Smart App Control blocks the older pre-alpha engine binaries (full transparency in <a href="https://github.com/bustacell/ut4-ai-toolkit/blob/main/docs/verification.md" target="_blank" rel="noopener">docs/verification.md ↗</a>).</p></details>
+    <details class="reveal"><summary>Do I really not need UT4 installed to try map generation?</summary><p>Correct! Generating UE4 <code>.t3d</code> files, running clearance and route reachability checks, and walking your arena in the standalone OpenGL 3.3 trial (<code>Play-Parallax.cmd</code>) work without installing UT4 — and <code>/start</code> installs Python for you if missing. You only need a local UT4 pre-alpha install &amp; editor if you want to build lit maps in the UT4 Editor or run the Map Atlas extractor.</p></details>
+    <details class="reveal"><summary>What is the current status of UT4 Editor import and cooking?</summary><p>In v1.3.0, <code>/map-gen</code> goes all the way to a lit, playable map inside the UT4 Editor: rooms from brushes, Capture the Flag bases, baked light, bot paths, and your own logo — verified with a bot CTF match inside the editor. Cooking a <code>.pak</code> for other players is not tested yet, and Windows Smart App Control blocks the older UT4 editor while enabled (details in <a href="https://github.com/bustacell/ut4-ai-toolkit/blob/main/docs/verification.md" target="_blank" rel="noopener">docs/verification.md ↗</a>).</p></details>
     <details class="reveal"><summary>Does it work with Codex as well as Claude Code?</summary><p>Yes — the repository ships matching skills in both <code>.claude/skills/</code> (<code>/start</code>, <code>/map-gen</code>, <code>/map-atlas</code>) and <code>.agents/skills/</code> (<code>$start</code>, <code>$map-gen</code>, <code>$map-atlas</code>). Everything also runs directly via Python CLI commands without any AI agent.</p></details>
     <details class="reveal"><summary>What is the inlaid pier emblem (<code>--logo</code>)?</summary><p>Pass any square, high-contrast artwork you own to <code>forge.py --logo mark.jpg --preview</code> (or set <code>brandLogo</code> in your local <code>config.json</code>). The 3D trial renders it with mipmapped anisotropic filtering, while the T3D export encodes a portable geometric version onto the east pier.</p></details>
     <details class="reveal"><summary>How does the UT4 Map Atlas extract 32 arenas?</summary><p>It reads compiled UE4 <code>.pak</code> archives directly, decoding Detour v7 Recast NavMesh tiles into clustered elevation bands, extracting <code>UTLevelSummary</code> metadata, lifts, Flag Run rally/delivery objectives, and native <code>UTPathNode</code> jump-pad and wall-dodge links — then exports SVG/PNG blueprints and quantized WebGL 3D slabs.</p></details>
@@ -413,7 +410,7 @@
   </div>
 </footer>
 
-<script src="../../assets/js/site.js?v=8" defer></script>
+<script src="../../assets/js/site.js?v=9" defer></script>
 <script src="../../assets/js/portal-nav.js?v=7" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>

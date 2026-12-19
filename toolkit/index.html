@@ -236,7 +236,7 @@
         </div>
         <div class="hub-card-body">
           <p>
-            Turn a real photograph into a playable <code>.ut2</code> map via vanishing-point fitting, build Python CSG arenas through UnrealEd, film 60 fps <code>ForgeCam</code> reels, and map all 119 official Stock, ECE &amp; Bonus Pack arenas.
+            Turn a real photograph into a playable <code>.ut2</code> map, forge DM &amp; CTF arenas with stock meshes &amp; your own logo through UnrealEd, film 60 fps kill-picked <code>ForgeCam</code> reels with Godlike bots, and map all 119 official arenas.
           </p>
           <div class="hub-card-kpis">
             <div class="hub-ckpi"><b>119</b><span>Maps Atlas</span></div>
@@ -273,18 +273,18 @@
         </div>
         <div class="hub-card-body">
           <p>
-            Pure-Python UE3 package parser with built-in LZO1X decompression — extracts collision-hull &amp; line-of-sight filtered floor plans for all 62 stock &amp; Titan Pack maps, Warfare PowerNodes &amp; Orbs, Necris vehicles, and <code>ue3dump.py</code> actor inspection.
+            Build playable DM &amp; CTF <code>.ut3</code> maps from Python with your own logo, camera flights &amp; filmed Godlike bots, plus a pure-Python UE3 LZO1X reader that maps all 62 stock &amp; Titan Pack arenas, Warfare nodes &amp; vehicles.
           </p>
           <div class="hub-card-kpis">
             <div class="hub-ckpi"><b>62</b><span>UT3 Maps</span></div>
             <div class="hub-ckpi"><b data-dls="ut3">MIT</b><span>ZIP DLs</span></div>
-            <div class="hub-ckpi"><b>389</b><span>Vehicles</span></div>
+            <div class="hub-ckpi"><b>DM+CTF</b><span>MapGen</span></div>
           </div>
           <div class="hub-cmds" aria-label="UT3 slash commands">
+            <span class="hub-cmd">/map-gen</span>
             <span class="hub-cmd">/map-atlas</span>
             <span class="hub-cmd">ue3dump.py</span>
             <span class="hub-cmd">/start</span>
-            <span class="hub-cmd">Claude &amp; Codex</span>
           </div>
           <div class="hub-actions">
             <a class="btn btn-era" href="ut3/">Explore UT3 →</a>
@@ -310,7 +310,7 @@
         </div>
         <div class="hub-card-body">
           <p>
-            Describe a duel arena in plain English, forge UE4 <code>.t3d</code> actor text with automated route checks, walk it in a standalone OpenGL 3.3 trial — <em>no UT4 install needed</em> — and extract all 32 NavMesh maps.
+            Describe a DM or CTF arena in plain English — walk it immediately in a standalone OpenGL 3.3 trial (<em>no UT4 needed</em>), build lit maps with baked light, bot paths &amp; your logo in the UT4 Editor, and map all 32 NavMesh arenas.
           </p>
           <div class="hub-card-kpis">
             <div class="hub-ckpi"><b>0 GB</b><span>Game Needed</span></div>
@@ -386,19 +386,19 @@
           <th scope="row">Map Generation</th>
           <td>Python CSG (<code>t3d.py</code>, <code>nali_shrine.py</code>) + <code>map_check.py</code> → UnrealEd 227</td>
           <td>Python CSG → headless <code>ucc build</code> + bot playtest</td>
-          <td>Python CSG (<code>t3d.py</code>, <code>arena.py</code>) → headless UnrealEd <code>EXEC</code></td>
-          <td>Python CSG + <strong>Photo-to-Map</strong> (vanishing-point fit) → UnrealEd <code>EXEC</code></td>
-          <td>Planned (UT3 Editor) · <code>ue3dump.py</code> package inspector live now</td>
-          <td>Prompt-to-arena Python → UE4 <code>.t3d</code> + route check + <strong>3D trial</strong></td>
+          <td>Python CSG (<code>t3d.py</code>, flag bases, stock meshes) → headless UnrealEd <code>EXEC</code></td>
+          <td>DM &amp; <strong>CTF maps</strong>, stock meshes, your logo &amp; <strong>Photo-to-Map</strong> → UnrealEd <code>EXEC</code></td>
+          <td><strong>DM &amp; CTF maps</strong>, stock meshes &amp; your logo → headless UT3 Editor + checker</td>
+          <td><strong>DM &amp; CTF</strong> brushes, <strong>baked light, bot paths</strong> &amp; logo in UT4 Editor + 3D trial</td>
         </tr>
         <tr>
           <th scope="row">Filming &amp; 3D</th>
           <td><code>unrealizer.py</code> glTF map export to Blender (+ preview renders)</td>
-          <td><strong>Demo Director</strong> (32× scan, OBS) + <strong>Blender 5 Studio</strong></td>
-          <td><strong>ForgeCam Bot Film</strong> (auto-start + highlight picker)</td>
-          <td><strong>ForgeCam Bot Film</strong> (60 fps ddagrab + highlight picker)</td>
-          <td>Planned (Bot Film)</td>
-          <td>First-person OpenGL 3.3 walk-through (<code>Play-Parallax.cmd</code>)</td>
+          <td><strong>Demo Director</strong> (shot files → Blender playback, OBS) + <strong>Blender 5 Studio</strong></td>
+          <td><strong>ForgeCam Bot Film</strong> (live take verification + kill-picked clips)</td>
+          <td><strong>ForgeCam Bot Film</strong> (60 fps, smooth flights, Godlike bots, kill-picked clips)</td>
+          <td><strong>Pictures, camera flights &amp; filmed Godlike bots</strong> (<code>Film-Map.ps1</code>)</td>
+          <td>First-person OpenGL 3.3 walk-through (<code>Play-Parallax.cmd</code>) + in-editor bot CTF</td>
         </tr>
         <tr>
           <th scope="row">Game Required?</th>
@@ -406,17 +406,17 @@
           <td>Your own UT99 + OldUnreal 469</td>
           <td>Your own UT2003 install</td>
           <td>Your own UT2004 install</td>
-          <td>Your own UT3 install (100% read-only)</td>
-          <td><strong>Optional</strong> — map gen &amp; 3D trial run without UT4</td>
+          <td>Your own UT3 install (maps land in Documents)</td>
+          <td><strong>Optional</strong> — 3D trial runs without UT4; Editor builds lit playable maps</td>
         </tr>
         <tr>
           <th scope="row">AI Agents</th>
-          <td>Claude Code (<code>/start</code>, <code>/map-atlas</code>, <code>/map-gen</code>) &amp; Codex</td>
-          <td>Claude Code (<code>/start</code>, <code>/frag-movie</code>, <code>/blender-studio</code>, <code>/mapgen</code>, <code>/ut-mod</code>)</td>
-          <td>Claude Code (<code>/start</code>, <code>/map-atlas</code>, <code>/map-gen</code>, <code>/bot-film</code>)</td>
-          <td>Claude Code (<code>/start</code>, <code>/map-gen</code>, <code>/bot-film</code>, <code>/map-atlas</code>)</td>
-          <td>Claude Code (<code>/start</code>, <code>/map-atlas</code>) &amp; Codex (<code>$start</code>)</td>
-          <td>Claude Code (<code>/start</code>, <code>/map-gen</code>, <code>/map-atlas</code>) &amp; Codex</td>
+          <td>Claude Code (<code>/start</code>, <code>/map-atlas</code>, <code>/map-gen</code>) &amp; Codex (<code>$start</code>)</td>
+          <td>Claude Code (<code>/start</code>, <code>/frag-movie</code>, <code>/blender-studio</code>, <code>/mapgen</code>, <code>/ut-mod</code>) &amp; Codex</td>
+          <td>Claude Code (<code>/start</code>, <code>/map-atlas</code>, <code>/map-gen</code>, <code>/bot-film</code>) &amp; Codex</td>
+          <td>Claude Code (<code>/start</code>, <code>/map-gen</code>, <code>/bot-film</code>, <code>/map-atlas</code>) &amp; Codex</td>
+          <td>Claude Code (<code>/start</code>, <code>/map-atlas</code>, <code>/map-gen</code>) &amp; Codex (<code>$start</code>)</td>
+          <td>Claude Code (<code>/start</code>, <code>/map-gen</code>, <code>/map-atlas</code>) &amp; Codex (<code>$start</code>)</td>
         </tr>
       </tbody>
     </table>
@@ -484,7 +484,7 @@
   <header class="section-head reveal">
     <p class="kicker">Start here · ~15 minutes</p>
     <h2 id="start-title">Pick your Unreal era &amp; type <code>/start</code></h2>
-    <p class="start-sub">New to AI coding agents? Every toolkit shares the same four steps — download one ZIP, install Python &amp; Claude Code (or Codex), open the folder, and run <code>/start</code>.</p>
+    <p class="start-sub">New to AI coding agents? Every toolkit now takes just three steps — download one ZIP, install Claude Code (or Codex), open the folder, and run <code>/start</code>. No manual Python setup needed: the agent installs Python and packages for you if missing.</p>
   </header>
 
   <div class="picker-tabs reveal" role="tablist" aria-label="Choose a game for quick start">
@@ -502,13 +502,10 @@
       <li><span class="n">1</span><div><b>Download the Unreal ZIP</b><p>Unzip to a short path without spaces, like <code>C:\UnrealToolkit</code>.</p>
         <p><a class="btn btn-ghost btn-sm" data-zip="unreal" data-zip-label="keep" href="https://github.com/bustacell/unreal-ai-toolkit/releases/latest">Unreal AI Toolkit ZIP ↓</a> <a class="btn btn-ghost btn-sm" href="unreal/#start">Full Unreal Guide →</a></p>
       </div></li>
-      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell, run this, then close and reopen PowerShell:</p>
-        <div class="copy"><code id="hub-py-u1">winget install Python.Python.3.12</code><button type="button" data-copy="hub-py-u1">Copy</button></div>
-      </div></li>
-      <li><span class="n">3</span><div><b>Install Claude Code (or Codex)</b><p>Works with Claude Code (<code>/start</code>) or OpenAI Codex (<code>$start</code>):</p>
+      <li><span class="n">2</span><div><b>Install Claude Code (or Codex)</b><p>Use the Claude desktop app's Code tab, install via PowerShell, or open in OpenAI Codex (<code>$start</code>):</p>
         <div class="copy"><code id="hub-cc-u1">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="hub-cc-u1">Copy</button></div>
       </div></li>
-      <li><span class="n">4</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Finds your Unreal Gold folder and draws a floor plan of <code>NyLeve</code> with monsters, items, start &amp; exit.</p>
+      <li><span class="n">3</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Checks your PC, installs Python &amp; packages if missing (no restart), finds Unreal Gold, and draws <code>NyLeve</code>.</p>
         <div class="copy"><code id="hub-st-u1">/start</code><button type="button" data-copy="hub-st-u1">Copy</button></div>
       </div></li>
     </ol>
@@ -534,13 +531,10 @@
       <li><span class="n">1</span><div><b>Download the UT99 ZIP</b><p>Unzip to a short path without spaces, like <code>C:\UTToolkit</code>.</p>
         <p><a class="btn btn-ghost btn-sm" data-zip="ut99" data-zip-label="keep" href="https://github.com/bustacell/ut99-ai-toolkit/releases/latest">UT99 AI Toolkit ZIP ↓</a> <a class="btn btn-ghost btn-sm" href="ut99/#start">Full UT99 Guide →</a></p>
       </div></li>
-      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell, run this, then close and reopen PowerShell:</p>
-        <div class="copy"><code id="hub-py-99">winget install Python.Python.3.12</code><button type="button" data-copy="hub-py-99">Copy</button></div>
-      </div></li>
-      <li><span class="n">3</span><div><b>Install Claude Code</b><p>Use the Code tab of the Claude desktop app or run in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>):</p>
+      <li><span class="n">2</span><div><b>Install Claude Code (or Codex)</b><p>Use the Code tab of the Claude desktop app, install in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>), or use OpenAI Codex (<code>$start</code>):</p>
         <div class="copy"><code id="hub-cc-99">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="hub-cc-99">Copy</button></div>
       </div></li>
-      <li><span class="n">4</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Checks your setup, finds UT99, draws a floor plan of <code>CTF-Face</code>, and asks what you want to create.</p>
+      <li><span class="n">3</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Installs Python &amp; packages if missing (asking first), finds UT99, draws <code>CTF-Face</code>, and asks what you want to make.</p>
         <div class="copy"><code id="hub-st-99">/start</code><button type="button" data-copy="hub-st-99">Copy</button></div>
       </div></li>
     </ol>
@@ -567,13 +561,10 @@
       <li><span class="n">1</span><div><b>Download the UT2003 ZIP</b><p>Unzip to a short path without spaces, like <code>C:\UT2003Toolkit</code>.</p>
         <p><a class="btn btn-ghost btn-sm" data-zip="ut2003" data-zip-label="keep" href="https://github.com/bustacell/ut2003-ai-toolkit/releases/latest">UT2003 AI Toolkit ZIP ↓</a> <a class="btn btn-ghost btn-sm" href="ut2003/#start">Full UT2003 Guide →</a></p>
       </div></li>
-      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell, run this, then close and reopen PowerShell:</p>
-        <div class="copy"><code id="hub-py-03">winget install Python.Python.3.12</code><button type="button" data-copy="hub-py-03">Copy</button></div>
-      </div></li>
-      <li><span class="n">3</span><div><b>Install Claude Code</b><p>Use the Code tab of the Claude desktop app or run in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>):</p>
+      <li><span class="n">2</span><div><b>Install Claude Code (or Codex)</b><p>Use the Code tab of the Claude desktop app, install in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>), or use OpenAI Codex (<code>$start</code>):</p>
         <div class="copy"><code id="hub-cc-03">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="hub-cc-03">Copy</button></div>
       </div></li>
-      <li><span class="n">4</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Checks your setup, finds your UT2003 install, and draws a floor plan of <code>DM-Asbestos</code> with items, spawns, and bot paths.</p>
+      <li><span class="n">3</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Installs Python &amp; packages if missing (no restart), finds UT2003, and draws <code>DM-Asbestos</code> with items, spawns &amp; bot paths.</p>
         <div class="copy"><code id="hub-st-03">/start</code><button type="button" data-copy="hub-st-03">Copy</button></div>
       </div></li>
     </ol>
@@ -600,28 +591,25 @@
       <li><span class="n">1</span><div><b>Download the UT2004 ZIP</b><p>Unzip to a short path without spaces, like <code>C:\UT2004Toolkit</code>.</p>
         <p><a class="btn btn-ghost btn-sm" data-zip="ut2004" data-zip-label="keep" href="https://github.com/bustacell/ut2004-ai-toolkit/releases/latest">UT2004 AI Toolkit ZIP ↓</a> <a class="btn btn-ghost btn-sm" href="ut2004/#start">Full UT2004 Guide →</a></p>
       </div></li>
-      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell, run this, then close and reopen PowerShell:</p>
-        <div class="copy"><code id="hub-py-04">winget install Python.Python.3.12</code><button type="button" data-copy="hub-py-04">Copy</button></div>
-      </div></li>
-      <li><span class="n">3</span><div><b>Install Claude Code</b><p>Use the Code tab of the Claude desktop app or run in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>):</p>
+      <li><span class="n">2</span><div><b>Install Claude Code (or Codex)</b><p>Use the Code tab of the Claude desktop app, install in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>), or use OpenAI Codex (<code>$start</code>):</p>
         <div class="copy"><code id="hub-cc-04">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="hub-cc-04">Copy</button></div>
       </div></li>
-      <li><span class="n">4</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Checks your setup, finds your UT2004 install, and draws a floor plan of <code>DM-Rankin</code> with items, spawns, and bot paths.</p>
+      <li><span class="n">3</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Installs Python &amp; packages if missing (no restart), finds UT2004, and draws <code>DM-Rankin</code> with items, spawns &amp; bot paths.</p>
         <div class="copy"><code id="hub-st-04">/start</code><button type="button" data-copy="hub-st-04">Copy</button></div>
       </div></li>
     </ol>
     <aside class="needs">
       <h3>UT2004 Requirements</h3>
       <ul>
-        <li><b>Unreal Tournament 2004</b>, your own install on Windows 10/11</li>
-        <li>Map Atlas only reads your install; generated maps write into <code>Maps\</code></li>
+        <li><b>Unreal Tournament 2004</b>, your own install on Windows 10/11 (OldUnreal patch recommended)</li>
+        <li>Map Atlas only reads your install; generated DM &amp; CTF maps write into <code>Maps\</code></li>
         <li>Keep UnrealEd closed during map builds (the script drives it automatically)</li>
       </ul>
       <h3>Try right after <code>/start</code></h3>
       <ul class="prompts">
         <li><code>/map-atlas Draw ONS-Torlan and show every PowerNode link</code></li>
-        <li><code>/map-gen Build a two-level flooded factory deathmatch map</code></li>
-        <li><code>/bot-film Let eight bots play my map and cut the best 30 seconds</code></li>
+        <li><code>/map-gen Build a symmetrical CTF arena with stock meshes and my logo</code></li>
+        <li><code>/bot-film Let eight Godlike bots play my map and cut the best 30 seconds</code></li>
       </ul>
       <p class="fine"><a href="https://github.com/bustacell/ut2004-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">Read UT2004 START-HERE.md ↗</a></p>
     </aside>
@@ -633,27 +621,24 @@
       <li><span class="n">1</span><div><b>Download the UT3 ZIP</b><p>Unzip to a short path without spaces, like <code>C:\UT3Toolkit</code>.</p>
         <p><a class="btn btn-ghost btn-sm" data-zip="ut3" data-zip-label="keep" href="https://github.com/bustacell/ut3-ai-toolkit/releases/latest">UT3 AI Toolkit ZIP ↓</a> <a class="btn btn-ghost btn-sm" href="ut3/#start">Full UT3 Guide →</a></p>
       </div></li>
-      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell, run this, then close and reopen PowerShell:</p>
-        <div class="copy"><code id="hub-py-3">winget install Python.Python.3.12</code><button type="button" data-copy="hub-py-3">Copy</button></div>
-      </div></li>
-      <li><span class="n">3</span><div><b>Install Claude Code (or Codex)</b><p>Works with Claude Code (<code>/start</code>) or OpenAI Codex (<code>$start</code>):</p>
+      <li><span class="n">2</span><div><b>Install Claude Code (or Codex)</b><p>Works with Claude Code (<code>/start</code>) or OpenAI Codex (<code>$start</code>):</p>
         <div class="copy"><code id="hub-cc-3">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="hub-cc-3">Copy</button></div>
       </div></li>
-      <li><span class="n">4</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Finds your UT3 folder (100% read-only) and draws a floor plan of <code>DM-Deck</code> with items, spawns, and bot paths.</p>
+      <li><span class="n">3</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Installs Python &amp; packages if missing (no restart), finds UT3, and draws <code>DM-Deck</code> with items, spawns &amp; bot paths.</p>
         <div class="copy"><code id="hub-st-3">/start</code><button type="button" data-copy="hub-st-3">Copy</button></div>
       </div></li>
     </ol>
     <aside class="needs">
       <h3>UT3 Requirements</h3>
       <ul>
-        <li><b>Unreal Tournament 3</b> (Steam / Black Edition / Titan Pack) on Windows 10/11</li>
-        <li><b>100% read-only:</b> never touches your install; custom maps under <code>UTGame\CookedPC</code> work too</li>
+        <li><b>Unreal Tournament 3</b> (patch 2.1 / Black Edition / Titan Pack) on Windows 10/11</li>
+        <li>Your UT3 install stays untouched: floor plans go to <code>output\</code> and generated maps go to your UT3 <code>Documents\...\CustomMaps</code> folder</li>
       </ul>
       <h3>Try right after <code>/start</code></h3>
       <ul class="prompts">
         <li><code>/map-atlas Draw WAR-Torlan and explain which nodes connect the two cores.</code></li>
-        <li><code>/map-atlas Draw CTF-Coret and CTF-Hydrosis and compare their routes.</code></li>
-        <li><code>/map-atlas Draw every Warfare map and tell me which has the most vehicles.</code></li>
+        <li><code>/map-gen Build the example arena and play it with bots.</code></li>
+        <li><code>/map-gen Make a small deathmatch map with a pit in the middle and the shield belt at the bottom.</code></li>
       </ul>
       <p class="fine"><a href="https://github.com/bustacell/ut3-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">Read UT3 START-HERE.md ↗</a></p>
     </aside>
@@ -665,13 +650,10 @@
       <li><span class="n">1</span><div><b>Download the UT4 ZIP</b><p>Unzip to a short path without spaces, like <code>C:\UT4Toolkit</code>.</p>
         <p><a class="btn btn-ghost btn-sm" data-zip="ut4" data-zip-label="keep" href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">UT4 AI Toolkit ZIP ↓</a> <a class="btn btn-ghost btn-sm" href="ut4/#start">Full UT4 Guide →</a></p>
       </div></li>
-      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell, run this, then close and reopen PowerShell:</p>
-        <div class="copy"><code id="hub-py-4">winget install Python.Python.3.12</code><button type="button" data-copy="hub-py-4">Copy</button></div>
-      </div></li>
-      <li><span class="n">3</span><div><b>Install Claude Code (or Codex)</b><p>Works with Claude Code (<code>/start</code>) or OpenAI Codex (<code>$start</code>):</p>
+      <li><span class="n">2</span><div><b>Install Claude Code (or Codex)</b><p>Works with Claude Code (<code>/start</code>) or OpenAI Codex (<code>$start</code>):</p>
         <div class="copy"><code id="hub-cc-4">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="hub-cc-4">Copy</button></div>
       </div></li>
-      <li><span class="n">4</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Builds the example duel arena <code>DM-Parallax</code> and opens a standalone 3D walk-through — no UT4 install needed.</p>
+      <li><span class="n">3</span><div><b>Open the folder &amp; run <code>/start</code></b><p>Installs Python &amp; packages if missing (no restart), builds <code>DM-Parallax</code>, and opens the standalone 3D walk-through.</p>
         <div class="copy"><code id="hub-st-4">/start</code><button type="button" data-copy="hub-st-4">Copy</button></div>
       </div></li>
     </ol>
@@ -679,7 +661,7 @@
       <h3>UT4 Requirements</h3>
       <ul>
         <li><b>Windows 10/11 + OpenGL 3.3</b> — that's all you need to generate &amp; walk 3D arenas</li>
-        <li><b>Optional:</b> your own UT4 pre-alpha install &amp; editor for the 32-map atlas and experimental editor import</li>
+        <li><b>Optional:</b> your own UT4 pre-alpha install &amp; editor to build lit DM/CTF maps with baked light &amp; bot paths and extract the 32-map atlas</li>
       </ul>
       <h3>Try right after <code>/start</code></h3>
       <ul class="prompts">

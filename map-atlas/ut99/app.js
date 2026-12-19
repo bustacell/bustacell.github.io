@@ -1805,6 +1805,7 @@
             <button class="svg-mini-btn" data-open-svg="${idx}" type="button">View</button>
             <a class="svg-mini-btn dl" href="${esc(sv.file)}" download="${esc(sv.download)}">SVG</a>
             <button class="svg-mini-btn png" data-dl-png="${idx}" type="button" title="Download high-res PNG">PNG</button>
+            <button class="svg-mini-btn trans" data-dl-png-trans="${idx}" type="button" title="Download transparent PNG (floorplan + solid legend)">PNG α</button>
           </div>
         </div>`
       )
@@ -1941,6 +1942,7 @@
                   <button class="row-btn" data-inspect="${m.id}" type="button">Inspect</button>
                   ${primarySvg ? `<a class="row-btn gold" href="${esc(primarySvg.file)}" download="${esc(primarySvg.download)}" data-stop-prop>SVG</a>` : ""}
                   ${primarySvg ? `<button class="row-btn mint" data-card-png="${m.id}" data-stop-prop type="button" title="Download 2K PNG">PNG</button>` : ""}
+                  ${primarySvg ? `<button class="row-btn trans" data-card-png-trans="${m.id}" data-stop-prop type="button" title="Download transparent PNG (floorplan + solid legend)">PNG α</button>` : ""}
                 </div>
               </div>
             </div>
@@ -1976,6 +1978,7 @@
                 <button class="row-btn" data-inspect="${m.id}" type="button">Inspect</button>
                 ${primarySvg ? `<a class="row-btn gold" href="${esc(primarySvg.file)}" download="${esc(primarySvg.download)}" data-stop-prop>SVG</a>` : ""}
                 ${primarySvg ? `<button class="row-btn mint" data-card-png="${m.id}" data-stop-prop type="button">PNG</button>` : ""}
+                ${primarySvg ? `<button class="row-btn trans" data-card-png-trans="${m.id}" data-stop-prop type="button" title="Download transparent PNG (floorplan + solid legend)">PNG α</button>` : ""}
               </div>
             </div>
           </article>`;
@@ -2482,6 +2485,11 @@
         const sv = state.detail.svgs[Number(pngBtn.dataset.dlPng)];
         if (sv) downloadSvgSheetAsPng(sv, 2048, pngBtn);
       }
+      const pngTransBtn = e.target.closest("[data-dl-png-trans]");
+      if (pngTransBtn && state.detail) {
+        const sv = state.detail.svgs[Number(pngTransBtn.dataset.dlPngTrans)];
+        if (sv) downloadSvgSheetAsPng(sv, 2048, pngTransBtn, true);
+      }
     });
 
     // Export triggers
@@ -2503,6 +2511,12 @@
         if (m && m.svgs[0]) downloadSvgSheetAsPng(m.svgs[0], 2048, pngBtn);
         return;
       }
+      const pngTransBtn = e.target.closest("[data-card-png-trans]");
+      if (pngTransBtn) {
+        const m = state.mapsById.get(pngTransBtn.dataset.cardPngTrans);
+        if (m && m.svgs[0]) downloadSvgSheetAsPng(m.svgs[0], 2048, pngTransBtn, true);
+        return;
+      }
       if (e.target.closest("[data-stop-prop]")) return;
       const btn = e.target.closest("[data-inspect]");
       const card = e.target.closest(".esut-card");
@@ -2519,6 +2533,19 @@
       if (!state.detail) return;
       const sv = state.detail.svgs[state.svgSheetIdx] || state.detail.svgs[0];
       if (sv) downloadSvgSheetAsPng(sv, 2048, e.currentTarget);
+    });
+    $("#btnDownloadSvgAsPngTransBar")?.addEventListener("click", (e) => {
+      if (!state.detail) return;
+      const sv = state.detail.svgs[state.svgSheetIdx] || state.detail.svgs[0];
+      if (sv) downloadSvgSheetAsPng(sv, 2048, e.currentTarget, true);
+    });
+    $("#btnExportTransPng")?.addEventListener("click", (e) => {
+      if (!state.detail) return;
+      const idx = state.view === "svg"
+        ? state.svgSheetIdx
+        : Math.max(0, state.detail.svgs.findIndex((sv) => sv.level === state.activeLevel));
+      const sv = state.detail.svgs[idx] || state.detail.svgs[0];
+      if (sv) downloadSvgSheetAsPng(sv, 2048, e.currentTarget, true);
     });
 
     // Modal controls
@@ -2548,6 +2575,12 @@
       const b = e.target.closest(".exp-opt");
       if (!b || expState.running) return;
       expState.res = Number(b.dataset.res);
+      syncExportModalUI();
+    });
+    $("#expBgGroup")?.addEventListener("click", (e) => {
+      const b = e.target.closest(".exp-opt");
+      if (!b || expState.running) return;
+      expState.bg = b.dataset.bg;
       syncExportModalUI();
     });
     $("#btnStartExport")?.addEventListener("click", runBatchExport);
@@ -2592,6 +2625,12 @@
       if (pngBtn) {
         const m = state.mapsById.get(pngBtn.dataset.cardPng);
         if (m && m.svgs[0]) downloadSvgSheetAsPng(m.svgs[0], 2048, pngBtn);
+        return;
+      }
+      const pngTransBtn = e.target.closest("[data-card-png-trans]");
+      if (pngTransBtn) {
+        const m = state.mapsById.get(pngTransBtn.dataset.cardPngTrans);
+        if (m && m.svgs[0]) downloadSvgSheetAsPng(m.svgs[0], 2048, pngTransBtn, true);
         return;
       }
       if (e.target.closest("[data-stop-prop]")) return;
@@ -2690,6 +2729,7 @@
     format: "svg",    // "svg" | "png" | "both"
     sheets: "overview", // "overview" | "all"
     res: 2048,
+    bg: "solid",        // "solid" | "transparent"
     running: false,
     cancelled: false,
   };
@@ -2792,9 +2832,64 @@
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
 
-  async function svgTextToPngBytes(svgText, width = 2048) {
-    const height = Math.round((width * 9) / 16);
-    const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+  function makeSvgTransparent(svgText) {
+    const vbMatch = svgText.match(/viewBox="0\s+0\s+([0-9.]+)\s+([0-9.]+)"/i);
+    const vw = vbMatch ? parseFloat(vbMatch[1]) : 4096;
+    const vh = vbMatch ? parseFloat(vbMatch[2]) : 2304;
+    const sc = vw / 4096;
+
+    // 1. Remove full-canvas dark background rect
+    let out = svgText.replace(/<rect\b[^>]*width="100%"[^>]*height="100%"[^>]*\/?>/i, "");
+
+    // 2. Remove outer background coordinate grid lines
+    out = out.replace(/<(?:path|polyline|line)\b[^>]*stroke="#182234"[^>]*\/>/gi, "");
+
+    // 3. Solidify semi-transparent ghost floor footprints so multi-level plans remain fully materialized
+    out = out.replace(
+      /fill="#1e2c42"\s+stroke="#3c4e68"([^>]*?)opacity="0\.550"/gi,
+      'fill="#151f2f" stroke="#253144"$1opacity="1.000"'
+    );
+
+    // 4. Clip floorplan area before divider & give legend sidebar a solid card surrounded by 100% transparency
+    const divRe = /<(?:path|polyline)\b[^>]*stroke="#3c4a62"[^>]*\/>/i;
+    const divMatch = out.match(divRe);
+    if (divMatch) {
+      const clipW = (3084 * sc).toFixed(1);
+      const cardX = (3136 * sc).toFixed(1);
+      const cardY = (92 * sc).toFixed(1);
+      const cardW = (880 * sc).toFixed(1);
+      const cardH = (2120 * sc).toFixed(1);
+      const cardR = (28 * sc).toFixed(1);
+      const sw = (2.6 * sc).toFixed(2);
+      const legendCard = `<rect x="${cardX}" y="${cardY}" width="${cardW}" height="${cardH}" rx="${cardR}" ry="${cardR}" fill="#090e18" stroke="#3c4a62" stroke-width="${sw}"/>`;
+
+      const defsTag = `<defs><clipPath id="atlasPlanClip"><rect x="0" y="0" width="${clipW}" height="${vh}"/></clipPath></defs>`;
+      const openGroupRe = /<g\b[^>]*>/i;
+      const openM = out.match(openGroupRe);
+      if (openM && openM.index < divMatch.index) {
+        const beforeOpen = out.slice(0, openM.index);
+        const openTag = openM[0];
+        const planBody = out.slice(openM.index + openTag.length, divMatch.index);
+        const legendBody = out.slice(divMatch.index + divMatch[0].length);
+        out = `${beforeOpen}${defsTag}${openTag}<g clip-path="url(#atlasPlanClip)">${planBody}</g>${legendCard}${legendBody}`;
+      } else {
+        out = out.replace(divRe, legendCard);
+      }
+    } else if (/\bCampaign\b|<text\b[^>]*x="120"\s+y="70"/i.test(out)) {
+      // Campaign world map sheet: give top title banner a solid backdrop card over transparency
+      const banner = `<rect x="86" y="34" width="${Math.max(400, vw - 172)}" height="198" rx="20" ry="20" fill="#090e18" stroke="#3c4a62" stroke-width="2.2"/>`;
+      out = out.replace(/(<g\b[^>]*>)/i, `$1\n${banner}`);
+    }
+
+    return out;
+  }
+
+  async function svgTextToPngBytes(svgText, width = 2048, transparent = false) {
+    const srcSvg = transparent ? makeSvgTransparent(svgText) : svgText;
+    const vbMatch = srcSvg.match(/viewBox="0\s+0\s+([0-9.]+)\s+([0-9.]+)"/i);
+    const aspect = vbMatch ? (parseFloat(vbMatch[2]) / parseFloat(vbMatch[1])) : (9 / 16);
+    const height = Math.round(width * aspect);
+    const blob = new Blob([srcSvg], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     try {
       const img = await new Promise((resolve, reject) => {
@@ -2807,8 +2902,12 @@
       off.width = width;
       off.height = height;
       const octx = off.getContext("2d");
-      octx.fillStyle = "#090e18";
-      octx.fillRect(0, 0, width, height);
+      if (transparent) {
+        octx.clearRect(0, 0, width, height);
+      } else {
+        octx.fillStyle = "#090e18";
+        octx.fillRect(0, 0, width, height);
+      }
       octx.drawImage(img, 0, 0, width, height);
       const pngBlob = await new Promise((res) => off.toBlob(res, "image/png"));
       return new Uint8Array(await pngBlob.arrayBuffer());
@@ -2817,14 +2916,15 @@
     }
   }
 
-  async function downloadSvgSheetAsPng(sv, width = 2048, btnEl = null) {
+  async function downloadSvgSheetAsPng(sv, width = 2048, btnEl = null, transparent = false) {
     const orig = btnEl ? btnEl.textContent : "";
     if (btnEl) { btnEl.disabled = true; btnEl.textContent = "…"; }
     try {
       const res = await fetch(sv.file);
       const svgText = await res.text();
-      const bytes = await svgTextToPngBytes(svgText, width);
-      const pngName = sv.download.replace(/\.svg$/i, "") + ".png";
+      const bytes = await svgTextToPngBytes(svgText, width, transparent);
+      const suffix = transparent ? "_transparent.png" : ".png";
+      const pngName = sv.download.replace(/\.svg$/i, "") + suffix;
       triggerBlobDownload(new Blob([bytes], { type: "image/png" }), pngName);
     } catch (err) {
       console.error("PNG export failed:", err);
@@ -2911,15 +3011,17 @@
     $$("#expFormatGroup .exp-opt").forEach((b) => b.classList.toggle("active", b.dataset.format === expState.format));
     $$("#expSheetsGroup .exp-opt").forEach((b) => b.classList.toggle("active", b.dataset.sheets === expState.sheets));
     $$("#expResGroup .exp-opt").forEach((b) => b.classList.toggle("active", Number(b.dataset.res) === expState.res));
+    $$("#expBgGroup .exp-opt").forEach((b) => b.classList.toggle("active", b.dataset.bg === expState.bg));
     $("#expResField").hidden = expState.format === "svg";
 
     const { maps, sheets } = getExportTargets();
     const mult = expState.format === "both" ? 2 : 1;
     const totalFiles = sheets.length * mult;
+    const pngLabel = `${expState.res === 3840 ? "4K" : "2K"}${expState.bg === "transparent" ? " Transparent" : ""} PNG`;
     const fmtText = expState.format === "both"
-      ? `SVG + ${expState.res === 3840 ? "4K" : "2K"} PNG`
+      ? `SVG + ${pngLabel}`
       : expState.format === "png"
-      ? `${expState.res === 3840 ? "4K" : "2K"} PNG`
+      ? pngLabel
       : "Official SVG";
 
     if (totalFiles === 1 && expState.format !== "both") {
@@ -2943,7 +3045,7 @@
         const blob = await res.blob();
         triggerBlobDownload(blob, sv.download);
       } else {
-        await downloadSvgSheetAsPng(sv, expState.res, $("#btnStartExport"));
+        await downloadSvgSheetAsPng(sv, expState.res, $("#btnStartExport"), expState.bg === "transparent");
       }
       return;
     }
@@ -2956,6 +3058,7 @@
 
     const wantSvg = expState.format === "svg" || expState.format === "both";
     const wantPng = expState.format === "png" || expState.format === "both";
+    const isTrans = expState.bg === "transparent";
     const entries = [];
     const enc = new TextEncoder();
 
@@ -2975,8 +3078,8 @@
           entries.push({ name: `${prefix}${sv.download}`, data: enc.encode(svgText) });
         }
         if (wantPng) {
-          const pngBytes = await svgTextToPngBytes(svgText, expState.res);
-          const pngName = sv.download.replace(/\.svg$/i, "") + ".png";
+          const pngBytes = await svgTextToPngBytes(svgText, expState.res, isTrans);
+          const pngName = sv.download.replace(/\.svg$/i, "") + (isTrans ? "_transparent.png" : ".png");
           const prefix = expState.format === "both" ? "png/" : "";
           entries.push({ name: `${prefix}${pngName}`, data: pngBytes });
         }
@@ -2986,7 +3089,7 @@
         $("#expProgText").textContent = `Packing ${entries.length} files into ZIP…`;
         const zipBlob = buildZipBlob(entries);
         const scopeTag = expState.scope === "current" ? (maps[0]?.name || "map") : expState.scope === "esut" ? "eatsleeput-top10" : expState.scope === "filtered" ? `filtered-${maps.length}maps` : `all-${maps.length}maps`;
-        const fmtTag = expState.format === "both" ? "svg-png" : expState.format;
+        const fmtTag = (expState.format === "both" ? "svg-png" : expState.format) + (wantPng && isTrans ? "-transparent" : "");
         triggerBlobDownload(zipBlob, `UT99-Map-Atlas_${scopeTag}_${fmtTag}.zip`);
         $("#expProgText").textContent = `Done! Downloaded ${entries.length} files.`;
       } else {

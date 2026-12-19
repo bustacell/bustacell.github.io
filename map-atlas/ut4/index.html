@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
   <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=3">
 </head>
 <body class="theme-ut4" data-portal-page="map-atlas-ut4" data-portal-root="../../">
@@ -331,6 +331,7 @@
                   <div class="ctrl-group">
                     <a class="ctrl-btn ctrl-play" id="btnDownloadSvgBar" href="#" download>⬇ SVG</a>
                     <button class="ctrl-btn" id="btnDownloadSvgAsPngBar" type="button">⬇ PNG (2K)</button>
+                    <button class="ctrl-btn" id="btnDownloadSvgAsPngTransBar" type="button" title="Download transparent PNG (materialized floorplan + solid legend)">⬇ Transparent PNG</button>
                     <a class="ctrl-btn" id="btnOpenRawSvg" href="#" target="_blank" rel="noopener">Raw ↗</a>
                   </div>
                 </div>
@@ -405,7 +406,8 @@
                 </div>
                 <div class="insp-quick-exports">
                   <button class="exp-pill-btn" id="btnExportCanvasPng" type="button" title="Save current Observatory view (2D/3D/X-Ray) as PNG">⬇ Current View PNG</button>
-                  <button class="exp-pill-btn emerald" id="btnExportAllQuick" type="button" title="Open Export All (ZIP) dialog">⬇ Export All (ZIP)</button>
+                  <button class="exp-pill-btn trans" id="btnExportTransPng" type="button" title="Download transparent PNG (floorplan + solid legend card)">❖ Transparent PNG</button>
+                  <button class="exp-pill-btn exp-span-full emerald" id="btnExportAllQuick" type="button" title="Open Export All (ZIP) dialog">⬇ Export All (ZIP)</button>
                 </div>
                 <div class="svg-dl-list" id="svgDlList"></div>
               </div>
@@ -566,14 +568,11 @@
             </p>
 
             <div class="venue-ctas">
-              <a class="btn btn-emerald btn-lg" href="https://github.com/bustacell/ut4-ai-toolkit" target="_blank" rel="noopener">
+              <a class="btn btn-emerald btn-lg" href="../../toolkit/ut4/">
+                Open UT4 AI Toolkit Page →
+              </a>
+              <a class="btn btn-glass btn-lg" href="https://github.com/bustacell/ut4-ai-toolkit" target="_blank" rel="noopener">
                 UT4 AI Toolkit on GitHub ↗
-              </a>
-              <a class="btn btn-glass btn-lg" href="../ut99/">
-                UT99 Map Atlas →
-              </a>
-              <a class="btn btn-glass btn-lg" href="../ut2004/">
-                UT2004 Map Atlas →
               </a>
               <a class="btn btn-ghost btn-lg" href="../">
                 ← Map Atlas Hub
@@ -586,7 +585,7 @@
 
             <div class="ticket-head">
               <span class="live-dot" aria-hidden="true"></span>
-              <span>PREVIEW v0.1.2 · MIT LICENSE · PYTHON</span>
+              <span>OPEN SOURCE · MIT LICENSE · PYTHON</span>
             </div>
 
             <div class="ticket-brand">ut4-ai-toolkit<em> · atlas</em></div>
@@ -608,9 +607,9 @@
             </div>
 
             <div class="ticket-links">
-              <a href="https://github.com/bustacell/ut4-ai-toolkit" target="_blank" rel="noopener">UT4 Toolkit GitHub ↗</a>
-              <a href="../ut99/">UT99 Map Atlas →</a>
-              <a href="../ut2004/">UT2004 Map Atlas →</a>
+              <a href="../../toolkit/ut4/">UT4 AI Toolkit Page →</a>
+              <a href="https://github.com/bustacell/ut4-ai-toolkit" target="_blank" rel="noopener">GitHub Repo ↗</a>
+              <a href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest" target="_blank" rel="noopener">Latest Release ↗</a>
               <a href="../">← Atlas Hub</a>
             </div>
           </aside>
@@ -708,7 +707,8 @@
           </div>
         </div>
 
-        <div class="exp-field" id="expResField" hidden>
+        <div class="exp-row-2" id="expResField" hidden>
+          <div class="exp-field">
           <label class="exp-label">PNG RESOLUTION</label>
           <div class="exp-seg" id="expResGroup">
             <button class="exp-opt active" data-res="2048" type="button">
@@ -719,6 +719,21 @@
               <strong>3840 × 2160</strong>
               <span>4K Ultra HD</span>
             </button>
+          </div>
+        </div>
+
+          <div class="exp-field">
+            <label class="exp-label">PNG BACKGROUND</label>
+            <div class="exp-seg" id="expBgGroup">
+              <button class="exp-opt active" data-bg="solid" type="button">
+                <strong>Dark Canvas</strong>
+                <span>Solid #090e18</span>
+              </button>
+              <button class="exp-opt" data-bg="transparent" type="button">
+                <strong>Transparent</strong>
+                <span>Cutout + solid legend</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -747,7 +762,7 @@
 
   <script src="../symbols.js?v=2" defer></script>
   <script src="../map3d.js?v=1" defer></script>
-  <script src="app.js?v=1" defer></script>
+  <script src="app.js?v=2" defer></script>
   <script src="../../assets/js/portal-nav.js?v=7" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>

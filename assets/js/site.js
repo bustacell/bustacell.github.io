@@ -48,7 +48,7 @@
           cmd: '/start',
           lines: [
             ['u', '> /start'],
-            ['s', '● Checking Python 3.12, Pillow & shapely'],
+            ['s', '● Checking PC · installing Python 3.12 & packages if missing (no restart needed)'],
             ['s', '● Found Unreal Gold install → saved unrealRoot to config.json (read-only)'],
             ['s', '● Extracting NyLeve.unr · BSP + Nali items + creatures + ReachSpecs'],
             ['ok', '✓ output\\atlas\\NyLeve\\NyLeve.png opened — what shall we explore next?'],
@@ -143,10 +143,10 @@
           cmd: '/bot-film',
           lines: [
             ['u', '> /bot-film Let six bots play DM-Asbestos and cut the best 45 seconds'],
-            ['s', '● Build-ForgeCam.ps1 · ForgeCam.u director mutator compiled in System\\'],
-            ['d', '  director auto-starts the match and spawns bots (UT2003 holds for human ready)'],
+            ['s', '● Build-ForgeCam.ps1 · ForgeCam.u + ForgeKills.uc compiled in System\\'],
+            ['d', '  director auto-starts the match and checks each take live so no recording gets lost'],
             ['s', '● Film-Map.ps1 -Map DM-Asbestos -Seconds 180 -Bots 6 -Skill 6'],
-            ['s', '● film_pick.py → scoring active firefights & cutting top moments to reel.mp4'],
+            ['s', '● film_pick.py → picking top clips by kills & cutting highlight reel.mp4'],
             ['ok', '✓ reel.mp4 · 1080p highlight reel ready from UT2003 bot match'],
           ],
         },
@@ -154,7 +154,7 @@
           cmd: '/start',
           lines: [
             ['u', '> /start'],
-            ['s', '● Checking Python 3.12, Pillow & shapely'],
+            ['s', '● Checking PC · installing Python 3.12 & packages if missing (no restart needed)'],
             ['s', '● Found UT2003 install → saved ut2003Root to config.json (read-only)'],
             ['s', '● Extracting DM-Asbestos.ut2 · BSP + StaticMeshes + pickups + ReachSpecs'],
             ['ok', '✓ output\\atlas\\DM-Asbestos\\DM-Asbestos.png opened — what shall we build next?'],
@@ -169,25 +169,24 @@
         {
           cmd: '/map-gen',
           lines: [
-            ['u', '> /map-gen Rebuild this courtyard photo as a playable UT2004 DM map'],
-            ['s', '● photo_scene.py · LSD vanishing points → f, yaw, horizon shift & eye height'],
-            ['s', '● Fitting stairs, pillars & rafters by least squares · overlay verified'],
-            ['s', '● Writing convex CSG brushes, custom .utx paint & PathNodes → DM-PhotoCourt.t3d'],
+            ['u', '> /map-gen Build a symmetrical CTF arena with stock meshes, my logo & Godlike bot film'],
+            ['s', '● Writing convex CSG brushes, flag bases, team starts, stock meshes & custom logo via t3d.py'],
             ['s', '● Build-Map.ps1 → UnrealEd EXEC (MAP IMPORT · BSP · PATHS DEFINE · LIGHT APPLY)'],
-            ['s', '● map_atlas.py DM-PhotoCourt --paths · 0 isolated islands · Shoot-Map.ps1 matched'],
-            ['ok', '✓ DM-PhotoCourt.ut2 built, path-checked & side-by-side verified'],
+            ['s', '● map_atlas.py CTF-MyArena --paths · 0 isolated islands · Shoot-Map.ps1 verified'],
+            ['s', '● Film-Map.ps1 → smooth slow camera flights & Godlike bot match captured'],
+            ['ok', '✓ CTF-MyArena.ut2 built, path-checked & highlight reel ready'],
           ],
         },
         {
           cmd: '/bot-film',
           lines: [
-            ['u', '> /bot-film Let eight bots play DM-PhotoCourt and cut the best 45 seconds'],
-            ['s', '● ForgeCam.u ready in System\\ · 6 room Notes tagged ForgeFilm'],
+            ['u', '> /bot-film Let eight Godlike bots play CTF-MyArena and cut the best 45 seconds'],
+            ['s', '● ForgeCam.u + ForgeKills.uc ready in System\\ · 6 room Notes tagged ForgeFilm'],
             ['s', '● Film-Map.ps1 -Bots 8 -Skill 7 -Pov 0.55 -Sound · ddagrab 60 fps + WASAPI loopback'],
-            ['d', '  director scores every bot (sees enemy +5, firing +3) · POV, drone & fixed room cuts'],
+            ['d', '  takes checked live so no recording gets lost · clips picked by kills (ForgeKills)'],
             ['s', '● Recorded 3 takes · contact sheets verified (0 wall-clipped frames)'],
             ['s', '● film_pick.py → matching 1.1× UT2004 TimeDilation cuts to wall-clock audio'],
-            ['ok', '✓ reel.mp4 · 1920×1080 · 60 fps · highlight reel + reel_sheet.png ready'],
+            ['ok', '✓ reel.mp4 · 1920×1080 · 60 fps · kill-picked highlight reel + contact sheet ready'],
           ],
         },
         {
@@ -205,7 +204,7 @@
           cmd: '/start',
           lines: [
             ['u', '> /start'],
-            ['s', '● Checking Python 3.12, Pillow, shapely & opencv-python'],
+            ['s', '● Checking PC · installing Python 3.12 & packages if missing (no restart needed)'],
             ['s', '● Found UT2004 install → saved ut2004Root to config.json (read-only)'],
             ['s', '● Extracting DM-Rankin.ut2 · BSP + StaticMeshes + pickups + ReachSpecs'],
             ['ok', '✓ output\\atlas\\DM-Rankin\\DM-Rankin.png opened — what shall we build next?'],
@@ -217,6 +216,17 @@
       repo: 'bustacell/ut3-ai-toolkit',
       metaSuffix: 'MIT · bring your own UT3',
       sessions: [
+        {
+          cmd: '/map-gen',
+          lines: [
+            ['u', '> /map-gen Build a two-level UT3 Deathmatch & CTF arena with my logo and film Godlike bots'],
+            ['s', '● Authoring rooms, ramps, stock meshes, jump pads, lights & flag bases via t3d.py'],
+            ['s', '● Build-Map.ps1 → driving UT3 Editor headlessly (geometry, lighting & bot paths ~30s)'],
+            ['s', '● Verifying built .ut3 against the Python spec · saved in Documents\\...\\CustomMaps'],
+            ['s', '● Film-Map.ps1 → taking clean empty-arena pictures, camera flights & Godlike bot takes'],
+            ['ok', '✓ DM-AIFoundry.ut3 playable via -useunpublished & ready to share as one .ut3 file'],
+          ],
+        },
         {
           cmd: '/map-atlas',
           lines: [
@@ -242,28 +252,27 @@
           cmd: '/start',
           lines: [
             ['u', '> /start'],
-            ['s', '● Checking Python 3.12, Pillow, shapely & numpy'],
-            ['s', '● Found UT3 install → saved ut3Root to config.json (100% read-only)'],
+            ['s', '● Checking PC · installing Python 3.12 & packages if missing (no restart needed)'],
+            ['s', '● Found UT3 install → saved ut3Root to config.json'],
             ['s', '● Extracting DM-Deck.ut3 · collision hulls + pickups + JumpPads + bot paths'],
-            ['ok', '✓ output\\atlas\\DM-Deck\\DM-Deck.png opened — try WAR-Torlan or --all next!'],
+            ['ok', '✓ output\\atlas\\DM-Deck\\DM-Deck.png opened — try /map-gen or WAR-Torlan next!'],
           ],
         },
       ],
     },
     ut4: {
       repo: 'bustacell/ut4-ai-toolkit',
-      metaSuffix: 'MIT · 3D arena trial runs without UT4',
+      metaSuffix: 'MIT · 3D trial runs without UT4 · Editor build verified',
       sessions: [
         {
           cmd: '/map-gen',
           lines: [
-            ['u', '> /map-gen Build a sci-fi duel arena around a suspended reactor with 4 ramps to high routes'],
-            ['s', '● Authoring tools/mapgen/reactor_duel.py using t3d.Level (cm, Z-up)'],
-            ['s', '● Enforcing 216 cm vertical & 46 cm lateral clearance across all 4 ramps'],
-            ['s', '● forge.py --design reactor_duel.py → DM-Reactor.t3d + DM-Reactor.layout.json'],
-            ['s', '● check_layout.py · 6 spawns → 15/15 pickups reachable · 0 blocked routes'],
-            ['s', '● Launching standalone OpenGL 3.3 layout trial (WASD + mouselook, no UT4 needed)'],
-            ['ok', '✓ DM-Reactor ready to walk in 3D + UE4 T3D exported for experimental editor import'],
+            ['u', '> /map-gen Build a CTF duel arena with two high routes, baked light, bot paths & my logo'],
+            ['s', '● Authoring brushes, CTF bases, lights, pickups & navigation via t3d.py (cm, Z-up)'],
+            ['s', '● check_layout.py · 216 cm headroom & all spawn-to-pickup/flag routes verified'],
+            ['s', '● Launching standalone OpenGL 3.3 trial (WASD + mouselook, works without UT4)'],
+            ['s', '● Importing into UT4 Editor → baking light, building bot paths & testing bot CTF match'],
+            ['ok', '✓ Lit, playable UT4 arena built & verified inside the UT4 Editor'],
           ],
         },
         {
@@ -281,11 +290,11 @@
           cmd: '/start',
           lines: [
             ['u', '> /start'],
-            ['s', '● Checking Python 3.12 & optional OpenGL 3.3 preview packages (moderngl, pygame-ce)'],
+            ['s', '● Checking PC · installing Python 3.12 & preview packages if missing (no restart needed)'],
             ['s', '● Running forge.py → building example duel arena DM-Parallax'],
             ['s', '● playtest.py DM-Parallax.layout.json --test · 15/15 route markers verified'],
             ['s', '● Creating Play-Parallax.cmd · launching 3D walk-through (no UT4 install required)'],
-            ['ok', '✓ DM-Parallax opened in 3D — describe your own arena to build next'],
+            ['ok', '✓ DM-Parallax opened in 3D — describe your own DM or CTF arena to build next'],
           ],
         },
       ],
@@ -512,10 +521,17 @@
   const fmtSize = (b) => (b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB');
   const fmtDate = (s) => new Date(s).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' });
   const news = (bodyText) => {
-    const m = /###\s*What's new\s*\n([\s\S]*?)(?:\n###|$)/i.exec((bodyText || '').replace(/\r/g, ''));
-    return m ? m[1].split('\n').map((l) => l.replace(/^\s*[-*]\s+/, '').replace(/\s*\(#\d+\)\s*$/, '').trim())
-      .filter(Boolean).slice(0, 3) : [];
+    const clean = (bodyText || '').replace(/\r/g, '');
+    const m = /###\s*What's new\s*\n([\s\S]*?)(?:\n###|$)/i.exec(clean);
+    const section = m ? m[1] : clean.split(/\n###\s+/)[0];
+    return section.split('\n')
+      .filter((l) => /^\s*[-*]\s+/.test(l))
+      .map((l) => l.replace(/^\s*[-*]\s+/, '').replace(/\s*\(#\d+\)\s*$/, '').trim())
+      .filter(Boolean).slice(0, 3);
   };
+  const fmtInlineMd = (s) => esc(s)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
 
   function fallback() {
     if (list) {
@@ -535,7 +551,7 @@
         return `<article class="rel${i === 0 ? ' latest' : ''}">
           <span class="rel-badge">${i === 0 ? 'Latest' : 'Earlier'}</span>
           <div class="rel-main"><b>${esc(r.name || r.tag_name)}</b><span>${esc(r.tag_name)} · ${fmtDate(r.published_at)}${size}</span>${
-            news(r.body).map((n) => `<em class="rel-new">${esc(n).replace(/`([^`]+)`/g, '<code>$1</code>')}</em>`).join('')}</div>
+            news(r.body).map((n) => `<em class="rel-new">${fmtInlineMd(n)}</em>`).join('')}</div>
           <a class="btn ${i === 0 ? 'btn-primary' : 'btn-ghost'} btn-sm" href="${esc(href)}">${zip ? 'Download ZIP' : 'View'}</a>
         </article>`;
       }).join('') + `<p class="fine"><a href="${REPO_URL}/releases" target="_blank" rel="noopener">All releases on GitHub →</a></p>`;

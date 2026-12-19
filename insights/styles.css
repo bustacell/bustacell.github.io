@@ -1072,13 +1072,13 @@ h3 {
   .scope-range-readout { margin-left: 0; }
 }
 
-/* Multi-repo GitHub telemetry (UT99 + UT2003 + UT2004 + UT4 + Incoming Unreal/UT3) */
+/* Multi-repo GitHub telemetry (All 6 Live Eras: Unreal · UT99 · UT2003 · UT2004 · UT3 · UT4) */
 .gh-head-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .gh-repo-compare {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 .gh-repo-card {
   padding: 9px 11px;
@@ -1115,10 +1115,20 @@ h3 {
 .gh-repo-card.is-ut2k4.active { box-shadow: 0 0 0 1px #38b6ff; border-color: #38b6ff; }
 .gh-repo-card.is-ut3.active { box-shadow: 0 0 0 1px #ff7b29; border-color: #ff7b29; }
 .gh-repo-card.is-ut4.active { box-shadow: 0 0 0 1px #2ee68a; border-color: #2ee68a; }
-.gh-rc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font: 700 12px/1.2 var(--mono); color: var(--text); }
+.gh-rc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font: 700 11.5px/1.2 var(--mono); color: var(--text); }
 .gh-rc-top strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gh-rc-right { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.gh-rc-ver {
+  font-style: normal;
+  font: 600 9.5px/1.2 var(--mono);
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .07);
+  color: var(--text);
+}
 .gh-rc-top span { color: var(--gold-2); flex-shrink: 0; }
 .gh-rc-meta { margin-top: 5px; font: 500 10.5px/1.25 var(--mono); color: var(--muted); }
+.gh-release-list { max-height: 400px; overflow-y: auto; padding-right: 4px; }
 .gh-incoming-row {
   display: flex;
   flex-wrap: wrap;
@@ -1153,4 +1163,5 @@ h3 {
 .gh-rel-badge.u04 { background: rgba(56, 182, 255, .18); color: #8ad7ff; }
 .gh-rel-badge.u3  { background: rgba(255, 123, 41, .20); color: #ffba82; }
 .gh-rel-badge.u4  { background: rgba(46, 230, 138, .18); color: #8df7c3; }
-@media (max-width: 720px) { .gh-repo-compare { grid-template-columns: 1fr; } }
+@media (max-width: 1260px) { .gh-repo-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .gh-repo-compare { grid-template-columns: 1fr; } }

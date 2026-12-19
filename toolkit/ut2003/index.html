@@ -82,7 +82,7 @@
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="eyebrow-row reveal">
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Unreal Tournament 2003 <span class="x">×</span> Claude Code</p>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Unreal Tournament 2003 <span class="x">×</span> Claude Code &amp; Codex</p>
       <span class="eyebrow-ver" id="hero-ver-badge">Early Public Preview · MIT</span>
     </div>
     <h1 id="hero-title" class="reveal">UT2003 <span class="chrome">AI Toolkit</span></h1>
@@ -161,7 +161,7 @@
       <div class="module-body">
         <p class="module-tag">02 · Python Map Generation</p>
         <h3>Write arenas in Python, compile via UnrealEd</h3>
-        <p><code>t3d.py</code> and <code>arena.py</code> author convex CSG brushes with world-aligned textures, lighting, pickups, and <code>PathNode</code> networks — built into playable <code>.ut2</code> files automatically.</p>
+        <p><code>t3d.py</code> and <code>arena.py</code> author convex CSG brushes with world-aligned textures, flag bases, team starts, stock meshes, ambient lighting, pickups, and <code>PathNode</code> networks — built into playable <code>.ut2</code> files automatically.</p>
         <ul class="ticks">
           <li><code>Build-Map.ps1</code> drives UnrealEd's command bar via window messages (<code>EXEC</code>) with zero mouse/keyboard hijacking</li>
           <li>Runs <code>MAP IMPORT</code>, CSG, BSP, <code>PATHS DEFINE</code>, and lighting, then saves and closes the editor</li>
@@ -185,9 +185,9 @@
         <h3>Auto-started bot matches &amp; highlight reels</h3>
         <p>UT2003 holds a match until a human player clicks Ready — which a spectator never does. <code>ForgeCam.u</code> solves that automatically, starts the match, adds bots, and directs camera cuts to the hottest fights.</p>
         <ul class="ticks">
-          <li><code>Build-ForgeCam.ps1</code> compiles the director mutator once into your install</li>
-          <li><code>Film-Map.ps1</code> records the game window across multiple configurable bot matches</li>
-          <li><code>film_pick.py</code> scores takes and cuts the best moments into a tight highlight <code>reel.mp4</code></li>
+          <li><code>Build-ForgeCam.ps1</code> compiles the director &amp; kill-tracking mutator (<code>ForgeCam</code> + <code>ForgeKills</code>) once into your install</li>
+          <li><code>Film-Map.ps1</code> checks recordings live as they are made so no take gets lost</li>
+          <li><code>film_pick.py</code> picks clips by the kills in them and cuts a tight highlight <code>reel.mp4</code></li>
         </ul>
         <div class="say">
           <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="2">/bot-film</button></div>
@@ -200,12 +200,12 @@
       <a class="module-img yt" href="#start" aria-label="Jump to the UT2003 Start Here guide">
         <img src="../../map-atlas/ut2003/svg/ctf-face3/all.svg" alt="CTF-Face3 extracted architectural floor plan" loading="lazy" width="960" height="540" style="object-fit:contain;padding:18px;background:radial-gradient(ellipse 80% 80% at 50% 50%,#102022,#060a12);">
         <span class="yt-badge" style="background:#3ddc97;color:#04150e;" aria-hidden="true">↓ 15-Min Setup</span>
-        <span class="module-meta-pill" aria-hidden="true">READ-ONLY ATLAS · PYTHON 3.12 · CLAUDE CODE</span>
+        <span class="module-meta-pill" aria-hidden="true">READ-ONLY ATLAS · AUTO-PYTHON · CLAUDE &amp; CODEX</span>
       </a>
       <div class="module-body">
         <p class="module-tag">04 · Guided Onboarding</p>
         <h3>From zero to your first floor plan in 15 minutes</h3>
-        <p>Unzip the toolkit, open it in Claude Code, and type <code>/start</code>. The agent checks Python, finds your UT2003 folder, and draws a floor plan of <code>DM-Asbestos</code> with items, spawns, and bot paths.</p>
+        <p>Unzip the toolkit, open it in Claude Code or Codex, and type <code>/start</code> (or <code>$start</code>). The agent installs Python if missing, finds your UT2003 folder, and draws <code>DM-Asbestos</code> with items, spawns, and bot paths.</p>
         <ul class="ticks">
           <li><code>/map-atlas</code> is 100% read-only — works even with Windows Smart App Control enabled</li>
           <li>Generated maps write into your <code>Maps\</code> folder (use a separate copy to keep your install pristine)</li>
@@ -299,22 +299,19 @@
   <header class="section-head">
     <p class="kicker">Start here</p>
     <h2 id="start-title">Get started with UT2003</h2>
-    <p class="start-sub">Allow about 15 minutes for your first run with Claude Code — from zero to your first extracted floor plan of <code>DM-Asbestos</code>.</p>
+    <p class="start-sub">Allow about 15 minutes for your first run with Claude Code or Codex — from zero to your first extracted floor plan of <code>DM-Asbestos</code>.</p>
   </header>
   <div class="start-grid">
     <ol class="howto">
       <li><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UT2003Toolkit</code>.</p>
         <p><a class="btn btn-ghost btn-sm" data-dl-latest href="https://github.com/bustacell/ut2003-ai-toolkit/releases/latest">UT2003 AI Toolkit ZIP ↓</a></p>
       </div></li>
-      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell (Start, type <code>powershell</code>, Enter), run this, then close and reopen PowerShell:</p>
-        <div class="copy"><code id="py-cmd">winget install Python.Python.3.12</code><button type="button" data-copy="py-cmd" aria-label="Copy the Python install command">Copy</button></div>
-      </div></li>
-      <li><span class="n">3</span><div><b>Install Claude Code</b><p>Use the “Code” tab of the Claude desktop app, or install the command-line version and sign in (needs a paid Claude plan or an API account; <a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>):</p>
+      <li><span class="n">2</span><div><b>Install Claude Code (or Codex)</b><p>Use the “Code” tab of the Claude desktop app, or install the CLI in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>); Codex works out of the box via <code>AGENTS.md</code>:</p>
         <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div>
       </div></li>
-      <li><span class="n">4</span><div><b>Open the folder and type <code>/start</code></b><p>In the desktop app pick the toolkit folder; on the command line run <code>claude</code> inside it. Then:</p>
+      <li><span class="n">3</span><div><b>Open the folder and type <code>/start</code></b><p>In Claude Code type <code>/start</code> (in Codex type <code>$start</code>):</p>
         <div class="copy"><code id="start-cmd">/start</code><button type="button" data-copy="start-cmd" aria-label="Copy the start command">Copy</button></div>
-        <p>The agent checks Python, finds your UT2003 folder, and draws a floor plan of <code>DM-Asbestos</code> with items, spawns, and bot paths. It asks before installing anything.</p>
+        <p>The agent checks your PC, installs Python and its packages if they are missing (asking first, no restart needed), finds your UT2003 folder, and draws a floor plan of <code>DM-Asbestos</code> with items, spawns, and bot paths.</p>
       </div></li>
     </ol>
     <aside class="needs" aria-label="Requirements and prompts">
@@ -391,7 +388,7 @@
   </div>
 </footer>
 
-<script src="../../assets/js/site.js?v=8" defer></script>
+<script src="../../assets/js/site.js?v=9" defer></script>
 <script src="../../assets/js/portal-nav.js?v=7" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>

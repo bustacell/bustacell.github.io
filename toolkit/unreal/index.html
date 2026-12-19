@@ -306,15 +306,12 @@
       <li><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UnrealToolkit</code>.</p>
         <p><a class="btn btn-ghost btn-sm" data-dl-latest href="https://github.com/bustacell/unreal-ai-toolkit/releases/latest">Unreal AI Toolkit ZIP ↓</a></p>
       </div></li>
-      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell (Start, type <code>powershell</code>, Enter), run this, then close and reopen PowerShell:</p>
-        <div class="copy"><code id="py-cmd">winget install Python.Python.3.12</code><button type="button" data-copy="py-cmd" aria-label="Copy the Python install command">Copy</button></div>
-      </div></li>
-      <li><span class="n">3</span><div><b>Install Claude Code (or Codex)</b><p>Use the “Code” tab of the Claude desktop app, or install the CLI in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>); Codex works out of the box via <code>AGENTS.md</code>:</p>
+      <li><span class="n">2</span><div><b>Install Claude Code (or Codex)</b><p>Use the “Code” tab of the Claude desktop app, or install the CLI in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>); Codex works out of the box via <code>AGENTS.md</code>:</p>
         <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div>
       </div></li>
-      <li><span class="n">4</span><div><b>Open the folder and type <code>/start</code></b><p>In Claude Code type <code>/start</code> (in Codex type <code>$start</code>):</p>
+      <li><span class="n">3</span><div><b>Open the folder and type <code>/start</code></b><p>In Claude Code type <code>/start</code> (in Codex type <code>$start</code>):</p>
         <div class="copy"><code id="start-cmd">/start</code><button type="button" data-copy="start-cmd" aria-label="Copy the start command">Copy</button></div>
-        <p>The agent checks Python, finds your Unreal Gold folder, and draws a floor plan of <code>NyLeve</code> with its monsters, items, start, and exit.</p>
+        <p>The agent checks your PC, installs Python and its packages if they are missing (asking first, no restart needed), finds your Unreal Gold folder, and draws a floor plan of <code>NyLeve</code> with its monsters, items, start, and exit.</p>
       </div></li>
     </ol>
     <aside class="needs" aria-label="Requirements and prompts">
@@ -322,7 +319,7 @@
         <h3>You need</h3>
         <ul>
           <li><b>Unreal Gold</b> (or Unreal + Return to Na Pali), ideally with the free <b>OldUnreal 227 patch</b></li>
-          <li><b>Windows 10/11</b> with Python 3.12</li>
+          <li><b>Windows 10/11</b> with Claude Code or Codex (no manual Python install needed)</li>
           <li>Map Atlas is 100% read-only; use a separate copy of Unreal if building generated maps into <code>Maps\</code></li>
         </ul>
         <h3>Then try</h3>
@@ -391,7 +388,7 @@
   </div>
 </footer>
 
-<script src="../../assets/js/site.js?v=8" defer></script>
+<script src="../../assets/js/site.js?v=9" defer></script>
 <script src="../../assets/js/portal-nav.js?v=7" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>

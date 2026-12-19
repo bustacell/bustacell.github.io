@@ -2713,3 +2713,28 @@ code { font-family: var(--mono); }
 .theme-ut3 .btn-gold:hover {
   box-shadow: 0 14px 36px rgba(255, 123, 41, 0.44);
 }
+
+/* ==================== TRANSPARENT PNG EXPORT CONTROLS ==================== */
+.exp-span-full { grid-column: 1 / -1; }
+.exp-pill-btn.trans {
+  border-color: rgba(167, 139, 250, 0.42);
+  background: rgba(167, 139, 250, 0.12);
+  color: #ddd6fe;
+}
+.exp-pill-btn.trans:hover {
+  border-color: rgba(167, 139, 250, 0.72);
+  background: rgba(167, 139, 250, 0.24);
+  color: #ffffff;
+}
+.svg-mini-btn.trans {
+  border-color: rgba(167, 139, 250, 0.42);
+  background: rgba(167, 139, 250, 0.12);
+  color: #ddd6fe;
+}
+.svg-mini-btn.trans:hover { background: #a78bfa; color: #0a0618; }
+.row-btn.trans {
+  border-color: rgba(167, 139, 250, 0.42);
+  background: rgba(167, 139, 250, 0.12);
+  color: #ddd6fe;
+}
+.row-btn.trans:hover { background: #a78bfa; color: #0a0618; }

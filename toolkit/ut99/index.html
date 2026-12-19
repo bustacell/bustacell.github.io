@@ -81,7 +81,7 @@
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="eyebrow-row reveal">
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Unreal Tournament 1999 <span class="x">×</span> Claude Code</p>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Unreal Tournament 1999 <span class="x">×</span> Claude Code &amp; Codex</p>
       <span class="eyebrow-ver" id="hero-ver-badge">MIT Open Source</span>
     </div>
     <h1 id="hero-title" class="reveal">UT99 <span class="chrome">AI Toolkit</span></h1>
@@ -161,7 +161,7 @@
         <p>Extracts maps, character meshes, animations, skins, voices and music from your install and renders scripted scenes in Blender, no game recording needed.</p>
         <ul class="ticks">
           <li>Skits, animated shorts, fake trailers</li>
-          <li>Maps as holograms or museum miniatures</li>
+          <li>Maps as holograms or museum miniatures; camera shot files with Blender playback</li>
           <li>9:16 Shorts and thumbnails from the same renders</li>
         </ul>
         <div class="say">
@@ -308,23 +308,20 @@
   <header class="section-head">
     <p class="kicker">Start here</p>
     <h2 id="start-title">Get started with UT99</h2>
-    <p class="start-sub">Allow about 15 minutes for your first run with Claude Code.</p>
+    <p class="start-sub">Allow about 15 minutes for your first run with Claude Code or Codex.</p>
   </header>
   <div class="start-grid">
     <ol class="howto">
       <li><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UTToolkit</code>.</p>
         <p><a class="btn btn-ghost btn-sm" data-dl-latest href="https://github.com/bustacell/ut99-ai-toolkit/releases/latest">UT99 AI Toolkit ZIP ↓</a></p>
-
-</div></li>
-      <li><span class="n">2</span><div><b>Install Python</b><p>Open PowerShell (Start, type <code>powershell</code>, Enter), run this, then close and reopen PowerShell:</p>
-        <div class="copy"><code id="py-cmd">winget install Python.Python.3.12</code><button type="button" data-copy="py-cmd" aria-label="Copy the Python install command">Copy</button></div></div></li>
-      <li><span class="n">3</span><div><b>Install Claude Code</b><p>Use the “Code” tab of the Claude desktop app, or install the command line version and sign in (needs a paid Claude plan or an API account; <a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>):</p>
-        <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div></div></li>
-      <li><span class="n">4</span><div><b>Open the folder and type <code>/start</code></b><p>In the desktop app pick the toolkit folder; on the command line run <code>claude</code> inside it. Then:</p>
+      </div></li>
+      <li><span class="n">2</span><div><b>Install Claude Code (or Codex)</b><p>Use the “Code” tab of the Claude desktop app, or install the command line version (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>); Codex works out of the box via <code>AGENTS.md</code>:</p>
+        <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div>
+      </div></li>
+      <li><span class="n">3</span><div><b>Open the folder and type <code>/start</code></b><p>In Claude Code type <code>/start</code> (or <code>$start</code> in Codex):</p>
         <div class="copy"><code id="start-cmd">/start</code><button type="button" data-copy="start-cmd" aria-label="Copy the start command">Copy</button></div>
-        <p>The agent checks your setup, finds UT, draws a floor plan of CTF-Face and asks what you want to make. It asks before it installs anything.</p>
-
-</div></li>
+        <p>The agent checks your PC, installs Python and its packages if they are missing (asking first, no restart needed), finds UT, draws a floor plan of <code>CTF-Face</code> and asks what you want to make.</p>
+      </div></li>
     </ol>
     <aside class="needs" aria-label="Requirements and prompts">
       <div>
@@ -402,7 +399,7 @@
   </div>
 </footer>
 
-<script src="../../assets/js/site.js?v=8" defer></script>
+<script src="../../assets/js/site.js?v=9" defer></script>
 <script src="../../assets/js/portal-nav.js?v=7" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>

@@ -99,8 +99,10 @@
       sizes: [],
       languages: [],
     },
-    github: null,          // { ut99: {...}, ut2004: {...} }
-    ghRepoTab: 'all',      // 'all' | 'ut99' | 'ut2004'
+    github: null,          // { unreal, ut99, ut2003, ut2004, ut3, ut4 }
+    ghRepoTab: 'all',      // 'all' | 'unreal' | 'ut99' | 'ut2003' | 'ut2004' | 'ut3' | 'ut4'
+    ghFromCache: false,
+    youtube: null,         // snapshot from ../youtube/data/stats.json
     auditResults: [],
     cache: new Map(),
     syncSeq: 0,
@@ -497,13 +499,17 @@
   }
 
   /* =========================================================================
-   * GITHUB LIVE TELEMETRY (ZERO AUTH REQUIRED — UT99 + UT2003 + UT2004 + UT4)
+   * GITHUB LIVE TELEMETRY (ALL 6 REPOS: UNREAL · UT99 · UT2003 · UT2004 · UT3 · UT4)
    * ========================================================================= */
+  const GH_CACHE_KEY = 'bustacell-insights-gh-v2';
+  const GH_CACHE_TTL = 5 * 60 * 1000;
+  const fmtSize = (b) => !b ? '' : (b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB');
+
   async function fetchOneRepoTelemetry(slug, key) {
     const headers = { Accept: 'application/vnd.github+json' };
     const [repoRes, relRes] = await Promise.all([
       fetch(`https://api.github.com/repos/${slug}`, { headers }),
-      fetch(`https://api.github.com/repos/${slug}/releases?per_page=25`, { headers }),
+      fetch(`https://api.github.com/repos/${slug}/releases?per_page=100`, { headers }),
     ]);
     if (!repoRes.ok) throw new Error(`${slug} HTTP ${repoRes.status}`);
     const repo = await repoRes.json();
@@ -523,10 +529,30 @@
       };
     }).sort((a, b) => new Date(b.date) - new Date(a.date));
     const totalDownloads = cleanRels.reduce((s, r) => s + r.downloads, 0);
-    return { slug, repo, releases: cleanRels, totalDownloads };
+    return {
+      slug,
+      repo: {
+        stargazers_count: repo.stargazers_count || 0,
+        forks_count: repo.forks_count || 0,
+        open_issues_count: repo.open_issues_count || 0,
+        pushed_at: repo.pushed_at || '',
+      },
+      latestTag: cleanRels[0]?.tag || '—',
+      releases: cleanRels,
+      totalDownloads,
+    };
   }
 
-  async function loadGithubTelemetry() {
+  async function loadGithubTelemetry(forceRefresh = false) {
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(GH_CACHE_KEY) || 'null'); } catch {}
+    if (!forceRefresh && cached && cached.d && Date.now() - cached.t < GH_CACHE_TTL) {
+      state.github = cached.d;
+      state.ghFromCache = false;
+      renderGithub();
+      renderDeducedSignals();
+      return;
+    }
     try {
       const keys = Object.keys(GH_REPOS);
       const settled = await Promise.allSettled(keys.map((k) => fetchOneRepoTelemetry(GH_REPOS[k], k)));
@@ -538,17 +564,40 @@
           out[k] = settled[idx].value;
           anyOk = true;
         } else {
-          out[k] = null;
+          out[k] = (cached && cached.d && cached.d[k]) ? cached.d[k] : null;
           if (!firstErr) firstErr = settled[idx].reason?.message;
         }
       });
-      if (!anyOk) throw new Error(firstErr || 'GitHub API error');
+      if (!anyOk) {
+        if (cached && cached.d) {
+          state.github = cached.d;
+          state.ghFromCache = true;
+          renderGithub();
+          renderDeducedSignals();
+          return;
+        }
+        throw new Error(firstErr || 'GitHub API error');
+      }
       state.github = out;
+      state.ghFromCache = false;
+      try { localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ t: Date.now(), d: out })); } catch {}
       renderGithub();
       renderDeducedSignals();
     } catch (err) {
       $('#ghReleaseList').innerHTML = `<p class="empty-msg">GitHub API unavailable right now (${esc(err.message)}).</p>`;
     }
+  }
+
+  async function loadYoutubeSnapshot() {
+    try {
+      const res = await fetch('../youtube/data/stats.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.channel) {
+        state.youtube = data;
+        renderDeducedSignals();
+      }
+    } catch { /* optional */ }
   }
 
   /* =========================================================================
@@ -571,6 +620,13 @@
       }
     }
     state.auditResults = results;
+
+    const passCount = results.filter((r) => r.ok && (r.expectTracked ? r.tracked : !r.tracked)).length;
+    const sumEl = $('#auditSummaryBadge');
+    if (sumEl) {
+      sumEl.textContent = `${passCount} / ${results.length} OK`;
+      sumEl.className = 'audit-pill ' + (passCount === results.length ? 'ok' : 'warn');
+    }
 
     $('#auditList').innerHTML = results.map((r) => {
       let pillCls = 'ok', pillTxt = r.expectNoIndex ? (r.hasNoIndex ? 'TRACKED · NOINDEX ✓' : 'TRACKED (MISSING NOINDEX)') : 'TRACKED ✓';
@@ -818,6 +874,9 @@
     let gran = state.chartGran;
     if (gran === 'auto') gran = (state.range === '24h' || state.range === '7d') ? 'hourly' : 'daily';
 
+    const subMeta = SUB_SCOPES[state.scope] || null;
+    const subBucket = subMeta ? (b.subs?.[state.scope] || null) : null;
+
     const pts = [];
     if (gran === 'hourly') {
       const limitDays = state.range === '24h' ? 2 : Math.min(b.days.length, 14);
@@ -847,6 +906,7 @@
             insights: b.insights.daily[i].hourly[h] || 0,
             other:    b.other.daily[i].hourly[h]    || 0,
             total:    b.total.daily[i].hourly[h]    || 0,
+            sub:      subBucket ? (subBucket.daily[i].hourly[h] || 0) : 0,
           });
         }
       }
@@ -867,12 +927,13 @@
           insights: b.insights.daily[i].count || 0,
           other:    b.other.daily[i].count    || 0,
           total:    b.total.daily[i].count    || 0,
+          sub:      subBucket ? (subBucket.daily[i].count || 0) : 0,
         });
       }
     }
 
     if (gran === 'cumulative') {
-      const acc = { main: 0, toolkit: 0, race: 0, atlas: 0, bots: 0, sounds: 0, discords: 0, youtube: 0, insights: 0, other: 0, total: 0 };
+      const acc = { main: 0, toolkit: 0, race: 0, atlas: 0, bots: 0, sounds: 0, discords: 0, youtube: 0, insights: 0, other: 0, total: 0, sub: 0 };
       pts.forEach((p) => {
         for (const k of Object.keys(acc)) { acc[k] += p[k]; p[k] = acc[k]; }
       });
@@ -919,6 +980,7 @@
     const xOf = (i) => pad.left + (pts.length === 1 ? plotW / 2 : (i / (pts.length - 1)) * plotW);
     const yOf = (v) => pad.top + plotH - (v / yMax) * plotH;
 
+    const activeSubMeta = SUB_SCOPES[state.scope] || null;
     let out = `<defs>`;
     ['main', 'toolkit', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights', 'other', 'total'].forEach((k) => {
       out += `<linearGradient id="cg-${k}" x1="0" y1="0" x2="0" y2="1">
@@ -926,6 +988,12 @@
         <stop offset="100%" stop-color="${PAGES[k].color}" stop-opacity=".02"/>
       </linearGradient>`;
     });
+    if (activeSubMeta) {
+      out += `<linearGradient id="cg-sub" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${activeSubMeta.color}" stop-opacity=".36"/>
+        <stop offset="100%" stop-color="${activeSubMeta.color}" stop-opacity=".03"/>
+      </linearGradient>`;
+    }
     out += `</defs>`;
 
     // Horizontal gridlines & Y labels
@@ -981,17 +1049,24 @@
         out += `<polyline points="${linePts}" fill="none" stroke="rgba(232,237,248,0.48)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
       }
       activePageKeys.forEach((k) => {
-        const isFocus = focusKey === 'all' || focusKey === k;
-        const strokeW = focusKey === k ? 2.8 : isFocus ? 2.1 : 1.3;
-        const op = isFocus ? 1 : 0.25;
+        const isFocus = !activeSubMeta && (focusKey === 'all' || focusKey === k);
+        const strokeW = (!activeSubMeta && focusKey === k) ? 2.8 : isFocus ? 2.1 : 1.25;
+        const op = isFocus ? 1 : (activeSubMeta && focusKey === k ? 0.38 : 0.22);
         const coords = pts.map((p, i) => [xOf(i), yOf(p[k])]);
         const lineD = coords.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1)).join('');
-        if (focusKey === k || activePageKeys.length === 1) {
+        if (!activeSubMeta && (focusKey === k || activePageKeys.length === 1)) {
           const areaD = lineD + `L${coords[coords.length - 1][0].toFixed(1)},${yOf(0).toFixed(1)}L${coords[0][0].toFixed(1)},${yOf(0).toFixed(1)}Z`;
           out += `<path d="${areaD}" fill="url(#cg-${k})"/>`;
         }
         out += `<path d="${lineD}" fill="none" stroke="${PAGES[k].color}" stroke-opacity="${op}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round"/>`;
       });
+      if (activeSubMeta) {
+        const coords = pts.map((p, i) => [xOf(i), yOf(p.sub)]);
+        const lineD = coords.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1)).join('');
+        const areaD = lineD + `L${coords[coords.length - 1][0].toFixed(1)},${yOf(0).toFixed(1)}L${coords[0][0].toFixed(1)},${yOf(0).toFixed(1)}Z`;
+        out += `<path d="${areaD}" fill="url(#cg-sub)"/>`;
+        out += `<path d="${lineD}" fill="none" stroke="${activeSubMeta.color}" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
     }
 
     // Interactive hover line + dot layer
@@ -1021,12 +1096,13 @@
       if (state.chartMode === 'lines') {
         dotsG.innerHTML = activePageKeys.map((k) =>
           `<circle cx="${cx.toFixed(1)}" cy="${yOf(p[k]).toFixed(1)}" r="4" fill="${PAGES[k].color}" stroke="#05070c" stroke-width="1.5"/>`
-        ).join('');
+        ).join('') + (activeSubMeta ? `<circle cx="${cx.toFixed(1)}" cy="${yOf(p.sub).toFixed(1)}" r="4.8" fill="${activeSubMeta.color}" stroke="#fff" stroke-width="1.6"/>` : '');
       } else {
         dotsG.innerHTML = '';
       }
 
       const rows = [];
+      if (activeSubMeta) rows.push([activeSubMeta.short, p.sub, activeSubMeta.color]);
       if (state.visibleSeries.total) rows.push(['Total Site', p.total, PAGES.total.color]);
       activePageKeys.forEach((k) => rows.push([PAGES[k].short, p[k], PAGES[k].color]));
       tip.innerHTML = `<div class="tt-head">${esc(p.label)}</div>` + rows.map(([name, val, col]) =>
@@ -1327,7 +1403,7 @@
     if (s.includes('discord.com') || s.includes('discord.gg')) return 'Discord';
     if (s.includes('twitter.com') || s.includes('x.com') || s === 't.co') return 'X / Twitter';
     if (scheme === 'g' || s.includes('google') || s.includes('bing') || s.includes('duckduckgo') || s.includes('ecosia') || s.includes('brave')) return 'Search Engine';
-    if (s.includes('oldunreal') || s.includes('ut99.org') || s.includes('unrealarchive')) return 'UT99 Community';
+    if (s.includes('oldunreal') || s.includes('ut99.org') || s.includes('unrealarchive') || s.includes('unrealsp') || s.includes('beyondunreal') || s.includes('liandri')) return 'Unreal / UT Community';
     return 'Other Web';
   }
 
@@ -1430,15 +1506,20 @@
       [u4,  '4'],
     ];
     for (const [info, suf] of cardMap) {
-      if (!info) continue;
+      const vEl = $(`#ghCmp${suf}Ver`);
       const sEl = $(`#ghCmp${suf}Stars`);
       const dEl = $(`#ghCmp${suf}Dl`);
       const rEl = $(`#ghCmp${suf}Rels`);
       const fEl = $(`#ghCmp${suf}Forks`);
+      if (!info) {
+        if (vEl) vEl.textContent = 'API err';
+        continue;
+      }
+      if (vEl) vEl.textContent = info.latestTag || info.releases?.[0]?.tag || '—';
       if (sEl) sEl.textContent = `★ ${fmtNum(info.repo.stargazers_count)}`;
-      if (dEl) dEl.textContent = `${fmtNum(info.totalDownloads)} DLs`;
-      if (rEl) rEl.textContent = `${info.releases.length} rels`;
-      if (fEl) fEl.textContent = `${fmtNum(info.repo.forks_count)} forks`;
+      if (dEl) dEl.textContent = `${fmtNum(info.totalDownloads)} ${info.totalDownloads === 1 ? 'DL' : 'DLs'}`;
+      if (rEl) rEl.textContent = `${info.releases.length} ${info.releases.length === 1 ? 'rel' : 'rels'}`;
+      if (fEl) fEl.textContent = `${fmtNum(info.repo.forks_count)} ${info.repo.forks_count === 1 ? 'fork' : 'forks'}`;
     }
     $$('#ghRepoCompare .gh-repo-card').forEach((c) => c.classList.toggle('active', c.dataset.ghpick === state.ghRepoTab));
 
@@ -1465,9 +1546,27 @@
     $('#ghForks').textContent = fmtNum(forks);
     $('#ghTotalDl').textContent = fmtNum(totalDls);
 
-    const mainVisits = state.buckets ? (state.buckets.main.count + state.buckets.toolkit.count) : 0;
-    if (mainVisits > 0 && totalDls > 0) {
-      const conv = ((totalDls / mainVisits) * 100);
+    const META = {
+      unreal: { cls: ' u1',  lbl: 'Unreal', fill: 'fill-portal' },
+      ut99:   { cls: '',     lbl: 'UT99',   fill: '' },
+      ut2003: { cls: ' u03', lbl: 'UT2003', fill: 'fill-violet' },
+      ut2004: { cls: ' u04', lbl: 'UT2004', fill: 'fill-cyan' },
+      ut3:    { cls: ' u3',  lbl: 'UT3',    fill: 'fill-amber' },
+      ut4:    { cls: ' u4',  lbl: 'UT4',    fill: 'fill-emerald' },
+    };
+
+    const convLbl = $('#ghConvLabel');
+    let denomVisits = 0;
+    if (tab === 'all') {
+      denomVisits = state.buckets ? (state.buckets.main.count + state.buckets.toolkit.count) : 0;
+      if (convLbl) convLbl.textContent = 'Est. DL / Home+TK';
+    } else {
+      const subV = state.buckets?.subs?.['toolkit:' + tab]?.count || 0;
+      denomVisits = subV;
+      if (convLbl) convLbl.textContent = `Est. DL / ${META[tab]?.lbl || tab} Visit`;
+    }
+    if (denomVisits > 0 && totalDls > 0) {
+      const conv = ((totalDls / denomVisits) * 100);
       $('#ghConvRate').textContent = (conv > 99 ? '>99%' : conv.toFixed(1) + '%');
     } else {
       $('#ghConvRate').textContent = '—';
@@ -1479,25 +1578,20 @@
       return;
     }
     const maxDl = Math.max(1, ...rels.map((r) => r.downloads));
-    const META = {
-      unreal: { cls: ' u1',  lbl: 'Unreal', fill: 'fill-portal' },
-      ut99:   { cls: '',     lbl: 'UT99',   fill: '' },
-      ut2003: { cls: ' u03', lbl: 'UT2003', fill: 'fill-violet' },
-      ut2004: { cls: ' u04', lbl: 'UT2004', fill: 'fill-cyan' },
-      ut3:    { cls: ' u3',  lbl: 'UT3',    fill: 'fill-amber' },
-      ut4:    { cls: ' u4',  lbl: 'UT4',    fill: 'fill-emerald' },
-    };
-    listEl.innerHTML = rels.slice(0, 14).map((r) => {
+    const cacheNote = state.ghFromCache ? '<p class="panel-footnote" style="margin:0 0 6px">Showing cached GitHub snapshot (API rate limit active).</p>' : '';
+    listEl.innerHTML = cacheNote + rels.map((r) => {
       const dt = r.date ? new Date(r.date).toLocaleDateString('en', { month: 'short', day: 'numeric' }) : '';
+      const sz = fmtSize(r.size);
+      const metaSub = sz ? `${dt} · ${sz}` : dt;
       const m = META[r.repoKey] || META.ut99;
       const badge = tab === 'all' ? `<span class="gh-rel-badge${m.cls}">${m.lbl}</span>` : '';
       return `<div class="bar-row">
         <div class="bar-fill ${m.fill}" style="width:${(r.downloads / maxDl * 100).toFixed(1)}%"></div>
         <div class="bar-label">
           ${badge}<a class="name" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.tag)}</a>
-          <span class="sub">${esc(dt)}</span>
+          <span class="sub">${esc(metaSub)}</span>
         </div>
-        <div class="bar-val">${fmtNum(r.downloads)} <small>DLs</small></div>
+        <div class="bar-val">${fmtNum(r.downloads)} <small>${r.downloads === 1 ? 'DL' : 'DLs'}</small></div>
       </div>`;
     }).join('');
   }
@@ -1533,21 +1627,28 @@
         });
       }
 
-      if (b.race.count === 0) {
+      const fastest = [...pages].filter((p) => p.d && p.c > 0).sort((a, z) => z.d.pct - a.d.pct)[0];
+      if (fastest && fastest.d.pct !== 0) {
         signals.push({
-          ico: '🏁', cls: 'race',
-          title: '50 Caps, One Race tracking just went live',
-          body: 'Zero hits recorded yet in this window because GoatCounter was only just added to /50-caps-one-race/ — new visits will start flowing in immediately.',
+          ico: fastest.d.pct > 0 ? '📈' : '📉', cls: fastest.d.pct > 0 ? 'green' : 'race',
+          title: `Strongest momentum: ${fastest.label} (${fastest.d.text})`,
+          body: 'Comparing the second half of the selected date range against the first half shows where audience attention is accelerating.',
         });
-      } else {
-        const fastest = [...pages].filter((p) => p.d).sort((a, z) => z.d.pct - a.d.pct)[0];
-        if (fastest && fastest.d.pct !== 0) {
-          signals.push({
-            ico: fastest.d.pct > 0 ? '📈' : '📉', cls: fastest.d.pct > 0 ? 'green' : 'race',
-            title: `Strongest momentum: ${fastest.label} (${fastest.d.text})`,
-            body: 'Comparing the second half of the selected date range against the first half shows where audience attention is accelerating.',
-          });
-        }
+      }
+
+      // Top Era Breakdown across the 6 Toolkits & 6 Map Atlases
+      const eras = ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4'];
+      const eraLbl = { unreal: 'Unreal', ut99: 'UT99', ut2003: 'UT2003', ut2004: 'UT2004', ut3: 'UT3', ut4: 'UT4' };
+      const topTk = eras.map((e) => [eraLbl[e], b.subs?.['toolkit:' + e]?.count || 0]).sort((a, z) => z[1] - a[1]);
+      const topAt = eras.map((e) => [eraLbl[e], b.subs?.['atlas:' + e]?.count || 0]).sort((a, z) => z[1] - a[1]);
+      if (topTk[0][1] > 0 || topAt[0][1] > 0) {
+        const tkSummary = topTk.filter(([, v]) => v > 0).map(([k, v]) => `${k} (${fmtNum(v)})`).join(' · ') || 'No sub-page hits yet';
+        const atSummary = topAt.filter(([, v]) => v > 0).map(([k, v]) => `${k} (${fmtNum(v)})`).join(' · ') || 'No sub-page hits yet';
+        signals.push({
+          ico: '🗺️', cls: 'cyan',
+          title: `6-Era Leaders: ${topTk[0][1] > 0 ? topTk[0][0] + ' Toolkit' : 'Toolkits'} · ${topAt[0][1] > 0 ? topAt[0][0] + ' Atlas' : 'Map Atlas'}`,
+          body: `Toolkits: ${tkSummary} | Atlases: ${atSummary}.`,
+        });
       }
 
       // Cross-page navigation depth & internal link flow
@@ -1558,8 +1659,8 @@
           ico: '🔗', cls: 'cyan',
           title: `Cross-page exploration: ${ratio.toFixed(2)} pages / visitor`,
           body: internalRef > 0
-            ? `${fmtNum(internalRef)} visits arrived via internal cross-links between your toolkit homepage, Map Atlas, and 50 Caps.`
-            : 'Interlinking between Main, Map Atlas, and 50 Caps turns single-page visitors into multi-page explorers.',
+            ? `${fmtNum(internalRef)} visits arrived via internal cross-links across your Portal, 6 AI Toolkits, 6 Map Atlases, Labs, and 50 Caps.`
+            : 'Interlinking between Portal Home, AI Toolkits, Map Atlas, Labs, and 50 Caps turns single-page visitors into multi-page explorers.',
         });
       }
 
@@ -1576,7 +1677,7 @@
         });
         signals.push({
           ico: '🌍', cls: 'cyan',
-          title: `UT99 heartland: ${fmtPct(eu, totLoc)} Europe · ${fmtPct(na, totLoc)} North America`,
+          title: `Unreal & UT heartland: ${fmtPct(eu, totLoc)} Europe · ${fmtPct(na, totLoc)} North America`,
           body: `Reaching ${locs.filter((l) => l.count > 0).length} countries in total. Click any highlighted country on the map to inspect regional/state clusters.`,
         });
       }
@@ -1615,8 +1716,18 @@
         ico: '📦', cls: 'green',
         title: `${fmtNum(totDls)} toolkit ZIP downloads · ★ ${fmtNum(totStars)} stars (All 6 Toolkits)`,
         body: mainV > 0
-          ? `${breakdown} across ${totRels} releases — ~${((totDls / mainV) * 100).toFixed(1)}% of main visits.`
+          ? `${breakdown} across ${totRels} releases — ~${((totDls / mainV) * 100).toFixed(1)}% of home + toolkit visits.`
           : `${breakdown} across ${totRels} GitHub releases.`,
+      });
+    }
+
+    if (state.youtube && state.youtube.channel) {
+      const ch = state.youtube.channel;
+      const upd = state.youtube.meta?.updatedAt ? state.youtube.meta.updatedAt.slice(0, 10) : '';
+      signals.push({
+        ico: '▶', cls: 'race',
+        title: `YouTube ${ch.handle || '@bustacell'}: ${fmtNum(ch.subscribers)} subs · ${fmtNum(ch.totalViews)} views`,
+        body: `${fmtNum(ch.videoCount)} videos · ${fmtNum(Math.round(ch.watchHours || 0))} watch hours${upd ? ' · snapshot ' + upd : ''}.`,
       });
     }
 
@@ -1754,7 +1865,8 @@
     // Topbar actions
     $('#btnRefresh').addEventListener('click', () => {
       syncAll(true);
-      loadGithubTelemetry();
+      loadGithubTelemetry(true);
+      loadYoutubeSnapshot();
       runSiteAudit();
     });
     $('#btnReaudit').addEventListener('click', runSiteAudit);
@@ -1783,6 +1895,7 @@
         } : null,
         scopedStats: state.scopedStats,
         github: state.github,
+        youtube: state.youtube ? state.youtube.channel : null,
         audit: state.auditResults,
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1798,7 +1911,8 @@
     wireEvents();
     state.token = DEFAULT_TOKEN;
     renderWorldMap([]);
-    loadGithubTelemetry();
+    loadGithubTelemetry(false);
+    loadYoutubeSnapshot();
     runSiteAudit();
     syncAll(false);
   }

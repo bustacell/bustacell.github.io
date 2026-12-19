@@ -83,13 +83,13 @@
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="eyebrow-row reveal">
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Unreal Tournament 2004 <span class="x">×</span> Claude Code</p>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Unreal Tournament 2004 <span class="x">×</span> Claude Code &amp; Codex</p>
       <span class="eyebrow-ver" id="hero-ver-badge">Early Public Preview · MIT</span>
     </div>
     <h1 id="hero-title" class="reveal">UT2004 <span class="chrome">AI Toolkit</span></h1>
     <p class="lead reveal">
-      The Unreal Engine 2 sister of the UT99 AI Toolkit. Turn a <em>photograph into a playable <code>.ut2</code> map</em>,
-      build CSG arenas from Python through UnrealEd without touching a mouse, direct <em>60 fps bot highlight reels</em> with
+      The Unreal Engine 2 sister of the UT99 AI Toolkit. Forge <em>Deathmatch &amp; Capture the Flag <code>.ut2</code> arenas</em> (with stock meshes &amp; your own logo),
+      turn a <em>photograph into a playable map</em>, direct <em>60 fps kill-picked Godlike bot highlight reels</em> with
       <code>ForgeCam</code>, and map all <em>119 official Stock, ECE &amp; Bonus Pack arenas</em> straight from binary packages.
     </p>
     <div class="cta reveal">
@@ -140,13 +140,13 @@
         </a>
       </div>
       <div class="module-body">
-        <p class="module-tag">01 · Map Generation &amp; Photo-to-Map</p>
-        <h3>Turn a photo or Python script into a playable <code>.ut2</code></h3>
-        <p>Write convex CSG brushes, stairs, wedges, world-aligned textures, custom <code>.utx</code> paint, lights, and <code>PathNode</code> grids in Python — or reconstruct a real photograph via vanishing-point camera fitting.</p>
+        <p class="module-tag">01 · DM &amp; CTF Map Generation + Photo-to-Map · v1.3</p>
+        <h3>Turn a prompt, photo or Python script into a playable <code>.ut2</code></h3>
+        <p>Build <strong>Deathmatch &amp; Capture the Flag</strong> arenas with flag bases, team starts, stock meshes, custom <code>.utx</code> paint &amp; your own logo — or reconstruct a real photograph via vanishing-point fitting.</p>
         <ul class="ticks">
-          <li><code>photo_scene.py</code> fits camera focal length, horizon &amp; 3D boxes by least squares</li>
+          <li><strong>New in v1.3:</strong> full CTF maps with flag bases, stock meshes, custom logos, smooth slow camera takes &amp; Godlike bots</li>
           <li><code>Build-Map.ps1</code> drives UnrealEd's command bar (<code>MAP IMPORT</code>, BSP, <code>PATHS DEFINE</code>, lighting) with zero mouse clicks</li>
-          <li>Auto-verifies floor connectivity via Map Atlas and side-by-side <code>Shoot-Map.ps1</code> comparisons</li>
+          <li><code>photo_scene.py</code> fits camera focal length &amp; 3D geometry from photos, verified via Map Atlas &amp; <code>Shoot-Map.ps1</code></li>
         </ul>
         <div class="say">
           <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="0">/map-gen</button></div>
@@ -168,9 +168,9 @@
         <h3>Send in bots &amp; cut 60 fps highlight reels</h3>
         <p>The custom <code>ForgeCam.u</code> director mutator scores active fights in real time and switches smoothly between POV, chase, collision-checked gliding drone cams, fixed room cams, and smooth camera flights.</p>
         <ul class="ticks">
-          <li><code>Film-Map.ps1</code> records constant 60 fps via <code>ddagrab</code> + optional WASAPI game audio</li>
-          <li><code>film_pick.py</code> compensates for UT2004's 1.1× <code>TimeDilation</code>, filters wall-clipped frames, and renders a 1080p60 reel + contact sheet</li>
-          <li>Smooth <code>ForgeFly</code> Note splines turn a photo-to-map hero angle into a living fly-through</li>
+          <li><code>Film-Map.ps1</code> records 60 fps via <code>ddagrab</code> + WASAPI audio and verifies each take live so no recording gets lost</li>
+          <li><code>film_pick.py</code> + <code>ForgeKills</code> pick the best clips by actual kills, compensate for 1.1× <code>TimeDilation</code> &amp; filter wall-clipped frames</li>
+          <li>Smooth slow <code>ForgeFly</code> camera takes &amp; Godlike bot matches showcase every generated arena</li>
         </ul>
         <div class="say">
           <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="1">/bot-film</button></div>
@@ -205,12 +205,12 @@
       <a class="module-img yt" href="#start" aria-label="Jump to the UT2004 Start Here guide">
         <img src="../../map-atlas/ut2004/svg/ons-torlan/L1.svg" alt="ONS-Torlan extracted architectural floor plan" loading="lazy" width="960" height="540" style="object-fit:contain;padding:18px;background:radial-gradient(ellipse 80% 80% at 50% 50%,#102036,#060a12);">
         <span class="yt-badge" style="background:#3ddc97;color:#04150e;" aria-hidden="true">↓ 15-Min Setup</span>
-        <span class="module-meta-pill" aria-hidden="true">READ-ONLY ATLAS · PYTHON 3.12 · CLAUDE CODE</span>
+        <span class="module-meta-pill" aria-hidden="true">READ-ONLY ATLAS · AUTO-PYTHON · CLAUDE &amp; CODEX</span>
       </a>
       <div class="module-body">
         <p class="module-tag">04 · Guided Onboarding</p>
         <h3>From zero to your first floor plan in 15 minutes</h3>
-        <p>Unzip the toolkit, run <code>/start</code> inside Claude Code, and let the agent verify Python, locate your UT2004 install, and draw your first <code>DM-Rankin</code> blueprint — asking before changing anything.</p>
+        <p>Unzip the toolkit, run <code>/start</code> inside Claude Code (or <code>$start</code> in Codex), and let the agent install Python if missing, locate your UT2004 install, and draw <code>DM-Rankin</code> — asking before installing anything.</p>
         <ul class="ticks">
           <li><code>/map-atlas</code> is 100% read-only — your UT2004 install stays untouched</li>
           <li><code>UT2004.ini</code> and <code>User.ini</code> are never modified (runs use isolated copies)</li>
@@ -345,22 +345,19 @@
   <header class="section-head">
     <p class="kicker">Start here</p>
     <h2 id="start-title">Get started with UT2004</h2>
-    <p class="start-sub">Allow about 15 minutes for your first run with Claude Code — from zero to your first extracted floor plan of <code>DM-Rankin</code>.</p>
+    <p class="start-sub">Allow about 15 minutes for your first run with Claude Code or Codex — from zero to your first extracted floor plan of <code>DM-Rankin</code>.</p>
   </header>
   <div class="start-grid">
     <ol class="howto">
       <li><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UT2004Toolkit</code>.</p>
         <p><a class="btn btn-ghost btn-sm" data-dl-latest href="https://github.com/bustacell/ut2004-ai-toolkit/releases/latest">UT2004 AI Toolkit ZIP ↓</a></p>
       </div></li>
-      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell (Start, type <code>powershell</code>, Enter), run this, then close and reopen PowerShell:</p>
-        <div class="copy"><code id="py-cmd">winget install Python.Python.3.12</code><button type="button" data-copy="py-cmd" aria-label="Copy the Python install command">Copy</button></div>
-      </div></li>
-      <li><span class="n">3</span><div><b>Install Claude Code</b><p>Use the “Code” tab of the Claude desktop app, or install the command-line version and sign in (needs a paid Claude plan or an API account; <a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>):</p>
+      <li><span class="n">2</span><div><b>Install Claude Code (or Codex)</b><p>Use the “Code” tab of the Claude desktop app, or install the CLI in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>); Codex works out of the box via <code>AGENTS.md</code>:</p>
         <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div>
       </div></li>
-      <li><span class="n">4</span><div><b>Open the folder and type <code>/start</code></b><p>In the desktop app pick the toolkit folder; on the command line run <code>claude</code> inside it. Then:</p>
+      <li><span class="n">3</span><div><b>Open the folder and type <code>/start</code></b><p>In Claude Code type <code>/start</code> (in Codex type <code>$start</code>):</p>
         <div class="copy"><code id="start-cmd">/start</code><button type="button" data-copy="start-cmd" aria-label="Copy the start command">Copy</button></div>
-        <p>The agent checks Python, finds your UT2004 folder, and draws a floor plan of <code>DM-Rankin</code> with items, spawns, and bot paths. It asks before installing anything.</p>
+        <p>The agent checks your PC, installs Python and its packages if they are missing (asking first, no restart needed), finds your UT2004 folder, and draws a floor plan of <code>DM-Rankin</code> with items, spawns, and bot paths.</p>
       </div></li>
     </ol>
     <aside class="needs" aria-label="Requirements and prompts">
@@ -374,8 +371,8 @@
         <h3>Then try</h3>
         <ul class="prompts">
           <li><code>/map-atlas Draw ONS-Torlan and show me the power nodes</code></li>
-          <li><code>/map-gen Build a two-level deathmatch map in a flooded factory</code></li>
-          <li><code>/bot-film Let eight bots play my new map and cut the best 30 seconds</code></li>
+          <li><code>/map-gen Build a symmetrical CTF arena with stock meshes and my logo</code></li>
+          <li><code>/bot-film Let eight Godlike bots play my new map and cut the best 30 seconds</code></li>
         </ul>
         <p class="fine">Full guide · <a href="https://github.com/bustacell/ut2004-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">START-HERE.md ↗</a></p>
       </div>
@@ -395,7 +392,7 @@
     <details class="reveal"><summary>How does Photo-to-Map actually work?</summary><p><code>photo_scene.py</code> detects straight lines in a photograph (OpenCV LSD) to solve the two horizontal vanishing points, focal length, yaw, horizon shift, and eye height. Each object's 3D box is then fitted to its projected outline by least squares, exported as UE2 CSG brushes + custom <code>.utx</code> paint textures, and verified side-by-side against an in-game screenshot from the matched FOV.</p></details>
     <details class="reveal"><summary>Does the Map Atlas modify my UT2004 install?</summary><p>No — the Map Atlas is strictly read-only. Map generation writes new <code>.ut2</code> files into your <code>Maps\</code> folder (and <code>ForgeCam.u</code> into <code>System\</code> if you compile the director mutator), leaving stock files and <code>.ini</code> configs untouched.</p></details>
     <details class="reveal"><summary>Can I use it without Claude Code?</summary><p>Yes. Every tool runs directly from PowerShell or Python — run <code>python tools/start.py</code> to verify your environment and print the exact CLI commands documented in the README.</p></details>
-    <details class="reveal"><summary>What is still in progress?</summary><p>UT2004 AI Toolkit is an early public preview: generated maps currently focus on BSP geometry, stock actors, and custom paint textures (no generated terrain or static meshes yet), and multi-level splitting on complex terrain maps is still being refined.</p></details>
+    <details class="reveal"><summary>What is still in progress?</summary><p>UT2004 AI Toolkit is an early public preview: generated DM &amp; CTF maps support BSP geometry, stock meshes, custom paint &amp; logos, and stock actors (no generated terrain yet), and multi-level splitting on complex terrain maps is still being refined.</p></details>
   </div>
 
   <!-- CLOSING CTA -->
@@ -437,7 +434,7 @@
   </div>
 </footer>
 
-<script src="../../assets/js/site.js?v=8" defer></script>
+<script src="../../assets/js/site.js?v=9" defer></script>
 <script src="../../assets/js/portal-nav.js?v=7" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
