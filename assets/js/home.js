@@ -1204,7 +1204,7 @@
 
   if (botGlCanvas && window.UTBotStage) {
     botStage = new window.UTBotStage(botGlCanvas, {
-      assetBase: "bots/",
+      assetBase: "bots/ut99/",
       initialYaw: -0.38,
       initialPitch: 0.08,
       initialDist: 3.1,
@@ -1221,7 +1221,7 @@
 
     if ($("#botMeshTag")) $("#botMeshTag").textContent = `LODMESH // ${String(bot.mesh || "BOSS").toUpperCase()}`;
     if ($("#botPortrait")) {
-      $("#botPortrait").src = "bots/" + bot.portraitImg;
+      $("#botPortrait").src = "bots/ut99/" + bot.portraitImg;
       $("#botPortrait").alt = `${bot.name} portrait`;
     }
     const alias = bot.practiceNames?.includes("Loque") ? " · AKA LOQUE" : "";
@@ -1242,7 +1242,7 @@
     $$(".roster-chip", botRosterEl || document).forEach((c) => c.classList.toggle("is-active", c.dataset.botId === bot.id));
   }
 
-  fetch("bots/data/bots.json")
+  fetch("bots/ut99/data/bots.json")
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
       if (!d || !Array.isArray(d.bots)) return;
@@ -1254,7 +1254,7 @@
           .map(
             (b) => `
             <button type="button" class="roster-chip" data-bot-id="${esc(b.id)}">
-              <img src="bots/${esc(b.portraitImg)}" alt="" width="28" height="28" loading="lazy">
+              <img src="bots/ut99/${esc(b.portraitImg)}" alt="" width="28" height="28" loading="lazy">
               <div style="min-width:0;">
                 <b>${esc(b.name)}</b>
                 <span>${esc(b.mesh)}</span>

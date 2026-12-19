@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bustacell · Unreal AI Toolkits &amp; Interactive Observatory</title>
-<meta name="description" content="Open-source AI Toolkits for all six Unreal eras (Unreal 1998, UT99, UT2003, UT2004, UT3 &amp; UT4) plus interactive browser labs: 433 2D/3D map blueprints across 6 eras, 150 synchronized 3D flag runs, 67 WebGL bots, and all 27 original .umx soundtracks.">
+<meta name="description" content="Open-source AI Toolkits for all six Unreal eras (Unreal 1998, UT99, UT2003, UT2004, UT3 &amp; UT4) plus interactive browser labs: 433 2D/3D map blueprints across 6 eras, 150 synchronized 3D flag runs, 575 animated WebGL bots &amp; monsters across 6 eras, and all 27 original .umx soundtracks.">
 <meta name="theme-color" content="#f4b740">
 <link rel="canonical" href="https://bustacell.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="bustacell · Unreal AI Toolkits &amp; Interactive Observatory">
-<meta property="og:description" content="All 6 open-source Unreal AI Toolkits (Unreal 1998, UT99, UT2003, UT2004, UT3 &amp; UT4), 433 interactive 3D Map Atlas arenas across 6 eras, 50 Caps telemetry replay, 67 WebGL bots &amp; 27 .umx tracks.">
+<meta property="og:description" content="All 6 open-source Unreal AI Toolkits (Unreal 1998, UT99, UT2003, UT2004, UT3 &amp; UT4), 433 interactive 3D Map Atlas arenas across 6 eras, 50 Caps telemetry replay, 575 WebGL bots across 6 eras &amp; 27 .umx tracks.">
 <meta property="og:image" content="https://bustacell.github.io/assets/img/og-portal.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -192,7 +192,7 @@
       <span class="tk-sep">/</span>
       <span><b>150</b> SYNCHRONIZED COMBOGIB FLAG RUNS</span>
       <span class="tk-sep">/</span>
-      <span><b>67</b> TEXTURED 1999 WEBGL LODMESH BOTS</span>
+      <span><b>575</b> ANIMATED WEBGL BOTS &amp; MONSTERS (6 ERAS)</span>
       <span class="tk-sep">/</span>
       <span><b>27</b> FULL-LENGTH DECODED .UMX SOUNDTRACKS</span>
       <span class="tk-sep">/</span>
@@ -207,7 +207,7 @@
       <span class="tk-sep">/</span>
       <span><b>150</b> SYNCHRONIZED COMBOGIB FLAG RUNS</span>
       <span class="tk-sep">/</span>
-      <span><b>67</b> TEXTURED 1999 WEBGL LODMESH BOTS</span>
+      <span><b>575</b> ANIMATED WEBGL BOTS &amp; MONSTERS (6 ERAS)</span>
       <span class="tk-sep">/</span>
       <span><b>27</b> FULL-LENGTH DECODED .UMX SOUNDTRACKS</span>
       <span class="tk-sep">/</span>
@@ -575,15 +575,15 @@
     <header class="act-header reveal">
       <div class="act-index">
         <span class="act-num">04</span>
-        <span class="act-tag">REAL 1999 LODMESH WEBGL · 67 CHARACTERS · 5 MESH CLASSES</span>
+        <span class="act-tag">ANIMATED WEBGL 3D · 575 SPECIMENS · ALL 6 UNREAL ERAS</span>
       </div>
       <div class="act-title-row">
         <h2 class="act-title" id="bots-heading">
-          UT99 Bot Lab<span class="serif-accent"> — <em>originals, alive in WebGL.</em></span>
+          Unreal Bot Lab<span class="serif-accent"> — <em>all 6 eras, alive in WebGL.</em></span>
         </h2>
         <div class="act-actions">
-          <a class="action-primary" href="bots/">Open 67-Bot Studio →</a>
-          <a class="action-ghost" href="bots/#mind-replay">Loque vs. Xan Mind Replay</a>
+          <a class="action-primary" href="bots/">Open 6-Era Bot Hub (575) →</a>
+          <a class="action-ghost" href="bots/ut99/#mind-replay">Loque vs. Xan Mind Replay</a>
         </div>
       </div>
     </header>
@@ -622,7 +622,7 @@
       <!-- Right: Specimen Dossier & 5-Class Roster Switcher -->
       <div class="bot-dossier-col">
         <div class="specimen-head">
-          <img class="specimen-portrait" id="botPortrait" src="bots/img/portraits/boss-boss-xan.webp" alt="Xan portrait" width="64" height="64">
+          <img class="specimen-portrait" id="botPortrait" src="bots/ut99/img/portraits/boss-boss-xan.webp" alt="Xan portrait" width="64" height="64">
           <div>
             <div class="specimen-faction" id="botFaction">CORRUPT · TOURNAMENT CHAMPION</div>
             <h3 class="specimen-name" id="botName">Xan</h3>
@@ -784,7 +784,7 @@
           <span class="fcol-label">BROWSER LABS</span>
           <a href="map-atlas/">Map Atlas (433 Maps)</a>
           <a href="50-caps-one-race/">50 Caps, One Race</a>
-          <a href="bots/">UT99 Bot Lab (67)</a>
+          <a href="bots/">Bot Observatory (575 · 6 Eras)</a>
           <a href="sounds/">Audio Lab (27 .umx)</a>
         </div>
         <div>
@@ -804,9 +804,9 @@
 </footer>
 
 <script src="map-atlas/map3d.js?v=1" defer></script>
-<script src="bots/webgl.js?v=2" defer></script>
-<script src="assets/js/portal-nav.js?v=7" defer></script>
-<script src="assets/js/home.js?v=8" defer></script>
+<script src="bots/shared/bot-webgl.js?v=1" defer></script>
+<script src="assets/js/portal-nav.js?v=8" defer></script>
+<script src="assets/js/home.js?v=9" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>
