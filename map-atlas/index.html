@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unreal Map Atlas — Unreal (103), UT99 (64), UT2003 (53), UT2004 (119) &amp; UT4 (32) Floor Plans</title>
-  <meta name="description" content="Interactive 2D/3D architectural floor plans, downloadable SVGs &amp; PNGs, WebGL 3D views, campaign world maps, Bombing Run, Onslaught links, Flag Run routes, and Unreal bot navigation meshes for 371 arenas across Unreal (1998), UT99, UT2003, UT2004, and UT4 — with UT3 incoming.">
+  <title>Unreal Map Atlas — All 6 Eras · 433 Floor Plans (Unreal, UT99, UT2003, UT2004, UT3 &amp; UT4)</title>
+  <meta name="description" content="Interactive 2D/3D architectural floor plans, downloadable SVGs &amp; PNGs, WebGL 3D views, campaign world maps, Bombing Run, Onslaught &amp; Warfare links, Flag Run routes, and Unreal bot navigation meshes for all 433 arenas across Unreal (1998), UT99, UT2003, UT2004, UT3, and UT4.">
   <meta property="og:site_name" content="bustacell · Unreal Map Atlas">
-  <meta property="og:title" content="Unreal Map Atlas — Unreal (1998), UT99, UT2003, UT2004 &amp; UT4 Floor Plans">
-  <meta property="og:description" content="Explore 371 interactive architectural floor plans, WebGL 3D views, campaign world maps, and batch SVG/PNG exports across Unreal (1998), UT99, UT2003, UT2004, and UT4 — with UT3 incoming.">
+  <meta property="og:title" content="Unreal Map Atlas — All 6 Generations · 433 Floor Plans">
+  <meta property="og:description" content="Explore 433 interactive architectural floor plans, WebGL 3D views, campaign world maps, Warfare &amp; Onslaught links, and batch SVG/PNG exports across Unreal (1998), UT99, UT2003, UT2004, UT3, and UT4.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bustacell.github.io/map-atlas/">
-  <meta property="og:image" content="https://bustacell.github.io/map-atlas/img/og.jpg?v=4">
-  <meta property="og:image:secure_url" content="https://bustacell.github.io/map-atlas/img/og.jpg?v=4">
+  <meta property="og:image" content="https://bustacell.github.io/map-atlas/img/og.jpg?v=5">
+  <meta property="og:image:secure_url" content="https://bustacell.github.io/map-atlas/img/og.jpg?v=5">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Unreal Map Atlas — 371 interactive 2D/3D floor plans across Unreal (1998), UT99, UT2003, UT2004 &amp; UT4">
+  <meta property="og:image:alt" content="The Unreal Map Atlas — 433 interactive 2D/3D floor plans across all 6 Unreal eras: Unreal (1998), UT99, UT2003, UT2004, UT3 &amp; UT4">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Unreal Map Atlas — Unreal (1998), UT99, UT2003, UT2004 &amp; UT4 Floor Plans">
-  <meta name="twitter:description" content="Explore 371 interactive 2D/3D architectural floor plans, campaign world maps, and batch SVG/PNG exports across 5 live Unreal eras.">
-  <meta name="twitter:image" content="https://bustacell.github.io/map-atlas/img/og.jpg?v=4">
+  <meta name="twitter:title" content="Unreal Map Atlas — All 6 Generations · 433 Floor Plans">
+  <meta name="twitter:description" content="Explore 433 interactive 2D/3D architectural floor plans, campaign world maps, and batch SVG/PNG exports across all 6 live Unreal eras.">
+  <meta name="twitter:image" content="https://bustacell.github.io/map-atlas/img/og.jpg?v=5">
   <meta name="theme-color" content="#38b6ff">
   <link rel="canonical" href="https://bustacell.github.io/map-atlas/">
   <link rel="icon" href="favicon-64.png" type="image/png">
@@ -29,7 +29,7 @@
     (function () {
       function checkHash() {
         var h = window.location.hash.replace(/^#/, "");
-        if (h && h !== "top" && h !== "search" && h !== "remakes" && h !== "horizon" && /^(?:map=)?(?:dm|ctf|dom|as)-/i.test(h)) {
+        if (h && h !== "top" && h !== "search" && h !== "remakes" && /^(?:map=)?(?:dm|ctf|dom|as)-/i.test(h)) {
           var id = h.replace(/^map=/i, "");
           window.location.replace("ut99/#map=" + encodeURIComponent(id));
         }
@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="hub.css?v=5">
+  <link rel="stylesheet" href="hub.css?v=6">
   <link rel="stylesheet" href="../assets/css/portal-nav.css?v=3">
 </head>
 <body data-portal-page="map-atlas" data-portal-root="../">
@@ -59,6 +59,7 @@
         <a href="ut99/">UT99</a>
         <a href="ut2003/">UT2003</a>
         <a href="ut2004/">UT2004</a>
+        <a href="ut3/">UT3</a>
         <a href="ut4/">UT4</a>
         <a href="#search">Search</a>
         <a href="#remakes">Classics</a>
@@ -74,6 +75,7 @@
         <a class="btn btn-gold btn-sm" href="ut99/">UT99</a>
         <a class="btn btn-violet btn-sm" href="ut2003/">UT2003</a>
         <a class="btn btn-cyan btn-sm" href="ut2004/">UT2004</a>
+        <a class="btn btn-ember btn-sm" href="ut3/">UT3</a>
         <a class="btn btn-emerald btn-sm" href="ut4/">UT4</a>
       </div>
     </div>
@@ -89,34 +91,34 @@
 
       <div class="hero-scan-tag" aria-hidden="true">
         <span class="ping"><i></i></span>
-        <span id="heroScanText">SCANNING · MULTI-ERA BLUEPRINT ARCHIVE</span>
+        <span id="heroScanText">SCANNING · 6-ERA UNREAL BLUEPRINT ARCHIVE</span>
       </div>
 
       <div class="wrap hero-content">
         <div class="hero-eyebrow">
-          <span class="pill-live">FIVE LIVE ERAS · UT3 INCOMING</span>
-          <span class="eyebrow-text">UE1 (.UNR) · UE2 (.UT2) · UE3 (.UT3 SOON) · UE4 (.PAK NAVMESH)</span>
+          <span class="pill-live">ALL SIX ERAS LIVE · COMPLETE LINEAGE</span>
+          <span class="eyebrow-text">UE1 (.UNR) · UE2 (.UT2) · UE3 (.UT3) · UE4 (.PAK NAVMESH)</span>
         </div>
 
         <h1 class="hero-title">
           THE <span class="accent-mint">UNREAL</span><br>
-          <span class="accent-gold">MAP</span> <span class="accent-violet">AT</span><span class="accent-cyan">LA</span><span class="accent-emerald">S.</span>
+          <span class="accent-gold">MAP</span> <span class="accent-violet">AT</span><span class="accent-cyan">L</span><span class="accent-ember">A</span><span class="accent-emerald">S.</span>
         </h1>
 
         <p class="hero-lead">
-          Architectural top-down floor plans, live WebGL 3D views, single-player campaign world maps, elevation cutaways, bot navigation graphs, and batch SVG &amp; PNG exports — extracted directly from compiled game binaries across <strong>Unreal (1998)</strong>, <strong>UT99</strong>, <strong>UT2003</strong>, <strong>UT2004</strong>, and <strong>UT4</strong>, with <strong>UT3</strong> on the way.
+          Architectural top-down floor plans, live WebGL 3D views, single-player campaign world maps, Warfare &amp; Onslaught PowerNode networks, elevation cutaways, bot navigation graphs, and batch SVG &amp; PNG exports — extracted directly from compiled game binaries across all six Unreal generations: <strong>Unreal (1998)</strong>, <strong>UT99</strong>, <strong>UT2003</strong>, <strong>UT2004</strong>, <strong>UT3</strong>, and <strong>UT4</strong>.
         </p>
 
-        <!-- ALL 6 UNREAL ERAS (5 LIVE + UT3 INCOMING: 2×3 GRID) -->
+        <!-- ALL 6 LIVE UNREAL ERAS (2×3 CHRONOLOGICAL GRID) -->
         <div class="portals">
           <!-- UNREAL (1998) PORTAL -->
           <article class="portal-card portal-unreal">
             <div class="portal-top">
               <span class="portal-era">1998 · UE1 · .UNR</span>
-              <span class="portal-badge">unreal-ai-toolkit (repo soon) · NEW</span>
+              <a class="portal-badge" href="../toolkit/unreal/">unreal-ai-toolkit ↗</a>
             </div>
             <div>
-              <h2 class="portal-title">Unreal (1998) Map Atlas</h2>
+              <h2 class="portal-title">Unreal (1998) <span>Map Atlas</span></h2>
               <p class="portal-desc">
                 All 103 Unreal Gold &amp; Return to Na Pali maps — full 39-level Unreal &amp; 20-level Na Pali campaign world maps, 20 classic 1998 DM arenas (DmDeck16, DmCurse, DmAriza), 1,408 monsters, and WebGL 3D views.
               </p>
@@ -143,16 +145,17 @@
               </div>
             </div>
           </article>
+
           <!-- UT99 PORTAL -->
           <article class="portal-card portal-ut99">
             <div class="portal-top">
               <span class="portal-era">1999 · UE1 · .UNR</span>
-              <span class="portal-badge">ut99-ai-toolkit</span>
+              <a class="portal-badge" href="../toolkit/ut99/">ut99-ai-toolkit ↗</a>
             </div>
             <div>
-              <h2 class="portal-title">UT99 Map Atlas</h2>
+              <h2 class="portal-title">UT99 <span>Map Atlas</span></h2>
               <p class="portal-desc">
-                All 54 original Unreal Tournament stock maps plus the Top 10 most played custom arenas on EatSleepUT.com London — pure BSP floors, lifts, teleporters, and ReachSpecs.
+                All 54 original Unreal Tournament stock maps plus the Top 10 most played custom arenas on EatSleepUT.com London — pure BSP floors, WebGL 3D views, lifts, teleporters, and ReachSpecs.
               </p>
             </div>
             <div class="portal-thumbs" id="thumbs99"></div>
@@ -181,10 +184,10 @@
           <article class="portal-card portal-ut2k3">
             <div class="portal-top">
               <span class="portal-era">2002 · UE2 · .UT2</span>
-              <span class="portal-badge">ut2003-ai-toolkit</span>
+              <a class="portal-badge" href="../toolkit/ut2003/">ut2003-ai-toolkit ↗</a>
             </div>
             <div>
-              <h2 class="portal-title">UT2003 Map Atlas</h2>
+              <h2 class="portal-title">UT2003 <span>Map Atlas</span></h2>
               <p class="portal-desc">
                 All 53 playable UT2003 Stock, Epic Bonus Pack &amp; DE Bonus Pack arenas — BSP + StaticMeshes + G16 TerrainInfo, WebGL 3D views, Bombing Run goals, Double Domination, and ReachSpecs.
               </p>
@@ -215,12 +218,12 @@
           <article class="portal-card portal-ut2k4">
             <div class="portal-top">
               <span class="portal-era">2004 · UE2 · .UT2</span>
-              <span class="portal-badge">ut2004-ai-toolkit</span>
+              <a class="portal-badge" href="../toolkit/ut2004/">ut2004-ai-toolkit ↗</a>
             </div>
             <div>
-              <h2 class="portal-title">UT2004 Map Atlas</h2>
+              <h2 class="portal-title">UT2004 <span>Map Atlas</span></h2>
               <p class="portal-desc">
-                All 119 official UT2004 Stock, ECE &amp; Bonus Pack arenas — BSP + StaticMeshes + TerrainInfo, live Onslaught PowerNode links, vehicles, and multi-domain bot paths.
+                All 119 official UT2004 Stock, ECE &amp; Bonus Pack arenas — BSP + StaticMeshes + TerrainInfo, WebGL 3D views, live Onslaught PowerNode links, vehicles, and multi-domain bot paths.
               </p>
             </div>
             <div class="portal-thumbs" id="thumbs04"></div>
@@ -247,14 +250,49 @@
             </div>
           </article>
 
+          <!-- UT3 PORTAL (NEW!) -->
+          <article class="portal-card portal-ut3">
+            <div class="portal-top">
+              <span class="portal-era">2007 · UE3 · .UT3 · NEW</span>
+              <a class="portal-badge" href="../toolkit/ut3/">ut3-ai-toolkit ↗</a>
+            </div>
+            <div>
+              <h2 class="portal-title">UT3 <span>Map Atlas</span></h2>
+              <p class="portal-desc">
+                All 62 stock &amp; Titan Pack Unreal Tournament 3 maps — UE3 collision hulls &amp; line-of-sight filtered floors, WebGL 3D views, Warfare PowerNodes &amp; Orbs, Necris/Axon vehicles, and VCTF battlegrounds.
+              </p>
+            </div>
+            <div class="portal-thumbs" id="thumbs3"></div>
+            <div class="portal-kpis">
+              <div class="pkpi"><div class="pkpi-v" id="kpi3Maps">62</div><div class="pkpi-k">Arenas</div></div>
+              <div class="pkpi"><div class="pkpi-v" id="kpi3Svgs">—</div><div class="pkpi-k">SVG Sheets</div></div>
+              <div class="pkpi"><div class="pkpi-v" id="kpi3Vehicles">—</div><div class="pkpi-k">Vehicles</div></div>
+              <div class="pkpi"><div class="pkpi-v" id="kpi3Links">—</div><div class="pkpi-k">Bot Links</div></div>
+            </div>
+            <div class="portal-modes">
+              <span class="mpill">DM (20)</span>
+              <span class="mpill">WAR (20)</span>
+              <span class="mpill">CTF (12)</span>
+              <span class="mpill">VCTF (10)</span>
+            </div>
+            <div class="portal-foot">
+              <a class="btn btn-ember btn-lg" href="ut3/">Launch UT3 →</a>
+              <div class="portal-quick">
+                <a href="ut3/#gallery">Gallery</a>
+                <a href="ut3/#modes">Warfare</a>
+                <a href="ut3/#ledger">Ledger</a>
+              </div>
+            </div>
+          </article>
+
           <!-- UT4 PORTAL -->
           <article class="portal-card portal-ut4">
             <div class="portal-top">
               <span class="portal-era">PRE-ALPHA · UE4 · .PAK</span>
-              <span class="portal-badge">ut4-ai-toolkit</span>
+              <a class="portal-badge" href="../toolkit/ut4/">ut4-ai-toolkit ↗</a>
             </div>
             <div>
-              <h2 class="portal-title">UT4 Map Atlas</h2>
+              <h2 class="portal-title">UT4 <span>Map Atlas</span></h2>
               <p class="portal-desc">
                 All 32 official Unreal Tournament pre-alpha arenas — Detour v7 NavMesh floor plans, WebGL 3D slabs, Flag Run rally routes, lifts, and native UTPathNode wall-dodge &amp; jump-pad links.
               </p>
@@ -280,37 +318,14 @@
               </div>
             </div>
           </article>
-          <!-- UT3 INCOMING PORTAL CARD -->
-          <article class="horizon-card portal-ut3" id="horizon" aria-label="Upcoming UT3 Map Atlas">
-            <div class="horizon-top">
-              <span class="portal-era">2007 · UE3 · .UT3</span>
-              <span class="horizon-pill">Incoming · Coming Soon</span>
-            </div>
-            <div>
-              <h2 class="portal-title" style="font-size:28px;">UT3 Map Atlas</h2>
-              <p class="portal-desc" style="margin-top:8px;">
-                Completing the 6-era Unreal timeline — Unreal Engine 3 arenas, Warfare PowerNodes &amp; Orb paths, Vehicle CTF battlegrounds, and iconic DM classics (DM-Deck, DM-ShangriLa, WAR-Torlan, CTF-Coret).
-              </p>
-            </div>
-            <div class="portal-modes">
-              <span class="mpill">DM</span>
-              <span class="mpill">CTF · VCTF</span>
-              <span class="mpill">Warfare</span>
-              <span class="mpill">UE3 Package Parser</span>
-            </div>
-            <div class="horizon-foot" style="margin-top:auto;">
-              <span>Toolkit &amp; atlas in preparation · No repo yet</span>
-              <a href="../toolkit/#horizon" style="color:#ffba82;">See Roadmap →</a>
-            </div>
-          </article>
         </div>
 
         <!-- COMBINED STATS -->
         <div class="combined-strip" aria-label="Combined Unreal Map Atlas totals">
           <div class="cstat">
             <div class="cstat-k">Total Maps Mapped</div>
-            <div class="cstat-v" id="combMaps">371</div>
-            <div class="cstat-s">103 Unreal · 64 UT99 · 53 UT2003 · 119 UT2004 · 32 UT4</div>
+            <div class="cstat-v" id="combMaps">433</div>
+            <div class="cstat-s">103 Unreal · 64 UT99 · 53 UT2003 · 119 UT2004 · 62 UT3 · 32 UT4</div>
           </div>
           <div class="cstat">
             <div class="cstat-k">Downloadable SVG Sheets</div>
@@ -320,12 +335,12 @@
           <div class="cstat">
             <div class="cstat-k">Cataloged Actors</div>
             <div class="cstat-v" id="combThings" style="color:var(--cyan-2)">—</div>
-            <div class="cstat-s">Weapons, vehicles, flags, goals &amp; lifts</div>
+            <div class="cstat-s">Weapons, vehicles, orbs, flags &amp; lifts</div>
           </div>
           <div class="cstat">
             <div class="cstat-k">Bot Navigation Links</div>
             <div class="cstat-v" id="combLinks" style="color:#7df5c7">—</div>
-            <div class="cstat-s">UE1, UE2 &amp; UE4 UTPathNode graphs</div>
+            <div class="cstat-s">UE1, UE2, UE3 &amp; UE4 UTPathNode graphs</div>
           </div>
         </div>
       </div>
@@ -337,16 +352,16 @@
         <div class="section-head">
           <div>
             <div class="kicker">01 · CROSS-ERA MAP FINDER</div>
-            <h2 class="section-title">Jump Straight to Any of 371 Maps</h2>
+            <h2 class="section-title">Jump Straight to Any of 433 Maps</h2>
           </div>
           <p class="section-note">
-            Search across Unreal (1998), UT99, UT2003, UT2004, and UT4 by map name, designer, campaign, monster, weapon, vehicle, edition, or soundtrack — click any result to open it directly inside its Observatory.
+            Search across all six generations — Unreal (1998), UT99, UT2003, UT2004, UT3, and UT4 — by map name, designer, campaign, monster, weapon, vehicle, edition, or soundtrack.
           </p>
         </div>
 
         <div class="uni-search-wrap">
           <svg class="uni-search-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input class="uni-search" id="uniSearch" type="search" placeholder="Try: NyLeve, Sunspire, Face, Asbestos, Deck, Curse, Outpost23, Torlan, Skaarj, Redeemer…" autocomplete="off">
+          <input class="uni-search" id="uniSearch" type="search" placeholder="Try: NyLeve, Face, Asbestos, Deck, Torlan, Coret, DarkWalker, Outpost23, Skaarj, Redeemer…" autocomplete="off">
           <button class="uni-clear" id="uniClear" type="button" hidden aria-label="Clear search">×</button>
         </div>
 
@@ -354,16 +369,16 @@
       </div>
     </section>
 
-    <!-- CLASSIC REMAKES SIDE-BY-SIDE (QUAD-ERA EVOLUTION) -->
+    <!-- CLASSIC REMAKES SIDE-BY-SIDE (SIX-ERA EVOLUTION) -->
     <section class="section" id="remakes">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="kicker">02 · 1998 · 1999 · 2002 · 2004 · UT4 · EVOLUTION OF THE CLASSICS</div>
-            <h2 class="section-title">Iconic Arenas Across Five Unreal Generations</h2>
+            <div class="kicker">02 · 1998 · 1999 · 2002 · 2004 · 2007 · UT4 · EVOLUTION OF THE CLASSICS</div>
+            <h2 class="section-title">Iconic Arenas Across Six Unreal Generations</h2>
           </div>
           <p class="section-note">
-            Compare legendary Unreal (1998) &amp; UT99 blueprints side-by-side against their UT2003, UT2004, and Unreal Tournament 4 successors — walkable area, elevation span, and floor layout. Click any blueprint to inspect it live.
+            Compare legendary Unreal (1998) &amp; UT99 blueprints side-by-side against their UT2003, UT2004, UT3, and Unreal Tournament 4 successors — walkable area, elevation span, and floor layout. Click any blueprint to inspect it live.
           </p>
         </div>
 
@@ -377,11 +392,13 @@
       <div>
         <div class="footer-brand">UNREAL MAP ATLAS</div>
         <p class="footer-copy">
-          Interactive floor plans, live WebGL 3D views, campaign world maps, and downloadable SVG/PNG blueprints across Unreal (1998), UT99, UT2003, UT2004, and UT4 (with UT3 incoming), powered by
+          Interactive floor plans, live WebGL 3D views, campaign world maps, and downloadable SVG/PNG blueprints across all six Unreal eras, powered by
+          <a href="https://github.com/bustacell/unreal-ai-toolkit" target="_blank" rel="noopener">unreal-ai-toolkit</a>,
           <a href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">ut99-ai-toolkit</a>,
           <a href="https://github.com/bustacell/ut2003-ai-toolkit" target="_blank" rel="noopener">ut2003-ai-toolkit</a>,
           <a href="https://github.com/bustacell/ut2004-ai-toolkit" target="_blank" rel="noopener">ut2004-ai-toolkit</a>,
-          <a href="https://github.com/bustacell/ut4-ai-toolkit" target="_blank" rel="noopener">ut4-ai-toolkit</a>, and the upcoming <strong>unreal-ai-toolkit</strong> (GitHub repo coming soon).
+          <a href="https://github.com/bustacell/ut3-ai-toolkit" target="_blank" rel="noopener">ut3-ai-toolkit</a>, and
+          <a href="https://github.com/bustacell/ut4-ai-toolkit" target="_blank" rel="noopener">ut4-ai-toolkit</a>.
           Unreal &amp; Unreal Tournament are copyright Epic Games, Inc. and Digital Extremes. Unofficial fan project.
         </p>
       </div>
@@ -390,6 +407,7 @@
         <a class="btn btn-gold btn-sm" href="ut99/">UT99</a>
         <a class="btn btn-violet btn-sm" href="ut2003/">UT2003</a>
         <a class="btn btn-cyan btn-sm" href="ut2004/">UT2004</a>
+        <a class="btn btn-ember btn-sm" href="ut3/">UT3</a>
         <a class="btn btn-emerald btn-sm" href="ut4/">UT4</a>
         <a class="btn btn-ghost btn-sm" href="../toolkit/">AI Toolkits</a>
         <a class="btn btn-ghost btn-sm" href="../">← Portal Home</a>
@@ -397,7 +415,7 @@
     </div>
   </footer>
 
-  <script src="hub.js?v=5" defer></script>
+  <script src="hub.js?v=6" defer></script>
   <script src="../assets/js/portal-nav.js?v=7" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>

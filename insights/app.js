@@ -6,9 +6,11 @@
 
   const GC_BASE = 'https://bustacell.goatcounter.com';
   const GH_REPOS = {
+    unreal: 'bustacell/unreal-ai-toolkit',
     ut99: 'bustacell/ut99-ai-toolkit',
     ut2003: 'bustacell/ut2003-ai-toolkit',
     ut2004: 'bustacell/ut2004-ai-toolkit',
+    ut3: 'bustacell/ut3-ai-toolkit',
     ut4: 'bustacell/ut4-ai-toolkit',
   };
   // Strictly read-only ("Read statistics" only) GoatCounter API token
@@ -16,9 +18,9 @@
 
   const PAGES = {
     main:     { key: 'main',     label: 'Portal Home · /',          short: 'Portal Home', color: '#2dd4bf', fillClass: 'fill-portal', ramp: ['#162033', '#155e59', '#2dd4bf', '#99f6e4'] },
-    toolkit:  { key: 'toolkit',  label: 'AI Toolkits (4 Eras)',     short: 'AI Toolkits', color: '#f4b740', fillClass: '',            ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
+    toolkit:  { key: 'toolkit',  label: 'AI Toolkits (6 Eras)',     short: 'AI Toolkits', color: '#f4b740', fillClass: '',            ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
     race:     { key: 'race',     label: '50 Caps, One Race',        short: '50 Caps',     color: '#ff5a48', fillClass: 'fill-race',   ramp: ['#162033', '#7a2c26', '#ff5a48', '#ffa397'] },
-    atlas:    { key: 'atlas',    label: 'Map Atlas (5 Eras)',       short: 'Map Atlas',   color: '#52d3ff', fillClass: 'fill-cyan',   ramp: ['#162033', '#1c5d78', '#52d3ff', '#b4eeff'] },
+    atlas:    { key: 'atlas',    label: 'Map Atlas (6 Eras)',       short: 'Map Atlas',   color: '#52d3ff', fillClass: 'fill-cyan',   ramp: ['#162033', '#1c5d78', '#52d3ff', '#b4eeff'] },
     bots:     { key: 'bots',     label: 'UT99 Bot Lab',             short: 'Bot Lab',     color: '#ff8c38', fillClass: 'fill-bots',   ramp: ['#162033', '#7a441a', '#ff8c38', '#ffc89b'] },
     sounds:   { key: 'sounds',   label: 'UT99 Audio Lab',           short: 'Audio Lab',   color: '#f472b6', fillClass: 'fill-sounds', ramp: ['#162033', '#783459', '#f472b6', '#fbcfe8'] },
     discords: { key: 'discords', label: 'UT99 Discord Directory',   short: 'Discords',    color: '#6c7aff', fillClass: 'fill-discords', ramp: ['#162033', '#313a85', '#6c7aff', '#c4cbff'] },
@@ -30,18 +32,18 @@
 
   const SUB_SCOPES = {
     'toolkit:hub':    { parent: 'toolkit', chip: 'Hub',    label: 'AI Toolkits Hub (/toolkit/)',         short: 'Toolkits Hub',   color: '#e8edf8', fillClass: '',             ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
-    'toolkit:unreal': { parent: 'toolkit', chip: 'Unreal', label: 'Unreal AI Toolkit (/toolkit/unreal/)',short: 'Unreal Toolkit', color: '#7fe3c8', fillClass: 'fill-portal',  ramp: ['#162033', '#276b5a', '#7fe3c8', '#c4f7e8'], optional: true },
+    'toolkit:unreal': { parent: 'toolkit', chip: 'Unreal', label: 'Unreal AI Toolkit (/toolkit/unreal/)',short: 'Unreal Toolkit', color: '#7fe3c8', fillClass: 'fill-portal',  ramp: ['#162033', '#276b5a', '#7fe3c8', '#c4f7e8'] },
     'toolkit:ut99':   { parent: 'toolkit', chip: 'UT99',   label: 'UT99 AI Toolkit (/toolkit/ut99/)',    short: 'UT99 Toolkit',   color: '#f4b740', fillClass: '',             ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
     'toolkit:ut2003': { parent: 'toolkit', chip: 'UT2003', label: 'UT2003 AI Toolkit (/toolkit/ut2003/)',short: 'UT2003 Toolkit', color: '#b57dff', fillClass: 'fill-violet',  ramp: ['#162033', '#523482', '#b57dff', '#dcc2ff'] },
     'toolkit:ut2004': { parent: 'toolkit', chip: 'UT2004', label: 'UT2004 AI Toolkit (/toolkit/ut2004/)',short: 'UT2004 Toolkit', color: '#38b6ff', fillClass: 'fill-cyan',    ramp: ['#162033', '#165580', '#38b6ff', '#8ad7ff'] },
-    'toolkit:ut3':    { parent: 'toolkit', chip: 'UT3',    label: 'UT3 AI Toolkit (/toolkit/ut3/)',      short: 'UT3 Toolkit',    color: '#ff7b29', fillClass: 'fill-amber',   ramp: ['#162033', '#7a3c16', '#ff7b29', '#ffba82'], optional: true },
+    'toolkit:ut3':    { parent: 'toolkit', chip: 'UT3',    label: 'UT3 AI Toolkit (/toolkit/ut3/)',      short: 'UT3 Toolkit',    color: '#ff7b29', fillClass: 'fill-amber',   ramp: ['#162033', '#7a3c16', '#ff7b29', '#ffba82'] },
     'toolkit:ut4':    { parent: 'toolkit', chip: 'UT4',    label: 'UT4 AI Toolkit (/toolkit/ut4/)',      short: 'UT4 Toolkit',    color: '#2ee68a', fillClass: 'fill-emerald', ramp: ['#162033', '#15663e', '#2ee68a', '#8df7c3'] },
     'atlas:hub':      { parent: 'atlas',   chip: 'Hub',    label: 'Map Atlas Hub (/map-atlas/)',         short: 'Atlas Hub',      color: '#e8edf8', fillClass: 'fill-cyan',    ramp: ['#162033', '#165580', '#38b6ff', '#8ad7ff'] },
     'atlas:unreal':   { parent: 'atlas',   chip: 'Unreal', label: 'Unreal Map Atlas (/map-atlas/unreal/)',short: 'Unreal Atlas',  color: '#7fe3c8', fillClass: 'fill-portal',  ramp: ['#162033', '#276b5a', '#7fe3c8', '#c4f7e8'] },
     'atlas:ut99':     { parent: 'atlas',   chip: 'UT99',   label: 'UT99 Map Atlas (/map-atlas/ut99/)',   short: 'UT99 Atlas',     color: '#f4b740', fillClass: '',             ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
     'atlas:ut2003':   { parent: 'atlas',   chip: 'UT2003', label: 'UT2003 Map Atlas (/map-atlas/ut2003/)',short: 'UT2003 Atlas',  color: '#b57dff', fillClass: 'fill-violet',  ramp: ['#162033', '#523482', '#b57dff', '#dcc2ff'] },
     'atlas:ut2004':   { parent: 'atlas',   chip: 'UT2004', label: 'UT2004 Map Atlas (/map-atlas/ut2004/)',short: 'UT2004 Atlas',  color: '#38b6ff', fillClass: 'fill-cyan',    ramp: ['#162033', '#165580', '#38b6ff', '#8ad7ff'] },
-    'atlas:ut3':      { parent: 'atlas',   chip: 'UT3',    label: 'UT3 Map Atlas (/map-atlas/ut3/)',     short: 'UT3 Atlas',      color: '#ff7b29', fillClass: 'fill-amber',   ramp: ['#162033', '#7a3c16', '#ff7b29', '#ffba82'], optional: true },
+    'atlas:ut3':      { parent: 'atlas',   chip: 'UT3',    label: 'UT3 Map Atlas (/map-atlas/ut3/)',     short: 'UT3 Atlas',      color: '#ff7b29', fillClass: 'fill-amber',   ramp: ['#162033', '#7a3c16', '#ff7b29', '#ffba82'] },
     'atlas:ut4':      { parent: 'atlas',   chip: 'UT4',    label: 'UT4 Map Atlas (/map-atlas/ut4/)',     short: 'UT4 Atlas',      color: '#2ee68a', fillClass: 'fill-emerald', ramp: ['#162033', '#15663e', '#2ee68a', '#8df7c3'] },
   };
   const SUB_KEYS = Object.keys(SUB_SCOPES);
@@ -49,9 +51,11 @@
   const AUDIT_TARGETS = [
     { name: 'Portal Home',                 path: '/',                  url: '../',                  expectTracked: true },
     { name: 'AI Toolkits Hub',             path: '/toolkit/',          url: '../toolkit/',          expectTracked: true },
+    { name: 'Unreal (1998) AI Toolkit',    path: '/toolkit/unreal/',   url: '../toolkit/unreal/',   expectTracked: true },
     { name: 'UT99 AI Toolkit',             path: '/toolkit/ut99/',     url: '../toolkit/ut99/',     expectTracked: true },
     { name: 'UT2003 AI Toolkit',           path: '/toolkit/ut2003/',   url: '../toolkit/ut2003/',   expectTracked: true },
     { name: 'UT2004 AI Toolkit',           path: '/toolkit/ut2004/',   url: '../toolkit/ut2004/',   expectTracked: true },
+    { name: 'UT3 AI Toolkit',              path: '/toolkit/ut3/',      url: '../toolkit/ut3/',      expectTracked: true },
     { name: 'UT4 AI Toolkit',              path: '/toolkit/ut4/',      url: '../toolkit/ut4/',      expectTracked: true },
     { name: '50 Caps, One Race',           path: '/50-caps-one-race/', url: '../50-caps-one-race/', expectTracked: true },
     { name: 'Map Atlas Hub',               path: '/map-atlas/',        url: '../map-atlas/',        expectTracked: true },
@@ -59,6 +63,7 @@
     { name: 'UT99 Map Atlas',              path: '/map-atlas/ut99/',   url: '../map-atlas/ut99/',   expectTracked: true },
     { name: 'UT2003 Map Atlas',            path: '/map-atlas/ut2003/', url: '../map-atlas/ut2003/', expectTracked: true },
     { name: 'UT2004 Map Atlas',            path: '/map-atlas/ut2004/', url: '../map-atlas/ut2004/', expectTracked: true },
+    { name: 'UT3 Map Atlas',               path: '/map-atlas/ut3/',    url: '../map-atlas/ut3/',    expectTracked: true },
     { name: 'UT4 Map Atlas',               path: '/map-atlas/ut4/',    url: '../map-atlas/ut4/',    expectTracked: true },
     { name: 'UT99 Bot Lab',                path: '/bots/',             url: '../bots/',             expectTracked: true },
     { name: 'UT99 Audio Lab',              path: '/sounds/',           url: '../sounds/',           expectTracked: true },
@@ -523,20 +528,22 @@
 
   async function loadGithubTelemetry() {
     try {
-      const [ut99Res, ut2003Res, ut2004Res, ut4Res] = await Promise.allSettled([
-        fetchOneRepoTelemetry(GH_REPOS.ut99, 'ut99'),
-        fetchOneRepoTelemetry(GH_REPOS.ut2003, 'ut2003'),
-        fetchOneRepoTelemetry(GH_REPOS.ut2004, 'ut2004'),
-        fetchOneRepoTelemetry(GH_REPOS.ut4, 'ut4'),
-      ]);
-      const ut99 = ut99Res.status === 'fulfilled' ? ut99Res.value : null;
-      const ut2003 = ut2003Res.status === 'fulfilled' ? ut2003Res.value : null;
-      const ut2004 = ut2004Res.status === 'fulfilled' ? ut2004Res.value : null;
-      const ut4 = ut4Res.status === 'fulfilled' ? ut4Res.value : null;
-      if (!ut99 && !ut2003 && !ut2004 && !ut4) {
-        throw new Error(ut99Res.reason?.message || ut2003Res.reason?.message || ut2004Res.reason?.message || ut4Res.reason?.message || 'GitHub API error');
-      }
-      state.github = { ut99, ut2003, ut2004, ut4 };
+      const keys = Object.keys(GH_REPOS);
+      const settled = await Promise.allSettled(keys.map((k) => fetchOneRepoTelemetry(GH_REPOS[k], k)));
+      const out = {};
+      let anyOk = false;
+      let firstErr = null;
+      keys.forEach((k, idx) => {
+        if (settled[idx].status === 'fulfilled') {
+          out[k] = settled[idx].value;
+          anyOk = true;
+        } else {
+          out[k] = null;
+          if (!firstErr) firstErr = settled[idx].reason?.message;
+        }
+      });
+      if (!anyOk) throw new Error(firstErr || 'GitHub API error');
+      state.github = out;
       renderGithub();
       renderDeducedSignals();
     } catch (err) {
@@ -1402,61 +1409,57 @@
   }
 
   /* =========================================================================
-   * GITHUB RELEASE FUNNEL (UT99 + UT2003 + UT2004 + UT4)
+   * GITHUB RELEASE FUNNEL (ALL 6 REPOS: UNREAL + UT99 + UT2003 + UT2004 + UT3 + UT4)
    * ========================================================================= */
   function renderGithub() {
     const gh = state.github;
     if (!gh) return;
+    const u1  = gh.unreal;
     const u99 = gh.ut99;
     const u03 = gh.ut2003;
     const u04 = gh.ut2004;
+    const u3  = gh.ut3;
     const u4  = gh.ut4;
 
-    // Update 4-way repo cards
-    if (u99) {
-      $('#ghCmp99Stars').textContent = `★ ${fmtNum(u99.repo.stargazers_count)}`;
-      $('#ghCmp99Dl').textContent = `${fmtNum(u99.totalDownloads)} DLs`;
-      $('#ghCmp99Rels').textContent = `${u99.releases.length} rels`;
-      $('#ghCmp99Forks').textContent = `${fmtNum(u99.repo.forks_count)} forks`;
-    }
-    if (u03) {
-      $('#ghCmp03Stars').textContent = `★ ${fmtNum(u03.repo.stargazers_count)}`;
-      $('#ghCmp03Dl').textContent = `${fmtNum(u03.totalDownloads)} DLs`;
-      $('#ghCmp03Rels').textContent = `${u03.releases.length} rels`;
-      $('#ghCmp03Forks').textContent = `${fmtNum(u03.repo.forks_count)} forks`;
-    }
-    if (u04) {
-      $('#ghCmp04Stars').textContent = `★ ${fmtNum(u04.repo.stargazers_count)}`;
-      $('#ghCmp04Dl').textContent = `${fmtNum(u04.totalDownloads)} DLs`;
-      $('#ghCmp04Rels').textContent = `${u04.releases.length} rels`;
-      $('#ghCmp04Forks').textContent = `${fmtNum(u04.repo.forks_count)} forks`;
-    }
-    if (u4) {
-      $('#ghCmp4Stars').textContent = `★ ${fmtNum(u4.repo.stargazers_count)}`;
-      $('#ghCmp4Dl').textContent = `${fmtNum(u4.totalDownloads)} DLs`;
-      $('#ghCmp4Rels').textContent = `${u4.releases.length} rels`;
-      $('#ghCmp4Forks').textContent = `${fmtNum(u4.repo.forks_count)} forks`;
+    const cardMap = [
+      [u1,  'U1'],
+      [u99, '99'],
+      [u03, '03'],
+      [u04, '04'],
+      [u3,  '3'],
+      [u4,  '4'],
+    ];
+    for (const [info, suf] of cardMap) {
+      if (!info) continue;
+      const sEl = $(`#ghCmp${suf}Stars`);
+      const dEl = $(`#ghCmp${suf}Dl`);
+      const rEl = $(`#ghCmp${suf}Rels`);
+      const fEl = $(`#ghCmp${suf}Forks`);
+      if (sEl) sEl.textContent = `★ ${fmtNum(info.repo.stargazers_count)}`;
+      if (dEl) dEl.textContent = `${fmtNum(info.totalDownloads)} DLs`;
+      if (rEl) rEl.textContent = `${info.releases.length} rels`;
+      if (fEl) fEl.textContent = `${fmtNum(info.repo.forks_count)} forks`;
     }
     $$('#ghRepoCompare .gh-repo-card').forEach((c) => c.classList.toggle('active', c.dataset.ghpick === state.ghRepoTab));
 
-    // Top KPI tile always shows combined totals across all 4 live toolkits
-    const combStars = (u99?.repo.stargazers_count || 0) + (u03?.repo.stargazers_count || 0) + (u04?.repo.stargazers_count || 0) + (u4?.repo.stargazers_count || 0);
-    const combForks = (u99?.repo.forks_count || 0) + (u03?.repo.forks_count || 0) + (u04?.repo.forks_count || 0) + (u4?.repo.forks_count || 0);
-    const combDls   = (u99?.totalDownloads || 0) + (u03?.totalDownloads || 0) + (u04?.totalDownloads || 0) + (u4?.totalDownloads || 0);
+    // Top KPI tile always shows combined totals across all 6 live toolkits
+    const allRepos = [u1, u99, u03, u04, u3, u4].filter(Boolean);
+    const combStars = allRepos.reduce((s, r) => s + (r.repo.stargazers_count || 0), 0);
+    const combForks = allRepos.reduce((s, r) => s + (r.repo.forks_count || 0), 0);
+    const combDls   = allRepos.reduce((s, r) => s + (r.totalDownloads || 0), 0);
     $('#kpiStarsTag').textContent = `★ ${fmtNum(combStars)}`;
     $('#kpiDownloadsValue').textContent = fmtNum(combDls);
-    $('#kpiDownloadsSub').textContent = `99: ${fmtNum(u99?.totalDownloads || 0)} · 03: ${fmtNum(u03?.totalDownloads || 0)} · 04: ${fmtNum(u04?.totalDownloads || 0)} · 4: ${fmtNum(u4?.totalDownloads || 0)}`;
+    $('#kpiDownloadsSub').textContent = `U1: ${fmtNum(u1?.totalDownloads || 0)} · 99: ${fmtNum(u99?.totalDownloads || 0)} · 03: ${fmtNum(u03?.totalDownloads || 0)} · 04: ${fmtNum(u04?.totalDownloads || 0)} · 3: ${fmtNum(u3?.totalDownloads || 0)} · 4: ${fmtNum(u4?.totalDownloads || 0)}`;
 
     // Active tab breakdown
     const tab = state.ghRepoTab;
-    const picked = tab === 'ut99' ? u99 : tab === 'ut2003' ? u03 : tab === 'ut2004' ? u04 : tab === 'ut4' ? u4 : null;
+    const picked = tab === 'all' ? null : (gh[tab] || null);
     const stars = picked ? (picked.repo.stargazers_count || 0) : combStars;
     const forks = picked ? (picked.repo.forks_count || 0) : combForks;
     const totalDls = picked ? (picked.totalDownloads || 0) : combDls;
     const rels = picked
       ? (picked.releases || [])
-      : [...(u99?.releases || []), ...(u03?.releases || []), ...(u04?.releases || []), ...(u4?.releases || [])]
-          .sort((a, b) => new Date(b.date) - new Date(a.date));
+      : allRepos.flatMap((r) => r.releases || []).sort((a, b) => new Date(b.date) - new Date(a.date));
 
     $('#ghStars').textContent = fmtNum(stars);
     $('#ghForks').textContent = fmtNum(forks);
@@ -1476,17 +1479,20 @@
       return;
     }
     const maxDl = Math.max(1, ...rels.map((r) => r.downloads));
-    listEl.innerHTML = rels.slice(0, 12).map((r) => {
+    const META = {
+      unreal: { cls: ' u1',  lbl: 'Unreal', fill: 'fill-portal' },
+      ut99:   { cls: '',     lbl: 'UT99',   fill: '' },
+      ut2003: { cls: ' u03', lbl: 'UT2003', fill: 'fill-violet' },
+      ut2004: { cls: ' u04', lbl: 'UT2004', fill: 'fill-cyan' },
+      ut3:    { cls: ' u3',  lbl: 'UT3',    fill: 'fill-amber' },
+      ut4:    { cls: ' u4',  lbl: 'UT4',    fill: 'fill-emerald' },
+    };
+    listEl.innerHTML = rels.slice(0, 14).map((r) => {
       const dt = r.date ? new Date(r.date).toLocaleDateString('en', { month: 'short', day: 'numeric' }) : '';
-      const is03 = r.repoKey === 'ut2003';
-      const is04 = r.repoKey === 'ut2004';
-      const is4  = r.repoKey === 'ut4';
-      const badgeCls = is4 ? ' u4' : is04 ? ' u04' : is03 ? ' u03' : '';
-      const badgeLbl = is4 ? 'UT4' : is04 ? 'UT2004' : is03 ? 'UT2003' : 'UT99';
-      const fillCls  = is4 ? 'fill-emerald' : is04 ? 'fill-cyan' : is03 ? 'fill-violet' : '';
-      const badge = tab === 'all' ? `<span class="gh-rel-badge${badgeCls}">${badgeLbl}</span>` : '';
+      const m = META[r.repoKey] || META.ut99;
+      const badge = tab === 'all' ? `<span class="gh-rel-badge${m.cls}">${m.lbl}</span>` : '';
       return `<div class="bar-row">
-        <div class="bar-fill ${fillCls}" style="width:${(r.downloads / maxDl * 100).toFixed(1)}%"></div>
+        <div class="bar-fill ${m.fill}" style="width:${(r.downloads / maxDl * 100).toFixed(1)}%"></div>
         <div class="bar-label">
           ${badge}<a class="name" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.tag)}</a>
           <span class="sub">${esc(dt)}</span>
@@ -1509,7 +1515,7 @@
         { k: 'main',     label: 'Portal Home (/)',             c: b.main.count,     d: computeHalfDelta(b.main.daily) },
         { k: 'toolkit',  label: 'AI Toolkits (/toolkit/*)',    c: b.toolkit.count,  d: computeHalfDelta(b.toolkit.daily) },
         { k: 'race',     label: '50 Caps, One Race',           c: b.race.count,     d: computeHalfDelta(b.race.daily) },
-        { k: 'atlas',    label: 'Map Atlas (UT99/03/04/4)',    c: b.atlas.count,    d: computeHalfDelta(b.atlas.daily) },
+        { k: 'atlas',    label: 'Map Atlas (All 6 Eras)',    c: b.atlas.count,    d: computeHalfDelta(b.atlas.daily) },
         { k: 'bots',     label: 'UT99 Bot Lab',                c: b.bots.count,     d: computeHalfDelta(b.bots.daily) },
         { k: 'sounds',   label: 'UT99 Audio Lab',              c: b.sounds.count,   d: computeHalfDelta(b.sounds.daily) },
         { k: 'discords', label: 'UT99 Discord Directory',      c: b.discords.count, d: computeHalfDelta(b.discords.daily) },
@@ -1592,18 +1598,22 @@
     }
 
     if (state.github) {
-      const u99 = state.github.ut99;
-      const u03 = state.github.ut2003;
-      const u04 = state.github.ut2004;
-      const u4  = state.github.ut4;
-      const totDls = (u99?.totalDownloads || 0) + (u03?.totalDownloads || 0) + (u04?.totalDownloads || 0) + (u4?.totalDownloads || 0);
-      const totStars = (u99?.repo.stargazers_count || 0) + (u03?.repo.stargazers_count || 0) + (u04?.repo.stargazers_count || 0) + (u4?.repo.stargazers_count || 0);
-      const totRels = (u99?.releases.length || 0) + (u03?.releases.length || 0) + (u04?.releases.length || 0) + (u4?.releases.length || 0);
+      const entries = [
+        ['Unreal', state.github.unreal],
+        ['UT99', state.github.ut99],
+        ['UT2003', state.github.ut2003],
+        ['UT2004', state.github.ut2004],
+        ['UT3', state.github.ut3],
+        ['UT4', state.github.ut4],
+      ];
+      const totDls = entries.reduce((s, [, r]) => s + (r?.totalDownloads || 0), 0);
+      const totStars = entries.reduce((s, [, r]) => s + (r?.repo.stargazers_count || 0), 0);
+      const totRels = entries.reduce((s, [, r]) => s + (r?.releases.length || 0), 0);
       const mainV = state.buckets ? (state.buckets.main.count + state.buckets.toolkit.count) : 0;
-      const breakdown = `UT99: ${fmtNum(u99?.totalDownloads || 0)} DLs (★ ${fmtNum(u99?.repo.stargazers_count || 0)}) · UT2003: ${fmtNum(u03?.totalDownloads || 0)} DLs (★ ${fmtNum(u03?.repo.stargazers_count || 0)}) · UT2004: ${fmtNum(u04?.totalDownloads || 0)} DLs (★ ${fmtNum(u04?.repo.stargazers_count || 0)}) · UT4: ${fmtNum(u4?.totalDownloads || 0)} DLs (★ ${fmtNum(u4?.repo.stargazers_count || 0)})`;
+      const breakdown = entries.map(([lbl, r]) => `${lbl}: ${fmtNum(r?.totalDownloads || 0)} DLs (★ ${fmtNum(r?.repo.stargazers_count || 0)})`).join(' · ');
       signals.push({
         ico: '📦', cls: 'green',
-        title: `${fmtNum(totDls)} toolkit ZIP downloads · ★ ${fmtNum(totStars)} stars (UT99 + UT2003 + UT2004 + UT4)`,
+        title: `${fmtNum(totDls)} toolkit ZIP downloads · ★ ${fmtNum(totStars)} stars (All 6 Toolkits)`,
         body: mainV > 0
           ? `${breakdown} across ${totRels} releases — ~${((totDls / mainV) * 100).toFixed(1)}% of main visits.`
           : `${breakdown} across ${totRels} GitHub releases.`,

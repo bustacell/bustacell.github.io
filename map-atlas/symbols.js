@@ -1,4 +1,4 @@
-/* Shared Unreal (1998), UT99, UT2003, UT2004 & UT4 Map Atlas — Unified Distinct Symbol Library
+/* Shared Unreal (1998), UT99, UT2003, UT2004, UT3 & UT4 Map Atlas — Unified Distinct Symbol Library
  * Declarative vector primitives in normalized [-1, +1] icon space so the exact same
  * crisp symbols render on the 2D Blueprint Canvas AND inside the Symbol Legend panel.
  */
@@ -87,10 +87,10 @@
         return { key: "wpn_ripper", group: "weapons", color: "#9ad8ff", radius: 7.0, legendName: cls === "razorjack" ? "Razorjack" : "Ripper" };
       }
       if (cls === "stinger") {
-        return { key: "wpn_stinger", group: "weapons", color: "#7fe3c8", radius: 7.0, legendName: "Stinger" };
+        return { key: "wpn_stinger", group: "weapons", color: "#7fe3c8", radius: 7.0, legendName: game === "ut3" ? "Stinger Minigun" : "Stinger" };
       }
-      if (cls === "automag") {
-        return { key: "wpn_automag", group: "weapons", color: "#d8e4f5", radius: 6.4, legendName: "AutoMag" };
+      if (cls === "automag" || cls === "enforcer") {
+        return { key: "wpn_automag", group: "weapons", color: "#d8e4f5", radius: 6.4, legendName: cls === "enforcer" ? "Enforcer" : "AutoMag" };
       }
       if (cls === "dispersionpistol") {
         return { key: "wpn_dispersion", group: "weapons", color: "#6ef2c4", radius: 6.8, legendName: "Dispersion Pistol" };
@@ -104,8 +104,8 @@
       if (cls === "rifleround" || cls === "carifleclip") {
         return { key: "ammo_mag", group: "pickups", color: "#9bb2d4", radius: 4.4, legendName: cls === "rifleround" ? "Rifle Rounds" : "CAR Clip" };
       }
-      if (cls === "onsavril") {
-        return { key: "wpn_avril", group: "weapons", color: "#ff844b", radius: 7.2, legendName: "AVRiL" };
+      if (cls === "onsavril" || cls === "avril") {
+        return { key: "wpn_avril", group: "weapons", color: "#ff844b", radius: 7.2, legendName: game === "ut3" ? "Longbow AVRiL" : "AVRiL" };
       }
       if (cls === "onsgrenadelauncher" || cls === "grenadelauncher") {
         return { key: "wpn_grenade", group: "weapons", color: "#e8b85a", radius: 7.0, legendName: game === "ut4" ? "Bio-Grenade Launcher" : "Grenade Launcher" };
@@ -117,23 +117,33 @@
     }
 
     if (c === "vehicle") {
-      if (cls.includes("hovercraft") || s === "MANTA")
+      if (cls.includes("hovercraft") || cls.includes("manta") || s === "MANTA")
         return { key: "veh_manta", group: "vehicles", color: "#ff9c42", radius: 8.8, oriented: true, legendName: "Manta Hovercraft" };
-      if (cls.includes("onsrv") || s === "SCORPION")
+      if (cls.includes("viper") || s === "VIPER")
+        return { key: "veh_viper", group: "vehicles", color: "#c084fc", radius: 8.6, oriented: true, legendName: "Necris Viper" };
+      if (cls.includes("darkwalker") || s === "DARKWALKER")
+        return { key: "veh_darkwalker", group: "vehicles", color: "#ff4f7a", radius: 10.0, oriented: true, legendName: "DarkWalker" };
+      if (cls.includes("nemesis") || s === "NEMESIS")
+        return { key: "veh_nemesis", group: "vehicles", color: "#a86eff", radius: 9.2, oriented: true, legendName: "Nemesis Tank" };
+      if (cls.includes("scavenger") || s === "SCAVENGER")
+        return { key: "veh_scavenger", group: "vehicles", color: "#d86dff", radius: 8.6, oriented: true, legendName: "Scavenger" };
+      if (cls.includes("nightshade") || s === "NIGHTSHADE")
+        return { key: "veh_nightshade", group: "vehicles", color: "#7dd3fc", radius: 8.8, oriented: true, legendName: "Nightshade" };
+      if (cls.includes("onsrv") || cls.includes("scorpion") || s === "SCORPION")
         return { key: "veh_scorpion", group: "vehicles", color: "#ffb84d", radius: 8.4, oriented: true, legendName: "Scorpion Buggy" };
-      if (cls.includes("prv") || s === "HELLBENDER")
+      if (cls.includes("prv") || cls.includes("hellbender") || s === "HELLBENDER")
         return { key: "veh_hellbender", group: "vehicles", color: "#ff8438", radius: 8.8, oriented: true, legendName: "Hellbender" };
-      if (cls.includes("shocktank") || s === "PALADIN")
+      if (cls.includes("shocktank") || cls.includes("paladin") || s === "PALADIN")
         return { key: "veh_paladin", group: "vehicles", color: "#6cd4ff", radius: 9.2, oriented: true, legendName: "Paladin Tank" };
-      if (cls.includes("tank") || s === "GOLIATH")
+      if (cls.includes("tank") || cls.includes("goliath") || s === "GOLIATH")
         return { key: "veh_goliath", group: "vehicles", color: "#ff6629", radius: 9.2, oriented: true, legendName: "Goliath Tank" };
-      if (cls.includes("dualattackcraft") || s === "CICADA")
+      if (cls.includes("dualattackcraft") || cls.includes("cicada") || s === "CICADA")
         return { key: "veh_cicada", group: "vehicles", color: "#ff926b", radius: 9.2, oriented: true, legendName: "Cicada Bomber" };
-      if (cls.includes("attackcraft") || s === "RAPTOR")
+      if (cls.includes("attackcraft") || cls.includes("raptor") || cls.includes("fury") || s === "RAPTOR")
         return { key: "veh_raptor", group: "vehicles", color: "#ffaa55", radius: 8.8, oriented: true, legendName: "Raptor Fighter" };
-      if (cls.includes("artillery") || s === "SPMA")
+      if (cls.includes("artillery") || cls.includes("spma") || s === "SPMA")
         return { key: "veh_spma", group: "vehicles", color: "#ff7a48", radius: 9.0, oriented: true, legendName: "SPMA Artillery" };
-      if (cls.includes("mas") || s === "LEVIATHAN")
+      if (cls.includes("mas") || cls.includes("leviathan") || s === "LEVIATHAN")
         return { key: "veh_leviathan", group: "vehicles", color: "#ff4f38", radius: 10.4, oriented: true, legendName: "Leviathan" };
       return { key: "veh_hellbender", group: "vehicles", color: "#ff8c38", radius: 8.5, oriented: true, legendName: it.l || "Vehicle" };
     }
@@ -173,10 +183,16 @@
         return { key: "pwr_invis", group: "pickups", color: "#b59eff", radius: 7.8, legendName: cls === "cloak" ? "Cloak" : "Invisibility" };
       }
       if (cls.includes("jumpboot")) {
-        return { key: "pwr_boots", group: "pickups", color: "#ff8ae2", radius: 7.8, legendName: (game === "ut4" || game === "unreal") ? "Jump Boots" : "AntiGrav Boots" };
+        return { key: "pwr_boots", group: "pickups", color: "#ff8ae2", radius: 7.8, legendName: (game === "ut4" || game === "unreal" || game === "ut3") ? "Jump Boots" : "AntiGrav Boots" };
       }
       if (cls.includes("berserk")) {
         return { key: "pwr_berserk", group: "pickups", color: "#ff6b4a", radius: 8.0, legendName: "Berserk" };
+      }
+      if (cls.includes("invulnerab")) {
+        return { key: "pwr_invuln", group: "pickups", color: "#ffe066", radius: 8.2, legendName: "Invulnerability" };
+      }
+      if (cls.includes("slowfield")) {
+        return { key: "pwr_slowfield", group: "pickups", color: "#60a5fa", radius: 7.8, legendName: "Slow Field" };
       }
       if (cls === "weaponpowerup") {
         return { key: "pwr_upgrade", group: "pickups", color: "#7fe3c8", radius: 7.6, legendName: "Dispersion Upgrade" };
@@ -224,6 +240,14 @@
 
     if (c === "adrenaline") {
       return { key: "adren_pill", group: "pickups", color: "#64f0e8", radius: 4.4, legendName: "Adrenaline" };
+    }
+
+    if (c === "deployable") {
+      return { key: "pwr_deployable", group: "pickups", color: "#ff9e52", radius: 6.8, legendName: it.l || "Deployable" };
+    }
+
+    if (c === "orb") {
+      return { key: "obj_orb", group: "objectives", color: "#52e5ff", radius: 9.6, legendName: "Warfare Orb Spawner" };
     }
 
     if (c === "core") {
@@ -523,6 +547,70 @@
           { t: "poly", pts: regPoly(8, 0.98, Math.PI / 8), fill: INK, stroke: col, sw: 0.22 },
           { t: "line", x1: 0, y1: 0, x2: 0.96, y2: 0, stroke: "#ffffff", sw: 0.24 },
           { t: "circle", x: 0, y: 0, r: 0.32, fill: col },
+        ];
+
+      case "veh_viper":
+        return [
+          { t: "poly", pts: [[0.98, 0], [-0.4, -0.78], [-0.88, -0.34], [-0.52, 0], [-0.88, 0.34], [-0.4, 0.78]], fill: INK, stroke: col, sw: 0.2 },
+          { t: "line", x1: -0.3, y1: 0, x2: 0.85, y2: 0, stroke: "#ffffff", sw: 0.18 },
+        ];
+
+      case "veh_darkwalker":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.18, fill: col, alpha: 0.18 },
+          { t: "line", x1: 0, y1: 0, x2: 0.96, y2: 0, stroke: col, sw: 0.24 },
+          { t: "line", x1: 0, y1: 0, x2: -0.72, y2: -0.78, stroke: col, sw: 0.24 },
+          { t: "line", x1: 0, y1: 0, x2: -0.72, y2: 0.78, stroke: col, sw: 0.24 },
+          { t: "circle", x: 0, y: 0, r: 0.46, fill: INK, stroke: "#ffffff", sw: 0.2 },
+          { t: "circle", x: 0, y: 0, r: 0.18, fill: col },
+        ];
+
+      case "veh_nemesis":
+        return [
+          { t: "poly", pts: [[0.9, -0.42], [0.9, 0.42], [-0.78, 0.72], [-0.94, 0], [-0.78, -0.72]], fill: INK, stroke: col, sw: 0.2 },
+          { t: "line", x1: -0.1, y1: 0, x2: 0.95, y2: 0, stroke: "#ffffff", sw: 0.22 },
+          { t: "circle", x: -0.12, y: 0, r: 0.28, fill: col },
+        ];
+
+      case "veh_scavenger":
+        return [
+          { t: "circle", x: 0, y: 0, r: 0.88, fill: INK, stroke: col, sw: 0.22 },
+          { t: "circle", x: 0, y: 0, r: 0.42, stroke: "#ffffff", sw: 0.16 },
+          { t: "circle", x: 0.28, y: 0, r: 0.16, fill: col },
+        ];
+
+      case "veh_nightshade":
+        return [
+          { t: "poly", pts: [[0.96, 0], [0.1, -0.78], [-0.9, -0.46], [-0.9, 0.46], [0.1, 0.78]], fill: INK, stroke: col, sw: 0.2, dash: [0.28, 0.18] },
+          { t: "circle", x: 0, y: 0, r: 0.26, fill: col },
+        ];
+
+      case "obj_orb":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.24, fill: col, alpha: 0.2 },
+          { t: "circle", x: 0, y: 0, r: 0.92, fill: INK, stroke: col, sw: 0.22 },
+          { t: "circle", x: 0, y: 0, r: 0.48, fill: col, alpha: 0.85 },
+          { t: "circle", x: 0, y: 0, r: 0.2, fill: "#ffffff" },
+        ];
+
+      case "pwr_deployable":
+        return [
+          { t: "poly", pts: regPoly(6, 0.94, Math.PI / 6), fill: INK, stroke: col, sw: 0.22 },
+          { t: "rect", x: -0.34, y: -0.34, w: 0.68, h: 0.68, rx: 0.12, fill: col },
+        ];
+
+      case "pwr_invuln":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.24, fill: col, alpha: 0.2 },
+          { t: "poly", pts: starPts(0.98, 0.48, 6), fill: INK, stroke: col, sw: 0.22 },
+          { t: "circle", x: 0, y: 0, r: 0.3, fill: "#ffffff" },
+        ];
+
+      case "pwr_slowfield":
+        return [
+          { t: "circle", x: 0, y: 0, r: 1.12, fill: col, alpha: 0.18 },
+          { t: "circle", x: 0, y: 0, r: 0.92, fill: INK, stroke: col, sw: 0.2, dash: [0.3, 0.2] },
+          { t: "circle", x: 0, y: 0, r: 0.42, stroke: "#ffffff", sw: 0.18 },
         ];
 
       case "veh_turret":

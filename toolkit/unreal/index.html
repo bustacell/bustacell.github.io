@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unreal AI Toolkit · Unreal (1998) &amp; Return to Na Pali × Claude Code &amp; Codex</title>
+<meta name="description" content="Open-source AI toolkit for the original 1998 Unreal &amp; Return to Na Pali (Unreal Gold / patch 227): extract 103 architectural floor plans &amp; campaign world maps, build playable .unr levels from Python through UnrealEd, and export glTF maps to Blender.">
+<meta name="theme-color" content="#7fe3c8">
+<link rel="canonical" href="https://bustacell.github.io/toolkit/unreal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unreal AI Toolkit · Unreal (1998) × Claude Code &amp; Codex">
+<meta property="og:description" content="Extract all 103 Unreal Gold &amp; Return to Na Pali floor plans and campaign world maps straight from binary .unr packages, generate Python CSG levels through UnrealEd, and export maps to Blender (glTF).">
+<meta property="og:image" content="https://bustacell.github.io/toolkit/unreal/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://bustacell.github.io/toolkit/unreal/">
+<meta name="twitter:image" content="https://bustacell.github.io/toolkit/unreal/img/og.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=2">
+<link rel="stylesheet" href="../../assets/css/site.css?v=13">
+<link rel="stylesheet" href="../../assets/css/portal-nav.css?v=3">
+<link rel="stylesheet" href="../../assets/css/toolkits.css?v=7">
+<link rel="preload" as="image" href="../../map-atlas/unreal/svg/nyleve/L1.svg">
+</head>
+<body class="theme-unreal" data-toolkit="unreal" data-portal-page="toolkit-unreal" data-portal-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-left">
+    <a class="brand" href="#top" aria-label="Unreal AI Toolkit, back to top">
+      <img class="brand-mark" src="../../assets/img/logo-96.png" alt="" width="32" height="32">
+      <span>Unreal <b>AI Toolkit</b></span>
+    </a>
+    <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+      <span class="pnav-gem" aria-hidden="true"></span>
+      <span class="pnav-label">Portals</span>
+      <span class="pnav-caret" aria-hidden="true">▾</span>
+    </button>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#modules">Modules</a>
+    <a href="#atlas">Map Atlas</a>
+    <a href="#how">How it works</a>
+    <a href="#releases">Releases</a>
+    <a href="#start">Start here</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-right">
+    <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Command Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+    <a class="btn btn-ghost btn-sm" data-repo-link href="https://github.com/bustacell/unreal-ai-toolkit" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<div class="era-bar" role="navigation" aria-label="Unreal AI Toolkits">
+  <div class="era-bar-inner">
+    <div class="era-tabs">
+      <a class="era-tab is-hub" href="../"><i aria-hidden="true"></i>All Toolkits</a>
+      <a class="era-tab is-unreal" href="./" aria-current="page"><i aria-hidden="true"></i>Unreal <span>1998 · NEW</span></a>
+      <a class="era-tab is-ut99" href="../ut99/"><i aria-hidden="true"></i>UT99 <span>UE1 · Flagship</span></a>
+      <a class="era-tab is-ut2003" href="../ut2003/"><i aria-hidden="true"></i>UT2003 <span>UE2</span></a>
+      <a class="era-tab is-ut2004" href="../ut2004/"><i aria-hidden="true"></i>UT2004 <span>UE2</span></a>
+      <a class="era-tab is-ut3" href="../ut3/"><i aria-hidden="true"></i>UT3 <span>UE3 · NEW</span></a>
+      <a class="era-tab is-ut4" href="../ut4/"><i aria-hidden="true"></i>UT4 <span>UE4</span></a>
+    </div>
+    <span class="era-bar-meta">UE1 · v60–69 .UNR / UNREAL 227 · <a href="../../map-atlas/unreal/">103-MAP ATLAS ↗</a></span>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="eyebrow-row reveal">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Unreal (1998) &amp; Return to Na Pali <span class="x">×</span> Claude Code &amp; Codex</p>
+      <span class="eyebrow-ver" id="hero-ver-badge">Early Public Preview · MIT</span>
+    </div>
+    <h1 id="hero-title" class="reveal">Unreal <span class="chrome">AI Toolkit</span></h1>
+    <p class="lead reveal">
+      The original 1998 Unreal sister of the UT AI Toolkits. Extract <em>all 103 Unreal Gold &amp; Return to Na Pali maps</em>
+      plus full <em>campaign world maps</em> straight from v60–69 <code>.unr</code> binaries, author <em>playable Python CSG levels</em>
+      through UnrealEd 227, and convert maps to <em>glTF for Blender</em>.
+    </p>
+    <div class="cta reveal">
+      <a class="btn btn-primary" id="dl-latest" data-dl-latest href="https://github.com/bustacell/unreal-ai-toolkit/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download Unreal ZIP</span>
+      </a>
+      <a class="btn btn-ghost" href="#start">Start here</a>
+      <a class="btn btn-ghost" href="../../map-atlas/unreal/">103-Map Atlas →</a>
+    </div>
+    <p class="hero-meta reveal" id="hero-meta" aria-live="polite">Free · MIT licensed · early public preview · bring your own copy of Unreal Gold (patch 227)</p>
+
+    <div class="hero-cmds reveal" aria-label="Jump to interactive session preview">
+      <span class="hero-cmds-label">Try a workflow</span>
+      <button type="button" class="cmd-jump" data-jump-session="0" style="--cmd-accent: #7fe3c8"><i aria-hidden="true"></i>/map-atlas</button>
+      <button type="button" class="cmd-jump" data-jump-session="1" style="--cmd-accent: var(--cyan)"><i aria-hidden="true"></i>/map-gen</button>
+      <button type="button" class="cmd-jump" data-jump-session="2" style="--cmd-accent: var(--gold)"><i aria-hidden="true"></i>unrealizer.py</button>
+      <button type="button" class="cmd-jump" data-jump-session="3" style="--cmd-accent: var(--green)"><i aria-hidden="true"></i>/start</button>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#modules" aria-label="Scroll to the modules"><span></span></a>
+  <p class="hero-credit">Binary UE1 (v60–69) floor plans, campaign exit graphs, 1,408 monsters &amp; ReachSpecs from your Unreal Gold install.</p>
+</section>
+
+<!-- TELEMETRY STRIP -->
+<section class="strip" aria-label="At a glance">
+  <div class="strip-item reveal"><b>103</b><span>Unreal Gold Maps</span></div>
+  <div class="strip-item reveal"><b>2</b><span>Campaign World Maps</span></div>
+  <div class="strip-item reveal"><b id="strip-ver">MIT</b><span>Latest Release</span></div>
+  <div class="strip-item reveal"><b>0</b><span>Game Files Shipped</span></div>
+</section>
+
+<!-- MODULES -->
+<section class="section" id="modules" aria-labelledby="modules-title">
+  <header class="section-head reveal">
+    <p class="kicker">What's inside</p>
+    <h2 id="modules-title">Na Pali blueprints, campaign graphs &amp; Python mapgen.</h2>
+    <p class="sub">Built specifically around Unreal Gold's v60–69 <code>.unr</code> packages (both inline and early separate-object BSP), single-player exit teleporters, creature families, and OldUnreal patch 227 UnrealEd.</p>
+  </header>
+
+  <div class="modules">
+    <article class="module reveal" style="--accent: #7fe3c8">
+      <a class="module-img yt" href="../../map-atlas/unreal/" aria-label="Open the interactive Unreal 1998 Map Atlas">
+        <img src="../../map-atlas/unreal/img/og.jpg?v=1" alt="Unreal 1998 Map Atlas architectural floor plans and campaign world maps" loading="lazy" width="960" height="540">
+        <span class="yt-badge" style="background:#7fe3c8;color:#031914;" aria-hidden="true">↗ Open Atlas</span>
+        <span class="module-meta-pill" aria-hidden="true">103 MAPS · 1,408 MONSTERS · V60–69 .UNR</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">01 · Binary UE1 Map Atlas</p>
+        <h3>Every Unreal &amp; Return to Na Pali level straight from <code>.unr</code></h3>
+        <p>Reads compiled binary packages directly without opening UnrealEd — handling both inline BSP arrays and early v60/61 separate <code>BspNodes</code>/<code>BspSurfs</code> objects.</p>
+        <ul class="ticks">
+          <li>Maps all items (Dispersion Pistol, ASMD, Eightball, CAR, QuadShot, Nali Fruit, Suits) and every monster family (Skaarj, Brute, Krall, Mercenary, Bosses, friendly Nali)</li>
+          <li>Traces single-player starts, exit teleporters (<code>exitTo</code>), lifts, local teleporters, and <code>ReachSpec</code> bot paths</li>
+          <li>Exports crisp PNG/SVG floor plans plus website data via <code>site_export.py</code></li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="0">/map-atlas</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: var(--gold)">
+      <a class="module-img yt" href="../../map-atlas/unreal/#campaigns" aria-label="Open Unreal and Return to Na Pali Campaign World Maps">
+        <img src="../../map-atlas/unreal/campaign/Unreal.svg" alt="Unreal 1998 39-level campaign world map" loading="lazy" width="960" height="540" style="object-fit:contain;padding:18px;background:radial-gradient(ellipse 80% 80% at 50% 50%,#142426,#060a12);">
+        <span class="yt-badge" style="background:var(--gold);color:#120c00;" aria-hidden="true">39 + 20 Levels</span>
+        <span class="module-meta-pill" aria-hidden="true">CAMPAIGN.PY · EXIT TELEPORTER GRAPH</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">02 · Campaign World Maps</p>
+        <h3>Walk every exit teleporter from Vortex Rikers to Endgame</h3>
+        <p><code>campaign.py</code> follows every level-transition teleporter depth-first to assemble full campaign atlases automatically — 39 levels of Unreal and 20 levels of Return to Na Pali.</p>
+        <ul class="ticks">
+          <li>Generates full vector SVG + PNG world sheets and <code>campaigns.json</code></li>
+          <li>Records each level's position, title, branching exits, monster totals, and item counts</li>
+          <li>Keeps classic 1998 Deathmatch (<code>DmDeck16</code>, <code>DmCurse</code>, <code>DmAriza</code>) &amp; intermissions cleanly separate</li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="0">/map-atlas</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: var(--cyan)">
+      <a class="module-img yt" href="#how" aria-label="Preview Unreal Python map generation workflow">
+        <img src="../../map-atlas/unreal/svg/dmdeck16/L1.svg" alt="Unreal 1998 DmDeck16 floor plan" loading="lazy" width="960" height="540" style="object-fit:contain;padding:18px;background:radial-gradient(ellipse 80% 80% at 50% 50%,#101f2b,#060a12);">
+        <span class="yt-badge" style="background:var(--cyan);color:#03111a;" aria-hidden="true">Python → .unr</span>
+        <span class="module-meta-pill" aria-hidden="true">T3D.PY · MAP_CHECK.PY · BUILD-MAP.PS1</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">03 · Python Map Generation</p>
+        <h3>Write Na Pali temples in Python, compile via UnrealEd 227</h3>
+        <p><code>t3d.py</code> and the included <code>nali_shrine.py</code> example author convex CSG brushes, world-aligned textures, torches, items, Skaarj, path nodes, and exit teleporters into playable <code>.unr</code> files.</p>
+        <ul class="ticks">
+          <li><code>map_check.py</code> verifies layout geometry before compiling and checks built <code>.unr</code> files for z-fighting</li>
+          <li><code>Build-Map.ps1</code> drives UnrealEd via window messages (Import → Build All → Save → Close) with zero mouse hijacking</li>
+          <li>Inspect every generated map immediately with <code>map_atlas.py AIShrine --paths</code></li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="1">/map-gen</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: var(--green)">
+      <a class="module-img yt" href="#how" aria-label="Preview Unrealizer glTF to Blender workflow">
+        <img src="../../map-atlas/unreal/svg/vortex2/L1.svg" alt="Vortex2 floor plan for Blender glTF export" loading="lazy" width="960" height="540" style="object-fit:contain;padding:18px;background:radial-gradient(ellipse 80% 80% at 50% 50%,#11221e,#060a12);">
+        <span class="yt-badge" style="background:#3ddc97;color:#04150e;" aria-hidden="true">glTF → Blender</span>
+        <span class="module-meta-pill" aria-hidden="true">UNREALIZER.PY · CLAUDE CODE &amp; CODEX</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">04 · Blender glTF Bridge &amp; Dual-Agent Setup</p>
+        <h3>Export local maps to Blender &amp; run with Claude Code or Codex</h3>
+        <p><code>tools/unrealizer.py</code> wraps external <a href="https://github.com/urpackage-org/Unrealizer" target="_blank" rel="noopener">Unrealizer</a> to convert whole maps of your own install to glTF (with optional <code>--preview</code> Blender renders).</p>
+        <ul class="ticks">
+          <li>Ships ready-made skills for both <strong>Claude Code</strong> (<code>/start</code>, <code>/map-atlas</code>, <code>/map-gen</code>) and <strong>Codex</strong> (<code>$start</code> via <code>AGENTS.md</code>)</li>
+          <li>100% standalone Python CLI works without an agent via <code>python tools/start.py</code></li>
+          <li>No game content is ever redistributed — all assets stay strictly local on your machine</li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="2">unrealizer.py</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- INTERACTIVE MAP ATLAS BLUEPRINT PREVIEW -->
+<section class="section" id="atlas" aria-labelledby="atlas-title">
+  <div class="atlas-band reveal">
+    <div>
+      <p class="kicker">Live UE1 (1998) Extraction</p>
+      <h2 id="atlas-title">All 103 Unreal Gold maps, decoded</h2>
+      <p>Switch between four iconic 1998 Unreal levels below — stepping off the Vortex Rikers onto <code>NyLeve</code>, climbing <code>TheSunspire</code>, crashing inside <code>Vortex2</code>, and the original 1998 <code>DmDeck16</code>.</p>
+      <div class="plan-tabs" role="group" aria-label="Choose an Unreal 1998 blueprint preview">
+        <button type="button" class="plan-btn" data-plan="nyleve/L1" data-map-id="nyleve" data-plan-meta="NyLeve · NyLeve's Falls · First Step on Na Pali" aria-pressed="true">NyLeve</button>
+        <button type="button" class="plan-btn" data-plan="thesunspire/all" data-map-id="thesunspire" data-plan-meta="TheSunspire · Multi-Level Vertical Spire" aria-pressed="false">TheSunspire</button>
+        <button type="button" class="plan-btn" data-plan="dmdeck16/L1" data-map-id="dmdeck16" data-plan-meta="DmDeck16 · Original 1998 Acid Pit Deathmatch" aria-pressed="false">DmDeck16</button>
+        <button type="button" class="plan-btn" data-plan="vortex2/L1" data-map-id="vortex2" data-plan-meta="Vortex2 · Vortex Rikers Crash Site" aria-pressed="false">Vortex2</button>
+      </div>
+      <div class="hub-actions">
+        <a class="btn btn-primary btn-sm" data-atlas href="../../map-atlas/unreal/#map=nyleve">Inspect in Unreal Atlas →</a>
+        <a class="btn btn-ghost btn-sm" href="../../map-atlas/unreal/#campaigns">Campaign World Maps ↗</a>
+      </div>
+    </div>
+    <div class="plan-stage">
+      <img data-preview data-svg-base="../../map-atlas/unreal/svg/" src="../../map-atlas/unreal/svg/nyleve/L1.svg" alt="NyLeve architectural floor plan">
+      <span class="plan-stage-tag" data-plan-tag>NyLeve · NyLeve's Falls · First Step on Na Pali</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="how" aria-labelledby="how-title">
+  <header class="section-head reveal">
+    <p class="kicker">How it works</p>
+    <h2 id="how-title">Decode Na Pali. Graph campaigns. Forge .unr levels.</h2>
+    <p class="sub">Open the toolkit folder in Claude Code (or Codex) and talk in plain English. The agent reads your Unreal Gold <code>.unr</code> files, plots campaign worlds, checks CSG layouts, and compiles new levels via UnrealEd 227.</p>
+  </header>
+
+  <div class="term-wrap reveal">
+    <div class="term-tabs" role="tablist" aria-label="Example Unreal sessions">
+      <button role="tab" aria-selected="true" aria-controls="term" id="tab-0" data-session="0">/map-atlas</button>
+      <button role="tab" aria-selected="false" aria-controls="term" id="tab-1" data-session="1" tabindex="-1">/map-gen</button>
+      <button role="tab" aria-selected="false" aria-controls="term" id="tab-2" data-session="2" tabindex="-1">unrealizer.py</button>
+      <button role="tab" aria-selected="false" aria-controls="term" id="tab-3" data-session="3" tabindex="-1">/start</button>
+    </div>
+    <div class="term" id="term" role="tabpanel" aria-labelledby="tab-0" aria-live="polite">
+      <div class="term-bar">
+        <div class="term-bar-left" aria-hidden="true"><i></i><i></i><i></i><span>claude · unreal-ai-toolkit</span></div>
+        <div class="term-bar-actions">
+          <button type="button" class="term-action" id="btnTermReplay" title="Replay session">↻ Replay</button>
+          <button type="button" class="term-action" id="btnTermCopy" title="Copy slash command">Copy cmd</button>
+        </div>
+      </div>
+      <pre class="term-body" id="term-body"></pre>
+    </div>
+    <p class="term-note">Illustrative session; timings and actor counts vary with your Unreal Gold install.</p>
+  </div>
+
+  <ol class="steps">
+    <li class="reveal"><b>Inspect</b><span>Read any v60–69 <code>.unr</code> directly via <code>map_atlas.py</code> — BSP, items, monsters &amp; <code>ReachSpec</code> links.</span></li>
+    <li class="reveal"><b>Campaign</b><span><code>campaign.py</code> traces exit teleporters across Unreal (39 maps) &amp; Return to Na Pali (20 maps).</span></li>
+    <li class="reveal"><b>Forge</b><span>Author CSG levels in Python (<code>t3d.py</code>, <code>nali_shrine.py</code>) and pre-check with <code>map_check.py</code>.</span></li>
+    <li class="reveal"><b>Build</b><span><code>Build-Map.ps1</code> drives UnrealEd 227 cleanly to import, rebuild geometry/lighting, save, and verify.</span></li>
+  </ol>
+</section>
+
+<!-- RELEASES -->
+<section class="section" id="releases" aria-labelledby="releases-title">
+  <header class="section-head reveal">
+    <p class="kicker">Releases</p>
+    <h2 id="releases-title">Every update, one ZIP</h2>
+    <p class="sub">Each update to <code>unreal-ai-toolkit</code> publishes a ready-to-unzip release package automatically — no Git required.</p>
+  </header>
+  <div class="releases reveal" id="release-list" aria-live="polite">
+    <div class="rel rel-skeleton" aria-hidden="true"></div>
+    <div class="rel rel-skeleton" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- GET STARTED -->
+<section class="section start" id="start" aria-labelledby="start-title">
+  <header class="section-head">
+    <p class="kicker">Start here</p>
+    <h2 id="start-title">Get started with Unreal (1998)</h2>
+    <p class="start-sub">Allow about 15 minutes for your first run with Claude Code or Codex — from zero to your first extracted floor plan of <code>NyLeve</code>.</p>
+  </header>
+  <div class="start-grid">
+    <ol class="howto">
+      <li><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UnrealToolkit</code>.</p>
+        <p><a class="btn btn-ghost btn-sm" data-dl-latest href="https://github.com/bustacell/unreal-ai-toolkit/releases/latest">Unreal AI Toolkit ZIP ↓</a></p>
+      </div></li>
+      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell (Start, type <code>powershell</code>, Enter), run this, then close and reopen PowerShell:</p>
+        <div class="copy"><code id="py-cmd">winget install Python.Python.3.12</code><button type="button" data-copy="py-cmd" aria-label="Copy the Python install command">Copy</button></div>
+      </div></li>
+      <li><span class="n">3</span><div><b>Install Claude Code (or Codex)</b><p>Use the “Code” tab of the Claude desktop app, or install the CLI in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>); Codex works out of the box via <code>AGENTS.md</code>:</p>
+        <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div>
+      </div></li>
+      <li><span class="n">4</span><div><b>Open the folder and type <code>/start</code></b><p>In Claude Code type <code>/start</code> (in Codex type <code>$start</code>):</p>
+        <div class="copy"><code id="start-cmd">/start</code><button type="button" data-copy="start-cmd" aria-label="Copy the start command">Copy</button></div>
+        <p>The agent checks Python, finds your Unreal Gold folder, and draws a floor plan of <code>NyLeve</code> with its monsters, items, start, and exit.</p>
+      </div></li>
+    </ol>
+    <aside class="needs" aria-label="Requirements and prompts">
+      <div>
+        <h3>You need</h3>
+        <ul>
+          <li><b>Unreal Gold</b> (or Unreal + Return to Na Pali), ideally with the free <b>OldUnreal 227 patch</b></li>
+          <li><b>Windows 10/11</b> with Python 3.12</li>
+          <li>Map Atlas is 100% read-only; use a separate copy of Unreal if building generated maps into <code>Maps\</code></li>
+        </ul>
+        <h3>Then try</h3>
+        <ul class="prompts">
+          <li><code>/map-atlas Draw the whole Unreal campaign as one world map.</code></li>
+          <li><code>/map-atlas Draw SkyTown and tell me where the Skaarj are and how to reach the exit.</code></li>
+          <li><code>/map-atlas Which Return to Na Pali level has the most monsters?</code></li>
+          <li><code>/map-gen Build a small Nali temple with a hidden armory and two Skaarj guarding the exit.</code></li>
+        </ul>
+        <p class="fine">Full guide · <a href="https://github.com/bustacell/unreal-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">START-HERE.md ↗</a></p>
+      </div>
+      <p class="fine">No game content is included. Maps and textures are read from <em>your</em> install at run time and never redistributed.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <header class="section-head reveal">
+    <p class="kicker">FAQ</p>
+    <h2 id="faq-title">Questions</h2>
+  </header>
+  <div class="faq-list">
+    <details class="reveal"><summary>Does it work on both original Unreal (1998) and Return to Na Pali?</summary><p>Yes. The parser reads Unreal Gold package versions 60–69 — including early v60/61 maps that store <code>BspNodes</code>, <code>BspSurfs</code>, <code>Vectors</code>, and <code>Verts</code> as separate objects — and maps both the 39-level Unreal campaign and the 20-level Return to Na Pali expansion.</p></details>
+    <details class="reveal"><summary>How does the campaign world map work?</summary><p><code>tools/atlas/campaign.py</code> inspects every <code>Teleporter</code> whose URL targets another map file (<code>exitTo</code>), starts at maps with no incoming exits, and walks the exit graph depth-first to lay out one complete vector SVG + PNG world sheet per campaign.</p></details>
+    <details class="reveal"><summary>How does Blender / glTF export work?</summary><p><code>tools/unrealizer.py</code> calls <a href="https://github.com/urpackage-org/Unrealizer" target="_blank" rel="noopener">Unrealizer</a> (a separate GPL-3.0 tool you download yourself) to export maps from your local Unreal install to glTF, with an optional <code>--preview</code> Blender still render. Note: maps convert cleanly; characters from a 227-patched Unreal Gold are currently an Unrealizer 0.3.32 limitation.</p></details>
+    <details class="reveal"><summary>Can I use Codex or standalone Python instead of Claude Code?</summary><p>Yes. The repo includes <code>AGENTS.md</code> and <code>.agents/skills/</code> for Codex (type <code>$start</code>), and every script runs directly from PowerShell via <code>python tools/start.py</code> without any agent at all.</p></details>
+    <details class="reveal"><summary>What is still planned?</summary><p>Multi-level vertical splits for stacked indoor rooms and camera flights / bot films matching the other toolkits.</p></details>
+  </div>
+
+  <!-- CLOSING CTA -->
+  <aside class="closing-cta reveal" aria-label="Download the Unreal AI Toolkit">
+    <div>
+      <h2>Ready to return to Na Pali with an AI agent?</h2>
+      <p>Grab the latest ZIP, open the folder in Claude Code or Codex, and type <code>/start</code>. Then explore <code>/map-atlas</code> or <code>/map-gen</code>.</p>
+    </div>
+    <div class="closing-actions">
+      <a class="btn btn-primary" data-dl-latest href="https://github.com/bustacell/unreal-ai-toolkit/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download Latest ZIP</span>
+      </a>
+      <a class="btn btn-ghost" data-repo-link href="https://github.com/bustacell/unreal-ai-toolkit" target="_blank" rel="noopener">View on GitHub ↗</a>
+    </div>
+  </aside>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <p class="foot-brand"><img src="../../assets/img/logo-96.png" alt="" width="26" height="26" class="foot-logo">Unreal <b>AI Toolkit</b></p>
+      <div class="foot-links">
+        <a href="../../">← bustacell Portal</a>
+        <a href="../">All Toolkits</a>
+        <a href="../ut99/">UT99</a>
+        <a href="../ut2003/">UT2003</a>
+        <a href="../ut2004/">UT2004</a>
+        <a href="../ut3/">UT3</a>
+        <a href="../ut4/">UT4</a>
+        <a data-repo-link href="https://github.com/bustacell/unreal-ai-toolkit" target="_blank" rel="noopener">Unreal on GitHub ↗</a>
+        <a href="../../map-atlas/unreal/">Unreal Map Atlas →</a>
+      </div>
+    </div>
+    <p class="fine">Made by <a href="https://github.com/bustacell">bustacell</a> · code under the MIT license · Unreal and Return to Na Pali are trademarks of Epic Games, Inc. Claude and Claude Code are products of Anthropic. Fan project, not affiliated with or endorsed by either.</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js?v=8" defer></script>
+<script src="../../assets/js/portal-nav.js?v=7" defer></script>
+<script data-goatcounter="https://bustacell.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

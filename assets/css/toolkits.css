@@ -1,6 +1,6 @@
-/* Unreal Tournament AI Toolkits — Unified Era Bar, Multi-Era Hub & Showcase Components
- * Builds directly on tokens.css and site.css so /toolkit/, /toolkit/ut99/,
- * /toolkit/ut2003/, /toolkit/ut2004/, and /toolkit/ut4/ share one flagship visual system.
+/* Unreal Tournament AI Toolkits — Unified Era Bar, 6-Era Hub & Showcase Components
+ * Builds directly on tokens.css and site.css so /toolkit/, /toolkit/unreal/, /toolkit/ut99/,
+ * /toolkit/ut2003/, /toolkit/ut2004/, /toolkit/ut3/, and /toolkit/ut4/ share one flagship visual system.
  */
 
 /* ---------- UNIFIED ERA SWITCHER BAR ---------- */
@@ -113,10 +113,12 @@
   inset: 0;
   z-index: -3;
   background:
-    radial-gradient(ellipse 52% 48% at 14% 18%, rgba(244, 183, 64, .14), transparent 68%),
-    radial-gradient(ellipse 46% 48% at 44% 10%, rgba(181, 125, 255, .13), transparent 65%),
-    radial-gradient(ellipse 46% 48% at 68% 12%, rgba(56, 182, 255, .12), transparent 65%),
-    radial-gradient(ellipse 46% 48% at 90% 28%, rgba(46, 230, 138, .12), transparent 66%),
+    radial-gradient(ellipse 48% 46% at 8% 18%, rgba(127, 227, 200, .13), transparent 68%),
+    radial-gradient(ellipse 48% 48% at 24% 16%, rgba(244, 183, 64, .13), transparent 68%),
+    radial-gradient(ellipse 44% 46% at 46% 10%, rgba(181, 125, 255, .12), transparent 65%),
+    radial-gradient(ellipse 44% 46% at 64% 12%, rgba(56, 182, 255, .12), transparent 65%),
+    radial-gradient(ellipse 44% 46% at 80% 18%, rgba(255, 123, 41, .13), transparent 65%),
+    radial-gradient(ellipse 44% 46% at 94% 28%, rgba(46, 230, 138, .12), transparent 66%),
     linear-gradient(180deg, #070b14 0%, var(--bg) 100%);
 }
 .hub-hero-grid {
@@ -144,7 +146,7 @@
 }
 .hub-title .tri-grad {
   display: block;
-  background: linear-gradient(100deg, #ffe08a 0%, #dcc2ff 34%, #8ad7ff 66%, #8df7c3 100%);
+  background: linear-gradient(100deg, #c4f7e8 0%, #ffe08a 22%, #dcc2ff 42%, #8ad7ff 62%, #ffba82 82%, #8df7c3 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -277,13 +279,16 @@
   color: var(--muted);
 }
 
-/* Sister Toolkits Deck (UT2003 + UT2004 + UT4) */
+/* Sister Toolkits Deck (5 Live Sisters: 3-over-2 Balanced Masonry Grid) */
 .hub-sisters {
   margin-top: 20px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 18px;
 }
+.hub-sisters > .hub-card { grid-column: span 2; }
+.hub-sisters > .hub-card:nth-child(4),
+.hub-sisters > .hub-card:nth-child(5) { grid-column: span 3; }
 .hub-card {
   position: relative;
   display: flex;
@@ -291,7 +296,8 @@
   overflow: hidden;
   border-radius: 20px;
   background: linear-gradient(170deg, rgba(15, 22, 36, .95) 0%, rgba(8, 12, 20, .98) 100%);
-  border: 1px solid var(--line-2);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 30%, rgba(255, 255, 255, .10));
+  box-shadow: 0 22px 52px -28px rgba(0, 0, 0, .9), 0 0 0 1px rgba(var(--card-rgb, 255, 255, 255), .07) inset;
   transition: transform .24s var(--ease), border-color .22s ease, box-shadow .28s ease;
 }
 .hub-card::before {
@@ -302,8 +308,10 @@
   background: linear-gradient(90deg, var(--card-accent), transparent 88%);
   z-index: 3;
 }
+.hub-card.is-unreal { --card-accent: #7fe3c8; --card-ink: #031914; --card-dark: #49cca8; --card-rgb: 127, 227, 200; }
 .hub-card.is-ut2003 { --card-accent: #b57dff; --card-ink: #120624; --card-dark: #8a4be8; --card-rgb: 181, 125, 255; }
 .hub-card.is-ut2004 { --card-accent: #38b6ff; --card-ink: #03111c; --card-dark: #1488d8; --card-rgb: 56, 182, 255; }
+.hub-card.is-ut3    { --card-accent: #ff7b29; --card-ink: #1a0900; --card-dark: #d9540c; --card-rgb: 255, 123, 41; }
 .hub-card.is-ut4    { --card-accent: #2ee68a; --card-ink: #03170d; --card-dark: #17b86a; --card-rgb: 46, 230, 138; }
 .hub-card:hover {
   transform: translateY(-4px);
@@ -524,9 +532,11 @@
   border-bottom: 1px solid var(--line-2);
 }
 .matrix-table thead th:first-child { color: var(--dim); font-family: var(--mono); font-size: 11px; }
+.matrix-table th.col-unreal { color: #c4f7e8; }
 .matrix-table th.col-ut99 { color: #ffe08a; }
 .matrix-table th.col-ut2003 { color: #dcc2ff; }
 .matrix-table th.col-ut2004 { color: #8ad7ff; }
+.matrix-table th.col-ut3 { color: #ffba82; }
 .matrix-table th.col-ut4 { color: #8df7c3; }
 .matrix-table tbody th {
   font: 600 12px/1.4 var(--mono);
@@ -549,10 +559,12 @@
   background: rgba(255, 255, 255, .06);
   color: var(--muted);
 }
+.m-badge.is-mint { background: rgba(127, 227, 200, .16); color: #c4f7e8; }
 .m-badge.is-yes { background: rgba(46, 230, 138, .15); color: #8df7c3; }
 .m-badge.is-gold { background: rgba(244, 183, 64, .15); color: #ffe08a; }
 .m-badge.is-violet { background: rgba(181, 125, 255, .17); color: #dcc2ff; }
 .m-badge.is-cyan { background: rgba(56, 182, 255, .16); color: #8ad7ff; }
+.m-badge.is-ember { background: rgba(255, 123, 41, .17); color: #ffba82; }
 
 /* ---------- INTERACTIVE BLUEPRINT PREVIEW BAND (UT2004 & UT4) ---------- */
 .atlas-band {
@@ -785,12 +797,15 @@
 .picker-panel[hidden] { display: none; }
 
 /* ---------- RESPONSIVE ---------- */
-@media (max-width: 1380px) {
+@media (max-width: 1520px) {
   .era-bar-meta { display: none; }
 }
 @media (max-width: 1080px) {
   .hub-flagship-grid { grid-template-columns: 1fr; }
   .hub-sisters, .horizon-deck { grid-template-columns: 1fr; }
+  .hub-sisters > .hub-card,
+  .hub-sisters > .hub-card:nth-child(4),
+  .hub-sisters > .hub-card:nth-child(5) { grid-column: auto; }
   .modules.modules-3 { grid-template-columns: 1fr; max-width: 660px; }
   .atlas-band { grid-template-columns: 1fr; }
   .cinema-grid, .cinema-grid.is-three { grid-template-columns: 1fr; }

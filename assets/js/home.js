@@ -828,11 +828,11 @@
     ["ut99", "dm-deck16-2"],
     ["unreal", "nyleve"],
     ["ut99", "ctf-face"],
-    ["ut99", "dm-morpheus"],
     ["ut2003", "dm-asbestos"],
     ["ut2004", "ons-torlan"],
+    ["ut3", "dm-deck"],
+    ["ut3", "war-torlan"],
     ["ut4", "dm-outpost23"],
-    ["ut4", "ctf-face"],
   ];
   const plateEl = $("#blueprintPlate");
   const plateViewport = $("#plateViewport");

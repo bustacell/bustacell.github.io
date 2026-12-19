@@ -13,6 +13,16 @@
   --tk-hero-pos: 70% 58%;
 }
 
+body.theme-unreal {
+  --tk-accent: #7fe3c8;
+  --tk-accent-2: #c4f7e8;
+  --tk-accent-dark: #49cca8;
+  --tk-accent-ink: #031914;
+  --tk-accent-rgb: 127, 227, 200;
+  --tk-hero-img: url(../../map-atlas/unreal/svg/nyleve/L1.svg);
+  --tk-hero-pos: 82% 52%;
+}
+
 body.theme-ut2003 {
   --tk-accent: #b57dff;
   --tk-accent-2: #dcc2ff;
@@ -33,6 +43,16 @@ body.theme-ut2004 {
   --tk-hero-pos: 82% 52%;
 }
 
+body.theme-ut3 {
+  --tk-accent: #ff7b29;
+  --tk-accent-2: #ffba82;
+  --tk-accent-dark: #d9540c;
+  --tk-accent-ink: #1a0900;
+  --tk-accent-rgb: 255, 123, 41;
+  --tk-hero-img: url(../../map-atlas/ut3/svg/dm-deck/L1.svg);
+  --tk-hero-pos: 82% 52%;
+}
+
 body.theme-ut4 {
   --tk-accent: #2ee68a;
   --tk-accent-2: #8df7c3;
@@ -43,8 +63,10 @@ body.theme-ut4 {
   --tk-hero-pos: 82% 52%;
 }
 
+body.theme-unreal .hero-bg,
 body.theme-ut2003 .hero-bg,
 body.theme-ut2004 .hero-bg,
+body.theme-ut3 .hero-bg,
 body.theme-ut4 .hero-bg {
   inset: 6% -2% 4% 38%;
   background: var(--tk-hero-img) center / contain no-repeat;
@@ -167,7 +189,10 @@ em { font-style: normal; color: #fff; }
     linear-gradient(90deg, rgba(5,7,12,.97) 0%, rgba(5,7,12,.86) 36%, rgba(5,7,12,.32) 66%, rgba(5,7,12,.14) 100%),
     linear-gradient(0deg, var(--bg) 0%, transparent 24%);
 }
+body.theme-unreal .hero::before,
+body.theme-ut2003 .hero::before,
 body.theme-ut2004 .hero::before,
+body.theme-ut3 .hero::before,
 body.theme-ut4 .hero::before {
   background:
     radial-gradient(62% 72% at 76% 48%, rgba(var(--tk-accent-rgb), .14) 0%, transparent 66%),

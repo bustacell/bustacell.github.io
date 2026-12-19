@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UT3 AI Toolkit · Unreal Tournament 3 × Claude Code &amp; Codex</title>
+<meta name="description" content="Open-source AI toolkit for Unreal Tournament 3 (UE3): decode cooked .ut3 &amp; .upk packages with built-in LZO1X decompression, extract line-of-sight filtered floor plans for all 62 stock &amp; Titan Pack arenas, Warfare nodes &amp; vehicles, and inspect UE3 actors.">
+<meta name="theme-color" content="#ff7b29">
+<link rel="canonical" href="https://bustacell.github.io/toolkit/ut3/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UT3 AI Toolkit · Unreal Tournament 3 × Claude Code &amp; Codex">
+<meta property="og:description" content="Pure-Python UE3 package parser &amp; Map Atlas for all 62 Unreal Tournament 3 &amp; Titan Pack maps — collision hulls, line-of-sight floor filtering, Warfare PowerNodes &amp; Orbs, Necris/Axon vehicles, and bot paths.">
+<meta property="og:image" content="https://bustacell.github.io/toolkit/ut3/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://bustacell.github.io/toolkit/ut3/">
+<meta name="twitter:image" content="https://bustacell.github.io/toolkit/ut3/img/og.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=2">
+<link rel="stylesheet" href="../../assets/css/site.css?v=13">
+<link rel="stylesheet" href="../../assets/css/portal-nav.css?v=3">
+<link rel="stylesheet" href="../../assets/css/toolkits.css?v=7">
+<link rel="preload" as="image" href="../../map-atlas/ut3/svg/dm-deck/L1.svg">
+</head>
+<body class="theme-ut3" data-toolkit="ut3" data-portal-page="toolkit-ut3" data-portal-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-left">
+    <a class="brand" href="#top" aria-label="UT3 AI Toolkit, back to top">
+      <img class="brand-mark" src="../../assets/img/logo-96.png" alt="" width="32" height="32">
+      <span>UT3 <b>AI Toolkit</b></span>
+    </a>
+    <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+      <span class="pnav-gem" aria-hidden="true"></span>
+      <span class="pnav-label">Portals</span>
+      <span class="pnav-caret" aria-hidden="true">▾</span>
+    </button>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#modules">Modules</a>
+    <a href="#atlas">Map Atlas</a>
+    <a href="#how">How it works</a>
+    <a href="#releases">Releases</a>
+    <a href="#start">Start here</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-right">
+    <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Command Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+    <a class="btn btn-ghost btn-sm" data-repo-link href="https://github.com/bustacell/ut3-ai-toolkit" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<div class="era-bar" role="navigation" aria-label="Unreal AI Toolkits">
+  <div class="era-bar-inner">
+    <div class="era-tabs">
+      <a class="era-tab is-hub" href="../"><i aria-hidden="true"></i>All Toolkits</a>
+      <a class="era-tab is-unreal" href="../unreal/"><i aria-hidden="true"></i>Unreal <span>1998</span></a>
+      <a class="era-tab is-ut99" href="../ut99/"><i aria-hidden="true"></i>UT99 <span>UE1 · Flagship</span></a>
+      <a class="era-tab is-ut2003" href="../ut2003/"><i aria-hidden="true"></i>UT2003 <span>UE2</span></a>
+      <a class="era-tab is-ut2004" href="../ut2004/"><i aria-hidden="true"></i>UT2004 <span>UE2</span></a>
+      <a class="era-tab is-ut3" href="./" aria-current="page"><i aria-hidden="true"></i>UT3 <span>UE3 · NEW</span></a>
+      <a class="era-tab is-ut4" href="../ut4/"><i aria-hidden="true"></i>UT4 <span>UE4</span></a>
+    </div>
+    <span class="era-bar-meta">UE3 · COOKED .UT3 / LZO1X · <a href="../../map-atlas/ut3/">62-MAP ATLAS ↗</a></span>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="eyebrow-row reveal">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Unreal Tournament 3 <span class="x">×</span> Claude Code &amp; Codex</p>
+      <span class="eyebrow-ver" id="hero-ver-badge">Early Public Preview · MIT</span>
+    </div>
+    <h1 id="hero-title" class="reveal">UT3 <span class="chrome">AI Toolkit</span></h1>
+    <p class="lead reveal">
+      The Unreal Engine 3 sister that completes the six-generation Unreal lineage. Decode cooked <code>.ut3</code> &amp; <code>.upk</code>
+      packages with a pure-Python LZO1X reader, extract <em>collision-hull &amp; line-of-sight filtered floor plans</em> for all
+      <em>62 stock &amp; Titan Pack arenas</em>, and inspect Warfare PowerNodes, Orbs, Necris vehicles &amp; bot paths.
+    </p>
+    <div class="cta reveal">
+      <a class="btn btn-primary" id="dl-latest" data-dl-latest href="https://github.com/bustacell/ut3-ai-toolkit/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download UT3 ZIP</span>
+      </a>
+      <a class="btn btn-ghost" href="#start">Start here</a>
+      <a class="btn btn-ghost" href="../../map-atlas/ut3/">62-Map Atlas →</a>
+    </div>
+    <p class="hero-meta reveal" id="hero-meta" aria-live="polite">Free · MIT licensed · early public preview · 100% read-only · bring your own copy of UT3</p>
+
+    <div class="hero-cmds reveal" aria-label="Jump to interactive session preview">
+      <span class="hero-cmds-label">Try a workflow</span>
+      <button type="button" class="cmd-jump" data-jump-session="0" style="--cmd-accent: #ff7b29"><i aria-hidden="true"></i>/map-atlas</button>
+      <button type="button" class="cmd-jump" data-jump-session="1" style="--cmd-accent: var(--cyan)"><i aria-hidden="true"></i>ue3dump.py</button>
+      <button type="button" class="cmd-jump" data-jump-session="2" style="--cmd-accent: var(--green)"><i aria-hidden="true"></i>/start</button>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#modules" aria-label="Scroll to the modules"><span></span></a>
+  <p class="hero-credit">Pure-Python UE3 .ut3 package reader, collision hulls, line-of-sight floor filtering &amp; Warfare links.</p>
+</section>
+
+<!-- TELEMETRY STRIP -->
+<section class="strip" aria-label="At a glance">
+  <div class="strip-item reveal"><b>62</b><span>UT3 &amp; Titan Maps</span></div>
+  <div class="strip-item reveal"><b>389</b><span>Vehicles Mapped</span></div>
+  <div class="strip-item reveal"><b id="strip-ver">MIT</b><span>Latest Release</span></div>
+  <div class="strip-item reveal"><b>0</b><span>Game Files Shipped</span></div>
+</section>
+
+<!-- MODULES -->
+<section class="section" id="modules" aria-labelledby="modules-title">
+  <header class="section-head reveal">
+    <p class="kicker">What's inside</p>
+    <h2 id="modules-title">Collision-true UE3 blueprints &amp; package inspection.</h2>
+    <p class="sub">UT3 maps sit inside massive sci-fi backdrops and LZO-compressed cooked packages. <code>ut3-ai-toolkit</code> reads the real collision geometry players stand on and filters out unplayable scenery automatically.</p>
+  </header>
+
+  <div class="modules modules-3">
+    <article class="module reveal" style="--accent: #ff7b29">
+      <a class="module-img yt" href="../../map-atlas/ut3/" aria-label="Open the interactive UT3 Map Atlas">
+        <img src="../../map-atlas/ut3/img/og.jpg?v=1" alt="UT3 Map Atlas architectural floor plans across 62 stock and Titan Pack maps" loading="lazy" width="960" height="540">
+        <span class="yt-badge" style="background:#ff7b29;color:#1a0900;" aria-hidden="true">↗ Open Atlas</span>
+        <span class="module-meta-pill" aria-hidden="true">62 MAPS · COLLISION HULLS · LOS FILTER</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">01 · UE3 Map Atlas</p>
+        <h3>All 62 stock &amp; Titan Pack arenas straight from <code>.ut3</code></h3>
+        <p>Draws crisp top-down PNG + SVG floor plans for DM, Warfare, CTF, and Vehicle CTF — plus any custom map dropped under <code>UTGame\CookedPC</code>.</p>
+        <ul class="ticks">
+          <li><strong>Collision, not looks:</strong> extracts simplified static-mesh hulls, colliding triangles, Terrain, BSP &amp; BlockingVolumes</li>
+          <li><strong>Seen by somebody:</strong> <code>sight.py</code> keeps only floors with line-of-sight from path nodes or items so distant backdrop cities vanish</li>
+          <li>Maps Warfare PowerCores, Nodes &amp; links, Orb spawners, Necris &amp; Axon vehicles, deployables, jump pads, teleporters &amp; bot paths</li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="0">/map-atlas</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: var(--cyan)">
+      <a class="module-img yt" href="#how" aria-label="Preview UE3 package inspector">
+        <img src="../../map-atlas/ut3/svg/war-torlan/L1.svg" alt="WAR-Torlan extracted UE3 floor plan" loading="lazy" width="960" height="540" style="object-fit:contain;padding:18px;background:radial-gradient(ellipse 80% 80% at 50% 50%,#1b1612,#060a12);">
+        <span class="yt-badge" style="background:var(--cyan);color:#03111a;" aria-hidden="true">UE3 Parser</span>
+        <span class="module-meta-pill" aria-hidden="true">UE3PKG.PY · LZO1X.PY · UE3DUMP.PY</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">02 · Pure-Python UE3 Package Reader</p>
+        <h3>Inspect cooked chunks, exports &amp; actors with zero game launch</h3>
+        <p><code>ue3pkg.py</code>, <code>lzo1x.py</code>, and <code>ue3geo.py</code> (Python ports inspired by MIT-licensed <a href="https://github.com/shibisty/gmv" target="_blank" rel="noopener">gmv</a>) decode cooked UE3 packages cleanly.</p>
+        <ul class="ticks">
+          <li>Decompresses LZO1X and zlib cooked chunks out of the box (auto-accelerates with <code>python-lzo</code> when installed)</li>
+          <li><code>ue3dump.py DM-Deck --summary</code> and <code>--actors</code> dump package versions, classes, weapons, nodes &amp; coordinates</li>
+          <li>Includes synthetic unit tests (<code>python -m unittest discover -s tests</code>) that run with no game installed</li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You run</span><button type="button" class="say-btn" data-jump-session="1">ue3dump.py</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: var(--green)">
+      <a class="module-img yt" href="#start" aria-label="Jump to UT3 Start Here guide">
+        <img src="../../map-atlas/ut3/svg/ctf-coret/L1.svg" alt="CTF-Coret UT3 architectural floor plan" loading="lazy" width="960" height="540" style="object-fit:contain;padding:18px;background:radial-gradient(ellipse 80% 80% at 50% 50%,#102022,#060a12);">
+        <span class="yt-badge" style="background:#3ddc97;color:#04150e;" aria-hidden="true">↓ 15-Min Setup</span>
+        <span class="module-meta-pill" aria-hidden="true">READ-ONLY · CLAUDE CODE &amp; CODEX</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">03 · Web Export &amp; Next Roadmap</p>
+        <h3>One-command site export — Bot Film &amp; UE3 MapGen up next</h3>
+        <p>Your UT3 install stays 100% untouched: <code>site_export.py</code> writes the exact JSON + SVG schema powering the interactive <a href="../../map-atlas/ut3/">UT3 Map Atlas</a>.</p>
+        <ul class="ticks">
+          <li>Works seamlessly with both <strong>Claude Code</strong> (<code>/start</code>, <code>/map-atlas</code>) and <strong>Codex</strong> (<code>$start</code> via <code>AGENTS.md</code>)</li>
+          <li>Runs standalone from PowerShell with <code>python tools/start.py</code></li>
+          <li><strong>Roadmap:</strong> automated Bot Film director &amp; Python map generation through the UT3 Editor</li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="2">/start</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- INTERACTIVE MAP ATLAS BLUEPRINT PREVIEW -->
+<section class="section" id="atlas" aria-labelledby="atlas-title">
+  <div class="atlas-band reveal">
+    <div>
+      <p class="kicker">Live UE3 Extraction</p>
+      <h2 id="atlas-title">All 62 UT3 &amp; Titan Pack maps, decoded</h2>
+      <p>Switch between four iconic Unreal Tournament 3 arenas below — reimagined industrial legend <code>DM-Deck</code>, Warfare flagship <code>WAR-Torlan</code>, classic <code>CTF-Coret</code>, and suspension-bridge battleground <code>VCTF-Suspense</code>.</p>
+      <div class="plan-tabs" role="group" aria-label="Choose a UT3 blueprint preview">
+        <button type="button" class="plan-btn" data-plan="dm-deck/L1" data-map-id="dm-deck" data-plan-meta="DM-Deck · UE3 Collision Hulls · Classic Acid Pit" aria-pressed="true">DM-Deck</button>
+        <button type="button" class="plan-btn" data-plan="war-torlan/L1" data-map-id="war-torlan" data-plan-meta="WAR-Torlan · Warfare PowerNodes, Orbs &amp; Vehicles" aria-pressed="false">WAR-Torlan</button>
+        <button type="button" class="plan-btn" data-plan="ctf-coret/L1" data-map-id="ctf-coret" data-plan-meta="CTF-Coret · Symmetrical Infantry Flag Classic" aria-pressed="false">CTF-Coret</button>
+        <button type="button" class="plan-btn" data-plan="vctf-suspense/all" data-map-id="vctf-suspense" data-plan-meta="VCTF-Suspense · Suspension Bridge Vehicle CTF" aria-pressed="false">VCTF-Suspense</button>
+      </div>
+      <div class="hub-actions">
+        <a class="btn btn-primary btn-sm" data-atlas href="../../map-atlas/ut3/#map=dm-deck">Inspect in UT3 Atlas →</a>
+        <a class="btn btn-ghost btn-sm" href="../../map-atlas/ut3/">Browse all 62 maps ↗</a>
+      </div>
+    </div>
+    <div class="plan-stage">
+      <img data-preview data-svg-base="../../map-atlas/ut3/svg/" src="../../map-atlas/ut3/svg/dm-deck/L1.svg" alt="DM-Deck UT3 architectural floor plan">
+      <span class="plan-stage-tag" data-plan-tag>DM-Deck · UE3 Collision Hulls · Classic Acid Pit</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="how" aria-labelledby="how-title">
+  <header class="section-head reveal">
+    <p class="kicker">How it works</p>
+    <h2 id="how-title">Unpack LZO. Filter by sight. Map every warfront.</h2>
+    <p class="sub">Open the toolkit folder in Claude Code or Codex and ask in plain English. The agent decompresses cooked <code>.ut3</code> files, separates playable collision floors from city backdrops, and draws high-res blueprints.</p>
+  </header>
+
+  <div class="term-wrap reveal">
+    <div class="term-tabs" role="tablist" aria-label="Example UT3 sessions">
+      <button role="tab" aria-selected="true" aria-controls="term" id="tab-0" data-session="0">/map-atlas</button>
+      <button role="tab" aria-selected="false" aria-controls="term" id="tab-1" data-session="1" tabindex="-1">ue3dump.py</button>
+      <button role="tab" aria-selected="false" aria-controls="term" id="tab-2" data-session="2" tabindex="-1">/start</button>
+    </div>
+    <div class="term" id="term" role="tabpanel" aria-labelledby="tab-0" aria-live="polite">
+      <div class="term-bar">
+        <div class="term-bar-left" aria-hidden="true"><i></i><i></i><i></i><span>claude · ut3-ai-toolkit</span></div>
+        <div class="term-bar-actions">
+          <button type="button" class="term-action" id="btnTermReplay" title="Replay session">↻ Replay</button>
+          <button type="button" class="term-action" id="btnTermCopy" title="Copy command">Copy cmd</button>
+        </div>
+      </div>
+      <pre class="term-body" id="term-body"></pre>
+    </div>
+    <p class="term-note">Illustrative session; timings and actor counts vary with your UT3 install.</p>
+  </div>
+
+  <ol class="steps">
+    <li class="reveal"><b>Decompress</b><span><code>ue3pkg.py</code> + <code>lzo1x.py</code> read cooked <code>.ut3</code> &amp; <code>.upk</code> chunks, names, exports &amp; tagged properties.</span></li>
+    <li class="reveal"><b>Collide</b><span><code>ue3geo.py</code> extracts static-mesh collision hulls, terrain, BSP &amp; blocking volumes players actually walk on.</span></li>
+    <li class="reveal"><b>Filter</b><span><code>sight.py</code> runs line-of-sight tests from path nodes &amp; pickups so distant backdrop streets stay out of the plan.</span></li>
+    <li class="reveal"><b>Publish</b><span><code>atlas_draw.py</code> &amp; <code>site_export.py</code> emit crisp PNG/SVG floor plans and interactive web atlas data.</span></li>
+  </ol>
+</section>
+
+<!-- RELEASES -->
+<section class="section" id="releases" aria-labelledby="releases-title">
+  <header class="section-head reveal">
+    <p class="kicker">Releases</p>
+    <h2 id="releases-title">Every update, one ZIP</h2>
+    <p class="sub">Each update to <code>ut3-ai-toolkit</code> publishes a ready-to-unzip release package automatically — no Git required.</p>
+  </header>
+  <div class="releases reveal" id="release-list" aria-live="polite">
+    <div class="rel rel-skeleton" aria-hidden="true"></div>
+    <div class="rel rel-skeleton" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- GET STARTED -->
+<section class="section start" id="start" aria-labelledby="start-title">
+  <header class="section-head">
+    <p class="kicker">Start here</p>
+    <h2 id="start-title">Get started with UT3</h2>
+    <p class="start-sub">Allow about 15 minutes for your first run with Claude Code or Codex — from zero to your first extracted floor plan of <code>DM-Deck</code>.</p>
+  </header>
+  <div class="start-grid">
+    <ol class="howto">
+      <li><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UT3Toolkit</code>.</p>
+        <p><a class="btn btn-ghost btn-sm" data-dl-latest href="https://github.com/bustacell/ut3-ai-toolkit/releases/latest">UT3 AI Toolkit ZIP ↓</a></p>
+      </div></li>
+      <li><span class="n">2</span><div><b>Install Python 3.12</b><p>Open PowerShell (Start, type <code>powershell</code>, Enter), run this, then close and reopen PowerShell:</p>
+        <div class="copy"><code id="py-cmd">winget install Python.Python.3.12</code><button type="button" data-copy="py-cmd" aria-label="Copy the Python install command">Copy</button></div>
+      </div></li>
+      <li><span class="n">3</span><div><b>Install Claude Code (or Codex)</b><p>Use the “Code” tab of the Claude desktop app, or install the CLI in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>); Codex works out of the box via <code>AGENTS.md</code>:</p>
+        <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div>
+      </div></li>
+      <li><span class="n">4</span><div><b>Open the folder and type <code>/start</code></b><p>In Claude Code type <code>/start</code> (in Codex type <code>$start</code>):</p>
+        <div class="copy"><code id="start-cmd">/start</code><button type="button" data-copy="start-cmd" aria-label="Copy the start command">Copy</button></div>
+        <p>The agent checks Python, finds your UT3 install (containing <code>Binaries</code> and <code>UTGame</code>), and draws a floor plan of <code>DM-Deck</code> with items, spawns, and bot paths.</p>
+      </div></li>
+    </ol>
+    <aside class="needs" aria-label="Requirements and prompts">
+      <div>
+        <h3>You need</h3>
+        <ul>
+          <li><b>Unreal Tournament 3</b> (Steam, Black Edition, or retail + Titan Pack), your own install on Windows 10/11</li>
+          <li><b>100% read-only:</b> your UT3 install is never modified; all output goes into the toolkit's <code>output\</code> folder</li>
+          <li>Custom maps under <code>UTGame\CookedPC</code> are picked up automatically by <code>--all</code></li>
+        </ul>
+        <h3>Then try</h3>
+        <ul class="prompts">
+          <li><code>/map-atlas Draw WAR-Torlan and explain which nodes connect the two cores.</code></li>
+          <li><code>/map-atlas Draw CTF-Coret and CTF-Hydrosis and compare their routes to the flags.</code></li>
+          <li><code>/map-atlas Where are the shield belt and the damage amplifier on DM-Deck, and how far apart are they?</code></li>
+          <li><code>/map-atlas Draw every Warfare map and tell me which has the most vehicles.</code></li>
+        </ul>
+        <p class="fine">Full guide · <a href="https://github.com/bustacell/ut3-ai-toolkit/blob/main/START-HERE.md" target="_blank" rel="noopener">START-HERE.md ↗</a></p>
+      </div>
+      <p class="fine">No game content is included. Maps, static meshes and textures are read from <em>your</em> install at run time and never redistributed.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <header class="section-head reveal">
+    <p class="kicker">FAQ</p>
+    <h2 id="faq-title">Questions</h2>
+  </header>
+  <div class="faq-list">
+    <details class="reveal"><summary>How does it tell playable floors apart from UT3's huge city backdrops?</summary><p>Two filters work together: first, it reads <strong>collision</strong> (simplified static-mesh hulls, colliding triangles, Terrain, BSP, and BlockingVolumes) rather than visual-only props. Second, <code>sight.py</code> checks line of sight from every path node and pickup, dropping exterior streets behind fences automatically.</p></details>
+    <details class="reveal"><summary>Do I need python-lzo or C++ build tools to decompress UT3 packages?</summary><p>No! <code>tools/atlas/lzo1x.py</code> ships a pure-Python LZO1X decompressor right inside the toolkit. If you happen to have native <code>python-lzo</code> installed, it is used automatically for extra speed.</p></details>
+    <details class="reveal"><summary>What are the known limits in the early public preview?</summary><p>Most Warfare power cores sit above a small gap in the plan (their pedestal is part of the core actor, not the map), bot paths across water have no floor polygon underneath them, and cooked map files do not record which team owns which power core (the first core is colored red by convention).</p></details>
+    <details class="reveal"><summary>Can I use Codex or standalone Python without Claude Code?</summary><p>Yes. The repo includes <code>AGENTS.md</code> and <code>.agents/skills/</code> for Codex (<code>$start</code>, <code>$map-atlas</code>), and every CLI tool runs directly in PowerShell via <code>python tools/start.py</code>.</p></details>
+    <details class="reveal"><summary>What is coming next for UT3 AI Toolkit?</summary><p>Automated Bot Film capture and Python map generation through the UT3 Editor — following the same architecture as the UT99, UT2003, and UT2004 toolkits.</p></details>
+  </div>
+
+  <!-- CLOSING CTA -->
+  <aside class="closing-cta reveal" aria-label="Download the UT3 AI Toolkit">
+    <div>
+      <h2>Ready to decode Unreal Tournament 3 with an AI agent?</h2>
+      <p>Grab the latest ZIP, open the folder in Claude Code or Codex, and type <code>/start</code>. Then explore <code>/map-atlas</code> across every stock &amp; custom <code>.ut3</code> map.</p>
+    </div>
+    <div class="closing-actions">
+      <a class="btn btn-primary" data-dl-latest href="https://github.com/bustacell/ut3-ai-toolkit/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download Latest ZIP</span>
+      </a>
+      <a class="btn btn-ghost" data-repo-link href="https://github.com/bustacell/ut3-ai-toolkit" target="_blank" rel="noopener">View on GitHub ↗</a>
+    </div>
+  </aside>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <p class="foot-brand"><img src="../../assets/img/logo-96.png" alt="" width="26" height="26" class="foot-logo">UT3 <b>AI Toolkit</b></p>
+      <div class="foot-links">
+        <a href="../../">← bustacell Portal</a>
+        <a href="../">All Toolkits</a>
+        <a href="../unreal/">Unreal</a>
+        <a href="../ut99/">UT99</a>
+        <a href="../ut2003/">UT2003</a>
+        <a href="../ut2004/">UT2004</a>
+        <a href="../ut4/">UT4</a>
+        <a data-repo-link href="https://github.com/bustacell/ut3-ai-toolkit" target="_blank" rel="noopener">UT3 on GitHub ↗</a>
+        <a href="../../map-atlas/ut3/">UT3 Map Atlas →</a>
+      </div>
+    </div>
+    <p class="fine">Made by <a href="https://github.com/bustacell">bustacell</a> · code under the MIT license · Unreal and Unreal Tournament 3 are trademarks of Epic Games, Inc. Claude and Claude Code are products of Anthropic. Fan project, not affiliated with or endorsed by either.</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js?v=8" defer></script>
+<script src="../../assets/js/portal-nav.js?v=7" defer></script>
+<script data-goatcounter="https://bustacell.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

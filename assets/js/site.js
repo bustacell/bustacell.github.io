@@ -1,4 +1,4 @@
-/* Unreal Tournament AI Toolkits — Shared Product Page Runtime (UT99 · UT2003 · UT2004 · UT4)
+/* Unreal Tournament AI Toolkits — Shared Product Page Runtime (Unreal · UT99 · UT2003 · UT2004 · UT3 · UT4)
  * Drives live GitHub releases, interactive Claude Code / Codex terminal,
  * film category filters, inline YouTube embeds, Map Atlas SVG switcher, and scroll reveals.
  */
@@ -8,6 +8,54 @@
 
   const TOOLKIT = document.body.dataset.toolkit || 'ut99';
   const CONFIGS = {
+    unreal: {
+      repo: 'bustacell/unreal-ai-toolkit',
+      metaSuffix: 'MIT · bring your own Unreal Gold (patch 227)',
+      sessions: [
+        {
+          cmd: '/map-atlas',
+          lines: [
+            ['u', '> /map-atlas Draw NyLeve and build the Unreal & Return to Na Pali campaign world maps'],
+            ['s', '● Reading Unreal Gold .unr binaries (v60–69, inline + separate-object BSP)'],
+            ['s', '● Extracting floors, items, 1,408 monsters by family, exits & ReachSpec bot paths'],
+            ['s', '● campaign.py → walking level-exit teleporters: 39 Unreal + 20 Na Pali levels'],
+            ['s', '● site_export.py → 103 maps + 2 campaign sheets + WebGL 3D site data'],
+            ['ok', '✓ output\\atlas\\NyLeve\\NyLeve.svg + output\\campaign\\Unreal.svg ready'],
+          ],
+        },
+        {
+          cmd: '/map-gen',
+          lines: [
+            ['u', '> /map-gen Build a Nali shrine level with galleries, torches, Skaarj & an exit teleporter'],
+            ['s', '● Authoring convex CSG brushes, world-aligned Ancient textures & actors via t3d.py'],
+            ['s', '● map_check.py output\\mapgen\\AIShrine.t3d · layout & reachability verified'],
+            ['s', '● Build-Map.ps1 → UnrealEd EXEC (Import · Build All · Save) via window messages'],
+            ['s', '● map_atlas.py AIShrine --paths · 0 z-fighting faces · bot paths connected'],
+            ['ok', '✓ AIShrine.unr compiled, lit & playable in Unreal Gold 227'],
+          ],
+        },
+        {
+          cmd: '/unrealizer',
+          lines: [
+            ['u', '> python tools\\unrealizer.py map Vortex2 --preview'],
+            ['s', '● Running external Unrealizer CLI on local Vortex2.unr install'],
+            ['s', '● Exporting full level geometry & textures to output\\unrealizer\\maps\\Vortex2.gltf'],
+            ['s', '● Rendering Blender preview still of Vortex Rikers corridor'],
+            ['ok', '✓ Vortex2.gltf ready for Blender (local assets only — never redistributed)'],
+          ],
+        },
+        {
+          cmd: '/start',
+          lines: [
+            ['u', '> /start'],
+            ['s', '● Checking Python 3.12, Pillow & shapely'],
+            ['s', '● Found Unreal Gold install → saved unrealRoot to config.json (read-only)'],
+            ['s', '● Extracting NyLeve.unr · BSP + Nali items + creatures + ReachSpecs'],
+            ['ok', '✓ output\\atlas\\NyLeve\\NyLeve.png opened — what shall we explore next?'],
+          ],
+        },
+      ],
+    },
     ut99: {
       repo: 'bustacell/ut99-ai-toolkit',
       metaSuffix: 'MIT · bring your own UT99',
@@ -161,6 +209,43 @@
             ['s', '● Found UT2004 install → saved ut2004Root to config.json (read-only)'],
             ['s', '● Extracting DM-Rankin.ut2 · BSP + StaticMeshes + pickups + ReachSpecs'],
             ['ok', '✓ output\\atlas\\DM-Rankin\\DM-Rankin.png opened — what shall we build next?'],
+          ],
+        },
+      ],
+    },
+    ut3: {
+      repo: 'bustacell/ut3-ai-toolkit',
+      metaSuffix: 'MIT · bring your own UT3',
+      sessions: [
+        {
+          cmd: '/map-atlas',
+          lines: [
+            ['u', '> /map-atlas Draw DM-Deck and WAR-Torlan with Warfare links, vehicles and bot paths'],
+            ['s', '● Reading cooked UE3 .ut3 packages + LZO1X/zlib chunks + CookedPC static meshes'],
+            ['s', '● Extracting collision hulls, Terrain, BSP & BlockingVolumes (line-of-sight filtered)'],
+            ['s', '● Found PowerCores, Warfare Nodes, Orb spawners, Necris/Axon vehicles & ReachSpecs'],
+            ['s', '● site_export.py → all 62 stock & Titan Pack maps exported to SVG + PNG + JSON'],
+            ['ok', '✓ output\\atlas\\WAR-Torlan\\WAR-Torlan.svg + 62-map website data ready'],
+          ],
+        },
+        {
+          cmd: 'ue3dump.py',
+          lines: [
+            ['u', '> python tools\\atlas\\ue3dump.py DM-Deck --actors'],
+            ['s', '● ue3pkg.py → package v512/0 · LZO1X chunks decompressed · 4,820 exports'],
+            ['s', '● Listing PlayerStarts, weapons, health, Shield Belt, UDamage, teleporters & nodes'],
+            ['d', '  Pure-Python lzo1x.py fallback built-in (auto-uses python-lzo when installed)'],
+            ['ok', '✓ Full UE3 actor & property dump printed without opening UnrealEd 3'],
+          ],
+        },
+        {
+          cmd: '/start',
+          lines: [
+            ['u', '> /start'],
+            ['s', '● Checking Python 3.12, Pillow, shapely & numpy'],
+            ['s', '● Found UT3 install → saved ut3Root to config.json (100% read-only)'],
+            ['s', '● Extracting DM-Deck.ut3 · collision hulls + pickups + JumpPads + bot paths'],
+            ['ok', '✓ output\\atlas\\DM-Deck\\DM-Deck.png opened — try WAR-Torlan or --all next!'],
           ],
         },
       ],

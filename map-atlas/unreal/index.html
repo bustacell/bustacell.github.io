@@ -53,10 +53,11 @@
           <span class="pnav-caret" aria-hidden="true">▾</span>
         </button>
         <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
-        <a class="btn btn-ghost btn-sm" href="../" title="Map Atlas Hub (Unreal · UT99 · UT2003 · UT2004 · UT4)">← Atlas Hub</a>
+        <a class="btn btn-ghost btn-sm" href="../" title="Map Atlas Hub (All 6 Unreal Eras)">← Atlas Hub</a>
         <a class="btn btn-glass btn-sm" href="../ut99/" title="Switch to UT99 Map Atlas">UT99</a>
         <a class="btn btn-glass btn-sm" href="../ut2003/" title="Switch to UT2003 Map Atlas">UT2003</a>
         <a class="btn btn-glass btn-sm" href="../ut2004/" title="Switch to UT2004 Map Atlas">UT2004</a>
+        <a class="btn btn-glass btn-sm" href="../ut3/" title="Switch to UT3 Map Atlas">UT3</a>
         <a class="btn btn-glass btn-sm" href="../ut4/" title="Switch to UT4 Map Atlas">UT4</a>
         <button class="btn btn-ghost btn-sm" id="btnSurpriseTop" type="button" title="Load a random Unreal map">✦ Random</button>
         <button class="btn btn-unreal btn-sm" id="btnOpenExportTop" type="button" title="Export maps as SVG, PNG, or batch ZIP">⬇ Export</button>
@@ -138,13 +139,13 @@
               <span class="ping" aria-hidden="true"><i></i></span>
               <span class="venue-text">
                 <span class="venue-label">Extracted from Unreal Gold v227 .unr binaries by</span>
-                <span class="venue-name">unreal-ai-toolkit<em> · atlas</em> <b>repo coming soon</b></span>
+                <span class="venue-name">unreal-ai-toolkit<em> · atlas</em> <b>UE1</b></span>
               </span>
             </a>
             <div class="venue-tags" aria-hidden="true">
               <span>BSP v60–69</span><span>Campaign Graph</span><span>Monsters</span><span>ReachSpecs</span>
             </div>
-            <a class="btn btn-ghost btn-sm" href="#toolkit">Toolkit Status →</a>
+            <a class="btn btn-ghost btn-sm" href="../../toolkit/unreal/">Unreal Toolkit →</a>
           </div>
         </div>
       </div>
@@ -584,7 +585,7 @@
       </div>
     </section>
 
-    <!-- SECTION 6: HOW THESE BLUEPRINTS WERE MADE (UNREAL AI TOOLKIT COMING SOON) -->
+    <!-- SECTION 6: HOW THESE BLUEPRINTS WERE MADE (UNREAL AI TOOLKIT) -->
     <section class="section section-alt venue-section" id="toolkit">
       <div class="venue-glow" aria-hidden="true"></div>
       <div class="wrap">
@@ -593,15 +594,15 @@
             <div class="kicker">06 · HOW THESE BLUEPRINTS WERE MADE</div>
             <h2 class="venue-title">Zero UnrealEd.<br><span>Pure UE1 .unr Binary Parsing.</span></h2>
             <p class="venue-desc">
-              Every floor plan, SVG sheet, WebGL 3D mesh, campaign exit graph, monster coordinate, and ReachSpec path on this page was extracted directly from compiled Unreal Gold &amp; Return to Na Pali <code>.unr</code> packages (versions 60–69, including legacy separate-object BSP databases) using the upcoming <strong>Unreal AI Toolkit</strong>. The public GitHub repository is currently being prepared and is not published yet.
+              Every floor plan, SVG sheet, WebGL 3D mesh, campaign exit graph, monster coordinate, and ReachSpec path on this page was extracted directly from compiled Unreal Gold &amp; Return to Na Pali <code>.unr</code> packages (versions 60–69, including legacy separate-object BSP databases) using the open-source <strong>Unreal AI Toolkit</strong>.
             </p>
 
             <div class="venue-ctas">
-              <a class="btn btn-unreal btn-lg" href="../../toolkit/#horizon">
-                See Unreal AI Toolkit Roadmap →
+              <a class="btn btn-unreal btn-lg" href="../../toolkit/unreal/">
+                Open Unreal AI Toolkit →
               </a>
-              <a class="btn btn-glass btn-lg" href="../../toolkit/">
-                Browse 4 Live AI Toolkits
+              <a class="btn btn-glass btn-lg" href="https://github.com/bustacell/unreal-ai-toolkit" target="_blank" rel="noopener">
+                GitHub Repo ↗
               </a>
               <a class="btn btn-ghost btn-lg" href="../">
                 ← Map Atlas Hub
@@ -609,21 +610,21 @@
             </div>
           </div>
 
-          <aside class="ticket" aria-label="Unreal AI Toolkit publication status">
+          <aside class="ticket" aria-label="Unreal AI Toolkit map atlas commands">
             <div class="ticket-radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
 
             <div class="ticket-head">
               <span class="live-dot" aria-hidden="true"></span>
-              <span>UPCOMING OPEN-SOURCE RELEASE · PYTHON · UNREAL 227</span>
+              <span>OPEN SOURCE · MIT LICENSE · PYTHON · UNREAL 227</span>
             </div>
 
             <div class="ticket-brand">unreal-ai-toolkit<em> · atlas</em></div>
-            <div class="ticket-mode">Sister project to UT99, UT2003, UT2004 &amp; UT4 AI Toolkits</div>
+            <div class="ticket-mode">Sister project to UT99, UT2003, UT2004, UT3 &amp; UT4 AI Toolkits</div>
 
-            <div class="ticket-ip-k">Repository status</div>
+            <div class="ticket-ip-k">Generate every playable map &amp; campaign world map</div>
             <div class="ticket-ip" style="justify-content:space-between;">
-              <code>GitHub repo not published yet</code>
-              <span class="soon-pill">Coming Soon</span>
+              <code>map_atlas.py <span>--all --jobs 8</span></code>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/bustacell/unreal-ai-toolkit/releases/latest" target="_blank" rel="noopener">ZIP ↓</a>
             </div>
 
             <div class="ub" role="region" aria-label="What Unreal AI Toolkit extracts">
@@ -634,11 +635,11 @@
             </div>
 
             <div class="ticket-links">
-              <a href="../../toolkit/#horizon">Toolkit Roadmap →</a>
-              <a href="../ut99/">UT99 Map Atlas →</a>
-              <a href="../ut2003/">UT2003 Map Atlas →</a>
-              <a href="../ut2004/">UT2004 Map Atlas →</a>
-              <a href="../ut4/">UT4 Map Atlas →</a>
+              <a href="../../toolkit/unreal/">Unreal Toolkit →</a>
+              <a href="https://github.com/bustacell/unreal-ai-toolkit" target="_blank" rel="noopener">GitHub Repo ↗</a>
+              <a href="../ut99/">UT99 Atlas →</a>
+              <a href="../ut3/">UT3 Atlas →</a>
+              <a href="../ut4/">UT4 Atlas →</a>
             </div>
           </aside>
         </div>
@@ -651,8 +652,9 @@
       <div class="footer-left">
         <div class="footer-brand">UNREAL (1998) MAP ATLAS</div>
         <p class="footer-copy">
-          Architectural floor plans, live WebGL 3D views, campaign world maps, and downloadable SVGs for all 103 Unreal Gold &amp; Return to Na Pali maps, extracted with the upcoming <strong>unreal-ai-toolkit</strong> (public GitHub repo coming soon).
-          Also explore <a class="inline-link" href="../ut99/">UT99</a>, <a class="inline-link" href="../ut2003/">UT2003</a>, <a class="inline-link" href="../ut2004/">UT2004</a>, and <a class="inline-link" href="../ut4/">UT4</a> Map Atlases.
+          Architectural floor plans, live WebGL 3D views, campaign world maps, and downloadable SVGs for all 103 Unreal Gold &amp; Return to Na Pali maps, extracted with
+          <a class="inline-link" href="../../toolkit/unreal/">Unreal AI Toolkit</a> (<a class="inline-link" href="https://github.com/bustacell/unreal-ai-toolkit" target="_blank" rel="noopener">GitHub</a>).
+          Also explore <a class="inline-link" href="../ut99/">UT99</a>, <a class="inline-link" href="../ut2003/">UT2003</a>, <a class="inline-link" href="../ut2004/">UT2004</a>, <a class="inline-link" href="../ut3/">UT3</a>, and <a class="inline-link" href="../ut4/">UT4</a> Map Atlases.
           Unreal &amp; Return to Na Pali are copyright Epic Games, Digital Extremes, and Legend Entertainment. Unofficial fan project.
         </p>
       </div>
@@ -661,8 +663,9 @@
         <a class="btn btn-glass btn-sm" href="../ut99/">UT99</a>
         <a class="btn btn-glass btn-sm" href="../ut2003/">UT2003</a>
         <a class="btn btn-glass btn-sm" href="../ut2004/">UT2004</a>
+        <a class="btn btn-glass btn-sm" href="../ut3/">UT3</a>
         <a class="btn btn-glass btn-sm" href="../ut4/">UT4</a>
-        <a class="btn btn-ghost btn-sm" href="../../toolkit/">AI Toolkits</a>
+        <a class="btn btn-ghost btn-sm" href="../../toolkit/unreal/">Unreal Toolkit</a>
         <a class="btn btn-ghost btn-sm" href="#top">Back to top ↑</a>
       </div>
     </div>
