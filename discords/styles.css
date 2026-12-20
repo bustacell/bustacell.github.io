@@ -501,10 +501,16 @@ button, input, select { font: inherit; color: inherit; }
   flex-direction: column;
   gap: 14px;
   padding: 18px 18px 16px;
+  scroll-margin-top: 96px;
   border-radius: var(--radius);
   background: linear-gradient(180deg, rgba(19, 26, 39, 0.92) 0%, rgba(14, 19, 29, 0.96) 100%);
   border: 1px solid var(--line);
   transition: transform 0.18s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.srv-card.is-targeted,
+.srv-card:target {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(244, 183, 64, 0.34), 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 .srv-card:hover {
   transform: translateY(-2px);

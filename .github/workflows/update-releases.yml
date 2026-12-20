@@ -1,0 +1,44 @@
+name: Update Toolkit Releases Cache
+
+on:
+  schedule:
+    # Every 6 hours, offset from YouTube stats workflow
+    - cron: '42 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-releases-cache
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch latest toolkit releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-releases.mjs
+
+      - name: Commit updated data/releases.json
+        run: |
+          if git diff --quiet -- data/releases.json; then
+            echo "No changes to data/releases.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/releases.json
+          git commit -m "Releases: cache snapshot ($(date -u +%Y-%m-%d))"
+          git pull --rebase origin master
+          git push

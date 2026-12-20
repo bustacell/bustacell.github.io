@@ -583,6 +583,39 @@
     };
   }
 
+  async function loadCachedManifest() {
+    const res = await fetch('../data/releases.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`releases.json HTTP ${res.status}`);
+    const data = await res.json();
+    if (!data || !data.repos) throw new Error('Invalid releases.json');
+    const out = {};
+    for (const k of Object.keys(GH_REPOS)) {
+      const m = data.repos[k];
+      if (!m) { out[k] = null; continue; }
+      const cleanRels = (m.releases || []).map((r) => {
+        const zipAssets = (r.assets || []).filter((a) => a.name.endsWith('.zip'));
+        const allDownloads = (r.assets || []).reduce((s, a) => s + (a.download_count || 0), 0);
+        return {
+          repoKey: k,
+          tag: r.tag_name,
+          name: r.name || r.tag_name,
+          date: r.published_at,
+          downloads: allDownloads,
+          size: zipAssets[0] ? zipAssets[0].size : 0,
+          url: r.html_url,
+        };
+      });
+      out[k] = {
+        slug: m.slug || GH_REPOS[k],
+        repo: m.repo || { stargazers_count: 0, forks_count: 0, open_issues_count: 0, pushed_at: '' },
+        latestTag: m.latestTag || cleanRels[0]?.tag || '—',
+        releases: cleanRels,
+        totalDownloads: m.totalDownloads || cleanRels.reduce((s, r) => s + r.downloads, 0),
+      };
+    }
+    return out;
+  }
+
   async function loadGithubTelemetry(forceRefresh = false) {
     let cached = null;
     try { cached = JSON.parse(localStorage.getItem(GH_CACHE_KEY) || 'null'); } catch {}
@@ -592,6 +625,16 @@
       renderGithub();
       renderDeducedSignals();
       return;
+    }
+    if (!forceRefresh) {
+      try {
+        const manifest = await loadCachedManifest();
+        state.github = manifest;
+        state.ghFromCache = true;
+        renderGithub();
+        renderDeducedSignals();
+        return;
+      } catch { /* fall back to live GitHub API */ }
     }
     try {
       const keys = Object.keys(GH_REPOS);
@@ -616,6 +659,13 @@
           renderDeducedSignals();
           return;
         }
+        try {
+          state.github = await loadCachedManifest();
+          state.ghFromCache = true;
+          renderGithub();
+          renderDeducedSignals();
+          return;
+        } catch { /* ignore */ }
         throw new Error(firstErr || 'GitHub API error');
       }
       state.github = out;

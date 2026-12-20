@@ -135,39 +135,63 @@
     if (stripRels && totalRels > 0) stripRels.textContent = String(totalRels);
   }
 
+  const MANIFEST_URL = `${document.body.dataset.portalRoot || '../'}data/releases.json`;
   let cached = null;
   try { cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null'); } catch { /* ignore */ }
   if (cached && Date.now() - cached.t < 10 * 60 * 1000) {
     applyTelemetry(cached.d);
   } else {
-    Promise.allSettled(
-      REPOS.map((key) =>
-        fetch(`https://api.github.com/repos/bustacell/${key}-ai-toolkit/releases?per_page=20`, {
-          headers: { Accept: 'application/vnd.github+json' },
+    fetch(MANIFEST_URL)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((m) => {
+        if (!m || !m.repos) return Promise.reject('empty');
+        const out = {};
+        for (const key of REPOS) {
+          const info = m.repos[key];
+          if (!info) continue;
+          out[key] = {
+            tag: info.latestTag || '',
+            zipUrl: info.zipUrl || '',
+            downloads: info.totalDownloads || 0,
+            count: info.releaseCount || 0,
+          };
+        }
+        return Object.keys(out).length ? out : Promise.reject('empty');
+      })
+      .catch(() =>
+        Promise.allSettled(
+          REPOS.map((key) =>
+            fetch(`https://api.github.com/repos/bustacell/${key}-ai-toolkit/releases?per_page=20`, {
+              headers: { Accept: 'application/vnd.github+json' },
+            })
+              .then((r) => (r.ok ? r.json() : null))
+              .then((rels) => {
+                if (!Array.isArray(rels)) return null;
+                const pub = rels.filter((r) => !r.draft && !r.prerelease)
+                  .sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+                const top = pub[0];
+                const zip = top && (top.assets || []).find((a) => a.name.endsWith('.zip'));
+                const downloads = pub.reduce(
+                  (sum, r) => sum + (r.assets || []).reduce((s, a) => s + (a.download_count || 0), 0),
+                  0
+                );
+                return [key, { tag: top ? top.tag_name : '', zipUrl: zip ? zip.browser_download_url : '', downloads, count: pub.length }];
+              })
+          )
+        ).then((results) => {
+          const out = {};
+          for (const r of results) {
+            if (r.status === 'fulfilled' && r.value) out[r.value[0]] = r.value[1];
+          }
+          return out;
         })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((rels) => {
-            if (!Array.isArray(rels)) return null;
-            const pub = rels.filter((r) => !r.draft && !r.prerelease)
-              .sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
-            const top = pub[0];
-            const zip = top && (top.assets || []).find((a) => a.name.endsWith('.zip'));
-            const downloads = pub.reduce(
-              (sum, r) => sum + (r.assets || []).reduce((s, a) => s + (a.download_count || 0), 0),
-              0
-            );
-            return [key, { tag: top ? top.tag_name : '', zipUrl: zip ? zip.browser_download_url : '', downloads, count: pub.length }];
-          })
       )
-    ).then((results) => {
-      const out = {};
-      for (const r of results) {
-        if (r.status === 'fulfilled' && r.value) out[r.value[0]] = r.value[1];
-      }
-      if (Object.keys(out).length) {
-        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: out })); } catch { /* ignore */ }
-        applyTelemetry(out);
-      }
-    }).catch(() => {});
+      .then((out) => {
+        if (out && Object.keys(out).length) {
+          try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: out })); } catch { /* ignore */ }
+          applyTelemetry(out);
+        }
+      })
+      .catch(() => {});
   }
 })();

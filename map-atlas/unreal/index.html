@@ -27,15 +27,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=3">
   <link rel="stylesheet" href="styles.css?v=3">
-  <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=4">
 </head>
 <body class="theme-unreal" data-portal-page="map-atlas-unreal" data-portal-root="../../">
   <a class="skip" href="#top">Skip to content</a>
   <header class="topbar" id="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="Unreal (1998) Map Atlas">
+      <a class="brand" href="#top">
         <span class="brand-pulse brand-pulse-unreal" aria-hidden="true"></span>
         <span class="brand-title">UNREAL <span class="brand-sep">/</span> MAP ATLAS</span>
       </a>
@@ -47,12 +47,12 @@
         <a href="#toolkit">Toolkit</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Portals — open bustacell portal menu">
           <span class="pnav-gem" aria-hidden="true"></span>
           <span class="pnav-label">Portals</span>
           <span class="pnav-caret" aria-hidden="true">▾</span>
         </button>
-        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
         <a class="btn btn-ghost btn-sm" href="../" title="Map Atlas Hub (All 6 Unreal Eras)">← Atlas Hub</a>
         <a class="btn btn-glass btn-sm" href="../ut99/" title="Switch to UT99 Map Atlas">UT99</a>
         <a class="btn btn-glass btn-sm" href="../ut2003/" title="Switch to UT2003 Map Atlas">UT2003</a>
@@ -216,7 +216,7 @@
               <canvas id="stageCanvas" aria-label="Interactive Unreal map floor plan"></canvas>
               <div class="svg-viewer-layer" id="svgViewerLayer" hidden>
                 <div class="svg-pan-stage" id="svgPanStage">
-                  <img id="officialSvgImg" alt="Official unreal-ai-toolkit SVG floor plan" draggable="false">
+                  <img id="officialSvgImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Official unreal-ai-toolkit SVG floor plan" draggable="false">
                 </div>
               </div>
 
@@ -438,7 +438,7 @@
         </div>
 
         <div class="camp-toolbar">
-          <div class="scope-tabs" id="campaignTabs" role="tablist" aria-label="Select Unreal campaign">
+          <div class="scope-tabs" id="campaignTabs" role="group" aria-label="Select Unreal campaign">
             <button class="scope-btn active" data-camp="Unreal" type="button">Unreal (1998) <span>39</span></button>
             <button class="scope-btn" data-camp="Return to Na Pali" type="button">Return to Na Pali <span>20</span></button>
           </div>
@@ -463,7 +463,7 @@
             </div>
           </div>
           <div class="camp-sheet-preview">
-            <img id="campPosterImg" src="" alt="Unreal Campaign World Map SVG" loading="lazy">
+            <img id="campPosterImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Unreal Campaign World Map SVG" loading="lazy">
           </div>
         </div>
 
@@ -485,7 +485,7 @@
         </div>
 
         <div class="ledger-toolbar">
-          <div class="scope-tabs" id="galleryModeTabs" role="tablist" aria-label="Filter maps by campaign or mode">
+          <div class="scope-tabs" id="galleryModeTabs" role="group" aria-label="Filter maps by campaign or mode">
             <button class="scope-btn active" data-mode="ALL" type="button">All <span>103</span></button>
             <button class="scope-btn" data-mode="UNREAL_SP" type="button">Unreal Campaign <span>39</span></button>
             <button class="scope-btn" data-mode="RTNP_SP" type="button">Return to Na Pali <span>20</span></button>
@@ -811,7 +811,7 @@
   <script src="../symbols.js?v=4" defer></script>
   <script src="../map3d.js?v=3" defer></script>
   <script src="app.js?v=3" defer></script>
-  <script src="../../assets/js/portal-nav.js?v=8" defer></script>
+  <script src="../../assets/js/portal-nav.js?v=9" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>

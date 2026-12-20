@@ -655,6 +655,9 @@ h2 {
   gap: 12px;
 }
 .record-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   display: flex;
   gap: 12px;
   align-items: center;
@@ -849,7 +852,7 @@ h2 {
   .two-col { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .milestone-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .records-grid { grid-template-columns: 1fr; }
+  .records-grid { grid-template-columns: minmax(0, 1fr); }
   .facts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chart-stage { height: 290px; }
 }

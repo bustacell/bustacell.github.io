@@ -1,0 +1,523 @@
+{
+  "generatedAt": "2026-12-20T08:39:34.685Z",
+  "repos": {
+    "unreal": {
+      "slug": "bustacell/unreal-ai-toolkit",
+      "repo": {
+        "stargazers_count": 0,
+        "forks_count": 0,
+        "open_issues_count": 0,
+        "pushed_at": "2026-12-19T14:43:16Z"
+      },
+      "latestTag": "v1.0.1",
+      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.0.1/unreal-ai-toolkit-v1.0.1.zip",
+      "zipSize": 121049,
+      "publishedAt": "2026-12-19T14:43:16Z",
+      "totalDownloads": 6,
+      "releaseCount": 2,
+      "releases": [
+        {
+          "tag_name": "v1.0.1",
+          "name": "Unreal AI Toolkit v1.0.1",
+          "published_at": "2026-12-19T14:43:16Z",
+          "html_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.0.1",
+          "prerelease": false,
+          "body": "- **Easier start:** you no longer install Python yourself. Get the toolkit and Claude Code (or Codex), type /start, say yes once, and the agent installs what is missing and goes on without a restart.\n\n### Download\n\n`unreal-ai-toolkit-v1.0.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UnrealAI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal or Unreal Gold (OldUnreal patch 227 recommended).\n\n<details><summary>Files changed since v1.0.0</summary>\n\n```\n .claude/skills/start/SKILL.md | 10 ++++++++--\n README.md                     |  2 +-\n START-HERE.md                 | 26 +++++++++-----------------\n tools/pr_guard.py             |  3 +++\n 4 files changed, 21 insertions(+), 20 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "unreal-ai-toolkit-v1.0.1.zip",
+              "browser_download_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.0.1/unreal-ai-toolkit-v1.0.1.zip",
+              "size": 121049,
+              "download_count": 3
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.0.0",
+          "name": "Unreal AI Toolkit v1.0.0",
+          "published_at": "2026-12-18T18:13:36Z",
+          "html_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.0.0",
+          "prerelease": false,
+          "body": "First release of the Unreal AI Toolkit, the sister of the UT99, UT2003 and UT2004 AI Toolkits for the original Unreal (Unreal Gold, OldUnreal patch 227).\n- Map atlas: floor plans (PNG + SVG) of all 102 Unreal Gold maps, including Return to Na Pali, with monsters by family, items, the level start, the exit to the next map, lifts and bot paths.\n- Campaign world map: every single-player level of Unreal and Return to Na Pali in the order their exits lead, as one sheet per campaign.\n- Website data in the Map Atlas layout (catalog, per-map JSON, SVGs, campaign place of each map).\n- Map generation: levels written as Python, built into playable maps through UnrealEd 227 without touching the mouse, with a layout check before the build. Example: a Nali shrine with galleries, monsters and an exit.\n- Skills for Claude Code (/start, /map-atlas, /map-gen) and Codex ($start, $map-atlas, $map-gen, via AGENTS.md), and a START-HERE guide for newcomers.\n- Maps to Blender: `tools\\unrealizer.py` exports whole maps of your own Unreal install to glTF with the external Unrealizer tool, plus a Blender preview still (characters of a 227-patched Unreal Gold are not readable by Unrealizer yet).\n- One camera shot format (`*.shot.json`, docs/SHOT-FORMAT.md) with Blender playback over an exported map, a PR guard, and shared code from one core used by all UT AI Toolkits.\n\n### Download\n\n`unreal-ai-toolkit-v1.0",
+          "assets": [
+            {
+              "name": "unreal-ai-toolkit-v1.0.0.zip",
+              "browser_download_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.0.0/unreal-ai-toolkit-v1.0.0.zip",
+              "size": 120656,
+              "download_count": 3
+            }
+          ]
+        }
+      ]
+    },
+    "ut99": {
+      "slug": "bustacell/ut99-ai-toolkit",
+      "repo": {
+        "stargazers_count": 1,
+        "forks_count": 1,
+        "open_issues_count": 0,
+        "pushed_at": "2026-12-19T14:42:49Z"
+      },
+      "latestTag": "v1.10.1",
+      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.10.1/ut99-ai-toolkit-v1.10.1.zip",
+      "zipSize": 3383076,
+      "publishedAt": "2026-12-19T14:42:50Z",
+      "totalDownloads": 38,
+      "releaseCount": 12,
+      "releases": [
+        {
+          "tag_name": "v1.10.1",
+          "name": "UT99 AI Toolkit v1.10.1",
+          "published_at": "2026-12-19T14:42:50Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.10.1",
+          "prerelease": false,
+          "body": "- **Easier start:** you no longer install Python yourself. Get the toolkit and Claude Code (or Codex), type /start, say yes once, and the agent installs what is missing and goes on without a restart.\n\n### Download\n\n`ut99-ai-toolkit-v1.10.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.10.0</summary>\n\n```\n .claude/skills/start/SKILL.md | 10 ++++++++--\n START-HERE.md                 | 26 +++++++++-----------------\n tools/export_public.py        |  3 ++-\n tools/pr_guard.py             |  3 +++\n 4 files changed, 22 insertions(+), 20 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.10.1.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.10.1/ut99-ai-toolkit-v1.10.1.zip",
+              "size": 3383076,
+              "download_count": 5
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.10.0",
+          "name": "UT99 AI Toolkit v1.10.0",
+          "published_at": "2026-12-18T15:49:06Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.10.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Fly a map's own camera paths: `tools\\mapgen\\campaths.py` replays the camera paths stored in a map (CityIntro, UTCredits, the ladder finales) exactly as the game flies them, ready for the in-game capture.\n- Characters and maps to Blender: `tools\\unrealizer.py` exports characters (skeleton and every animation) and whole maps of your own UT99 install to glTF with the external Unrealizer tool, plus a Blender preview still.\n- One camera shot format (`*.shot.json`, docs/SHOT-FORMAT.md) for all camera tools, with Blender playback over an exported map.\n- A PR guard against risky merges, and shared code from one core used by all UT AI Toolkits.\n\n### Download\n\n`ut99-ai-toolkit-v1.10.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.9.0</summary>\n\n```\n .github/workflows/pr-guard.yml |  22 ++++\n README.md                      |  19 ++++\n config.example.json            |  12 ++-\n docs/MAPGEN.md                 |  50 +++++++++\n docs/SHOT-FORMAT.md            |  49 +++++++++\n tests/test_campaths.py         | 112 ++++++++++++++++++++\n toolkit.json                   |   9 ++\n tools/check_private.py         |   1",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.10.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.10.0/ut99-ai-toolkit-v1.10.0.zip",
+              "size": 3382647,
+              "download_count": 3
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.9.0",
+          "name": "UT99 AI Toolkit v1.9.0",
+          "published_at": "2026-12-16T23:40:35Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.9.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Start here: /start skill and beginner guide\n\n### Download\n\n`ut99-ai-toolkit-v1.9.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.8.0</summary>\n\n```\n .agents/skills/start/SKILL.md |  13 +++++\n .claude/skills/start/SKILL.md |  65 ++++++++++++++++++++++++\n .gitignore                    |   1 +\n AGENTS.md                     |   2 +\n CLAUDE.md                     |   3 +-\n README.md                     |   7 +++\n START-HERE.md                 |  95 ++++++++++++++++++++++++++++++++++\n tests/test_start.py           |  64 +++++++++++++++++++++++\n tools/start.py                | 171 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n 9 files changed, 420 insertions(+), 1 deletion(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.9.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.9.0/ut99-ai-toolkit-v1.9.0.zip",
+              "size": 3353037,
+              "download_count": 2
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.8.0",
+          "name": "UT99 AI Toolkit v1.8.0",
+          "published_at": "2026-12-16T17:46:38Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.8.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Map atlas: distinct item/weapon symbols and per-sheet Symbol Legend\n- Catch clipping, picture jumps and fake headshots before a film is shown\n\n### Download\n\n`ut99-ai-toolkit-v1.8.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.7.0</summary>\n\n```\n .claude/skills/frag-movie/SKILL.md |   4 +\n docs/BLENDER.md                    |   1 +\n docs/HANDOVER.md                   |   8 +\n docs/INSIDE-THE-MIND.md            |  23 ++\n tests/test_mapatlas.py             |  16 ++\n tools/jump_check.py                | 219 ++++++++++++++\n tools/mapatlas/atlas_draw.py       | 889 ++++++++++++++++++++++++++++++++++++++++++++++-----------\n tools/mind/mind_clean.py           | 141 +++++++++\n tools/mind/mind_hits.py            | 145 ++++++++++\n ut/DDMind.u                        | Bin 15327 -> 17618 bytes\n ut/DDMind/Classes/DDMind.uc        |  27 ++\n 11 files changed, 1305 insertions(+), 168 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.8.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.8.0/ut99-ai-toolkit-v1.8.0.zip",
+              "size": 3343459,
+              "download_count": 1
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.7.0",
+          "name": "UT99 AI Toolkit v1.7.0",
+          "published_at": "2026-12-12T11:15:17Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.7.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Bot football in UT99, with a Deck 16 stadium\n- New /ut-mod skill: build, test and pack UT99 mods\n- Clear warning: the toolkit changes your UT install, so run it on a copy of UT\n\n### Download\n\n`ut99-ai-toolkit-v1.7.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.6.0</summary>\n\n```\n .agents/skills/ut-mod/SKILL.md                  |   13 +\n .claude/skills/ut-mod/SKILL.md                  |  137 ++\n AGENTS.md                                       |    2 +\n CLAUDE.md                                       |    7 +-\n README.md                                       |   23 +-\n docs/SOCCER.md                                  |  160 +++\n setup/Setup.ps1                                 |    7 +-\n tools/Build-DD.ps1                              |   41 +-\n tools/Build-DDFly.ps1                           |   47 +-\n tools/Build-DDMind.ps1                          |   48 +-\n tools/Build-UTPackage.ps1                       |  121 ++\n tools/Build-UTSoccer.ps1                        |   12 +\n tools/New-UTMod.ps1                             |  115 ++\n tools/Pack-UTRelease.ps1                        |   85 ++\n tool",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.7.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.7.0/ut99-ai-toolkit-v1.7.0.zip",
+              "size": 3324195,
+              "download_count": 7
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.6.0",
+          "name": "UT99 AI Toolkit v1.6.0",
+          "published_at": "2026-12-11T07:13:53Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.6.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Map atlas: floor plans of any map, every level with weapons, items, spawns, teleporters, jump pads, lifts and bot paths, as PNG and SVG, for one map or hundreds at once\n- Map doctor: finds out why a map shows black textures (missing packages, missing textures, two versions of one package)\n- New tools for frag movies: 3D hitbox and shock overlays, fast glow, code cards, a third camera anchor and a still camera style\n\n### Also\n\n- Fix two-shot framing, still camera lens and thumbnail check\n- Fix Windows PowerShell 5.1 paths and delivery frame loss\n- Document voice pack indices and the ShockArena mutator stack\n\n### Download\n\n`ut99-ai-toolkit-v1.6.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.5.0</summary>\n\n```\n .github/workflows/tests.yml       |   4 +-\n AGENTS.md                         |   2 +\n CLAUDE.md                         |   3 +-\n README.md                         |  15 +-\n docs/INSIDE-THE-MIND.md           |  29 ++-\n docs/MAKINGOF.md                  |   3 +\n docs/MAPATLAS.md                  | 100 ++++++++++\n setup/Setup.ps1                   |   5 +-\n tests/test_mapatlas.py          ",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.6.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.6.0/ut99-ai-toolkit-v1.6.0.zip",
+              "size": 1993007,
+              "download_count": 8
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.5.0",
+          "name": "UT99 AI Toolkit v1.5.0",
+          "published_at": "2026-12-10T07:38:04Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.5.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Play old demos with packages from old UT backups, and label demos by server\n- Scan retries slow-starting demos\n- Solid players in BunnyTrack third-person shots\n\n### Download\n\n`ut99-ai-toolkit-v1.5.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.4.0</summary>\n\n```\n docs/HANDOVER.md                     |  28 ++++++++++-\n tools/Find-Highlights.ps1            |  11 +++++\n tools/Scan-All.ps1                   |  24 ++++++++-\n tools/UTDirector.psm1                |  11 ++++-\n tools/analyze_rich.py                |   3 +-\n tools/bt_caps.py                     |  59 ++++++++++++++++++++++\n tools/ddconfig.py                    |  36 ++++++++++++++\n tools/demo_servers.py                | 135 ++++++++++++++++++++++++++++++++++++++++++++++++++\n tools/find_combos_near.py            |   4 +-\n tools/find_headshots.py              |   4 +-\n tools/find_weapon_kills.py           |   4 +-\n tools/install_packages.py            |  86 ++++++++++++++++++++++++++++++--\n tools/rank_windows.py                |   4 +-\n tools/unrealarchive.py               | 148 +++++++++++++++++++++++++++++++++++++++++++++++++++++++\n ut",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.5.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.5.0/ut99-ai-toolkit-v1.5.0.zip",
+              "size": 1939657,
+              "download_count": 2
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.4.0",
+          "name": "UT99 AI Toolkit v1.4.0",
+          "published_at": "2026-12-06T23:19:38Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.4.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Draw a map from its players' real paths over many matches, and find a camera spot that sees every key point\n- Play demos that need packages you don't have: fast failure, a list of what is missing, and a checked installer\n- Safer finished films: dropped black frames caught in the final video, unattended Blender renders, segment re-renders\n\n### Also in this release\n\n- Light trails locked exactly to a moving player (cut at teleports)\n- The shock rifle is held upright in every Blender scene, with a check for it\n- YouTube delivery: chapters from the listing, reference-clip check, tested kit ZIP\n- Review lessons: pick footage by the moment you'd replay, show the riskiest detail first\n- Notes on GPU rendering on Windows and on timing fades in bullet time\n\n### Download\n\n`ut99-ai-toolkit-v1.4.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.3.0</summary>\n\n```\n .claude/skills/blender-studio/SKILL.md  |  16 ++-\n .claude/skills/mapgen/SKILL.md          |   4 +-\n CLAUDE.md                               |   3 +\n README.md                               |   2 +\n docs/BLENDER.md                         |  41 ++",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.4.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.4.0/ut99-ai-toolkit-v1.4.0.zip",
+              "size": 1928445,
+              "download_count": 2
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.3.0",
+          "name": "UT99 AI Toolkit v1.3.0",
+          "published_at": "2026-12-04T09:32:27Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.3.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Show what bots are thinking (bot-mind logger)\n\n### Download\n\n`ut99-ai-toolkit-v1.3.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.2.0</summary>\n\n```\n CLAUDE.md                             |   2 +\n docs/HANDOVER.md                      |   8 +-\n docs/INSIDE-THE-MIND.md               | 167 +++++++++++++\n tools/Build-DDMind.ps1                |  49 ++++\n tools/mapgen/Playtest-Map.ps1         |   3 +\n tools/mind/Grab-MindFrame.ps1         |  48 ++++\n tools/mind/Run-MindMatch.ps1          |  69 ++++++\n tools/mind/Shoot-MindSequence.ps1     |  79 ++++++\n tools/mind/film_mix.py                | 216 ++++++++++++++++\n tools/mind/frames_to_jpg.py           |  24 ++\n tools/mind/mind_align.py              | 125 ++++++++++\n tools/mind/mind_cut.py                | 215 ++++++++++++++++\n tools/mind/mind_director.py           | 339 +++++++++++++++++++++++++\n tools/mind/mind_film.py               | 359 +++++++++++++++++++++++++++\n tools/mind/mind_moments.py            | 123 ++++++++++\n tools/mind/mind_overlay.py            | 156 ++++++++++++\n tools/mind/mind_sound.py              | 372 ++++++++++++++++++++++++",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.3.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.3.0/ut99-ai-toolkit-v1.3.0.zip",
+              "size": 1885845,
+              "download_count": 2
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.2.0",
+          "name": "UT99 AI Toolkit v1.2.0",
+          "published_at": "2026-12-02T21:29:10Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.2.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Blender docs: why a delayed movie texture freezes, and what to do instead\n- Miniatures Shorts, and a flicker check that also finds small spots\n- Render-Path: close the game only when every frame is on disk, verify before encoding\n- YouTube delivery: make the upload file and check it and its text\n- Map music: each map's own soundtrack under its frames, frame-exact, with a cue sheet\n- FrameGate: read PNG sizes over 255 correctly (1920x1080 came out as 128x56)\n- Cinematic map flythroughs: live ghost-mode capture, smooth lanes, HD textures\n\n### Download\n\n`ut99-ai-toolkit-v1.2.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.1.0</summary>\n\n```\n .claude/skills/blender-studio/SKILL.md     |   12 +-\n .claude/skills/mapgen/SKILL.md             |    9 +\n .github/workflows/tests.yml                |    9 +-\n docs/BLENDER.md                            |   22 +-\n docs/MAPGEN.md                             |   94 +++++\n docs/MINIATURES.md                         |   34 +-\n tests/Test-PowerShell.ps1                  |   49 +++\n tests/test_flicker_check.py                |   59 +++\n tests/test_flythrough.py   ",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.2.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.2.0/ut99-ai-toolkit-v1.2.0.zip",
+              "size": 1774175,
+              "download_count": 1
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.1.0",
+          "name": "UT99 AI Toolkit v1.1.0",
+          "published_at": "2026-11-30T22:03:49Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.1.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- New map check: finds layout mistakes and flickering surfaces (z-fighting) in generated maps and Blender scenes before you play or render.\n- New flicker check: after a render it names the frames where a surface, shadow or light blinks.\n- Miniatures film: no more blinking shadows and lights, no sudden camera flips, and a new version no longer has to overwrite an older film.\n\n### Download\n\n`ut99-ai-toolkit-v1.1.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.0.0</summary>\n\n```\n .claude/skills/blender-studio/SKILL.md    |   7 +\n .claude/skills/mapgen/SKILL.md            |   5 +\n .github/workflows/tests.yml               |   5 +-\n docs/BLENDER.md                           |  13 ++\n docs/MAPGEN.md                            |  39 +++-\n docs/MINIATURES.md                        |  39 +++-\n tests/test_map_check.py                   | 189 +++++++++++++++++++\n tools/blender/miniatures/mini_take.py     | 123 +++++++++++--\n tools/blender/miniatures/mini_takefilm.py |  19 +-\n tools/blender/miniatures/mini_thumbs.py   |  14 +-\n tools/blender/scene_zcheck.py             | 134 ++++++++++++++\n tools/flicker_ch",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.1.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.1.0/ut99-ai-toolkit-v1.1.0.zip",
+              "size": 1671777,
+              "download_count": 3
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.0.0",
+          "name": "UT99 AI Toolkit v1.0.0",
+          "published_at": "2026-11-28T02:56:30Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.0.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- First versioned release of the UT99 AI Toolkit: three modules, each one a skill for your AI agent\n- Demo Director (`/frag-movie`): turns your own UT99 demos into frag movies, filmed in the real game and cut on the beat\n- Blender studio (`/blender-studio`): rebuilds the game's maps, characters and animations in Blender for skits, shorts, holograms and museum miniatures\n- Map generation (`/mapgen`): writes playable UT99 maps as code, builds them with the game's own tools and checks them with screenshots and bot playtests\n- Hologram combos: the victim now stays until the combo hit, with an optional vanish burst\n- Releases now carry version numbers; the minor number goes up with every update\n\n### Download\n\n`ut99-ai-toolkit-v1.0.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.0.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.0.0/ut99-ai-toolkit-v1.0.0.zip",
+              "size": 1647024,
+              "download_count": 2
+            }
+          ]
+        }
+      ]
+    },
+    "ut2003": {
+      "slug": "bustacell/ut2003-ai-toolkit",
+      "repo": {
+        "stargazers_count": 0,
+        "forks_count": 0,
+        "open_issues_count": 0,
+        "pushed_at": "2026-12-19T14:42:51Z"
+      },
+      "latestTag": "v1.2.0",
+      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.2.0/ut2003-ai-toolkit-v1.2.0.zip",
+      "zipSize": 178716,
+      "publishedAt": "2026-12-19T14:42:51Z",
+      "totalDownloads": 7,
+      "releaseCount": 3,
+      "releases": [
+        {
+          "tag_name": "v1.2.0",
+          "name": "UT2003 AI Toolkit v1.2.0",
+          "published_at": "2026-12-19T14:42:51Z",
+          "html_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.2.0",
+          "prerelease": false,
+          "body": "- **Easier start:** you no longer install Python yourself. Type /start, say yes once, and the agent installs what is missing and goes on without a restart.\n- **Bot film:** recordings are checked as they are made, so no take gets lost, and the clips are picked by the kills in them.\n- **Map generation:** new building blocks for flag bases, team starts, stock meshes and weak ambient light. They were tested in UT2004; in UT2003 they are new.\n\n### Download\n\n`ut2003-ai-toolkit-v1.2.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2003AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2003 (patch 2225 recommended).\n\n<details><summary>Files changed since v1.1.0</summary>\n\n```\n .claude/skills/bot-film/SKILL.md             |  15 ++++-\n .claude/skills/start/SKILL.md                |  10 +++-\n README.md                                    |   2 +-\n START-HERE.md                                |  26 +++-----\n tools/atlas/atlas_draw.py                    |  52 +++++++++++++++-\n tools/atlas/atlas_read.py                    | 153 +----------------------------------------------\n tools/atlas/levels.py                        | 152 +++++++++++++++++++++++++++++++++++++++++++++-\n tools/atlas/site_export.py                   |  30 ++++++++--\n tools/mapgen/Comple",
+          "assets": [
+            {
+              "name": "ut2003-ai-toolkit-v1.2.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.2.0/ut2003-ai-toolkit-v1.2.0.zip",
+              "size": 178716,
+              "download_count": 3
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.1.0",
+          "name": "UT2003 AI Toolkit v1.1.0",
+          "published_at": "2026-12-18T18:13:33Z",
+          "html_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.1.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Characters and maps to Blender: `tools\\unrealizer.py` exports characters (skeleton and every animation) and whole maps of your own UT2003 install to glTF with the external Unrealizer tool, plus a Blender preview still.\n- One camera shot format (`*.shot.json`, docs/SHOT-FORMAT.md) for all camera tools, with Blender playback over an exported map.\n- Works with Codex too: `AGENTS.md` and the skills in `.agents/skills/` (`$start`, `$map-atlas`, `$map-gen`, `$bot-film`), the same workflows as Claude Code.\n- A PR guard against risky merges, and shared code now comes from one core used by all UT AI Toolkits (same results as before).\n\n### Download\n\n`ut2003-ai-toolkit-v1.1.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2003AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2003 (patch 2225 recommended).\n\n<details><summary>Files changed since v1.0.0</summary>\n\n```\n .agents/skills/bot-film/SKILL.md  |  14 +++\n .agents/skills/map-atlas/SKILL.md |  14 +++\n .agents/skills/map-gen/SKILL.md   |  14 +++\n .agents/skills/start/SKILL.md     |  14 +++\n .github/workflows/pr-guard.yml    |  22 +++++\n AGENTS.md                         |  23 +++++\n CONTRIBUTING.md                   |   1 +\n README.md                         |  18 ++++\n START-HER",
+          "assets": [
+            {
+              "name": "ut2003-ai-toolkit-v1.1.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.1.0/ut2003-ai-toolkit-v1.1.0.zip",
+              "size": 170948,
+              "download_count": 2
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.0.0",
+          "name": "UT2003 AI Toolkit v1.0.0",
+          "published_at": "2026-12-17T21:32:10Z",
+          "html_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.0.0",
+          "prerelease": false,
+          "body": "First release of the UT2003 AI Toolkit, the Unreal Tournament 2003 sister of the UT99 and UT2004 AI Toolkits.\n\n- **Map atlas:** top-down floor plans (PNG + SVG) of every UT2003 map, read straight from your own install: floors by height, levels, weapons, health, shields, adrenaline, spawns, CTF flags, Bombing Run ball and goals, Double Domination points, lifts, teleporters, jump pads and the bots' path network. All 53 playable stock and Bonus Pack maps draw, without lava lakes, hills outside the arena or scenery that floats in the sky. Website data (catalog, per-map JSON, SVGs) in the UT99 Map Atlas layout.\n- **Map generation:** write a map as a Python program and build it into a playable .ut2 through UnrealEd 2003 (CSG, BSP, bot paths, lighting), with no mouse or keyboard input. The forge generator (whole maps from a seed and a theme, camera tour with bots) and photo-to-map (a map rebuilt from one photo) are checked on UT2003.\n- **Bot film:** a director mutator follows the bots and cuts to the fights (first person, chase, drone and fixed cameras); the recorder films the game window at 60 fps and a picker cuts the best moments into a reel. The director starts UT2003 matches itself, since the game otherwise waits for a ready player, so every take opens on a running match.\n- **Getting started:** type /start in Claude Code, or follow START-HERE.md.\n\nWindows 11 Smart App Control blo",
+          "assets": [
+            {
+              "name": "ut2003-ai-toolkit-v1.0.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.0.0/ut2003-ai-toolkit-v1.0.0.zip",
+              "size": 144300,
+              "download_count": 2
+            }
+          ]
+        }
+      ]
+    },
+    "ut2004": {
+      "slug": "bustacell/ut2004-ai-toolkit",
+      "repo": {
+        "stargazers_count": 0,
+        "forks_count": 0,
+        "open_issues_count": 0,
+        "pushed_at": "2026-12-19T14:43:13Z"
+      },
+      "latestTag": "v1.3.0",
+      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.3.0/ut2004-ai-toolkit-v1.3.0.zip",
+      "zipSize": 182809,
+      "publishedAt": "2026-12-19T14:43:13Z",
+      "totalDownloads": 10,
+      "releaseCount": 4,
+      "releases": [
+        {
+          "tag_name": "v1.3.0",
+          "name": "UT2004 AI Toolkit v1.3.0",
+          "published_at": "2026-12-19T14:43:13Z",
+          "html_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.3.0",
+          "prerelease": false,
+          "body": "- **Generated CTF maps:** /map-gen now builds Capture the Flag arenas with flag bases, team starts, stock meshes and your own logo, and films smooth flights and Godlike bots on them.\n- **Easier start:** you no longer install Python yourself. Type /start, say yes once, and the agent installs what is missing and goes on without a restart.\n- **Bot film:** recordings are checked as they are made, so no take gets lost, and the clips are picked by the kills in them.\n\n### Download\n\n`ut2004-ai-toolkit-v1.3.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2004AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2004 (the OldUnreal patch is recommended).\n\n<details><summary>Files changed since v1.2.0</summary>\n\n```\n .agents/skills/bot-film/SKILL.md             |  87 ++++++++++++++++++++++++---\n .agents/skills/map-gen/SKILL.md              |  89 ++++++++++++++++++++++++---\n .claude/skills/bot-film/SKILL.md             |  26 ++++++--\n .claude/skills/map-gen/SKILL.md              |  10 ++++\n .claude/skills/start/SKILL.md                |  10 +++-\n README.md                                    |   2 +-\n START-HERE.md                                |  26 +++-----\n tools/atlas/atlas_draw.py                    |  52 +++++++++++++++-\n tools/atlas/atlas_read.py ",
+          "assets": [
+            {
+              "name": "ut2004-ai-toolkit-v1.3.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.3.0/ut2004-ai-toolkit-v1.3.0.zip",
+              "size": 182809,
+              "download_count": 3
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.2.0",
+          "name": "UT2004 AI Toolkit v1.2.0",
+          "published_at": "2026-12-18T18:13:35Z",
+          "html_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.2.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Characters and maps to Blender: `tools\\unrealizer.py` exports characters (skeleton and every animation) and whole maps of your own UT2004 install to glTF with the external Unrealizer tool, plus a Blender preview still.\n- One camera shot format (`*.shot.json`, docs/SHOT-FORMAT.md) for all camera tools, with Blender playback over an exported map.\n- Works with Codex too: `AGENTS.md` and the skills in `.agents/skills/` (`$start`, `$map-atlas`, `$map-gen`, `$bot-film`), the same workflows as Claude Code.\n- A PR guard against risky merges, and shared code now comes from one core used by all UT AI Toolkits (same results as before).\n\n### Download\n\n`ut2004-ai-toolkit-v1.2.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2004AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2004 (the OldUnreal patch is recommended).\n\n<details><summary>Files changed since v1.1.0</summary>\n\n```\n .agents/skills/bot-film/SKILL.md  |  14 +++\n .agents/skills/map-atlas/SKILL.md |  14 +++\n .agents/skills/map-gen/SKILL.md   |  14 +++\n .agents/skills/start/SKILL.md     |  14 +++\n .github/workflows/pr-guard.yml    |  22 +++++\n AGENTS.md                         |  23 +++++\n CONTRIBUTING.md                   |   1 +\n README.md                         |  18 +++",
+          "assets": [
+            {
+              "name": "ut2004-ai-toolkit-v1.2.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.2.0/ut2004-ai-toolkit-v1.2.0.zip",
+              "size": 168737,
+              "download_count": 5
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.1.0",
+          "name": "UT2004 AI Toolkit v1.1.0",
+          "published_at": "2026-12-17T21:31:55Z",
+          "html_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.1.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Atlas: distinct item/weapon/vehicle symbols and per-sheet Symbol Legend\n- Start here: /start skill and beginner guide\n- Cleaner floor plans: no lava, sky props or unreachable hills\n\n### Download\n\n`ut2004-ai-toolkit-v1.1.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2004AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2004 (the OldUnreal patch is recommended).\n\n<details><summary>Files changed since v1.0.0</summary>\n\n```\n .claude/skills/map-atlas/SKILL.md |   8 +\n .claude/skills/start/SKILL.md     |  52 ++++\n .gitignore                        |   1 +\n README.md                         |  13 +-\n START-HERE.md                     |  89 ++++++\n requirements.txt                  |   3 +\n tools/atlas/atlas_draw.py         | 922 ++++++++++++++++++++++++++++++++++++++++++++--------------\n tools/atlas/atlas_read.py         |  96 +++++-\n tools/start.py                    | 138 +++++++++\n 9 files changed, 1093 insertions(+), 229 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut2004-ai-toolkit-v1.1.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.1.0/ut2004-ai-toolkit-v1.1.0.zip",
+              "size": 141852,
+              "download_count": 1
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.0.0",
+          "name": "UT2004 AI Toolkit v1.0.0",
+          "published_at": "2026-12-12T23:39:08Z",
+          "html_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.0.0",
+          "prerelease": false,
+          "body": "### First release\n\n- Photo to map: rebuild the room in a photo as a playable Deathmatch map; the camera is recovered from the photo's lines, every object is fitted to it, and an in-game shot from the same spot lines up with the photo.\n- Bot film: a director mutator follows the bots and cuts to the fight (first person, chase, drone and fixed cameras), records at 60 fps and real speed with the game's own sound, and a picker cuts the best moments into a highlight reel (/bot-film). A camera flight mode glides through the map along marked points, for example out of a photo's viewpoint into the rest of the map.\n- Map atlas for Unreal Tournament 2004: top-down floor plans (PNG + SVG) of every map, read straight from the .ut2 files: floors, static meshes, terrain, levels, items, spawns, flags, lifts, bot paths, and all game modes (Onslaught, Bombing Run, Double Domination, Assault).\n- Map generation: write a map as a Python program and build it into a playable .ut2 through UnrealEd without touching the mouse; generated maps with rooms, corridors, balconies, dressing and sky courtyards, checked with a camera tour and bots.\n- Skills for Claude Code: /map-atlas, /map-gen and /bot-film.\n\n### Download\n\n`ut2004-ai-toolkit-v1.0.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2004AI`) and follow the README.\nTo get updates later, download the newest release or clone the reposit",
+          "assets": [
+            {
+              "name": "ut2004-ai-toolkit-v1.0.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.0.0/ut2004-ai-toolkit-v1.0.0.zip",
+              "size": 129013,
+              "download_count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "ut3": {
+      "slug": "bustacell/ut3-ai-toolkit",
+      "repo": {
+        "stargazers_count": 0,
+        "forks_count": 0,
+        "open_issues_count": 0,
+        "pushed_at": "2026-12-19T14:43:03Z"
+      },
+      "latestTag": "v1.0.0",
+      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.0.0/ut3-ai-toolkit-v1.0.0.zip",
+      "zipSize": 141350,
+      "publishedAt": "2026-12-19T14:43:04Z",
+      "totalDownloads": 3,
+      "releaseCount": 1,
+      "releases": [
+        {
+          "tag_name": "v1.0.0",
+          "name": "UT3 AI Toolkit v1.0.0",
+          "published_at": "2026-12-19T14:43:04Z",
+          "html_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.0.0",
+          "prerelease": false,
+          "body": "First release of the UT3 AI Toolkit, the Unreal Tournament 3 sister of the UT99, UT2003, UT2004 and UT4 AI Toolkits. This build replaces the first v1.0.0 of the same day and adds map generation.\n\n- **Map generation:** /map-gen turns an idea into a playable UT3 map. The UT3 editor builds the rooms, the light and the bot paths, a checker looks for mistakes, and bots play it. Deathmatch and Capture the Flag, with your own logo if you like, plus pictures, camera flights and filmed Godlike bots.\n- **Map atlas:** top-down floor plans (PNG + SVG) of every UT3 map, read straight from your own install: weapons, health, armor, power-ups, spawns, flags, Warfare nodes and their links, vehicles and bot paths. All 62 playable stock and Titan Pack maps draw.\n- **Getting started:** type /start in Claude Code or $start in Codex. The agent installs Python for you if it is missing.\n\nTested on one PC: sharing a generated map with other players and playing it online are not tested yet. The map files do not say which team owns which power core, so the red and blue cores on Warfare plans can be the other way round. The package reader is based on gmv by Alexander Shibisty (MIT).\n\n### Download\n\n`ut3-ai-toolkit-v1.0.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT3AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is in",
+          "assets": [
+            {
+              "name": "ut3-ai-toolkit-v1.0.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.0.0/ut3-ai-toolkit-v1.0.0.zip",
+              "size": 141350,
+              "download_count": 3
+            }
+          ]
+        }
+      ]
+    },
+    "ut4": {
+      "slug": "bustacell/ut4-ai-toolkit",
+      "repo": {
+        "stargazers_count": 0,
+        "forks_count": 0,
+        "open_issues_count": 0,
+        "pushed_at": "2026-12-19T14:42:57Z"
+      },
+      "latestTag": "v1.3.0",
+      "zipUrl": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.3.0/ut4-ai-toolkit-v1.3.0.zip",
+      "zipSize": 137019,
+      "publishedAt": "2026-12-19T14:42:58Z",
+      "totalDownloads": 9,
+      "releaseCount": 4,
+      "releases": [
+        {
+          "tag_name": "v1.3.0",
+          "name": "UT4 AI Toolkit v1.3.0",
+          "published_at": "2026-12-19T14:42:58Z",
+          "html_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/tag/v1.3.0",
+          "prerelease": false,
+          "body": "- **Maps built in the UT4 editor:** /map-gen now goes all the way to a lit, playable map: rooms, Capture the Flag bases, baked light, bot paths and your own logo. Tested with a bot match inside the editor.\n- **Easier start:** you no longer install Python yourself. Type /start, say yes once, and the agent installs what is missing and goes on without a restart.\n\nNot tested yet: cooking a map into a pak for other players. Windows Smart App Control blocks the UT4 editor while it is on; whether to change that is your decision.\n\n### Download\n\n`ut4-ai-toolkit-v1.3.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT4AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament pre-alpha and its matching editor.\n\n<details><summary>Files changed since v1.2.0</summary>\n\n```\n .agents/skills/map-gen/SKILL.md |   6 +-\n .agents/skills/start/SKILL.md   |  14 +++--\n .claude/skills/map-gen/SKILL.md |   6 +-\n .claude/skills/start/SKILL.md   |  14 +++--\n README.md                       |   8 +--\n START-HERE.md                   |  26 +++------\n docs/editor.md                  |  51 +++++++++++++++--\n docs/verification.md            |   6 +-\n tests/test_mapgen.py            |  62 ++++++++++++++++++++-\n tools/export_public.py          |   3 +-\n tools/mapgen/check_layout.py ",
+          "assets": [
+            {
+              "name": "ut4-ai-toolkit-v1.3.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.3.0/ut4-ai-toolkit-v1.3.0.zip",
+              "size": 137019,
+              "download_count": 3
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.2.0",
+          "name": "UT4 AI Toolkit v1.2.0",
+          "published_at": "2026-12-18T15:49:20Z",
+          "html_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/tag/v1.2.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Characters and maps to Blender: `tools\\unrealizer.py` exports characters (skeleton and every animation) and whole maps of your own UT4 install to glTF with the external Unrealizer tool, plus a Blender preview still.\n- One camera shot format (`*.shot.json`, docs/SHOT-FORMAT.md) for all camera tools, with Blender playback over an exported map.\n- A PR guard against risky merges, and shared code now comes from one core used by all UT AI Toolkits (same results as before).\n\n### Download\n\n`ut4-ai-toolkit-v1.2.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT4AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament pre-alpha and its matching editor.\n\n<details><summary>Files changed since v1.1.0</summary>\n\n```\n .github/workflows/pr-guard.yml |  22 +++++\n README.md                      |  17 ++++\n config.example.json            |   4 +-\n docs/SHOT-FORMAT.md            |  49 +++++++++++\n toolkit.json                   |   5 ++\n tools/check_private.py         |   1 +\n tools/export_public.py         |   1 +\n tools/gltf_preview.py          |  80 +++++++++++++++++\n tools/pr_guard.py              |  90 ++++++++++++++++++++\n tools/shot_camera.py           | 120 ++++++++++++++++++++++++++\n tools/shotfile.py              | 269 +++++++++++++++++++",
+          "assets": [
+            {
+              "name": "ut4-ai-toolkit-v1.2.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.2.0/ut4-ai-toolkit-v1.2.0.zip",
+              "size": 127706,
+              "download_count": 2
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.1.0",
+          "name": "UT4 AI Toolkit v1.1.0",
+          "published_at": "2026-12-16T23:40:18Z",
+          "html_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/tag/v1.1.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Start here: /start skill and beginner guide\n\n### Download\n\n`ut4-ai-toolkit-v1.1.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT4AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament pre-alpha and its matching editor.\n\n<details><summary>Files changed since v1.0.0</summary>\n\n```\n .agents/skills/start/SKILL.md           |  52 +++++++++++++++++\n .agents/skills/start/agents/openai.yaml |   4 ++\n .claude/skills/start/SKILL.md           |  52 +++++++++++++++++\n .gitignore                              |   1 +\n README.md                               |   9 ++-\n START-HERE.md                           |  91 ++++++++++++++++++++++++++++++\n tests/test_start.py                     |  54 ++++++++++++++++++\n tools/start.py                          | 160 ++++++++++++++++++++++++++++++++++++++++++++++++++++\n 8 files changed, 422 insertions(+), 1 deletion(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut4-ai-toolkit-v1.1.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.1.0/ut4-ai-toolkit-v1.1.0.zip",
+              "size": 108467,
+              "download_count": 2
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.0.0",
+          "name": "UT4 AI Toolkit v1.0.0",
+          "published_at": "2026-12-16T18:54:13Z",
+          "html_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/tag/v1.0.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Map atlas of the stock UT4 maps (DM, CTF, Flag Run) with floor plans, 3D view and website export\n- Map generator: original arenas from Python, route checks and a first-person layout trial (DM-Parallax example)\n- Same release flow as the UT99 and UT2004 AI Toolkits; engine status documented (Windows Smart App Control blocks the UT4 engine on some PCs)\n\n### Download\n\n`ut4-ai-toolkit-v1.0.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT4AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament pre-alpha and its matching editor.\n",
+          "assets": [
+            {
+              "name": "ut4-ai-toolkit-v1.0.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.0.0/ut4-ai-toolkit-v1.0.0.zip",
+              "size": 98214,
+              "download_count": 2
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

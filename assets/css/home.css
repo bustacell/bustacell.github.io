@@ -9,7 +9,7 @@
   --obsidian-3: #14161c;
   --bone: #f3efe6;
   --bone-muted: #9e9a91;
-  --bone-dim: #66635d;
+  --bone-dim: #8b877f;
   --rule: rgba(243, 239, 230, 0.11);
   --rule-strong: rgba(243, 239, 230, 0.22);
 
@@ -849,12 +849,19 @@ body.is-godmode .hero-chamber {
 }
 .module-row.is-active .mod-no { color: var(--amber); }
 
-.mod-copy h3 {
+.mod-copy {
+  display: block;
+}
+.mod-copy h3,
+.mod-copy .mod-title {
+  display: block;
   margin: 0 0 6px;
   font: 700 20px/1.1 var(--font-display);
   color: var(--bone);
 }
-.mod-copy p {
+.mod-copy p,
+.mod-copy .mod-desc {
+  display: block;
   margin: 0;
   font-size: 13.5px;
   line-height: 1.55;
@@ -1107,6 +1114,8 @@ body.is-godmode .hero-chamber {
 
 /* Blueprint Plate Container */
 .blueprint-plate {
+  max-width: 100%;
+  overflow: hidden;
   border: 1px solid var(--vellum-rule);
   background: #f4f1ea;
   box-shadow: 0 26px 70px rgba(17, 18, 22, 0.12);
@@ -1153,6 +1162,8 @@ body.is-godmode .hero-chamber {
 
 .plate-viewport {
   position: relative;
+  width: 100%;
+  max-width: 100%;
   aspect-ratio: 21 / 10;
   min-height: 340px;
   overflow: hidden;
@@ -1617,6 +1628,12 @@ body.is-godmode .hero-chamber {
   gap: 8px;
 }
 
+.bot-stage-col,
+.bot-dossier-col,
+.bot-gl-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
 .bot-dossier-col {
   padding: 28px 28px 24px;
   display: flex;
@@ -2181,7 +2198,7 @@ body.is-godmode .hero-chamber {
   .race-console,
   .bot-chamber,
   .sonic-lower {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .module-ledger,
   .race-viewport-col,
@@ -2204,7 +2221,7 @@ body.is-godmode .hero-chamber {
     align-items: stretch;
   }
   .instrument-rail { width: 100%; }
-  .plate-viewport { aspect-ratio: 16 / 11; min-height: 260px; }
+  .plate-viewport { aspect-ratio: 16 / 11; min-height: 220px; width: 100%; }
   .plate-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .specimen-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .track-list { grid-template-columns: 1fr; }
@@ -2212,14 +2229,22 @@ body.is-godmode .hero-chamber {
 }
 
 @media (max-width: 560px) {
+  .header-row { gap: 8px; }
+  .header-left, .header-right { gap: 6px; min-width: 0; }
+  .brand-lockup { min-width: 0; gap: 7px; }
+  .brand-word { font-size: 13.5px; letter-spacing: 0.08em; }
   .brand-era { display: none; }
   .ost-name { display: none; }
+  .ost-toggle { padding: 0 8px; }
+  .console-trigger { padding: 0 8px; gap: 3px; font-size: 11px; }
   .cinema-grid { grid-template-columns: 1fr; }
   .cinema-card.is-lead { grid-column: span 1; }
   .discord-grid { grid-template-columns: 1fr; }
   .footer-cols { grid-template-columns: 1fr 1fr; }
   .module-row { grid-template-columns: 28px minmax(0, 1fr); }
   .mod-cmd { grid-column: 2; justify-self: start; }
+  .bot-dossier-col { padding: 18px 16px; }
+  .pill-group { flex-wrap: wrap; }
 }
 
 

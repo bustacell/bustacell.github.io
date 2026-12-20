@@ -772,7 +772,7 @@
       tkFrameLink.href = mod.watchUrl;
       tkFrameLink.textContent = mod.watchText;
     }
-    if (tkTermTitle) tkTermTitle.textContent = `CLAUDE CODE // ${mod.cmd}`;
+    if (tkTermTitle) tkTermTitle.textContent = `EXAMPLE SESSION // ${mod.cmd}`;
 
     if (!tkTermOut) return;
     if (reduceMotion) {
@@ -815,19 +815,28 @@
     const verEl = $("#heroToolkitVer");
     if (verEl) verEl.textContent = latest.tag_name;
     const metaEl = $("#tkReleaseMeta");
-    if (metaEl) metaEl.textContent = `Latest ${latest.tag_name} · MIT Open Source · 0 game files shipped`;
+    if (metaEl) metaEl.textContent = `Latest ${latest.tag_name} · MIT Open Source · Toolkit ships 0 game files`;
     if (zip) {
       $$("[data-toolkit-dl]").forEach((a) => { a.href = zip.browser_download_url; });
     }
   }
-  const REL_KEY = "ut99kit-releases";
+  const REL_KEY = "ut99kit-releases-v2";
   let cachedRel = null;
   try { cachedRel = JSON.parse(sessionStorage.getItem(REL_KEY) || "null"); } catch { /* ignore */ }
   if (cachedRel && Date.now() - cachedRel.t < 10 * 60 * 1000) {
     applyRelease(cachedRel.d);
   } else {
-    fetch(`https://api.github.com/repos/${REPO}/releases?per_page=4`, { headers: { Accept: "application/vnd.github+json" } })
+    fetch("data/releases.json")
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((m) => {
+        const list = m && m.repos && m.repos.ut99 && m.repos.ut99.releases;
+        if (!Array.isArray(list) || !list.length) return Promise.reject("empty");
+        return list;
+      })
+      .catch(() =>
+        fetch(`https://api.github.com/repos/${REPO}/releases?per_page=4`, { headers: { Accept: "application/vnd.github+json" } })
+          .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      )
       .then((d) => {
         try { sessionStorage.setItem(REL_KEY, JSON.stringify({ t: Date.now(), d })); } catch { /* ignore */ }
         applyRelease(d);
@@ -976,15 +985,17 @@
       .join("");
   }
 
-  fetch("50-caps-one-race/data/race-data.json")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((d) => {
-      if (!d || !Array.isArray(d.arenas)) return;
-      raceData = d;
-      raceClock = reduceMotion ? 6.2 : 0;
-      renderRaceLeaders();
-    })
-    .catch(() => {});
+  if (raceCanvas) {
+    fetch("50-caps-one-race/data/race-data.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d || !Array.isArray(d.arenas)) return;
+        raceData = d;
+        raceClock = reduceMotion ? 6.2 : 0;
+        renderRaceLeaders();
+      })
+      .catch(() => {});
+  }
 
   $$("[data-race-arena]").forEach((b) =>
     b.addEventListener("click", () => {

@@ -238,11 +238,17 @@
     viewsDeltaEl.className = 'delta-badge up';
     $('#kpiViewsSub').textContent = `${fmtNum(rangeViews / dayCount)} views/day · ${fmtNum(rangeViews)} total`;
 
-    // KPI 3: Watch Time
-    if (rangeWatch > 0) {
+    // KPI 3: Watch Time (divide only by days with watch-time archive coverage)
+    const watchRows = rangedRows.filter((r) => (r.watchHours || 0) > 0);
+    if (rangeWatch > 0 && watchRows.length > 0) {
+      const lastWatchDate = watchRows[watchRows.length - 1].date;
+      const lastRangeDate = rangedRows[rangedRows.length - 1]?.date;
+      const cutoffNote = lastWatchDate && lastRangeDate && lastWatchDate < lastRangeDate
+        ? ` · thru ${lastWatchDate}`
+        : '';
       $('#kpiWatchValue').textContent = `${fmtCompact(rangeWatch)} h`;
       $('#kpiWatchTag').textContent = rTag;
-      $('#kpiWatchSub').textContent = `${(rangeWatch / dayCount).toFixed(1)} hrs/day · ${(rangeWatch / 24).toFixed(0)} days watched`;
+      $('#kpiWatchSub').textContent = `${(rangeWatch / watchRows.length).toFixed(1)} hrs/day (${watchRows.length}d covered${cutoffNote})`;
     } else {
       $('#kpiWatchValue').textContent = '—';
       $('#kpiWatchTag').textContent = 'ARCHIVE';

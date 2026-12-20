@@ -124,6 +124,10 @@
       ? `+${fmtCompact(franchiseMembers)} franchise hub`
       : 'Dedicated UT99 hubs';
     $('#statOnline').textContent = fmtNum(totalOnline);
+    const onlineLabel = $('#statOnlineLabel');
+    if (onlineLabel) {
+      onlineLabel.textContent = state.liveUpdated ? 'Online Right Now' : 'Online (Snapshot)';
+    }
     $('#statPulseState').textContent = state.liveUpdated
       ? 'Live from Discord just now'
       : (state.verifiedAt ? `Verified ${state.verifiedAt.slice(0, 10)}` : 'Verified snapshot');
@@ -184,7 +188,7 @@
         : '';
 
       return `
-        <article class="srv-card${s.featured ? ' featured' : ''}" data-slug="${esc(s.slug)}">
+        <article class="srv-card${s.featured ? ' featured' : ''}" id="${esc(s.slug)}" data-slug="${esc(s.slug)}">
           <div class="srv-head">
             <div class="srv-icon-wrap">${iconHtml}</div>
             <div class="srv-title-col">
@@ -406,6 +410,29 @@
         $('#searchInput').blur();
       }
     });
+    // Hash deep links (#gibblets, #oldunreal, etc.)
+    window.addEventListener('hashchange', () => scrollToHashTarget(true));
+  }
+
+  function scrollToHashTarget(smooth = false) {
+    const raw = (window.location.hash || '').replace(/^#/, '').trim();
+    if (!raw) return;
+    const slug = decodeURIComponent(raw);
+    const matchesServer = state.servers.some((s) => s.slug === slug);
+    if (!matchesServer) return;
+
+    let el = document.getElementById(slug);
+    if (!el) {
+      // Server may be hidden by active filters — reset filters so target is visible
+      resetFilters();
+      el = document.getElementById(slug);
+    }
+    if (!el) return;
+
+    $$('.srv-card.is-targeted').forEach((c) => c.classList.remove('is-targeted'));
+    el.classList.add('is-targeted');
+    el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+    setTimeout(() => el.classList.remove('is-targeted'), 2600);
   }
 
   async function init() {
@@ -420,6 +447,7 @@
       updateCategoryCounts();
       updateHeroStats();
       renderCards();
+      requestAnimationFrame(() => scrollToHashTarget(false));
     } catch (err) {
       $('#serverGrid').innerHTML = `<div class="loading-state">Failed to load server directory (${esc(err.message)}).</div>`;
     }

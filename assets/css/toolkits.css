@@ -818,6 +818,7 @@
 }
 @media (max-width: 520px) {
   .nav .nav-right .btn { display: none; }
-  .nav .brand { font-size: 15px; }
-  .nav .nav-left, .nav .nav-right, .nav { gap: 6px; }
+  .nav .brand { font-size: 13.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav .nav-left { min-width: 0; flex: 1 1 auto; gap: 6px; }
+  .nav .nav-right, .nav { gap: 6px; }
 }

@@ -566,12 +566,25 @@
     if (meta) meta.innerHTML = `Latest <b>${esc(top.tag_name)}</b> · ${fmtDate(top.published_at)}${zip ? ' · ' + fmtSize(zip.size) : ''} · ${CFG.metaSuffix}`;
   }
 
-  const KEY = `utkit-releases-${TOOLKIT}`;
+  const KEY = `utkit-releases-v2-${TOOLKIT}`;
+  const MANIFEST_URL = `${document.body.dataset.portalRoot || '../../'}data/releases.json`;
   let cached = null;
   try { cached = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { /* ignore */ }
-  if (cached && Date.now() - cached.t < 10 * 60 * 1000) render(cached.d);
-  else fetch(`https://api.github.com/repos/${REPO}/releases?per_page=6`, { headers: { Accept: 'application/vnd.github+json' } })
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((d) => { try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d })); } catch { /* ignore */ } render(d); })
-    .catch(fallback);
+  if (cached && Date.now() - cached.t < 10 * 60 * 1000) {
+    render(cached.d);
+  } else {
+    fetch(MANIFEST_URL)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((m) => {
+        const list = m && m.repos && m.repos[TOOLKIT] && m.repos[TOOLKIT].releases;
+        if (!Array.isArray(list) || !list.length) return Promise.reject('empty');
+        return list.slice(0, 6);
+      })
+      .catch(() =>
+        fetch(`https://api.github.com/repos/${REPO}/releases?per_page=6`, { headers: { Accept: 'application/vnd.github+json' } })
+          .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      )
+      .then((d) => { try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d })); } catch { /* ignore */ } render(d); })
+      .catch(fallback);
+  }
 })();

@@ -21,15 +21,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../assets/css/portal-nav.css?v=3">
+  <link rel="stylesheet" href="../assets/css/portal-nav.css?v=4">
 </head>
 <body data-portal-page="50-caps" data-portal-root="../">
   <a class="skip" href="#top">Skip to content</a>
   <header class="topbar" id="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="50 Caps, One Race">
+      <a class="brand" href="#top">
         <span class="brand-pulse" aria-hidden="true"></span>
         <span class="brand-title">50 CAPS <span class="brand-sep">/</span> ONE RACE</span>
       </a>
@@ -41,12 +41,12 @@
         <a href="#server">The Server</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Portals — open bustacell portal menu">
           <span class="pnav-gem" aria-hidden="true"></span>
           <span class="pnav-label">Portals</span>
           <span class="pnav-caret" aria-hidden="true">▾</span>
         </button>
-        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
         <a class="btn btn-gold btn-sm" href="https://youtu.be/TXgNVBIFwrQ" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           Watch 4K Film
@@ -302,7 +302,7 @@
 
         <!-- Ledger Controls -->
         <div class="ledger-toolbar">
-          <div class="scope-tabs" id="ledgerScopeTabs" role="tablist" aria-label="Filter captures by arena">
+          <div class="scope-tabs" id="ledgerScopeTabs" role="group" aria-label="Filter captures by arena">
             <button class="scope-btn active" data-scope="w00t" type="button">w00tabulous <span>50</span></button>
             <button class="scope-btn" data-scope="bolt" type="button">Bolt_HE <span>50</span></button>
             <button class="scope-btn" data-scope="duku" type="button">DukuCB3 <span>50</span></button>
@@ -457,18 +457,18 @@
             </button>
           </div>
 
-          <div class="ub" role="table" aria-label="Server as listed in the UT99 server browser">
-            <div class="ub-bar" role="row"><span>UT SERVER BROWSER</span><span>1 / 1</span></div>
-            <div class="ub-cols" role="row"><span role="columnheader">Server name</span></div>
-            <div class="ub-row" role="row">
-              <span class="ub-name" role="cell"><span class="nw">--- ComboGib CTF (Grapple)</span> <span class="nw">-- London --- EatSleepUT.com</span></span>
+          <div class="ub" role="region" aria-label="Server as listed in the UT99 server browser">
+            <div class="ub-bar"><span>UT SERVER BROWSER</span><span>1 / 1</span></div>
+            <div class="ub-cols"><span>Server name</span></div>
+            <div class="ub-row">
+              <span class="ub-name"><span class="nw">--- ComboGib CTF (Grapple)</span> <span class="nw">-- London --- EatSleepUT.com</span></span>
             </div>
           </div>
 
           <div class="ticket-links">
             <a href="unreal://139.162.235.20:7777">unreal://139.162.235.20:7777</a>
             <a href="https://eatsleeput.com/utstats/?p=sqbanner&amp;serverip=139.162.235.20:7777&amp;nofooter=1" target="_blank" rel="noopener">Live status &#8599;</a>
-            <a href="https://eatsleeput.com/utstats" target="_blank" rel="noopener">UTStats &#8599;</a>
+            <a href="https://eatsleeput.com/utstats/index.php" target="_blank" rel="noopener">UTStats &#8599;</a>
             <a href="../map-atlas/">UT99 Map Atlas →</a>
             <a href="../">← UT99 AI Toolkit</a>
           </div>
@@ -502,7 +502,7 @@
   </footer>
 
   <script src="app.js?v=2" defer></script>
-  <script src="../assets/js/portal-nav.js?v=8" defer></script>
+  <script src="../assets/js/portal-nav.js?v=9" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>
