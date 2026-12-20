@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
-<link rel="stylesheet" href="../assets/css/portal-nav.css?v=5">
-<link rel="stylesheet" href="../assets/css/era-hub.css?v=2">
+<link rel="stylesheet" href="../assets/css/portal-nav.css?v=6">
+<link rel="stylesheet" href="../assets/css/era-hub.css?v=3">
 <style>:root{--era:#ff7b29;--era-rgb:255, 123, 41;--era-ink:#210b00;}</style>
 </head>
 <body data-portal-page="era-ut3" data-portal-root="../" data-era-id="ut3">
@@ -31,51 +31,32 @@
 <header class="era-header" id="eraHeader">
   <div class="shell header-row">
     <div class="header-left">
+      <button type="button" class="snav-mobile-btn" data-pnav-open aria-label="Open navigation menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg>
+      </button>
       <a class="brand-lockup" href="../">
         <img class="brand-emblem" src="../assets/img/logo-96.png" alt="" width="22" height="22">
         <span>BUSTACELL</span>
         <span class="brand-sep">/</span>
         <span class="brand-era-tag">05 · UT3</span>
       </a>
-      <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Index — open bustacell portal switcher">
-        <span class="pnav-gem" aria-hidden="true"></span>
-        <span class="pnav-label">Index</span>
-        <span class="pnav-caret" aria-hidden="true">▾</span>
-      </button>
     </div>
 
-    <nav class="header-nav" aria-label="Era destinations">
-      <a class="nav-pill" href="../">All 6 Eras</a>
-      <a class="nav-pill is-accent" href="../toolkit/ut3/">UT3 Toolkit →</a>
-      <a class="nav-pill" href="../map-atlas/ut3/">UT3 Atlas (62) →</a>
-      <a class="nav-pill" href="#catalog">Browse Maps</a>
+    <nav class="header-nav" aria-label="Page sections">
+      <a class="nav-pill" href="#toolkit">AI Toolkit</a>
+      <a class="nav-pill" href="#atlas">Blueprints</a>
+      <a class="nav-pill" href="#catalog">Maps (62)</a>
+      
     </nav>
 
     <div class="header-right">
-      <button type="button" class="console-trigger" data-pnav-warp aria-label="~ / ⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">~ / ⌘K</button>
+      <a class="header-cta" data-era-zip href="https://github.com/bustacell/ut3-ai-toolkit/releases/latest">ZIP <span data-era-ver>v1.0.0</span> ↓</a>
     </div>
   </div>
 </header>
 
-<nav class="era-ribbon" aria-label="Switch Unreal era">
-    <div class="shell era-ribbon-inner">
-      <div class="era-ribbon-tabs">
-        <a class="er-tab" href="../unreal/" style="--tab-col:#7fe3c8"><i aria-hidden="true"></i>Unreal <span>1998</span></a>
-        <a class="er-tab" href="../ut99/" style="--tab-col:#f4b740"><i aria-hidden="true"></i>UT99 <span>1999</span></a>
-        <a class="er-tab" href="../ut2003/" style="--tab-col:#b57dff"><i aria-hidden="true"></i>UT2003 <span>2002</span></a>
-        <a class="er-tab" href="../ut2004/" style="--tab-col:#38b6ff"><i aria-hidden="true"></i>UT2004 <span>2004</span></a>
-        <a class="er-tab is-active" aria-current="page" href="../ut3/" style="--tab-col:#ff7b29"><i aria-hidden="true"></i>UT3 <span>2007</span></a>
-        <a class="er-tab" href="../ut4/" style="--tab-col:#2ee68a"><i aria-hidden="true"></i>UT4 <span>UE4</span></a>
-      </div>
-      <div class="era-ribbon-links">
-        <a href="../toolkit/">All Toolkits ↗</a>
-        <a href="../map-atlas/">433-Map Atlas ↗</a>
-      </div>
-    </div>
-  </nav>
-
 <main id="main">
-  <!-- ACT I: LIVE 3D ERA MONUMENT -->
+  <!-- ACT I: SPACIOUS LIVE 3D ERA STAGE -->
   <section class="era-hero" id="top" aria-labelledby="era-hero-title">
     <div class="hero-stage" id="heroCanvasLayer">
       <canvas id="heroGlCanvas" aria-label="Interactive 3D Unreal Tournament 3 arena geometry — drag to orbit"></canvas>
@@ -85,7 +66,7 @@
     <div class="shell hero-top-meta">
       <div class="catalog-stamp">
         <span class="pulse-pip" aria-hidden="true"></span>
-        <span>ERA 05 OF 06 // 2007 · UE3 · LIVE .UT3 3D GEOMETRY</span>
+        <span>ERA 05 OF 06 // 2007 · UE3 · LIVE .UT3 3D</span>
       </div>
       <div class="mesh-readout" aria-live="polite">
         <span>ARENA <b id="telArena">DM-DECK</b></span>
@@ -97,35 +78,37 @@
 
     <div class="shell hero-grid">
       <div class="hero-editorial">
-        <p class="hero-kicker">05 · 2007 · UE3 (.ut3) · COMBINED TOOLKIT + MAP ATLAS HUB</p>
+        <p class="hero-kicker">05 · 2007 · UE3 (.ut3)</p>
         <h1 class="hero-display" id="era-hero-title">
           UT3
           <em>Unreal Tournament 3.</em>
         </h1>
         <p class="hero-lead">Generate playable Deathmatch &amp; Capture the Flag .ut3 maps with your own logo, automated camera flights &amp; filmed Godlike bots, plus inspect all 62 Stock &amp; Titan Pack maps decoded with a zero-dependency pure-Python LZO1X package reader.</p>
 
-        <div class="hero-kpi-strip" aria-label="UT3 highlights">
-          <span class="hkpi"><b data-era-ver>v1.0.0</b><span>Toolkit Release</span></span>
-          <span class="hkpi"><b>62</b><span>2D/3D Maps</span></span>
-          <span class="hkpi"><b>85</b><span>SVG &amp; PNG α Sheets</span></span>
-          <span class="hkpi"><b>MIT</b><span>0 Game Files Shipped</span></span>
+        <div class="hero-stats" aria-label="UT3 key specs">
+          <div class="hstat"><b data-era-ver>v1.0.0</b><span>Toolkit Release</span></div>
+          <div class="hstat"><b>62</b><span>2D/3D Maps</span></div>
+          <div class="hstat"><b>85</b><span>SVG &amp; PNG α Sheets</span></div>
+          <div class="hstat"><b>MIT</b><span>0 Game Files Shipped</span></div>
         </div>
 
         <div class="cta-row">
-          <a class="btn-era" href="../toolkit/ut3/">Open UT3 AI Toolkit →</a>
+          <a class="btn-era" href="../toolkit/ut3/">Explore UT3 Toolkit →</a>
           <a class="btn-outline" href="../map-atlas/ut3/">Open 62-Map Atlas →</a>
           <a class="btn-outline" data-era-zip href="https://github.com/bustacell/ut3-ai-toolkit/releases/latest">Download ZIP <span class="btn-tag" data-era-ver>v1.0.0</span></a>
         </div>
       </div>
 
-      <aside class="instrument-rail" aria-label="Live 3D UT3 arena controls">
-        <div class="rail-head">
-          <div class="rail-arena-name" id="stageMapName">DM-Deck</div>
-          <div class="rail-arena-sub" id="stageMapSub">Deck · Necris-Era Acid Pit</div>
+      <aside class="stage-dock" aria-label="Live 3D UT3 arena controls">
+        <div class="dock-head">
+          <div>
+            <div class="dock-name" id="stageMapName">DM-Deck</div>
+            <div class="dock-sub" id="stageMapSub">Deck · Necris-Era Acid Pit</div>
+          </div>
         </div>
         <div>
-          <span class="rail-label">UT3 3D ARENAS</span>
-          <div class="rail-buttons" role="group" aria-label="Switch 3D arena">
+          <span class="dock-label">3D ARENA STAGE</span>
+          <div class="dock-pills" role="group" aria-label="Switch 3D arena">
           <button type="button" class="rail-btn is-on" data-hero-map="dm-deck">DM-Deck</button>
           <button type="button" class="rail-btn" data-hero-map="war-torlan">WAR-Torlan</button>
           <button type="button" class="rail-btn" data-hero-map="ctf-coret">CTF-Coret</button>
@@ -135,8 +118,8 @@
           </div>
         </div>
         <div>
-          <span class="rail-label">SHADER</span>
-          <div class="rail-buttons is-quad" role="group" aria-label="Shader mode">
+          <span class="dock-label">RENDER MODE</span>
+          <div class="dock-pills is-quad" role="group" aria-label="Shader mode">
             <button type="button" class="rail-btn is-on" data-hero-style="1">Holo</button>
             <button type="button" class="rail-btn" data-hero-style="2">CAD</button>
             <button type="button" class="rail-btn" data-hero-style="0">Studio</button>
@@ -144,36 +127,34 @@
           </div>
         </div>
         <div>
-          <div class="rail-slider-head">
-            <span class="rail-label">Z-SLICE CUTAWAY</span>
-            <span class="rail-val" id="sliceReadout">FULL</span>
+          <div class="dock-slider-head">
+            <span class="dock-label" style="margin:0">Z-SLICE CUTAWAY</span>
+            <span class="dock-slider-val" id="sliceReadout">FULL</span>
           </div>
           <input type="range" class="rail-slider" id="heroSliceSlider" min="15" max="100" value="100" aria-label="Slice 3D arena roof-to-floor elevation">
         </div>
-        <div class="rail-hint">Drag backdrop to orbit · Full 3D Observatory in <a href="../map-atlas/ut3/" style="color:var(--era);text-decoration:underline;">Map Atlas</a></div>
+        <div class="dock-hint">Drag background to orbit · Full 3D CAD in <a href="../map-atlas/ut3/" style="color:var(--era);text-decoration:underline;">Map Atlas</a></div>
       </aside>
     </div>
   </section>
 
-  <!-- ACT II: UNIFIED AI TOOLKIT + MAP ATLAS WORKBENCH -->
-  <section class="section-band" id="workbench" aria-labelledby="wb-heading">
+  <!-- ACT II: DEDICATED AI TOOLKIT SHOWCASE -->
+  <section class="section-band" id="toolkit" aria-labelledby="tk-heading">
     <div class="shell">
-      <div class="section-kicker"><span>01 · UNIFIED ERA SUITE</span><span>/</span><span>AI TOOLKIT × ARCHITECTURAL MAP ATLAS</span></div>
+      <div class="section-kicker"><span>01 · AI TOOLKIT</span><span>/</span><span>CLAUDE CODE &amp; CODEX · MIT OPEN SOURCE</span></div>
       <div class="section-head">
-        <h2 class="section-title" id="wb-heading">UT3 Suite — <em>Toolkit &amp; Blueprints in one view.</em></h2>
+        <div>
+          <h2 class="section-title" id="tk-heading">UT3 AI Toolkit — <em>built for UE3.</em></h2>
+          <p class="section-lead">Pure-Python LZO1X decoding, Warfare Orb nodes, and custom UE3 arenas.</p>
+        </div>
+        <div class="tk-foot">
+          <a class="btn-era" href="../toolkit/ut3/">Full UT3 Toolkit Guide →</a>
+          <a class="btn-outline" href="https://github.com/bustacell/ut3-ai-toolkit" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
       </div>
 
-      <div class="workbench-grid">
-        <!-- LEFT WING: AI TOOLKIT -->
-        <article class="wb-toolkit" aria-label="UT3 AI Toolkit">
-          <div class="wing-head">
-            <div>
-              <div class="wing-label">AI TOOLKIT · CLAUDE CODE &amp; CODEX</div>
-              <h3 class="wing-title">UT3 AI Toolkit</h3>
-            </div>
-            <span class="wing-ver" data-era-ver>v1.0.0</span>
-          </div>
-
+      <div class="toolkit-showcase">
+        <div>
           <div class="mod-list" role="tablist" aria-label="UT3 toolkit workflows">
           <button type="button" class="mod-btn is-active" role="tab" aria-selected="true" data-mod-idx="0">
             <span class="mod-idx">01</span>
@@ -200,6 +181,15 @@
             <code class="mod-cmd">/bot-film</code>
           </button>
           </div>
+          <ul class="tk-highlights">
+          <li>Pure-Python LZO1X UE3 package reader — decodes all 62 Stock &amp; Titan maps</li>
+          <li>Warfare PowerCore / Prime Node graphs &amp; Necris/Axon vehicle factories</li>
+          <li>Generate playable DM &amp; CTF .ut3 arenas with custom logo materials</li>
+          <li>Automated Matinee camera flights &amp; Godlike bot highlight films</li>
+          </ul>
+        </div>
+
+        <div class="tk-stage">
 
           <div class="term-box">
             <div class="term-bar">
@@ -208,79 +198,85 @@
             </div>
             <pre class="term-pre" id="termPre"></pre>
           </div>
-
-          <ul class="hl-list">
-          <li>Pure-Python LZO1X UE3 package reader — decodes all 62 Stock &amp; Titan maps</li>
-          <li>Warfare PowerCore / Prime Node graphs &amp; Necris/Axon vehicle factories</li>
-          <li>Generate playable DM &amp; CTF .ut3 arenas with custom logo materials</li>
-          <li>Automated Matinee camera flights &amp; Godlike bot highlight films</li>
-          </ul>
-
-          <div class="wing-foot">
-            <a class="btn-era" href="../toolkit/ut3/">Full UT3 Toolkit Guide →</a>
-            <a class="btn-outline" data-era-zip href="https://github.com/bustacell/ut3-ai-toolkit/releases/latest">Download ZIP ↓</a>
-            <a class="btn-outline" href="https://github.com/bustacell/ut3-ai-toolkit" target="_blank" rel="noopener">GitHub ↗</a>
+          <div class="tk-foot">
+            <a class="btn-era" data-era-zip href="https://github.com/bustacell/ut3-ai-toolkit/releases/latest">Download Latest ZIP <span class="btn-tag" style="background:rgba(0,0,0,0.22);color:inherit;" data-era-ver>v1.0.0</span></a>
+            <a class="btn-outline" href="../toolkit/ut3/#start">3-Step Quick Start →</a>
           </div>
-        </article>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- RIGHT WING: MAP ATLAS BLUEPRINT PLATE -->
-        <article class="wb-atlas" id="wbAtlas" data-finish="vellum" aria-label="UT3 Map Atlas Blueprint Plate">
-          <div class="plate-head">
-            <div class="plate-tabs" role="group" aria-label="Featured UT3 floor plans">
+  <!-- ACT III: DEDICATED ARCHITECTURAL MAP ATLAS BLUEPRINT SHOWCASE -->
+  <section class="section-band is-alt" id="atlas" aria-labelledby="atlas-heading">
+    <div class="shell">
+      <div class="section-kicker"><span>02 · ARCHITECTURAL BLUEPRINTS</span><span>/</span><span>62 MAPS · 85 VECTOR SHEETS</span></div>
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="atlas-heading">UT3 Map Atlas — <em>extracted from real .ut3 binaries.</em></h2>
+          <p class="section-lead">Switch paper finishes, inspect coordinates and bot navigation graphs, or export clean transparent PNGs and raw SVGs.</p>
+        </div>
+        <a class="btn-outline" href="../map-atlas/ut3/">Open Full 62-Map Atlas →</a>
+      </div>
+
+      <article class="wb-atlas" id="wbAtlas" data-finish="vellum" aria-label="UT3 Map Atlas Blueprint Plate">
+        <div class="plate-head">
+          <div class="plate-tabs" role="group" aria-label="Featured UT3 floor plans">
           <button type="button" class="plate-tab is-active" data-plate-map="dm-deck">DM-Deck</button>
           <button type="button" class="plate-tab" data-plate-map="war-torlan">WAR-Torlan</button>
           <button type="button" class="plate-tab" data-plate-map="ctf-coret">CTF-Coret</button>
           <button type="button" class="plate-tab" data-plate-map="dm-heatray">DM-HeatRay</button>
           <button type="button" class="plate-tab" data-plate-map="ctf-facingworlds">CTF-FacingWorlds</button>
-            </div>
-            <div class="finish-group" role="group" aria-label="Blueprint paper finish">
-              <button type="button" class="finish-btn is-active" data-plate-finish="vellum">Vellum</button>
-              <button type="button" class="finish-btn" data-plate-finish="cyanotype">Cyanotype</button>
-              <button type="button" class="finish-btn" data-plate-finish="obsidian">CAD Dark</button>
-            </div>
           </div>
+          <div class="finish-group" role="group" aria-label="Blueprint paper finish">
+            <button type="button" class="finish-btn is-active" data-plate-finish="vellum">Vellum</button>
+            <button type="button" class="finish-btn" data-plate-finish="cyanotype">Cyanotype</button>
+            <button type="button" class="finish-btn" data-plate-finish="obsidian">CAD Dark</button>
+          </div>
+        </div>
 
-          <div class="plate-viewport" id="plateViewport">
-            <img id="plateSvgImg" class="plate-svg" src="../map-atlas/ut3/svg/dm-deck/L1.svg" alt="Architectural floor plan of DM-Deck">
-            <div class="plate-cross-x" id="plateCrossX" aria-hidden="true"></div>
-            <div class="plate-cross-y" id="plateCrossY" aria-hidden="true"></div>
-            <div class="plate-coord" id="plateCoord" aria-hidden="true">X +0 UU · Y +0 UU</div>
-            <div class="plate-stamp">
-              <div class="plate-stamp-code" id="plateCode">UT3 // DM-DECK</div>
-              <div class="plate-stamp-author" id="plateAuthor">Deck · Classic Multi-Tier DM</div>
-            </div>
+        <div class="plate-viewport" id="plateViewport">
+          <img id="plateSvgImg" class="plate-svg" src="../map-atlas/ut3/svg/dm-deck/L1.svg" alt="Architectural floor plan of DM-Deck">
+          <div class="plate-cross-x" id="plateCrossX" aria-hidden="true"></div>
+          <div class="plate-cross-y" id="plateCrossY" aria-hidden="true"></div>
+          <div class="plate-coord" id="plateCoord" aria-hidden="true">X +0 UU · Y +0 UU</div>
+          <div class="plate-stamp">
+            <div class="plate-stamp-code" id="plateCode">UT3 // DM-DECK</div>
+            <div class="plate-stamp-author" id="plateAuthor">Deck · Classic Multi-Tier DM</div>
           </div>
+        </div>
 
-          <div class="plate-ledger">
-            <div class="ledger-cell"><span class="ledger-k">ENVELOPE</span><strong class="ledger-v" id="specDims">—</strong></div>
-            <div class="ledger-cell"><span class="ledger-k">FOOTPRINT</span><strong class="ledger-v" id="specArea">—</strong></div>
-            <div class="ledger-cell"><span class="ledger-k">ENTITIES</span><strong class="ledger-v" id="specActors">—</strong></div>
-            <div class="ledger-cell"><span class="ledger-k">NAV GRAPH</span><strong class="ledger-v" id="specNav">—</strong></div>
-            <div class="ledger-cell"><span class="ledger-k" id="specSoundLabel">SOUNDTRACK</span><strong class="ledger-v" id="specSound">—</strong></div>
-            <div class="ledger-cell"><span class="ledger-k">SHEETS</span><strong class="ledger-v" id="specSheets">—</strong></div>
-          </div>
+        <div class="plate-ledger">
+          <div class="ledger-cell"><span class="ledger-k">ENVELOPE</span><strong class="ledger-v" id="specDims">—</strong></div>
+          <div class="ledger-cell"><span class="ledger-k">FOOTPRINT</span><strong class="ledger-v" id="specArea">—</strong></div>
+          <div class="ledger-cell"><span class="ledger-k">ENTITIES</span><strong class="ledger-v" id="specActors">—</strong></div>
+          <div class="ledger-cell"><span class="ledger-k">NAV GRAPH</span><strong class="ledger-v" id="specNav">—</strong></div>
+          <div class="ledger-cell"><span class="ledger-k" id="specSoundLabel">SOUNDTRACK</span><strong class="ledger-v" id="specSound">—</strong></div>
+          <div class="ledger-cell"><span class="ledger-k">SHEETS</span><strong class="ledger-v" id="specSheets">—</strong></div>
+        </div>
 
-          <div class="plate-actions">
-            <div class="plate-act-group">
-              <button type="button" class="plate-btn" id="btnPlateTransPng">❖ Transparent PNG</button>
-              <a class="plate-btn" id="btnPlateRawSvg" href="../map-atlas/ut3/svg/dm-deck/L1.svg" download>⬇ SVG</a>
-            </div>
-            <div class="plate-act-group">
-              <a class="plate-btn is-solid" id="btnPlateInspect" href="../map-atlas/ut3/#map=dm-deck">Inspect in 3D CAD →</a>
-              <a class="plate-btn" href="../map-atlas/ut3/">All 62 Maps →</a>
-            </div>
+        <div class="plate-actions">
+          <div class="plate-act-group">
+            <button type="button" class="plate-btn" id="btnPlateTransPng">❖ Transparent PNG</button>
+            <a class="plate-btn" id="btnPlateRawSvg" href="../map-atlas/ut3/svg/dm-deck/L1.svg" download>⬇ SVG</a>
           </div>
-        </article>
-      </div>
+          <div class="plate-act-group">
+            <a class="plate-btn is-solid" id="btnPlateInspect" href="../map-atlas/ut3/#map=dm-deck">Inspect in 3D CAD →</a>
+            <a class="plate-btn" href="../map-atlas/ut3/">All 62 Maps →</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- ACT III: LIVE ERA MAP DIRECTORY PREVIEW -->
+  <!-- ACT IV: BROWSE ERA MAP CATALOG -->
   <section class="section-band" id="catalog" aria-labelledby="cat-heading">
     <div class="shell">
-      <div class="section-kicker"><span>02 · LIVE ARCHITECTURAL ARCHIVE</span><span>/</span><span>20 DM · 20 Warfare · 12 CTF · 10 Vehicle CTF</span></div>
+      <div class="section-kicker"><span>03 · BROWSE MAPS</span><span>/</span><span>20 DM · 20 Warfare · 12 CTF · 10 Vehicle CTF</span></div>
       <div class="section-head">
-        <h2 class="section-title" id="cat-heading">UT3 Maps — <em>instant SVG &amp; transparent PNG export.</em></h2>
+        <div>
+          <h2 class="section-title" id="cat-heading">UT3 Maps — <em>instant SVG &amp; transparent PNG export.</em></h2>
+        </div>
         <a class="btn-era" href="../map-atlas/ut3/">Launch Full 62-Map Atlas →</a>
       </div>
 
@@ -296,7 +292,7 @@
     </div>
   </section>
 
-  <!-- ACT IV: SISTER OBSERVATORY BRIDGE & ERA PAGER -->
+  <!-- SISTER OBSERVATORY BRIDGE & ERA PAGER -->
   <section class="section-band" aria-label="Unreal Observatory and neighboring eras">
     <div class="shell">
       <aside class="obs-bridge">
@@ -333,7 +329,7 @@
 
 <footer class="era-footer">
   <div class="shell footer-row">
-    <span><strong>bustacell</strong> · Unreal Tournament 3 Combined Era Hub · MIT Open Source Toolkits</span>
+    <span><strong>bustacell</strong> · Unreal Tournament 3 · MIT Open Source Toolkits</span>
     <nav class="footer-links" aria-label="Portal entry points">
       <a href="../">Home (6 Eras)</a>
       <a href="../toolkit/">All 6 Toolkits</a>
@@ -347,8 +343,8 @@
 
 <script src="../map-atlas/map3d.js?v=3" defer></script>
 <script src="../assets/js/era-data.js?v=1" defer></script>
-<script src="../assets/js/portal-nav.js?v=11" defer></script>
-<script src="../assets/js/era-hub.js?v=1" defer></script>
+<script src="../assets/js/portal-nav.js?v=12" defer></script>
+<script src="../assets/js/era-hub.js?v=2" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

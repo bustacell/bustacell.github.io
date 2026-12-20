@@ -277,6 +277,9 @@
   const modBtns = $$("[data-mod-idx]");
   const termTitle = $("#termTitle");
   const termPre = $("#termPre");
+  const modPreviewImg = $("#modPreviewImg");
+  const modPreviewBadge = $("#modPreviewBadge");
+  const modPreviewWatch = $("#modPreviewWatch");
   let modRun = 0;
 
   async function selectMod(idx) {
@@ -286,6 +289,16 @@
       b.classList.toggle("is-active", i === idx);
       b.setAttribute("aria-selected", i === idx ? "true" : "false");
     });
+    if (modPreviewImg && mod.img) {
+      modPreviewImg.style.opacity = "0.25";
+      modPreviewImg.src = `../${mod.img}`;
+      modPreviewImg.onload = () => { modPreviewImg.style.opacity = "1"; };
+    }
+    if (modPreviewBadge && mod.badge) modPreviewBadge.textContent = mod.badge;
+    if (modPreviewWatch && mod.watchUrl) {
+      modPreviewWatch.href = mod.watchUrl;
+      modPreviewWatch.textContent = `▶ ${mod.watchText || "Watch ↗"}`;
+    }
     if (termTitle) termTitle.textContent = `SESSION // ${mod.cmd}`;
     if (!termPre) return;
     if (reduceMotion) {

@@ -286,62 +286,81 @@ async function main() {
       console.log(`[Mobile ${width}px] ${okCount}/${ROUTES.length} routes passed with zero overflow`);
     }
 
-    // 4. Desktop interactive checks: Warp Console focus, 50 Caps placement, cached releases, Discord deep link
+    // 4. Desktop interactive checks: Zero-scroll Gateway, Collapsible Sidebar, Era Hubs, Insights Workspace, Releases Cache, Discord deep link
     await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 
-    // 4a. Home checks: Bots/Audio/Race removed, #community & sister-site link present, 50 Caps in footer & Warp Console, cached releases work with 0 api.github.com calls
+    // 4a. Zero-scroll / Gateway checks
     ghApiHits.length = 0;
     await send('Page.navigate', { url: `${baseUrl}/` });
     await new Promise((r) => setTimeout(r, 600));
     const homeCheck = await evalJs(`(() => {
-      const hasRaceSection = Boolean(document.getElementById('race'));
-      const hasBotsSection = Boolean(document.getElementById('bots'));
-      const hasAudioSection = Boolean(document.getElementById('audio'));
-      const hasTopAudioBtn = Boolean(document.getElementById('btnTopAudio'));
-      const hasCommunitySection = Boolean(document.getElementById('community'));
+      const zeroScroll = document.documentElement.scrollHeight <= window.innerHeight + 2;
+      const eraCardCount = document.querySelectorAll('[data-gw-era]').length;
+      const hasToolkitHub = Boolean(document.querySelector('footer a[href="toolkit/"]'));
+      const hasAtlasHub = Boolean(document.querySelector('footer a[href="map-atlas/"]'));
       const hasSisterLink = Boolean(document.querySelector('a[href="https://unreal-observatory.github.io/"]'));
-      const hasHeaderRace = Boolean(document.querySelector('.header-nav a[href*="50-caps-one-race"]'));
-      const hasFooterRace = Boolean(document.querySelector('footer a[href*="50-caps-one-race"]'));
-      const hasDrawerRace = Boolean(document.querySelector('#pnavDrawer a[href*="50-caps-one-race"]'));
-      const hasErasSection = Boolean(document.getElementById('eras'));
-      const eraDockCount = document.querySelectorAll('#eraDock [data-wb-era]').length;
-      const hasHomeTransPng = Boolean(document.getElementById('btnHomeTransPng'));
-      const heroVer = document.getElementById('heroToolkitVer')?.textContent?.trim() || '';
-      const dlHref = document.querySelector('[data-toolkit-dl]')?.getAttribute('href') || '';
-      return { hasRaceSection, hasBotsSection, hasAudioSection, hasTopAudioBtn, hasCommunitySection, hasSisterLink, hasHeaderRace, hasFooterRace, hasDrawerRace, hasErasSection, eraDockCount, hasHomeTransPng, heroVer, dlHref };
+      const hasLegacyWarp = Boolean(document.querySelector('[data-pnav-warp], #pnavDrawer, #pnavWarp'));
+      const ut99Ver = document.querySelector('[data-era-ver="ut99"]')?.textContent?.trim() || '';
+      const hasSidebar = Boolean(document.getElementById('siteSidebar'));
+      return { zeroScroll, scrollH: document.documentElement.scrollHeight, winH: window.innerHeight, eraCardCount, hasToolkitHub, hasAtlasHub, hasSisterLink, hasLegacyWarp, ut99Ver, hasSidebar };
     })()`);
-    console.log('[Home]', JSON.stringify(homeCheck));
-    if (homeCheck.hasRaceSection) failures.push('Home still has #race section');
-    if (homeCheck.hasBotsSection) failures.push('Home still has #bots section');
-    if (homeCheck.hasAudioSection) failures.push('Home still has #audio section');
-    if (homeCheck.hasTopAudioBtn) failures.push('Home still has #btnTopAudio button');
-    if (!homeCheck.hasCommunitySection) failures.push('Home is missing #community Discord directory section');
-    if (!homeCheck.hasSisterLink) failures.push('Home is missing sister-site link to https://unreal-observatory.github.io/');
-    if (homeCheck.hasHeaderRace) failures.push('Home header nav still links to 50-caps-one-race');
-    if (!homeCheck.hasFooterRace) failures.push('Home footer is missing 50-caps-one-race text link');
-    if (homeCheck.hasDrawerRace) failures.push('Portals drawer still includes 50-caps-one-race');
-    if (!homeCheck.hasErasSection || homeCheck.eraDockCount !== 6) failures.push(`Home 6-Era Workbench missing or incomplete (count=${homeCheck.eraDockCount})`);
-    if (!homeCheck.hasHomeTransPng) failures.push('Home Blueprint Plate missing Transparent PNG export button');
-    if (!homeCheck.heroVer.startsWith('v')) failures.push(`Home release cache did not populate heroToolkitVer (${homeCheck.heroVer})`);
-    if (!homeCheck.dlHref.endsWith('.zip')) failures.push(`Home release cache did not populate ZIP URL (${homeCheck.dlHref})`);
+    console.log('[Home Gateway]', JSON.stringify(homeCheck));
+    if (!homeCheck.zeroScroll) failures.push(`Home is not zero-scroll on 1440x900 (scrollH=${homeCheck.scrollH}, winH=${homeCheck.winH})`);
+    if (homeCheck.eraCardCount !== 6) failures.push(`Home missing 6 era cards (count=${homeCheck.eraCardCount})`);
+    if (!homeCheck.hasToolkitHub || !homeCheck.hasAtlasHub) failures.push('Home missing legacy /toolkit/ or /map-atlas/ footer links');
+    if (!homeCheck.hasSisterLink) failures.push('Home missing Unreal Observatory sister-site link');
+    if (homeCheck.hasLegacyWarp) failures.push('Home still contains legacy Warp/Portals trigger');
+    if (!homeCheck.ut99Ver.startsWith('v')) failures.push(`Home release cache did not populate UT99 version (${homeCheck.ut99Ver})`);
+    if (!homeCheck.hasSidebar) failures.push('Home missing unified #siteSidebar');
     if (ghApiHits.length) failures.push(`Home hit api.github.com despite cache: ${ghApiHits.join(', ')}`);
 
-    // 4a-2. Switch Workbench Era on Home (UT99 -> Unreal -> UT4) and verify live SVG + title update
-    await evalJs(`document.querySelector('[data-wb-era="unreal"]')?.click()`);
-    await new Promise((r) => setTimeout(r, 350));
-    const wbUnreal = await evalJs(`({ title: document.getElementById('wbTitle')?.textContent, hub: document.getElementById('wbHubLink')?.getAttribute('href') })`);
-    if (!wbUnreal.title?.includes('Unreal') || wbUnreal.hub !== 'unreal/') {
-      failures.push(`Home Workbench era switch to Unreal failed: ${JSON.stringify(wbUnreal)}`);
+    // 4a-2. Unified Collapsible Sidebar test on Home, /ut99/, and /map-atlas/ut99/
+    for (const route of ['', 'ut99/', 'map-atlas/ut99/']) {
+      await send('Page.navigate', { url: `${baseUrl}/${route}` });
+      await new Promise((r) => setTimeout(r, 420));
+      const beforeW = await evalJs(`Math.round(document.getElementById('siteSidebar')?.getBoundingClientRect().width || 0)`);
+      await evalJs(`document.getElementById('snavToggleBtn')?.click()`);
+      await new Promise((r) => setTimeout(r, 320));
+      const openState = await evalJs(`({
+        expanded: document.getElementById('siteSidebar')?.classList.contains('is-expanded'),
+        width: Math.round(document.getElementById('siteSidebar')?.getBoundingClientRect().width || 0),
+        hasLegacyWarp: Boolean(document.querySelector('[data-pnav-warp]')),
+        has50Caps: Boolean(document.querySelector('#siteSidebar a[href*="50-caps-one-race"]')),
+      })`);
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+      await new Promise((r) => setTimeout(r, 300));
+      const closed = await evalJs(`!document.getElementById('siteSidebar')?.classList.contains('is-expanded')`);
+      console.log(`[Sidebar /${route}]`, JSON.stringify({ beforeW, ...openState, closed }));
+      if (beforeW < 55 || beforeW > 68) failures.push(`Sidebar collapsed width off on /${route}: ${beforeW}`);
+      if (!openState.expanded || openState.width < 240) failures.push(`Sidebar did not expand cleanly on /${route}: ${JSON.stringify(openState)}`);
+      if (openState.hasLegacyWarp) failures.push(`Legacy warp button still exists on /${route}`);
+      if (!openState.has50Caps) failures.push(`Sidebar missing 50 Caps link on /${route}`);
+      if (!closed) failures.push(`Sidebar did not collapse on Escape on /${route}`);
     }
-    await evalJs(`document.querySelector('[data-wb-era="ut4"]')?.click()`);
-    await new Promise((r) => setTimeout(r, 350));
-    const wbUt4 = await evalJs(`({ title: document.getElementById('wbTitle')?.textContent, hub: document.getElementById('wbHubLink')?.getAttribute('href') })`);
-    if (!wbUt4.title?.includes('4') || wbUt4.hub !== 'ut4/') {
-      failures.push(`Home Workbench era switch to UT4 failed: ${JSON.stringify(wbUt4)}`);
-    }
-    console.log('[Workbench Switch]', JSON.stringify({ wbUnreal, wbUt4 }));
 
-    // 4a-3. Verify transparent PNG export controls exist across all 6 Map Atlases
+    // 4a-3. Verify all 6 upgraded Era Showcase Hubs (/unreal/ .. /ut4/)
+    for (const era of ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4']) {
+      pageErrors.length = 0;
+      await send('Page.navigate', { url: `${baseUrl}/${era}/` });
+      await new Promise((r) => setTimeout(r, 420));
+      const eraRes = await evalJs(`({
+        hasToolkit: Boolean(document.getElementById('toolkit')),
+        hasAtlas: Boolean(document.getElementById('atlas')),
+        hasCatalog: Boolean(document.getElementById('catalog')),
+        hasTransPng: Boolean(document.getElementById('btnPlateTransPng')),
+        hasRibbon: Boolean(document.querySelector('.era-ribbon')),
+        hasShowcase: Boolean(document.getElementById('showcase')),
+      })`);
+      if (!eraRes.hasToolkit || !eraRes.hasAtlas || !eraRes.hasCatalog || !eraRes.hasTransPng || eraRes.hasRibbon) {
+        failures.push(`[Era Hub /${era}/] layout check failed: ${JSON.stringify(eraRes)}`);
+      }
+      if (era === 'ut99' && !eraRes.hasShowcase) failures.push('[Era Hub /ut99/] missing #showcase Films & Community section');
+      if (pageErrors.length) failures.push(`[Era Hub /${era}/] JS errors: ${pageErrors.join('; ')}`);
+    }
+    console.log('[Era Hubs] Verified all 6 upgraded era showcase pages');
+
+    // 4a-4. Verify transparent PNG export controls exist across all 6 Map Atlases
     for (const era of ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4']) {
       await send('Page.navigate', { url: `${baseUrl}/map-atlas/${era}/` });
       await new Promise((r) => setTimeout(r, 420));
@@ -358,33 +377,27 @@ async function main() {
     }
     console.log('[Atlas Transparent PNG] Verified all 5 transparent PNG controls across all 6 eras');
 
-    // 4b. Warp Console focus & typing test on Home and Map Atlas UT99
-    for (const route of ['', 'map-atlas/ut99/']) {
-      await send('Page.navigate', { url: `${baseUrl}/${route}` });
-      await new Promise((r) => setTimeout(r, 500));
-      // Focus launcher button first so we can verify focus restore on Escape
-      await evalJs(`document.querySelector('[data-pnav-warp]')?.focus()`);
-      await send('Input.dispatchKeyEvent', { type: 'keyDown', modifiers: 2, key: 'k', code: 'KeyK', windowsVirtualKeyCode: 75 });
-      await send('Input.dispatchKeyEvent', { type: 'keyUp', modifiers: 2, key: 'k', code: 'KeyK', windowsVirtualKeyCode: 75 });
-      await new Promise((r) => setTimeout(r, 250));
-      await send('Input.insertText', { text: '50 caps' });
-      await new Promise((r) => setTimeout(r, 150));
-      const warpRes = await evalJs(`(() => ({
-        activeId: document.activeElement?.id || '',
-        val: document.getElementById('pnavWarpInput')?.value || '',
-        has50Caps: Boolean(document.querySelector('#pnavWarpList')?.textContent?.includes('50 Caps'))
-      }))()`);
-      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-      await new Promise((r) => setTimeout(r, 250));
-      const restored = await evalJs(`Boolean(document.activeElement?.hasAttribute('data-pnav-warp'))`);
-      console.log(`[Warp /${route}]`, JSON.stringify({ ...warpRes, restored }));
-      if (warpRes.activeId !== 'pnavWarpInput' || warpRes.val !== '50 caps') {
-        failures.push(`Warp Console typing failed on /${route}: ${JSON.stringify(warpRes)}`);
-      }
-      if (!warpRes.has50Caps) failures.push(`Warp Console missing 50 Caps item on /${route}`);
-      if (!restored) failures.push(`Warp Console did not restore focus on Escape on /${route}`);
+    // 4b. Overhauled /insights/ 5-view workspace & 6-Era Matrix verification
+    ghApiHits.length = 0;
+    pageErrors.length = 0;
+    await send('Page.navigate', { url: `${baseUrl}/insights/` });
+    await new Promise((r) => setTimeout(r, 650));
+    const insViews = [];
+    for (const v of ['overview', 'eras', 'audience', 'growth', 'audit']) {
+      await evalJs(`document.querySelector('#viewNav [data-view="${v}"]')?.click()`);
+      await new Promise((r) => setTimeout(r, 120));
+      const active = await evalJs(`document.querySelector('[data-view-pane="${v}"]')?.classList.contains('is-active')`);
+      insViews.push([v, active]);
+      if (!active) failures.push(`/insights/ view switch failed for ${v}`);
     }
+    const insCheck = await evalJs(`({
+      title: document.getElementById('viewHeading')?.textContent,
+      auditBadge: document.getElementById('auditSummaryBadge')?.textContent,
+      dlVal: document.getElementById('kpiDownloadsValue')?.textContent,
+    })`);
+    console.log('[Insights Workspace]', JSON.stringify({ views: insViews.length, ...insCheck }));
+    if (pageErrors.length) failures.push(`/insights/ JS errors: ${pageErrors.join('; ')}`);
+    if (ghApiHits.length) failures.push(`/insights/ hit api.github.com on initial load: ${ghApiHits.join(', ')}`);
 
     // 4c. Discord deep link scroll test
     await send('Page.navigate', { url: `${baseUrl}/discords/#gibblets` });

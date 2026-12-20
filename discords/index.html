@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../assets/css/portal-nav.css?v=4">
+  <link rel="stylesheet" href="../assets/css/portal-nav.css?v=6">
 </head>
 <body data-portal-page="discords" data-portal-root="../">
   <a class="skip" href="#directory">Skip to directory</a>
@@ -40,12 +40,7 @@
         <a href="#portals">Web Portals</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Portals — open bustacell portal menu">
-          <span class="pnav-gem" aria-hidden="true"></span>
-          <span class="pnav-label">Portals</span>
-          <span class="pnav-caret" aria-hidden="true">▾</span>
-        </button>
-        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+        <button type="button" class="snav-mobile-btn" data-pnav-open aria-label="Open navigation menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg></button>
         <button class="btn btn-blurple btn-sm" id="btnLivePulse" type="button" title="Refresh live online &amp; member counts directly from Discord">
           <span class="pulse-ico" aria-hidden="true">↻</span>
           <span id="livePulseLabel">Live Pulse</span>
@@ -303,7 +298,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js" defer></script>
-  <script src="../assets/js/portal-nav.js?v=11" defer></script>
+  <script src="../assets/js/portal-nav.js?v=12" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>

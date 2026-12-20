@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=3">
   <link rel="stylesheet" href="styles.css?v=3">
-  <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=4">
+  <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=6">
 </head>
 <body class="theme-ut4" data-portal-page="map-atlas-ut4" data-portal-root="../../">
   <a class="skip" href="#top">Skip to content</a>
@@ -41,18 +41,8 @@
         <a href="#toolkit">Toolkit</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Portals — open bustacell portal menu">
-          <span class="pnav-gem" aria-hidden="true"></span>
-          <span class="pnav-label">Portals</span>
-          <span class="pnav-caret" aria-hidden="true">▾</span>
-        </button>
-        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+        <button type="button" class="snav-mobile-btn" data-pnav-open aria-label="Open navigation menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg></button>
         <a class="btn btn-ghost btn-sm" href="../" title="Map Atlas Hub (All 6 Unreal Eras)">← Atlas Hub</a>
-        <a class="btn btn-glass btn-sm" href="../unreal/" title="Switch to Unreal (1998) Map Atlas">Unreal</a>
-        <a class="btn btn-glass btn-sm" href="../ut99/" title="Switch to UT99 Map Atlas">UT99</a>
-        <a class="btn btn-glass btn-sm" href="../ut2003/" title="Switch to UT2003 Map Atlas">UT2003</a>
-        <a class="btn btn-glass btn-sm" href="../ut2004/" title="Switch to UT2004 Map Atlas">UT2004</a>
-        <a class="btn btn-glass btn-sm" href="../ut3/" title="Switch to UT3 Map Atlas">UT3</a>
         <button class="btn btn-ghost btn-sm" id="btnSurpriseTop" type="button" title="Load a random UT4 map">✦ Random</button>
         <button class="btn btn-emerald btn-sm" id="btnOpenExportTop" type="button" title="Export maps as SVG, PNG, or batch ZIP">⬇ Export</button>
       </div>
@@ -632,8 +622,6 @@
       </div>
       <div class="footer-right">
         <a class="btn btn-ghost btn-sm" href="../">← Atlas Hub</a>
-        <a class="btn btn-glass btn-sm" href="../ut99/">UT99</a>
-        <a class="btn btn-glass btn-sm" href="../ut2004/">UT2004</a>
         <a class="btn btn-ghost btn-sm" href="../../">Portal Home</a>
         <a class="btn btn-ghost btn-sm" href="#top">Back to top ↑</a>
       </div>
@@ -765,7 +753,7 @@
   <script src="../symbols.js?v=2" defer></script>
   <script src="../map3d.js?v=1" defer></script>
   <script src="app.js?v=3" defer></script>
-  <script src="../../assets/js/portal-nav.js?v=11" defer></script>
+  <script src="../../assets/js/portal-nav.js?v=12" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>
