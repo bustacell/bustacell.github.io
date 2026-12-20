@@ -1945,6 +1945,14 @@ body.is-godmode .hero-chamber {
 .foley-pad:active { transform: translateY(1px); }
 
 /* Community Discord Constellation */
+.act-community {
+  background: var(--obsidian);
+}
+.act-community .community-band {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 .community-band {
   margin-top: clamp(56px, 7vw, 92px);
   padding-top: clamp(44px, 5vw, 68px);
@@ -2048,6 +2056,67 @@ body.is-godmode .hero-chamber {
 .site-footer {
   background: #040406;
   padding: 56px 0 42px;
+}
+.sister-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 1px solid rgba(255, 140, 56, 0.34);
+  border-left: 3px solid #ff8c38;
+  background: linear-gradient(90deg, rgba(255, 140, 56, 0.08), rgba(244, 114, 182, 0.04) 55%, rgba(243, 239, 230, 0.015));
+  margin-bottom: 18px;
+}
+.sister-strip-copy {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+.sister-strip-copy p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--bone-muted);
+  overflow-wrap: anywhere;
+}
+.sister-strip-copy strong {
+  color: var(--bone);
+  font-weight: 600;
+}
+.sister-strip-copy a {
+  color: #ffb074;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 176, 116, 0.35);
+}
+.sister-strip-copy a:hover {
+  color: var(--bone);
+  border-bottom-color: var(--bone);
+}
+.sister-strip-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sister-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-strong);
+  background: rgba(9, 10, 14, 0.9);
+  color: var(--bone);
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  max-width: 100%;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+.sister-chip:hover {
+  border-color: #ff8c38;
+  background: rgba(255, 140, 56, 0.14);
+  color: #ffd382;
 }
 .console-cta-strip {
   display: flex;
@@ -2245,6 +2314,8 @@ body.is-godmode .hero-chamber {
   .mod-cmd { grid-column: 2; justify-self: start; }
   .bot-dossier-col { padding: 18px 16px; }
   .pill-group { flex-wrap: wrap; }
+  .sister-strip, .console-cta-strip { padding: 16px; }
+  .sister-chip { white-space: normal; height: auto; padding: 8px 11px; line-height: 1.3; }
 }
 
 

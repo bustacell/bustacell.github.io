@@ -8,10 +8,11 @@
  *  1. Mobile overflow & header bounds at 320px, 375px, 390px across all routes
  *  2. Zero uncaught JS exceptions on initial load
  *  3. Warp Console (Ctrl+K) focus, typing, 50 Caps availability, and Escape focus restore
- *  4. 50 Caps removed from Home main tile & Portals drawer, present in Home footer & Warp Console
+ *  4. Home assertions: #bots, #audio, #btnTopAudio, #race removed; #community & sister-site link present; 50 Caps in footer & Warp Console
  *  5. Discord fragment deep-links (#gibblets) scroll to card after async JSON render
  *  6. Cached data/releases.json loads on /, /toolkit/, /toolkit/ut99/ without hitting api.github.com
  *  7. Map Atlas SVG catalog presence & LF-normalized byte sizes
+ *  8. All 15 redirect stubs (bots/, bots/<era>/, sounds/, sounds/<era>/, audio/) point to unreal-observatory.github.io and preserve location.hash
  */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -55,24 +56,44 @@ const ROUTES = [
   'map-atlas/ut3/',
   'map-atlas/ut4/',
   '50-caps-one-race/',
-  'bots/',
-  'bots/unreal/',
-  'bots/ut99/',
-  'bots/ut2003/',
-  'bots/ut2004/',
-  'bots/ut3/',
-  'bots/ut4/',
-  'sounds/',
-  'sounds/unreal/',
-  'sounds/ut99/',
-  'sounds/ut2003/',
-  'sounds/ut2004/',
-  'sounds/ut3/',
-  'sounds/ut4/',
   'discords/',
   'insights/',
   'youtube/',
 ];
+
+const REDIRECT_STUBS = [
+  ['bots/index.html', 'https://unreal-observatory.github.io/bots/'],
+  ['bots/unreal/index.html', 'https://unreal-observatory.github.io/bots/unreal/'],
+  ['bots/ut99/index.html', 'https://unreal-observatory.github.io/bots/ut99/'],
+  ['bots/ut2003/index.html', 'https://unreal-observatory.github.io/bots/ut2003/'],
+  ['bots/ut2004/index.html', 'https://unreal-observatory.github.io/bots/ut2004/'],
+  ['bots/ut3/index.html', 'https://unreal-observatory.github.io/bots/ut3/'],
+  ['bots/ut4/index.html', 'https://unreal-observatory.github.io/bots/ut4/'],
+  ['sounds/index.html', 'https://unreal-observatory.github.io/sounds/'],
+  ['sounds/unreal/index.html', 'https://unreal-observatory.github.io/sounds/unreal/'],
+  ['sounds/ut99/index.html', 'https://unreal-observatory.github.io/sounds/ut99/'],
+  ['sounds/ut2003/index.html', 'https://unreal-observatory.github.io/sounds/ut2003/'],
+  ['sounds/ut2004/index.html', 'https://unreal-observatory.github.io/sounds/ut2004/'],
+  ['sounds/ut3/index.html', 'https://unreal-observatory.github.io/sounds/ut3/'],
+  ['sounds/ut4/index.html', 'https://unreal-observatory.github.io/sounds/ut4/'],
+  ['audio/index.html', 'https://unreal-observatory.github.io/sounds/'],
+];
+
+function checkRedirectStubs() {
+  const issues = [];
+  for (const [rel, target] of REDIRECT_STUBS) {
+    const fp = path.join(ROOT, rel);
+    if (!fs.existsSync(fp)) {
+      issues.push(`Missing redirect stub: ${rel}`);
+      continue;
+    }
+    const html = fs.readFileSync(fp, 'utf8');
+    if (!html.includes(target)) issues.push(`${rel} does not reference target ${target}`);
+    if (!html.includes('location.hash')) issues.push(`${rel} does not preserve location.hash`);
+    if (!html.includes('noindex')) issues.push(`${rel} missing noindex meta`);
+  }
+  return { total: REDIRECT_STUBS.length, issues };
+}
 
 function findChrome() {
   const candidates = [
@@ -131,6 +152,11 @@ async function main() {
   if (svgRes.missing > 0 || svgRes.sizeMismatch > 0) {
     failures.push(`SVG catalog issues: missing=${svgRes.missing}, sizeMismatch=${svgRes.sizeMismatch}`);
   }
+
+  // 1b. Static redirect stubs check (15 stubs for moved Bots & Audio Observatory)
+  const stubRes = checkRedirectStubs();
+  console.log(`[Redirects] Verified ${stubRes.total - stubRes.issues.length}/${stubRes.total} redirect stubs -> unreal-observatory.github.io`);
+  for (const issue of stubRes.issues) failures.push(`[Redirect] ${issue}`);
 
   // 2. Start local static server
   const server = http.createServer((req, res) => {
@@ -257,21 +283,31 @@ async function main() {
     // 4. Desktop interactive checks: Warp Console focus, 50 Caps placement, cached releases, Discord deep link
     await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 
-    // 4a. Home checks: 50 Caps removed from main tile & Portals drawer, present in footer & Warp Console; cached release works with 0 api.github.com calls
+    // 4a. Home checks: Bots/Audio/Race removed, #community & sister-site link present, 50 Caps in footer & Warp Console, cached releases work with 0 api.github.com calls
     ghApiHits.length = 0;
     await send('Page.navigate', { url: `${baseUrl}/` });
     await new Promise((r) => setTimeout(r, 600));
     const homeCheck = await evalJs(`(() => {
       const hasRaceSection = Boolean(document.getElementById('race'));
+      const hasBotsSection = Boolean(document.getElementById('bots'));
+      const hasAudioSection = Boolean(document.getElementById('audio'));
+      const hasTopAudioBtn = Boolean(document.getElementById('btnTopAudio'));
+      const hasCommunitySection = Boolean(document.getElementById('community'));
+      const hasSisterLink = Boolean(document.querySelector('a[href="https://unreal-observatory.github.io/"]'));
       const hasHeaderRace = Boolean(document.querySelector('.header-nav a[href*="50-caps-one-race"]'));
       const hasFooterRace = Boolean(document.querySelector('footer a[href*="50-caps-one-race"]'));
       const hasDrawerRace = Boolean(document.querySelector('#pnavDrawer a[href*="50-caps-one-race"]'));
       const heroVer = document.getElementById('heroToolkitVer')?.textContent?.trim() || '';
       const dlHref = document.querySelector('[data-toolkit-dl]')?.getAttribute('href') || '';
-      return { hasRaceSection, hasHeaderRace, hasFooterRace, hasDrawerRace, heroVer, dlHref };
+      return { hasRaceSection, hasBotsSection, hasAudioSection, hasTopAudioBtn, hasCommunitySection, hasSisterLink, hasHeaderRace, hasFooterRace, hasDrawerRace, heroVer, dlHref };
     })()`);
     console.log('[Home]', JSON.stringify(homeCheck));
     if (homeCheck.hasRaceSection) failures.push('Home still has #race section');
+    if (homeCheck.hasBotsSection) failures.push('Home still has #bots section');
+    if (homeCheck.hasAudioSection) failures.push('Home still has #audio section');
+    if (homeCheck.hasTopAudioBtn) failures.push('Home still has #btnTopAudio button');
+    if (!homeCheck.hasCommunitySection) failures.push('Home is missing #community Discord directory section');
+    if (!homeCheck.hasSisterLink) failures.push('Home is missing sister-site link to https://unreal-observatory.github.io/');
     if (homeCheck.hasHeaderRace) failures.push('Home header nav still links to 50-caps-one-race');
     if (!homeCheck.hasFooterRace) failures.push('Home footer is missing 50-caps-one-race text link');
     if (homeCheck.hasDrawerRace) failures.push('Portals drawer still includes 50-caps-one-race');

@@ -1,11 +1,9 @@
 /* bustacell.github.io — Architectural Exhibition Engine
- * 100% Real UT99 Assets & Live Data:
+ * 100% Real Unreal Assets & Live Data:
  *  - Act I:   Full-bleed WebGL 3D .m3d.gz BSP Monument + Z-Slice Cutaway + 3D Actor HUD
- *  - Act II:  UT99 AI Toolkit Interactive Switchboard + Live GitHub Releases API
+ *  - Act II:  Unreal AI Toolkits Interactive Switchboard + Cached GitHub Releases
  *  - Act III: Archival Vellum / Cyanotype Blueprint Plate + Real UU Coordinate Crosshair + JSON Specs
- *  - Act IV:  50 Caps, One Race Live 3D Elevation & 2D Telemetry + Interactive Scrubber
- *  - Act V:   Real Textured WebGL 3D UTBotStage across all 5 LodMesh classes + Real Voice Pack Taunts
- *  - Act VI:  Real .umx Web Audio FFT/Oscilloscope Deck + Announcer Foley + Verified Discord Network
+ *  - Act IV:  Verified UT99 Discord Constellation
  *  - Global:  UT99 Console (~ / ⌘K), Slomo, Godmode, Konami Code, Triple-Click Easter Eggs
  */
 (() => {
@@ -69,292 +67,8 @@
     setTimeout(() => ring.remove(), 760);
   }
 
-  function fmtTime(sec) {
-    const s = Math.max(0, Math.floor(sec || 0));
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return `${m}:${r < 10 ? "0" : ""}${r}`;
-  }
-
   /* =========================================================================
-   * 1. REAL 6-ERA WEB AUDIO ENGINE + DUAL FFT / OSCILLOSCOPE + HUB-INDEX.JSON
-   * ========================================================================= */
-  const CURATED_PICKS = [
-    ["ut99",   "foregone"],
-    ["unreal", "dusk"],
-    ["ut99",   "godown"],
-    ["ut2003", "kr-ut2003-menu"],
-    ["ut2004", "kr-ut2004-menu"],
-    ["ut2004", "kr-hyperblast-redux"],
-    ["ut3",    "ut2007menu01"],
-    ["ut4",    "foregone"],
-  ];
-  let tracks = [
-    { id: "foregone", era: "ut99", eraLabel: "UT99", accent: "#f4b740", title: "Foregone Destruction", composer: "Michiel van den Bos", duration: 251, audio: "sounds/ut99/audio/music/foregone.mp3", maps: ["CTF-Face", "CTF-EternalCave"], wave: [] },
-    { id: "dusk", era: "unreal", eraLabel: "1998", accent: "#7fe3c8", title: "Dusk Horizon", composer: "Alexander Brandon", duration: 150, audio: "sounds/unreal/audio/music/dusk.m4a", maps: ["NyLeve"], wave: [] },
-    { id: "godown", era: "ut99", eraLabel: "UT99", accent: "#f4b740", title: "Go Down", composer: "Alexander Brandon", duration: 181, audio: "sounds/ut99/audio/music/godown.mp3", maps: ["DM-Deck16]["], wave: [] },
-    { id: "kr-ut2003-menu", era: "ut2003", eraLabel: "UT2003", accent: "#b57dff", title: "UT2003 Main Menu", composer: "Kevin Riepl", duration: 130, audio: "sounds/ut2003/audio/music/kr-ut2003-menu.m4a", maps: [], wave: [] },
-    { id: "kr-ut2004-menu", era: "ut2004", eraLabel: "UT2004", accent: "#38b6ff", title: "UT2004 Main Theme", composer: "Kevin Riepl", duration: 158, audio: "sounds/ut2004/audio/music/kr-ut2004-menu.m4a", maps: [], wave: [] },
-    { id: "kr-hyperblast-redux", era: "ut2004", eraLabel: "UT2004", accent: "#38b6ff", title: "HyperBlast Redux", composer: "Kevin Riepl", duration: 196, audio: "sounds/ut2004/audio/music/kr-hyperblast-redux.m4a", maps: ["DM-Deck17"], wave: [] },
-    { id: "ut2007menu01", era: "ut3", eraLabel: "UT3", accent: "#ff7b29", title: "UT3 Main Theme", composer: "Jesper Kyd & Rom Di Prisco", duration: 188, audio: "sounds/ut3/audio/music/ut2007menu01.m4a", maps: [], wave: [] },
-    { id: "foregone4", era: "ut4", eraLabel: "UT4", accent: "#2ee68a", title: "Foregone Destruction (UT4)", composer: "Michiel van den Bos / Rom Di Prisco", duration: 220, audio: "sounds/ut4/audio/music/foregone.m4a", maps: ["CTF-Face"], wave: [] },
-  ];
-
-  const SFX_CLIPS = {
-    firstblood: { src: "sounds/ut99/audio/announcer/firstblood.mp3", label: "FIRST BLOOD! (UT99)" },
-    headshot: { src: "sounds/ut99/audio/announcer/headshot.mp3", label: "HEADSHOT! (UT99)" },
-    monsterkill: { src: "sounds/ut99/audio/announcer/monsterkill.mp3", label: "M-M-M-MONSTER KILL!! (UT99)" },
-    godlike: { src: "sounds/ut99/audio/announcer/godlike.mp3", label: "GODLIKE! (UT99)" },
-    godlike3: { src: "sounds/ut3/audio/announcer/godlike.mp3", label: "GODLIKE! (UT3)" },
-    wickedsick: { src: "sounds/ut2003/audio/announcer/sexy/wickedsick.mp3", label: "WICKED SICK! (UT2004 SEXY)" },
-    skaarj: { src: "sounds/unreal/audio/announcer/skaarj-roar.mp3", label: "SKAARJ WARRIOR ROAR (UNREAL '98)" },
-    unstoppable: { src: "sounds/ut99/audio/announcer/unstoppable.mp3", label: "UNSTOPPABLE!" },
-    rampage: { src: "sounds/ut99/audio/announcer/rampage.mp3", label: "RAMPAGE!" },
-    shock: { src: "sounds/ut99/audio/sfx/shock-combo.mp3", label: "ASMD SHOCK COMBO!" },
-    darkwalker: { src: "sounds/ut3/audio/sfx/darkwalker-horn.mp3", label: "NECRIS DARKWALKER HORN (UT3)" },
-    redeemer: { src: "sounds/ut99/audio/sfx/redeemer-nuke.mp3", label: "REDEEMER DETONATED!" },
-    warp: { src: "sounds/ut99/audio/sfx/trans-warp.mp3", label: "" },
-    beep: { src: "sounds/ut99/audio/sfx/chat-beep.mp3", label: "" },
-  };
-
-  let trackIdx = 0;
-  let audioEl = null;
-  let audioCtx = null;
-  let analyser = null;
-  let fftFreq = null;
-  let fftWave = null;
-  let isMusicPlaying = false;
-  let sfxEnabled = false;
-  let sfxEnergy = 0;
-
-  const topAudioBtn = $("#btnTopAudio");
-  const topAudioLabel = $("#topAudioLabel");
-  const deckPlayBtn = $("#btnAudioPlay");
-  const deckTrackName = $("#audioTrackName");
-  const deckTrackSub = $("#audioTrackSub");
-  const audioTimeReadout = $("#audioTimeReadout");
-  const trackListEl = $("#sonicTrackList");
-
-  function ensureAudioGraph() {
-    if (!audioEl) {
-      audioEl = new Audio();
-      audioEl.crossOrigin = "anonymous";
-      audioEl.loop = true;
-      audioEl.volume = 0.56;
-      audioEl.src = tracks[trackIdx].audio;
-    }
-    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AC();
-      const srcNode = audioCtx.createMediaElementSource(audioEl);
-      analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 256;
-      analyser.smoothingTimeConstant = 0.8;
-      srcNode.connect(analyser);
-      analyser.connect(audioCtx.destination);
-      fftFreq = new Uint8Array(analyser.frequencyBinCount);
-      fftWave = new Uint8Array(analyser.fftSize);
-    }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
-    }
-  }
-
-  function renderTrackRack() {
-    if (!trackListEl) return;
-    trackListEl.innerHTML = tracks
-      .map((t, i) => {
-        const w = (t.wave && t.wave.length ? t.wave : Array.from({ length: 24 }, (_, k) => 0.25 + 0.65 * Math.abs(Math.sin(k * 0.45 + i)))).slice(0, 24);
-        const bars = w.map((v) => `<i style="height:${Math.max(18, Math.round(v * 100))}%"></i>`).join("");
-        const col = t.accent || "#f4b740";
-        return `
-          <button type="button" class="track-btn${i === trackIdx ? " is-active" : ""}" data-track-idx="${i}" style="--tr-col:${esc(col)}">
-            <div class="track-btn-top">
-              <b><i class="tr-era-dot" aria-hidden="true"></i>${esc(t.title)}</b>
-              <span>${esc(t.eraLabel || "UT99")} · ${fmtTime(t.duration)}</span>
-            </div>
-            <div class="track-wave" aria-hidden="true">${bars}</div>
-          </button>`;
-      })
-      .join("");
-    $$("[data-track-idx]", trackListEl).forEach((btn) => {
-      btn.addEventListener("click", () => playTrack(Number(btn.dataset.trackIdx)));
-    });
-  }
-
-  function syncAudioUi() {
-    const t = tracks[trackIdx] || tracks[0];
-    if (deckTrackName) deckTrackName.textContent = t.title;
-    if (deckTrackSub) {
-      const maps = (t.maps || []).slice(0, 2).map((m) => (typeof m === "string" ? m : m.name)).filter(Boolean).join(" · ");
-      deckTrackSub.textContent = `${t.eraLabel || "UT99"} · ${t.composer || "Unreal OST"}${maps ? " · " + maps : ""} · ${fmtTime(t.duration)}`;
-    }
-    if (deckPlayBtn) deckPlayBtn.textContent = isMusicPlaying ? "❚❚" : "▶";
-    if (topAudioBtn) topAudioBtn.classList.toggle("is-playing", isMusicPlaying);
-    if (topAudioLabel) topAudioLabel.textContent = isMusicPlaying ? t.title : "OST · Foregone";
-    $$("[data-track-idx]").forEach((b) => b.classList.toggle("is-active", Number(b.dataset.trackIdx) === trackIdx));
-  }
-
-  function playTrack(idx) {
-    trackIdx = ((idx % tracks.length) + tracks.length) % tracks.length;
-    ensureAudioGraph();
-    const t = tracks[trackIdx];
-    if (!audioEl.src.endsWith(t.audio)) {
-      audioEl.src = t.audio;
-    }
-    sfxEnabled = true;
-    audioEl.play().then(() => {
-      isMusicPlaying = true;
-      syncAudioUi();
-      showToast("♪ NOW PLAYING · " + t.title);
-    }).catch(() => {
-      isMusicPlaying = false;
-      syncAudioUi();
-    });
-  }
-
-  function toggleMusic() {
-    if (isMusicPlaying && audioEl) {
-      audioEl.pause();
-      isMusicPlaying = false;
-      syncAudioUi();
-    } else {
-      playTrack(trackIdx);
-    }
-  }
-
-  function playSfx(key, silentToast = false) {
-    const clip = SFX_CLIPS[key];
-    if (!clip) return;
-    try {
-      const a = new Audio(clip.src);
-      a.volume = key === "beep" || key === "warp" ? 0.34 : 0.72;
-      a.play().catch(() => {});
-    } catch { /* ignore */ }
-    sfxEnergy = 1.0;
-    if (key === "shock") fireShockwave(false);
-    if (key === "redeemer") fireShockwave(true);
-    if (!silentToast && clip.label) showToast(clip.label);
-  }
-
-  if (topAudioBtn) topAudioBtn.addEventListener("click", toggleMusic);
-  if (deckPlayBtn) deckPlayBtn.addEventListener("click", toggleMusic);
-  $$("[data-sfx]").forEach((b) =>
-    b.addEventListener("click", () => {
-      sfxEnabled = true;
-      playSfx(b.dataset.sfx);
-    })
-  );
-
-  fetch("sounds/data/hub-index.json?v=1")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((d) => {
-      if (!d || !Array.isArray(d.tracks)) return;
-      const picked = CURATED_PICKS
-        .map(([era, id]) => d.tracks.find((t) => t.era === era && t.id === id))
-        .filter(Boolean);
-      if (picked.length) {
-        tracks = picked.map((t) => ({
-          ...t,
-          id: t.era === "ut4" && t.id === "foregone" ? "foregone4" : t.id,
-          audio: t.audio.startsWith("sounds/") ? t.audio : "sounds/" + t.audio,
-        }));
-      }
-      renderTrackRack();
-      syncAudioUi();
-    })
-    .catch(() => {
-      renderTrackRack();
-      syncAudioUi();
-    });
-
-  // Dual-Layer FFT Spectrum + Waveform Oscilloscope
-  const fftCanvas = $("#fftCanvas");
-  const fftCtx = fftCanvas ? fftCanvas.getContext("2d") : null;
-  function drawSonicCanvas(nowSec, dt) {
-    if (!fftCtx || !fftCanvas) return;
-    sfxEnergy = Math.max(0, sfxEnergy - dt * 1.4);
-
-    if (audioTimeReadout) {
-      const t = tracks[trackIdx] || tracks[0];
-      const cur = audioEl ? audioEl.currentTime : 0;
-      audioTimeReadout.textContent = `${fmtTime(cur)} / ${fmtTime(t.duration)}`;
-    }
-
-    const rect = fftCanvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(1, Math.round(rect.width * dpr));
-    const h = Math.max(1, Math.round(rect.height * dpr));
-    if (fftCanvas.width !== w || fftCanvas.height !== h) {
-      fftCanvas.width = w;
-      fftCanvas.height = h;
-    }
-    fftCtx.clearRect(0, 0, w, h);
-
-    // Subtle precision grid
-    fftCtx.strokeStyle = "rgba(243, 239, 230, 0.055)";
-    fftCtx.lineWidth = 1;
-    for (let i = 1; i < 4; i++) {
-      const y = (h / 4) * i;
-      fftCtx.beginPath();
-      fftCtx.moveTo(0, y);
-      fftCtx.lineTo(w, y);
-      fftCtx.stroke();
-    }
-
-    const live = !!(analyser && fftFreq && isMusicPlaying);
-    if (live) {
-      analyser.getByteFrequencyData(fftFreq);
-      analyser.getByteTimeDomainData(fftWave);
-    }
-
-    // Layer 1: Spectrum Bars
-    const bars = 64;
-    const gap = Math.max(2, Math.round(w * 0.004));
-    const bw = (w - gap * (bars - 1)) / bars;
-    for (let i = 0; i < bars; i++) {
-      let amp;
-      if (live) {
-        const bin = Math.min(fftFreq.length - 1, Math.floor((i / bars) * (fftFreq.length * 0.72)));
-        amp = fftFreq[bin] / 255;
-      } else {
-        const wave = Math.abs(Math.sin(nowSec * 1.35 + i * 0.22) * Math.cos(i * 0.09 - nowSec * 0.55));
-        amp = 0.08 + wave * (0.14 + sfxEnergy * 0.55);
-      }
-      const bh = Math.max(3 * dpr, amp * (h * 0.86));
-      const x = i * (bw + gap);
-      const y = h - bh;
-      const frac = i / (bars - 1);
-      const grad = fftCtx.createLinearGradient(0, h, 0, y);
-      grad.addColorStop(0, frac < 0.55 ? "rgba(242, 169, 59, 0.75)" : "rgba(62, 232, 255, 0.72)");
-      grad.addColorStop(1, frac < 0.55 ? "rgba(255, 211, 130, 0.95)" : "rgba(180, 245, 255, 0.95)");
-      fftCtx.fillStyle = grad;
-      fftCtx.fillRect(x, y, bw, bh);
-    }
-
-    // Layer 2: Glowing Oscilloscope Ribbon
-    fftCtx.beginPath();
-    const pts = 96;
-    for (let i = 0; i < pts; i++) {
-      const x = (i / (pts - 1)) * w;
-      let normY = 0;
-      if (live && fftWave) {
-        const idx = Math.floor((i / pts) * fftWave.length);
-        normY = (fftWave[idx] - 128) / 128;
-      } else {
-        normY = Math.sin(nowSec * 2.4 + i * 0.19) * (0.08 + sfxEnergy * 0.28) * Math.sin((i / pts) * Math.PI);
-      }
-      const y = h * 0.36 + normY * h * 0.26;
-      if (i === 0) fftCtx.moveTo(x, y);
-      else fftCtx.lineTo(x, y);
-    }
-    fftCtx.strokeStyle = "rgba(62, 232, 255, 0.75)";
-    fftCtx.lineWidth = 1.6 * dpr;
-    fftCtx.stroke();
-  }
-
-  /* =========================================================================
-   * 2. ACT I — FULL-BLEED LIVE WEBGL 3D .UNR MONUMENT + Z-SLICE + ACTOR HUD
+   * 1. ACT I — FULL-BLEED LIVE WEBGL 3D .UNR MONUMENT + Z-SLICE + ACTOR HUD
    * ========================================================================= */
   const HERO_ARENAS = {
     "ctf-face": {
@@ -655,7 +369,6 @@
 
     $$("[data-hero-map]").forEach((b) =>
       b.addEventListener("click", () => {
-        if (sfxEnabled) playSfx("beep", true);
         loadHeroArena(b.dataset.heroMap);
       })
     );
@@ -1203,182 +916,7 @@
   }
 
   /* =========================================================================
-   * 6. ACT V — 6-ERA LIVE WEBGL 3D BOT SPECIMEN CHAMBER (UTBotStage)
-   * ========================================================================= */
-  const ERA_RIG_LABELS = {
-    unreal: "1998 · UE1 Vertex Morph",
-    ut99:   "1999 · UE1 LODMesh",
-    ut2003: "2002 · UE2 Skeletal",
-    ut2004: "2004 · UE2 Skeletal",
-    ut3:    "2007 · UE3 Modular Armor",
-    ut4:    "UE4 · C++ Skeletal",
-  };
-
-  const botGlCanvas = $("#botGlCanvas");
-  const botRosterEl = $("#botRoster");
-  const botAnimGroup = $("#botAnimGroup");
-  let botStage = null;
-  let featuredBots = [];
-  let activeBot = null;
-
-  function renderBotAnimButtons(seqs, activeSeqId) {
-    if (!botAnimGroup || !Array.isArray(seqs) || !seqs.length) return;
-    const shown = seqs.slice(0, 5);
-    botAnimGroup.innerHTML = shown
-      .map(
-        (s) =>
-          `<button type="button" class="seg-btn${s.id === activeSeqId ? " is-active" : ""}" data-bot-anim="${esc(s.id)}">${esc(s.label || s.id)}</button>`
-      )
-      .join("");
-    $$("[data-bot-anim]", botAnimGroup).forEach((b) =>
-      b.addEventListener("click", () => {
-        if (!botStage) return;
-        botStage.setAnimation(b.dataset.botAnim);
-        $$("[data-bot-anim]", botAnimGroup).forEach((x) => x.classList.toggle("is-active", x === b));
-      })
-    );
-  }
-
-  if (botGlCanvas && window.UTBotStage) {
-    botStage = new window.UTBotStage(botGlCanvas, {
-      assetBase: "bots/ut99/",
-      initialYaw: -0.38,
-      initialPitch: 0.08,
-      initialDist: 3.1,
-      turntable: !reduceMotion,
-      turntableSpeed: 0.36,
-      mode: 0,
-      onSeqsReady: (seqs, activeId) => renderBotAnimButtons(seqs, activeId),
-    });
-  }
-
-  function resolveBotAudioUrl(rel) {
-    if (!rel) return "";
-    if (rel.startsWith("../")) return rel.slice(3); // e.g. ../sounds/ut99/... -> sounds/ut99/...
-    if (rel.startsWith("bots/") || rel.startsWith("sounds/")) return rel;
-    return "bots/" + rel;
-  }
-
-  function selectSpecimen(bot) {
-    if (!bot) return;
-    activeBot = bot;
-    const col = bot.accent || "#f4b740";
-    if (botStage) botStage.loadBot(bot, "bots/" + bot.assetBase);
-
-    if ($("#botMeshTag")) $("#botMeshTag").textContent = `${String(bot.eraLabel || "UT99").toUpperCase()} // ${String(bot.mesh || "3D").toUpperCase()}`;
-    if ($("#botPortrait")) {
-      $("#botPortrait").src = "bots/" + bot.portraitImg;
-      $("#botPortrait").alt = `${bot.name} portrait`;
-    }
-    if ($("#botFaction")) $("#botFaction").textContent = `${String(bot.team || bot.eraLabel || "").toUpperCase()} · ${String(bot.classification || "").toUpperCase()}`;
-    if ($("#botName")) $("#botName").textContent = bot.name;
-    if ($("#botBio")) $("#botBio").textContent = bot.bio || "";
-
-    const st = bot._stats || {};
-    const acc = Math.round((st.accuracy ?? 0.88) * 100);
-    const mob = Math.round((st.mobility ?? st.aggression ?? 0.78) * 100);
-    if ($("#botAccVal")) $("#botAccVal").textContent = acc + "%";
-    if ($("#botAccBar")) {
-      $("#botAccBar").style.width = acc + "%";
-      $("#botAccBar").style.background = col;
-    }
-    if ($("#botStrVal")) $("#botStrVal").textContent = mob + "%";
-    if ($("#botStrBar")) $("#botStrBar").style.width = mob + "%";
-    if ($("#botFavVal")) $("#botFavVal").textContent = bot._favWeapon || "Adaptive (All)";
-    if ($("#botVoiceVal")) $("#botVoiceVal").textContent = ERA_RIG_LABELS[bot.era] || bot.eraLabel;
-
-    if ($("#botInspectRow")) $("#botInspectRow").style.setProperty("--spec-col", col);
-    if ($("#botEraPill")) $("#botEraPill").textContent = `${bot.year} · ${bot.eraLabel}`;
-    if ($("#botInspectLink")) {
-      $("#botInspectLink").href = "bots/" + bot.href;
-      $("#botInspectLink").textContent = `Inspect ${bot.name} in ${bot.eraLabel} 3D Studio →`;
-    }
-
-    $$(".roster-chip", botRosterEl || document).forEach((c) => c.classList.toggle("is-active", c.dataset.botKey === `${bot.era}:${bot.id}`));
-  }
-
-  fetch("bots/data/hub-index.json?v=2")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((hub) => {
-      if (!hub || !Array.isArray(hub.heroRoster)) return;
-      const botLookup = new Map((hub.bots || []).map((b) => [`${b.era}:${b.id}`, b]));
-      featuredBots = hub.heroRoster.map((h) => {
-        const meta = botLookup.get(`${h.era}:${h.id}`) || {};
-        return {
-          ...h,
-          _stats: meta.stats || {},
-          _favWeapon: meta.favWeapon || "Adaptive (All)",
-        };
-      });
-
-      if (botRosterEl) {
-        botRosterEl.innerHTML = featuredBots
-          .map(
-            (b) => `
-            <button type="button" class="roster-chip" data-bot-key="${esc(b.era + ":" + b.id)}" style="--chip-col:${esc(b.accent || "#f4b740")}">
-              <img src="bots/${esc(b.portraitImg)}" alt="" width="28" height="28" loading="lazy">
-              <div style="min-width:0;">
-                <b>${esc(b.name)}</b>
-                <span><em class="rc-era" style="font-style:normal">${esc(b.era === "unreal" ? "1998" : b.eraLabel)}</em> · ${esc(b.team || "")}</span>
-              </div>
-            </button>`
-          )
-          .join("");
-        $$(".roster-chip", botRosterEl).forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const found = featuredBots.find((b) => `${b.era}:${b.id}` === btn.dataset.botKey);
-            if (found) selectSpecimen(found);
-          });
-        });
-      }
-      // Start on UT99 Xan (index 1) for instant classic recognition, with all 6 eras 1 click away!
-      selectSpecimen(featuredBots[1] || featuredBots[0]);
-    })
-    .catch(() => {});
-
-  $$("[data-bot-mode]").forEach((b) =>
-    b.addEventListener("click", () => {
-      if (!botStage) return;
-      botStage.setMode(Number(b.dataset.botMode));
-      $$("[data-bot-mode]").forEach((x) => x.classList.toggle("is-active", x === b));
-    })
-  );
-  const btnBotFace = $("#btnBotFace");
-  if (btnBotFace) btnBotFace.addEventListener("click", () => botStage && botStage.focusFace(true));
-  const btnBotReset = $("#btnBotReset");
-  if (btnBotReset) {
-    btnBotReset.addEventListener("click", () => {
-      if (!botStage) return;
-      botStage.turntable = !reduceMotion;
-      botStage.resetCamera(true);
-    });
-  }
-  const btnBotVoice = $("#btnBotVoice");
-  if (btnBotVoice) {
-    btnBotVoice.addEventListener("click", () => {
-      if (!activeBot) return;
-      const sv = activeBot.sampleVoice;
-      if (sv && sv.audio) {
-        const src = resolveBotAudioUrl(sv.audio);
-        try {
-          const a = new Audio(src);
-          a.volume = 0.82;
-          a.play().catch(() => {});
-        } catch { /* ignore */ }
-        // Play Taunt/Attack animation if available on current rig
-        if (botStage && botStage.mesh && botStage.mesh.seqs) {
-          const tauntSeq = botStage.mesh.seqs.find((s) => /taunt|threat|victory|attack/i.test(`${s.id} ${s.label || ""}`));
-          if (tauntSeq) botStage.setAnimation(tauntSeq.id);
-        }
-        showToast(`${activeBot.name.toUpperCase()} (${activeBot.eraLabel}): "${sv.text || sv.label}"`);
-      } else {
-        playSfx("godlike");
-      }
-    });
-  }
-
-  /* =========================================================================
-   * 7. ACT VI — VERIFIED DISCORD NETWORK (REAL servers.json + ICONS)
+   * 5. ACT IV — VERIFIED DISCORD NETWORK (REAL servers.json + ICONS)
    * ========================================================================= */
   const discordGrid = $("#discordGrid");
   fetch("discords/data/servers.json")
@@ -1416,7 +954,7 @@
     .catch(() => {});
 
   /* =========================================================================
-   * 8. UT99 CONSOLE COMMANDS + DEMO CHIPS + KONAMI + TRIPLE-CLICK EASTER EGGS
+   * 6. UT99 CONSOLE COMMANDS + DEMO CHIPS + KONAMI + TRIPLE-CLICK EASTER EGGS
    * ========================================================================= */
   window.addEventListener("ut-console-cmd", (e) => {
     const cmd = (e.detail && e.detail.cmd) || "";
@@ -1427,42 +965,15 @@
       const val = Math.max(0.05, Math.min(4.0, parseFloat(slomoMatch[1])));
       if (!Number.isNaN(val)) {
         slomo = val;
-        if (botStage) botStage.speed = val;
         showToast(val < 0.6 ? `SLOMO ${val} · BULLET TIME ENGAGED` : `GAME SPEED · ${val}×`);
         e.preventDefault();
         return;
       }
     }
 
-    const playMatch = /^play\s+([a-z0-9_-]+)$/.exec(cmd);
-    if (playMatch) {
-      const q = playMatch[1];
-      const idx = tracks.findIndex((t) => t.id.includes(q) || t.title.toLowerCase().includes(q));
-      if (idx >= 0) {
-        playTrack(idx);
-        e.preventDefault();
-        return;
-      }
-    }
-    if (cmd === "stop") {
-      if (audioEl) audioEl.pause();
-      isMusicPlaying = false;
-      syncAudioUi();
-      showToast("AUDIO STOPPED");
-      e.preventDefault();
-      return;
-    }
-
     if (cmd === "god" || cmd === "iamtheone") {
       const on = document.body.classList.toggle("is-godmode");
-      playSfx("godlike", true);
       showToast(on ? "GODLIKE MODE · I AM THE ALPHA AND THE OMEGA" : "GODLIKE MODE DISABLED");
-      e.preventDefault();
-      return;
-    }
-
-    if (SFX_CLIPS[cmd]) {
-      playSfx(cmd);
       e.preventDefault();
       return;
     }
@@ -1485,7 +996,6 @@
       };
       if (mapAlias[q]) {
         loadHeroArena(mapAlias[q]);
-        playSfx("warp", true);
         showToast("WARPED STAGE → " + HERO_ARENAS[mapAlias[q]].name);
         window.scrollTo({ top: 0, behavior: "smooth" });
         e.preventDefault();
@@ -1515,7 +1025,6 @@
       if (kPos === KONAMI.length) {
         kPos = 0;
         document.body.classList.toggle("is-godmode");
-        playSfx("godlike", true);
         fireShockwave(true);
         showToast("KONAMI UNLOCKED · GODLIKE MODE!");
       }
@@ -1536,14 +1045,14 @@
       if (brandClicks === 3) {
         e.preventDefault();
         brandClicks = 0;
-        playSfx("unstoppable");
         fireShockwave(false);
+        showToast("UNSTOPPABLE!");
       }
     });
   }
 
   /* =========================================================================
-   * 9. UNIFIED GPU-GATED ANIMATION LOOP
+   * 7. UNIFIED GPU-GATED ANIMATION LOOP
    * ========================================================================= */
   let lastT = performance.now();
   function frame(now) {
@@ -1577,19 +1086,11 @@
       }
     }
 
-    // 2. Act IV — 50 Caps Live Telemetry Canvas
+    // 2. Optional 50 Caps Live Telemetry Canvas (if present)
     if (raceCanvas) {
       const rRect = raceCanvas.getBoundingClientRect();
       if (rRect.bottom > 0 && rRect.top < window.innerHeight) {
         drawRaceCanvas(dt);
-      }
-    }
-
-    // 3. Act VI — Sonic Observatory FFT + Oscilloscope Canvas
-    if (fftCanvas) {
-      const fRect = fftCanvas.getBoundingClientRect();
-      if (fRect.bottom > 0 && fRect.top < window.innerHeight) {
-        drawSonicCanvas(sec, dt);
       }
     }
   }
