@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T21:56:02.233Z",
+  "generatedAt": "2026-12-20T23:36:51.361Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -7,14 +7,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-19T14:43:16Z"
+        "pushed_at": "2026-12-20T23:36:00Z"
       },
-      "latestTag": "v1.0.1",
-      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.0.1/unreal-ai-toolkit-v1.0.1.zip",
-      "zipSize": 121049,
-      "publishedAt": "2026-12-19T14:43:16Z",
+      "latestTag": "v1.0.2",
+      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.0.2/unreal-ai-toolkit-v1.0.2.zip",
+      "zipSize": 123820,
+      "publishedAt": "2026-12-20T23:36:00Z",
       "totalDownloads": 10,
-      "releaseCount": 2,
+      "releaseCount": 3,
       "taskSkillCount": 2,
       "hasStartSkill": true,
       "skillsSummary": "2 task skills + /start",
@@ -42,6 +42,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.0.2",
+          "name": "Unreal AI Toolkit v1.0.2",
+          "published_at": "2026-12-20T23:36:00Z",
+          "html_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.0.2",
+          "prerelease": false,
+          "body": "### What's new\n\n- First tests for the map atlas and the level generator\n- Website shows new releases right away\n\n### Download\n\n`unreal-ai-toolkit-v1.0.2.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UnrealAI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal or Unreal Gold (OldUnreal patch 227 recommended).\n\n<details><summary>Files changed since v1.0.1</summary>\n\n```\n .github/workflows/release.yml | 14 +++++++++++++\n README.md                     |  6 ++++++\n tests/test_atlas.py           | 56 ++++++++++++++++++++++++++++++++++++++++++++++++++\n tests/test_mapgen.py          | 70 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n 4 files changed, 146 insertions(+)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "unreal-ai-toolkit-v1.0.2.zip",
+              "browser_download_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.0.2/unreal-ai-toolkit-v1.0.2.zip",
+              "size": 123820,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.0.1",
           "name": "Unreal AI Toolkit v1.0.1",
@@ -82,14 +98,14 @@
         "stargazers_count": 1,
         "forks_count": 1,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-20T11:47:29Z"
+        "pushed_at": "2026-12-20T23:36:07Z"
       },
-      "latestTag": "v1.11.0",
-      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.11.0/ut99-ai-toolkit-v1.11.0.zip",
-      "zipSize": 3426623,
-      "publishedAt": "2026-12-20T11:47:29Z",
+      "latestTag": "v1.11.1",
+      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.11.1/ut99-ai-toolkit-v1.11.1.zip",
+      "zipSize": 3426893,
+      "publishedAt": "2026-12-20T23:36:07Z",
       "totalDownloads": 45,
-      "releaseCount": 13,
+      "releaseCount": 14,
       "taskSkillCount": 6,
       "hasStartSkill": true,
       "skillsSummary": "6 task skills + /start",
@@ -145,6 +161,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.11.1",
+          "name": "UT99 AI Toolkit v1.11.1",
+          "published_at": "2026-12-20T23:36:07Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.11.1",
+          "prerelease": false,
+          "body": "### What's new\n\n- Website shows new releases right away\n\n### Download\n\n`ut99-ai-toolkit-v1.11.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.11.0</summary>\n\n```\n .github/workflows/release.yml | 14 ++++++++++++++\n 1 file changed, 14 insertions(+)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.11.1.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.11.1/ut99-ai-toolkit-v1.11.1.zip",
+              "size": 3426893,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.11.0",
           "name": "UT99 AI Toolkit v1.11.0",
@@ -361,14 +393,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-20T10:16:01Z"
+        "pushed_at": "2026-12-20T23:35:51Z"
       },
-      "latestTag": "v1.3.0",
-      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.3.0/ut2003-ai-toolkit-v1.3.0.zip",
-      "zipSize": 183366,
-      "publishedAt": "2026-12-20T10:16:02Z",
+      "latestTag": "v1.3.1",
+      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.3.1/ut2003-ai-toolkit-v1.3.1.zip",
+      "zipSize": 183638,
+      "publishedAt": "2026-12-20T23:35:52Z",
       "totalDownloads": 11,
-      "releaseCount": 4,
+      "releaseCount": 5,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -403,6 +435,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.3.1",
+          "name": "UT2003 AI Toolkit v1.3.1",
+          "published_at": "2026-12-20T23:35:52Z",
+          "html_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.3.1",
+          "prerelease": false,
+          "body": "### What's new\n\n- Website shows new releases right away\n\n### Download\n\n`ut2003-ai-toolkit-v1.3.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2003AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2003 (patch 2225 recommended).\n\n<details><summary>Files changed since v1.3.0</summary>\n\n```\n .github/workflows/release.yml | 14 ++++++++++++++\n 1 file changed, 14 insertions(+)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut2003-ai-toolkit-v1.3.1.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.3.1/ut2003-ai-toolkit-v1.3.1.zip",
+              "size": 183638,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.3.0",
           "name": "UT2003 AI Toolkit v1.3.0",
@@ -475,14 +523,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-20T10:15:59Z"
+        "pushed_at": "2026-12-20T23:35:53Z"
       },
-      "latestTag": "v1.4.0",
-      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.4.0/ut2004-ai-toolkit-v1.4.0.zip",
-      "zipSize": 187744,
-      "publishedAt": "2026-12-20T10:16:00Z",
+      "latestTag": "v1.4.1",
+      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.4.1/ut2004-ai-toolkit-v1.4.1.zip",
+      "zipSize": 188016,
+      "publishedAt": "2026-12-20T23:35:54Z",
       "totalDownloads": 15,
-      "releaseCount": 5,
+      "releaseCount": 6,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -517,6 +565,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.4.1",
+          "name": "UT2004 AI Toolkit v1.4.1",
+          "published_at": "2026-12-20T23:35:54Z",
+          "html_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.4.1",
+          "prerelease": false,
+          "body": "### What's new\n\n- Website shows new releases right away\n\n### Download\n\n`ut2004-ai-toolkit-v1.4.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2004AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2004 (the OldUnreal patch is recommended).\n\n<details><summary>Files changed since v1.4.0</summary>\n\n```\n .github/workflows/release.yml | 14 ++++++++++++++\n 1 file changed, 14 insertions(+)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut2004-ai-toolkit-v1.4.1.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.4.1/ut2004-ai-toolkit-v1.4.1.zip",
+              "size": 188016,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.4.0",
           "name": "UT2004 AI Toolkit v1.4.0",
@@ -605,14 +669,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-20T10:15:48Z"
+        "pushed_at": "2026-12-20T23:35:55Z"
       },
-      "latestTag": "v1.1.0",
-      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.1.0/ut3-ai-toolkit-v1.1.0.zip",
-      "zipSize": 157952,
-      "publishedAt": "2026-12-20T10:15:49Z",
+      "latestTag": "v1.1.1",
+      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.1.1/ut3-ai-toolkit-v1.1.1.zip",
+      "zipSize": 158224,
+      "publishedAt": "2026-12-20T23:35:56Z",
       "totalDownloads": 7,
-      "releaseCount": 2,
+      "releaseCount": 3,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -647,6 +711,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.1.1",
+          "name": "UT3 AI Toolkit v1.1.1",
+          "published_at": "2026-12-20T23:35:56Z",
+          "html_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.1.1",
+          "prerelease": false,
+          "body": "### What's new\n\n- Website shows new releases right away\n\n### Download\n\n`ut3-ai-toolkit-v1.1.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT3AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 3 (patch 2.1 recommended).\n\n<details><summary>Files changed since v1.1.0</summary>\n\n```\n .github/workflows/release.yml | 14 ++++++++++++++\n 1 file changed, 14 insertions(+)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut3-ai-toolkit-v1.1.1.zip",
+              "browser_download_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.1.1/ut3-ai-toolkit-v1.1.1.zip",
+              "size": 158224,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.1.0",
           "name": "UT3 AI Toolkit v1.1.0",
@@ -687,14 +767,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-19T14:42:57Z"
+        "pushed_at": "2026-12-20T23:36:16Z"
       },
-      "latestTag": "v1.3.0",
-      "zipUrl": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.3.0/ut4-ai-toolkit-v1.3.0.zip",
-      "zipSize": 137019,
-      "publishedAt": "2026-12-19T14:42:58Z",
+      "latestTag": "v1.3.1",
+      "zipUrl": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.3.1/ut4-ai-toolkit-v1.3.1.zip",
+      "zipSize": 137290,
+      "publishedAt": "2026-12-20T23:36:17Z",
       "totalDownloads": 12,
-      "releaseCount": 4,
+      "releaseCount": 5,
       "taskSkillCount": 2,
       "hasStartSkill": true,
       "skillsSummary": "2 task skills + /start",
@@ -722,6 +802,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.3.1",
+          "name": "UT4 AI Toolkit v1.3.1",
+          "published_at": "2026-12-20T23:36:17Z",
+          "html_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/tag/v1.3.1",
+          "prerelease": false,
+          "body": "### What's new\n\n- Website shows new releases right away\n\n### Download\n\n`ut4-ai-toolkit-v1.3.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT4AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament pre-alpha and its matching editor.\n\n<details><summary>Files changed since v1.3.0</summary>\n\n```\n .github/workflows/release.yml | 14 ++++++++++++++\n 1 file changed, 14 insertions(+)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut4-ai-toolkit-v1.3.1.zip",
+              "browser_download_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.3.1/ut4-ai-toolkit-v1.3.1.zip",
+              "size": 137290,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.3.0",
           "name": "UT4 AI Toolkit v1.3.0",
