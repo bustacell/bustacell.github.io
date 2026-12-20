@@ -137,6 +137,12 @@
             })
             .join('');
         });
+        $$(`[data-matrix-skills="${key}"]`).forEach((cell) => {
+          const cmdsHtml = info.skills
+            .map((s) => `<code>${s.cmd.replace(/[<>&]/g, '')}</code>`)
+            .join(', ');
+          cell.innerHTML = `Claude Code (${cmdsHtml}) &amp; Codex`;
+        });
       }
       if (info.taskSkillCount) {
         $$(`[data-skill-count="${key}"]`).forEach((el) => {

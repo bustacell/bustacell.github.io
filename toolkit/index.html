@@ -40,10 +40,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/tokens.css?v=3">
-<link rel="stylesheet" href="../assets/css/site.css?v=13">
-<link rel="stylesheet" href="../assets/css/portal-nav.css?v=7">
-<link rel="stylesheet" href="../assets/css/toolkits.css?v=8">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=14">
+<link rel="stylesheet" href="../assets/css/portal-nav.css?v=8">
+<link rel="stylesheet" href="../assets/css/toolkits.css?v=9">
 <link rel="preload" as="image" href="../assets/img/hero.jpg">
 </head>
 <body data-portal-page="toolkit" data-portal-root="../">
@@ -389,10 +389,10 @@
         <tr>
           <th scope="row">Filming &amp; 3D</th>
           <td><code>unrealizer.py</code> glTF map export to Blender (+ preview renders)</td>
-          <td><strong>Demo Director</strong> (shot files → Blender playback, OBS) + <strong>Blender 5 Studio</strong></td>
+          <td><strong>Demo Director</strong> (OBS), <strong>Bot Film</strong> (<code>/bot-film</code> via <code>DDFilm</code> + <code>ffmpeg</code>) &amp; <strong>Blender 5 Studio</strong></td>
           <td><strong>ForgeCam Bot Film</strong> (live take verification + kill-picked clips)</td>
           <td><strong>ForgeCam Bot Film</strong> (60 fps, smooth flights, Godlike bots, kill-picked clips)</td>
-          <td><strong>Pictures, camera flights &amp; filmed Godlike bots</strong> (<code>Film-Map.ps1</code>)</td>
+          <td><strong>Bot Film</strong> (<code>/bot-film</code> — foot &amp; vehicle director mutator + <code>ffmpeg</code> game-sound reels, plus camera flights)</td>
           <td>First-person OpenGL 3.3 walk-through (<code>Play-Parallax.cmd</code>) + in-editor bot CTF</td>
         </tr>
         <tr>
@@ -406,12 +406,12 @@
         </tr>
         <tr>
           <th scope="row">AI Agents</th>
-          <td>Claude Code (<code>/start</code>, <code>/map-atlas</code>, <code>/map-gen</code>) &amp; Codex (<code>$start</code>)</td>
-          <td>Claude Code (<code>/start</code>, <code>/frag-movie</code>, <code>/blender-studio</code>, <code>/mapgen</code>, <code>/ut-mod</code>) &amp; Codex</td>
-          <td>Claude Code (<code>/start</code>, <code>/map-atlas</code>, <code>/map-gen</code>, <code>/bot-film</code>) &amp; Codex</td>
-          <td>Claude Code (<code>/start</code>, <code>/map-gen</code>, <code>/bot-film</code>, <code>/map-atlas</code>) &amp; Codex</td>
-          <td>Claude Code (<code>/start</code>, <code>/map-atlas</code>, <code>/map-gen</code>) &amp; Codex (<code>$start</code>)</td>
-          <td>Claude Code (<code>/start</code>, <code>/map-gen</code>, <code>/map-atlas</code>) &amp; Codex (<code>$start</code>)</td>
+          <td data-matrix-skills="unreal">Claude Code (<code>/map-gen</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex (<code>$start</code>)</td>
+          <td data-matrix-skills="ut99">Claude Code (<code>/frag-movie</code>, <code>/blender-studio</code>, <code>/mapgen</code>, <code>/ut-mod</code>, <code>/bot-film</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex</td>
+          <td data-matrix-skills="ut2003">Claude Code (<code>/map-gen</code>, <code>/bot-film</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex</td>
+          <td data-matrix-skills="ut2004">Claude Code (<code>/map-gen</code>, <code>/bot-film</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex</td>
+          <td data-matrix-skills="ut3">Claude Code (<code>/map-gen</code>, <code>/bot-film</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex (<code>$start</code>)</td>
+          <td data-matrix-skills="ut4">Claude Code (<code>/map-gen</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex (<code>$start</code>)</td>
         </tr>
       </tbody>
     </table>
@@ -691,7 +691,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/toolkits.js?v=6" defer></script>
+<script src="../assets/js/toolkits.js?v=7" defer></script>
 <script src="../assets/js/portal-nav.js?v=13" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>

@@ -443,6 +443,48 @@ async function main() {
       if (era === 'ut99' && (!eraRes.hasShowcase || eraRes.modCount < 6)) {
         failures.push(`[Era Hub /ut99/] missing #showcase or 6 task skills (modCount=${eraRes.modCount})`);
       }
+      // Verify EVERY module button displays its exact matching command in #termTitle (catches ordering mismatch)
+      const modChecks = await evalJs(`(() => {
+        const out = [];
+        for (const btn of document.querySelectorAll('[data-mod-idx]')) {
+          const cmd = btn.querySelector('.mod-cmd')?.textContent?.trim() || '';
+          btn.click();
+          const title = document.getElementById('termTitle')?.textContent?.trim() || '';
+          out.push({ cmd, title, ok: title === 'Example session · ' + cmd });
+        }
+        return out;
+      })()`);
+      for (const mc of modChecks) {
+        if (!mc.ok) failures.push(`[Era Hub /${era}/] module mismatch: clicked ${mc.cmd} -> got "${mc.title}"`);
+      }
+      if (era === 'ut99') {
+        // Verify slow-network blueprint switching race (Morpheus slow -> Deck16 fast -> Deck16 must win)
+        const plateRace = await evalJs(`(async () => {
+          const origFetch = window.fetch.bind(window);
+          window.fetch = async (url, opts) => {
+            if (String(url).includes('dm-morpheus.json')) {
+              await new Promise((r) => setTimeout(r, 180));
+            }
+            return origFetch(url, opts);
+          };
+          try {
+            document.querySelector('[data-plate-map="dm-morpheus"]')?.click();
+            await new Promise((r) => setTimeout(r, 30));
+            document.querySelector('[data-plate-map="dm-deck16-2"]')?.click();
+            await new Promise((r) => setTimeout(r, 260));
+            return {
+              plateCode: document.getElementById('plateCode')?.textContent?.trim() || '',
+              rawDownload: document.getElementById('btnPlateRawSvg')?.getAttribute('download') || '',
+              deckActive: Boolean(document.querySelector('[data-plate-map="dm-deck16-2"]')?.classList.contains('is-active')),
+            };
+          } finally {
+            window.fetch = origFetch;
+          }
+        })()`);
+        if (!plateRace.plateCode.includes('DECK16') || !plateRace.rawDownload.includes('Deck16') || !plateRace.deckActive) {
+          failures.push(`[Era Hub /ut99/] slow blueprint switch race failed: ${JSON.stringify(plateRace)}`);
+        }
+      }
       if (era === 'ut2003') {
         await evalJs(`document.querySelector('[data-plate-map="br-anubis"]')?.click()`);
         await new Promise((r) => setTimeout(r, 350));
@@ -451,7 +493,22 @@ async function main() {
       }
       if (pageErrors.length) failures.push(`[Era Hub /${era}/] JS errors: ${pageErrors.join('; ')}`);
     }
-    console.log('[Era Hubs] Verified all 6 upgraded era showcase pages, Example session labels, Show more, and BR-Anubis soundtrack');
+    console.log('[Era Hubs] Verified all 6 era hubs, all 21 module buttons, slow blueprint switch race, Show more, and BR-Anubis soundtrack');
+
+    // 4a-3c. Verify toolkit comparison matrix skills & UT3 FAQ consistency
+    await send('Page.navigate', { url: `${baseUrl}/toolkit/` });
+    await new Promise((r) => setTimeout(r, 450));
+    const matrixCheck = await evalJs(`({
+      ut99Agents: document.querySelector('[data-matrix-skills="ut99"]')?.textContent || '',
+      ut3Agents: document.querySelector('[data-matrix-skills="ut3"]')?.textContent || '',
+    })`);
+    if (!matrixCheck.ut99Agents.includes('/bot-film') || !matrixCheck.ut99Agents.includes('/map-atlas')) {
+      failures.push(`[Toolkit Matrix] UT99 missing /bot-film or /map-atlas: ${matrixCheck.ut99Agents}`);
+    }
+    if (!matrixCheck.ut3Agents.includes('/bot-film')) {
+      failures.push(`[Toolkit Matrix] UT3 missing /bot-film: ${matrixCheck.ut3Agents}`);
+    }
+    console.log('[Toolkit Matrix] Verified UT99 and UT3 skills in comparison table');
 
     // 4a-3b. Verify all 6 'Inspect in 3D CAD' deep links actually open 3D View and auto-scroll to #observatory
     for (const [era, href] of inspect3dLinks) {

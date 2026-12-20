@@ -21,10 +21,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/tokens.css?v=3">
-<link rel="stylesheet" href="../../assets/css/site.css?v=13">
-<link rel="stylesheet" href="../../assets/css/portal-nav.css?v=7">
-<link rel="stylesheet" href="../../assets/css/toolkits.css?v=8">
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
+<link rel="stylesheet" href="../../assets/css/site.css?v=14">
+<link rel="stylesheet" href="../../assets/css/portal-nav.css?v=8">
+<link rel="stylesheet" href="../../assets/css/toolkits.css?v=9">
 <link rel="preload" as="image" href="../../map-atlas/ut3/svg/dm-deck/L1.svg">
 </head>
 <body class="theme-ut3" data-toolkit="ut3" data-portal-page="toolkit-ut3" data-portal-root="../../">
@@ -202,7 +202,7 @@
         <h3>Type <code>/start</code> — Python installs automatically if missing</h3>
         <p>Your UT3 install stays untouched: floor plans go to <code>output\</code>, generated maps go to <code>Documents\...\CustomMaps</code>, and <code>site_export.py</code> powers the interactive <a href="../../map-atlas/ut3/">UT3 Map Atlas</a>.</p>
         <ul class="ticks">
-          <li>Works seamlessly with <strong>Claude Code</strong> (<code>/start</code>, <code>/map-atlas</code>, <code>/map-gen</code>) and <strong>Codex</strong> (<code>$start</code> via <code>AGENTS.md</code>)</li>
+          <li>Works seamlessly with <strong>Claude Code</strong> (<code>/start</code>, <code>/map-gen</code>, <code>/bot-film</code>, <code>/map-atlas</code>) and <strong>Codex</strong> (<code>$start</code> via <code>AGENTS.md</code>)</li>
           <li>No manual Python install needed — say yes once during <code>/start</code> and keep going without a restart</li>
           <li>Runs standalone from PowerShell with <code>python tools/start.py</code></li>
         </ul>
@@ -342,15 +342,15 @@
     <details class="reveal"><summary>Do I need python-lzo or C++ build tools to decompress UT3 packages?</summary><p>No! <code>tools/atlas/lzo1x.py</code> ships a pure-Python LZO1X decompressor right inside the toolkit. If you happen to have native <code>python-lzo</code> installed, it is used automatically for extra speed.</p></details>
     <details class="reveal"><summary>What are the known limits in the early public preview?</summary><p>Most Warfare power cores sit above a small gap in the plan (their pedestal is part of the core actor, not the map), bot paths across water have no floor polygon underneath them, and cooked map files do not record which team owns which power core (the first core is colored red by convention).</p></details>
     <details class="reveal"><summary>How does UT3 map generation work — and how do I play or share a generated map?</summary><p><code>/map-gen</code> writes a Python layout using <code>t3d.py</code> (boxes, ramps, prisms, stairs, lights, stock meshes, pickups, jump pads, CTF flag bases, and optional custom logo), then <code>Build-Map.ps1</code> drives the UT3 Editor automatically (~30 seconds) without mouse or keyboard input. The compiled <code>.ut3</code> lands in <code>Documents\My Games\Unreal Tournament 3\UTGame\Unpublished\CookedPC\CustomMaps</code> — launch UT3 with <code>-useunpublished</code> to play it, or drop the single <code>.ut3</code> into <code>Published\CookedPC\CustomMaps</code> to share it.</p></details>
-    <details class="reveal"><summary>Can I use Codex or standalone Python without Claude Code?</summary><p>Yes. The repo includes <code>AGENTS.md</code> and <code>.agents/skills/</code> for Codex (<code>$start</code>, <code>$map-atlas</code>, <code>$map-gen</code>), and every CLI tool runs directly in PowerShell via <code>python tools/start.py</code>. When running without an agent, install Python 3.12 first.</p></details>
-    <details class="reveal"><summary>What is coming next for UT3 AI Toolkit?</summary><p>A dedicated standalone <code>/bot-film</code> workflow for existing UT3 maps (map generation already includes pictures, camera flights &amp; filmed Godlike bots via <code>Film-Map.ps1</code>), plus testing multiplayer map sharing across PCs.</p></details>
+    <details class="reveal"><summary>Can I use Codex or standalone Python without Claude Code?</summary><p>Yes. The repo includes <code>AGENTS.md</code> and <code>.agents/skills/</code> for Codex (<code>$start</code>, <code>$map-gen</code>, <code>$bot-film</code>, <code>$map-atlas</code>), and every CLI tool runs directly in PowerShell via <code>python tools/start.py</code>. When running without an agent, install Python 3.12 first.</p></details>
+    <details class="reveal"><summary>What is coming next for UT3 AI Toolkit?</summary><p>Standalone <code>/bot-film</code> shipped in v1.1.0 — a director mutator follows bots on foot and in vehicles across any stock or generated UT3 map, records with game sound via <code>ffmpeg</code>, and cuts the best moments into a highlight reel. Next up: testing multiplayer map sharing across PCs and expanding UE3 map-generation templates.</p></details>
   </div>
 
   <!-- CLOSING CTA -->
   <aside class="closing-cta reveal" aria-label="Download the UT3 AI Toolkit">
     <div>
       <h2>Ready to build &amp; decode Unreal Tournament 3 with an AI agent?</h2>
-      <p>Grab the latest ZIP, open the folder in Claude Code or Codex, and type <code>/start</code>. Then try <code>/map-gen</code> or <code>/map-atlas</code> across every stock &amp; custom <code>.ut3</code> map.</p>
+      <p>Grab the latest ZIP, open the folder in Claude Code or Codex, and type <code>/start</code>. Then try <code>/map-gen</code>, <code>/bot-film</code>, or <code>/map-atlas</code> across every stock &amp; custom <code>.ut3</code> map.</p>
     </div>
     <div class="closing-actions">
       <a class="btn btn-primary" data-dl-latest href="https://github.com/bustacell/ut3-ai-toolkit/releases/latest">

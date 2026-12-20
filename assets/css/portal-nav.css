@@ -11,8 +11,8 @@
   --snav-border: rgba(255, 255, 255, 0.08);
   --snav-border-strong: rgba(255, 255, 255, 0.14);
   --snav-ink: #eef1f7;
-  --snav-ink-2: #a9b4c9;
-  --snav-dim: #6f7c95;
+  --snav-ink-2: #b4bfd4;
+  --snav-dim: #93a1ba;
   --snav-hover: rgba(255, 255, 255, 0.055);
   --snav-active: rgba(255, 255, 255, 0.09);
   --snav-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -553,7 +553,7 @@
 .snav-sublink span:last-child {
   font-family: var(--snav-mono);
   font-size: 10px;
-  opacity: 0.65;
+  color: var(--snav-dim);
 }
 
 /* ==================== DESKTOP COLLAPSED TOOLTIPS ==================== */

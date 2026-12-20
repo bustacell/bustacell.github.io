@@ -124,25 +124,35 @@
 
   // ==================== 1. POPULATE RELEASE DATA & LIVE SKILLS FROM ../data/releases.json ====================
   let activeModules = ERA.modules.slice();
+  const activeModulesByCmd = new Map(activeModules.map((m) => [m.cmd, m]));
+
+  function getBtnCmd(btn) {
+    return (btn?.dataset?.modCmd || $(".mod-cmd", btn)?.textContent || "").trim();
+  }
 
   function syncModulesFromRelease(entry) {
     if (!entry || !Array.isArray(entry.skills) || !entry.skills.length) return;
     const modList = $(".mod-list");
     if (!modList) return;
-    const byCmd = new Map(activeModules.map((m) => [m.cmd, m]));
+
+    const existingBtns = $$("[data-mod-idx]", modList);
+    const existingCmds = new Set(existingBtns.map(getBtnCmd).filter(Boolean));
     const taskSkills = entry.skills.filter((s) => !s.isStart);
     const startSkill = entry.skills.find((s) => s.isStart);
-    const ordered = taskSkills.length ? [...taskSkills, ...(byCmd.has("/start") && startSkill ? [startSkill] : [])] : entry.skills;
+    const releaseSkills = taskSkills.length
+      ? [...taskSkills, ...(existingCmds.has("/start") && startSkill ? [startSkill] : [])]
+      : entry.skills;
 
-    const merged = ordered.map((sk) => {
-      const existing = byCmd.get(sk.cmd);
+    // Refresh descriptions for existing commands without changing button ordering
+    const appended = [];
+    for (const sk of releaseSkills) {
+      const existing = activeModulesByCmd.get(sk.cmd);
       if (existing) {
-        return {
-          ...existing,
-          desc: existing.desc || sk.summary,
-        };
+        if (!existing.desc && sk.summary) existing.desc = sk.summary;
+        continue;
       }
-      return {
+      if (existingCmds.has(sk.cmd)) continue;
+      const added = {
         cmd: sk.cmd,
         title: sk.title || sk.cmd,
         desc: sk.summary || `Run ${sk.cmd} with the ${ERA.name} AI Toolkit.`,
@@ -154,30 +164,32 @@
           ["ok", `✓ ${sk.cmd} ready`],
         ],
       };
-    });
+      activeModules.push(added);
+      activeModulesByCmd.set(added.cmd, added);
+      appended.push(added);
+    }
 
-    // Only rebuild DOM buttons if the live release contains skills not yet rendered in the static HTML
-    const existingCmds = new Set($$("[data-mod-idx] .mod-cmd", modList).map((el) => el.textContent.trim()));
-    const hasNewSkill = merged.some((m) => !existingCmds.has(m.cmd));
-    activeModules = merged;
-    if (!hasNewSkill) return;
+    if (!appended.length) return;
 
-    const prevActiveIdx = Math.max(0, $$("[data-mod-idx]", modList).findIndex((b) => b.classList.contains("is-active")));
-    modList.innerHTML = activeModules
+    const startIdx = existingBtns.length;
+    const html = appended
       .map(
-        (m, i) => `
-          <button type="button" class="mod-btn${i === prevActiveIdx ? " is-active" : ""}" role="tab" aria-selected="${i === prevActiveIdx ? "true" : "false"}" data-mod-idx="${i}">
+        (m, offset) => {
+          const i = startIdx + offset;
+          return `
+          <button type="button" class="mod-btn" role="tab" aria-selected="false" data-mod-idx="${i}" data-mod-cmd="${esc(m.cmd)}">
             <span class="mod-idx">${String(i + 1).padStart(2, "0")}</span>
             <span>
               <span class="mod-title">${esc(m.title)}</span>
               <span class="mod-desc">${esc(m.desc)}</span>
             </span>
             <code class="mod-cmd">${esc(m.cmd)}</code>
-          </button>`
+          </button>`;
+        }
       )
       .join("");
+    modList.insertAdjacentHTML("beforeend", html);
     bindModButtons();
-    selectMod(Math.min(prevActiveIdx, activeModules.length - 1));
   }
 
   fetch("../data/releases.json")
@@ -340,13 +352,23 @@
   const modPreviewWatch = $("#modPreviewWatch");
   let modRun = 0;
 
-  async function selectMod(idx) {
-    const mod = activeModules[idx] || activeModules[0];
+  async function selectMod(cmdOrIdx) {
+    const btns = $$("[data-mod-idx]");
+    let mod = null;
+    if (typeof cmdOrIdx === "string" && cmdOrIdx) {
+      mod = activeModulesByCmd.get(cmdOrIdx) || activeModules.find((m) => m.cmd === cmdOrIdx);
+    }
+    if (!mod) {
+      const idx = typeof cmdOrIdx === "number" ? cmdOrIdx : 0;
+      const btnCmd = getBtnCmd(btns[idx]);
+      mod = (btnCmd && activeModulesByCmd.get(btnCmd)) || activeModules[idx] || activeModules[0];
+    }
     if (!mod) return;
     const runId = ++modRun;
-    $$("[data-mod-idx]").forEach((b, i) => {
-      b.classList.toggle("is-active", i === idx);
-      b.setAttribute("aria-selected", i === idx ? "true" : "false");
+    btns.forEach((b) => {
+      const isMatch = getBtnCmd(b) === mod.cmd;
+      b.classList.toggle("is-active", isMatch);
+      b.setAttribute("aria-selected", isMatch ? "true" : "false");
     });
     if (modPreviewImg && mod.img) {
       modPreviewImg.style.opacity = "0.25";
@@ -389,11 +411,13 @@
     $$("[data-mod-idx]").forEach((b) => {
       if (b.dataset.modBound) return;
       b.dataset.modBound = "1";
-      b.addEventListener("click", () => selectMod(Number(b.dataset.modIdx)));
+      const cmd = getBtnCmd(b);
+      if (cmd) b.dataset.modCmd = cmd;
+      b.addEventListener("click", () => selectMod(getBtnCmd(b) || Number(b.dataset.modIdx)));
     });
   }
   bindModButtons();
-  selectMod(0);
+  selectMod(getBtnCmd($("[data-mod-idx].is-active")) || 0);
 
   // ==================== 4. ARCHITECTURAL BLUEPRINT PLATE ====================
   const plateBox = $("#wbAtlas");
@@ -405,11 +429,13 @@
   let activePlateDetail = null;
   let activePlateSvgUrl = "";
   let activePlateName = "";
+  let plateReqSeq = 0;
 
   async function loadPlate(mapId) {
+    const reqId = ++plateReqSeq;
     $$("[data-plate-map]").forEach((b) => b.classList.toggle("is-active", b.dataset.plateMap === mapId));
     const detail = await fetchMapDetail(mapId);
-    if (!detail) return;
+    if (!detail || reqId !== plateReqSeq) return;
     activePlateDetail = detail;
     const svgRel = detail.svgs?.[0]?.file || `svg/${mapId}/all.svg`;
     activePlateSvgUrl = `../map-atlas/${ERA.id}/${svgRel}`;
@@ -418,7 +444,9 @@
     if (plateSvgImg) {
       plateSvgImg.style.opacity = "0.2";
       plateSvgImg.src = activePlateSvgUrl;
-      plateSvgImg.onload = () => { plateSvgImg.style.opacity = "1"; };
+      plateSvgImg.onload = () => {
+        if (reqId === plateReqSeq) plateSvgImg.style.opacity = "1";
+      };
       plateSvgImg.alt = `Architectural floor plan of ${detail.name || mapId}`;
     }
     if ($("#plateCode")) $("#plateCode").textContent = `${ERA.name.toUpperCase()} // ${(detail.name || mapId).toUpperCase()}`;

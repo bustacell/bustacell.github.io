@@ -79,37 +79,43 @@ code { font-family: var(--mono); }
 .btn-sm { font-size: 12.5px; padding: 7px 13px; border-radius: 8px; }
 .btn-lg { font-size: 14.5px; padding: 13px 22px; border-radius: 12px; }
 .btn-mint {
-  background: linear-gradient(135deg, #b8faea, #49cca8);
+  background-color: #7fe3c8;
+  background-image: linear-gradient(135deg, #b8faea, #49cca8);
   color: #031914;
   box-shadow: 0 10px 28px rgba(127, 227, 200, 0.25);
 }
 .btn-mint:hover { box-shadow: 0 14px 36px rgba(127, 227, 200, 0.42); }
 .btn-cyan {
-  background: linear-gradient(135deg, #74ccff, #269ef0);
+  background-color: #38b6ff;
+  background-image: linear-gradient(135deg, #74ccff, #269ef0);
   color: #03111c;
   box-shadow: 0 10px 28px rgba(56, 182, 255, 0.25);
 }
 .btn-cyan:hover { box-shadow: 0 14px 36px rgba(56, 182, 255, 0.40); }
 .btn-gold {
-  background: linear-gradient(135deg, #ffe08a, #f4b740);
+  background-color: #f4b740;
+  background-image: linear-gradient(135deg, #ffe08a, #f4b740);
   color: #120c00;
   box-shadow: 0 10px 28px rgba(244, 183, 64, 0.25);
 }
 .btn-gold:hover { box-shadow: 0 14px 36px rgba(244, 183, 64, 0.40); }
 .btn-violet {
-  background: linear-gradient(135deg, #d7b8ff, #9f60f7);
+  background-color: #b57dff;
+  background-image: linear-gradient(135deg, #d7b8ff, #9f60f7);
   color: #120624;
   box-shadow: 0 10px 28px rgba(181, 125, 255, 0.26);
 }
 .btn-violet:hover { box-shadow: 0 14px 36px rgba(181, 125, 255, 0.42); }
 .btn-emerald {
-  background: linear-gradient(135deg, #6ef5b2, #1fc775);
+  background-color: #2ee68a;
+  background-image: linear-gradient(135deg, #6ef5b2, #1fc775);
   color: #03170d;
   box-shadow: 0 10px 28px rgba(46, 230, 138, 0.25);
 }
 .btn-emerald:hover { box-shadow: 0 14px 36px rgba(46, 230, 138, 0.40); }
 .btn-ember {
-  background: linear-gradient(135deg, #ffb478, #ff6c1a);
+  background-color: #ff7b29;
+  background-image: linear-gradient(135deg, #ffb478, #ff6c1a);
   color: #1a0900;
   box-shadow: 0 10px 28px rgba(255, 123, 41, 0.28);
 }
