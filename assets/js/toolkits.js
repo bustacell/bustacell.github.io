@@ -105,7 +105,7 @@
 
   /* ---- Live GitHub Release Telemetry across all 6 eras ---- */
   const REPOS = ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4'];
-  const CACHE_KEY = 'utkits-hub-gh-v3';
+  const CACHE_KEY = 'utkits-hub-gh-v4';
 
   function applyTelemetry(data) {
     let totalDls = 0;
@@ -128,6 +128,21 @@
           link.textContent = `Download ${info.tag} ↓`;
         }
       });
+      if (Array.isArray(info.skills) && info.skills.length) {
+        $$(`[data-skills-list="${key}"]`).forEach((box) => {
+          box.innerHTML = info.skills
+            .map((s) => {
+              const titleAttr = s.summary ? ` title="${s.summary.replace(/"/g, '&quot;')}"` : '';
+              return `<span class="hub-cmd"${titleAttr}>${s.cmd.replace(/[<>&]/g, '')}</span>`;
+            })
+            .join('');
+        });
+      }
+      if (info.taskSkillCount) {
+        $$(`[data-skill-count="${key}"]`).forEach((el) => {
+          el.textContent = info.hasStartSkill ? `${info.taskSkillCount} + 1` : String(info.taskSkillCount);
+        });
+      }
     }
     const stripDls = $('#hubTotalDls');
     if (stripDls && totalDls > 0) stripDls.textContent = fmtNum(totalDls);
@@ -154,6 +169,9 @@
             zipUrl: info.zipUrl || '',
             downloads: info.totalDownloads || 0,
             count: info.releaseCount || 0,
+            skills: info.skills || [],
+            taskSkillCount: info.taskSkillCount || 0,
+            hasStartSkill: Boolean(info.hasStartSkill),
           };
         }
         return Object.keys(out).length ? out : Promise.reject('empty');

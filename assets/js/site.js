@@ -111,6 +111,26 @@
             ['ok', '✓ output\\release\\LowGravPlus.zip ready for UT99 & UnrealArchive'],
           ],
         },
+        {
+          cmd: '/bot-film',
+          lines: [
+            ['u', '> /bot-film Film a 60 fps bot highlight reel on DM-Deck16]['],
+            ['s', '● DDFilm.u director mutator loaded · tracking fights (FP, chase, glide & TV cams)'],
+            ['s', '● Film-Map.ps1 → ffmpeg gfxcapture recording takes at 60 fps real speed (no OBS)'],
+            ['s', '● film_pick.py → scoring kills & cutting top clips into a tight highlight reel'],
+            ['ok', '✓ output\\bot-film\\dm-deck16-reel_60fps.mp4 ready'],
+          ],
+        },
+        {
+          cmd: '/map-atlas',
+          lines: [
+            ['u', '> /map-atlas Draw DM-Deck16][ floor plans and check for missing packages'],
+            ['s', '● Reading DM-Deck16][.unr directly (no UnrealEd or game launch needed)'],
+            ['s', '● Extracted multi-level floors, weapons, health, armor, lifts & ReachSpec bot paths'],
+            ['s', '● Map Doctor → 0 missing textures · 0 clashing packages'],
+            ['ok', '✓ output\\atlas\\DM-Deck16][\\all.svg + PNG floor plans ready'],
+          ],
+        },
       ],
     },
     ut2003: {

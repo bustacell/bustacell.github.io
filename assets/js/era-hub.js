@@ -122,19 +122,78 @@
     }
   }
 
-  // ==================== 1. POPULATE RELEASE DATA FROM ../data/releases.json ====================
+  // ==================== 1. POPULATE RELEASE DATA & LIVE SKILLS FROM ../data/releases.json ====================
+  let activeModules = ERA.modules.slice();
+
+  function syncModulesFromRelease(entry) {
+    if (!entry || !Array.isArray(entry.skills) || !entry.skills.length) return;
+    const modList = $(".mod-list");
+    if (!modList) return;
+    const byCmd = new Map(activeModules.map((m) => [m.cmd, m]));
+    const taskSkills = entry.skills.filter((s) => !s.isStart);
+    const startSkill = entry.skills.find((s) => s.isStart);
+    const ordered = taskSkills.length ? [...taskSkills, ...(byCmd.has("/start") && startSkill ? [startSkill] : [])] : entry.skills;
+
+    const merged = ordered.map((sk) => {
+      const existing = byCmd.get(sk.cmd);
+      if (existing) {
+        return {
+          ...existing,
+          desc: existing.desc || sk.summary,
+        };
+      }
+      return {
+        cmd: sk.cmd,
+        title: sk.title || sk.cmd,
+        desc: sk.summary || `Run ${sk.cmd} with the ${ERA.name} AI Toolkit.`,
+        badge: `${ERA.name.toUpperCase()} · ${sk.cmd.toUpperCase()}`,
+        lines: [
+          ["u", `> ${sk.cmd}`],
+          ["s", `● Loading ${sk.title || sk.cmd} workflow in ${ERA.repo}…`],
+          ["d", `  ${sk.summary || "Reading local game install (no original game assets bundled)"}`],
+          ["ok", `✓ ${sk.cmd} ready`],
+        ],
+      };
+    });
+
+    // Only rebuild DOM buttons if the live release contains skills not yet rendered in the static HTML
+    const existingCmds = new Set($$("[data-mod-idx] .mod-cmd", modList).map((el) => el.textContent.trim()));
+    const hasNewSkill = merged.some((m) => !existingCmds.has(m.cmd));
+    activeModules = merged;
+    if (!hasNewSkill) return;
+
+    const prevActiveIdx = Math.max(0, $$("[data-mod-idx]", modList).findIndex((b) => b.classList.contains("is-active")));
+    modList.innerHTML = activeModules
+      .map(
+        (m, i) => `
+          <button type="button" class="mod-btn${i === prevActiveIdx ? " is-active" : ""}" role="tab" aria-selected="${i === prevActiveIdx ? "true" : "false"}" data-mod-idx="${i}">
+            <span class="mod-idx">${String(i + 1).padStart(2, "0")}</span>
+            <span>
+              <span class="mod-title">${esc(m.title)}</span>
+              <span class="mod-desc">${esc(m.desc)}</span>
+            </span>
+            <code class="mod-cmd">${esc(m.cmd)}</code>
+          </button>`
+      )
+      .join("");
+    bindModButtons();
+    selectMod(Math.min(prevActiveIdx, activeModules.length - 1));
+  }
+
   fetch("../data/releases.json")
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       const entry = data && data.repos && data.repos[ERA.id];
       if (!entry) return;
       const latest = (entry.releases || []).find((r) => !r.draft && !r.prerelease) || (entry.releases || [])[0];
-      if (!latest) return;
-      const zip = (latest.assets || []).find((a) => a.name.endsWith(".zip"));
-      $$("[data-era-ver]").forEach((el) => { el.textContent = latest.tag_name; });
-      if (zip) {
-        $$("[data-era-zip]").forEach((a) => { a.href = zip.browser_download_url; });
+      if (latest) {
+        const zip = (latest.assets || []).find((a) => a.name.endsWith(".zip"));
+        $$("[data-era-ver]").forEach((el) => { el.textContent = latest.tag_name; });
+        if (zip) {
+          $$("[data-era-zip]").forEach((a) => { a.href = zip.browser_download_url; });
+        }
       }
+      syncModulesFromRelease(entry);
     })
     .catch(() => {});
 
@@ -274,7 +333,6 @@
   }
 
   // ==================== 3. TOOLKIT MODULE SWITCHBOARD ====================
-  const modBtns = $$("[data-mod-idx]");
   const termTitle = $("#termTitle");
   const termPre = $("#termPre");
   const modPreviewImg = $("#modPreviewImg");
@@ -283,9 +341,10 @@
   let modRun = 0;
 
   async function selectMod(idx) {
-    const mod = ERA.modules[idx] || ERA.modules[0];
+    const mod = activeModules[idx] || activeModules[0];
+    if (!mod) return;
     const runId = ++modRun;
-    modBtns.forEach((b, i) => {
+    $$("[data-mod-idx]").forEach((b, i) => {
       b.classList.toggle("is-active", i === idx);
       b.setAttribute("aria-selected", i === idx ? "true" : "false");
     });
@@ -299,7 +358,7 @@
       modPreviewWatch.href = mod.watchUrl;
       modPreviewWatch.textContent = `▶ ${mod.watchText || "Watch ↗"}`;
     }
-    if (termTitle) termTitle.textContent = `SESSION // ${mod.cmd}`;
+    if (termTitle) termTitle.textContent = `Example session · ${mod.cmd}`;
     if (!termPre) return;
     if (reduceMotion) {
       termPre.innerHTML = mod.lines.map(([k, t]) => `<span class="${k}">${esc(t)}</span>`).join("\n");
@@ -326,7 +385,14 @@
       termPre.appendChild(document.createTextNode("\n"));
     }
   }
-  modBtns.forEach((b) => b.addEventListener("click", () => selectMod(Number(b.dataset.modIdx))));
+  function bindModButtons() {
+    $$("[data-mod-idx]").forEach((b) => {
+      if (b.dataset.modBound) return;
+      b.dataset.modBound = "1";
+      b.addEventListener("click", () => selectMod(Number(b.dataset.modIdx)));
+    });
+  }
+  bindModButtons();
   selectMod(0);
 
   // ==================== 4. ARCHITECTURAL BLUEPRINT PLATE ====================
@@ -370,9 +436,9 @@
       }
     }
     if ($("#specSoundLabel")) $("#specSoundLabel").textContent = ERA.id === "ut4" ? "ARCHIVE TIER" : "SOUNDTRACK";
-    if ($("#specSound")) $("#specSound").textContent = detail.song || detail.edition || "—";
+    if ($("#specSound")) $("#specSound").textContent = ERA.id === "ut4" ? (detail.edition || "—") : (detail.song || "—");
     if ($("#specSheets")) $("#specSheets").textContent = `${(detail.svgs || []).length} SVG Sheets`;
-    if ($("#btnPlateInspect")) $("#btnPlateInspect").href = `../map-atlas/${ERA.id}/#map=${encodeURIComponent(mapId)}`;
+    if ($("#btnPlateInspect")) $("#btnPlateInspect").href = `../map-atlas/${ERA.id}/#map=${encodeURIComponent(mapId)}&view=3dworld`;
     if ($("#btnPlateRawSvg")) {
       $("#btnPlateRawSvg").href = activePlateSvgUrl;
       $("#btnPlateRawSvg").download = `${detail.name || mapId}.svg`;
@@ -414,9 +480,29 @@
   const modeChipsEl = $("#eraModeChips");
   const searchInput = $("#eraCatSearch");
   const catCountEl = $("#eraCatCount");
+  const PAGE_SIZE = 12;
   let catalogMaps = [];
   let activeMode = "ALL";
   let searchQuery = "";
+  let visibleLimit = PAGE_SIZE;
+  let catalogMoreBar = null;
+
+  if (catalogGrid) {
+    catalogMoreBar = document.createElement("div");
+    catalogMoreBar.className = "catalog-more-bar";
+    catalogMoreBar.id = "eraCatalogMoreBar";
+    catalogGrid.insertAdjacentElement("afterend", catalogMoreBar);
+    catalogMoreBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat-more]");
+      if (!btn) return;
+      if (btn.dataset.catMore === "all") {
+        visibleLimit = catalogMaps.length;
+      } else {
+        visibleLimit += Number(btn.dataset.catMore) || PAGE_SIZE;
+      }
+      renderCatalog();
+    });
+  }
 
   function renderCatalog() {
     if (!catalogGrid) return;
@@ -427,10 +513,12 @@
       if (!q) return true;
       return `${m.name || ""} ${m.title || ""} ${m.author || ""} ${mode}`.toLowerCase().includes(q);
     });
-    if (catCountEl) catCountEl.textContent = `Showing ${Math.min(12, filtered.length)} of ${filtered.length} maps`;
-    const slice = filtered.slice(0, 12);
+    const shownCount = Math.min(visibleLimit, filtered.length);
+    if (catCountEl) catCountEl.textContent = `Showing ${shownCount} of ${filtered.length} maps`;
+    const slice = filtered.slice(0, visibleLimit);
     if (!slice.length) {
       catalogGrid.innerHTML = `<p style="color:var(--ink-dim);grid-column:1/-1;">No maps match "${esc(searchQuery)}".</p>`;
+      if (catalogMoreBar) catalogMoreBar.innerHTML = "";
       return;
     }
     catalogGrid.innerHTML = slice
@@ -450,7 +538,7 @@
               <div class="mc-sub">${esc(m.title || m.author || ERA.fullName)}</div>
               <div class="mc-meta">${area} · ${lv} · ${(m.svgs || []).length} SVG</div>
               <div class="mc-acts">
-                <a class="mc-btn is-primary" href="../map-atlas/${ERA.id}/#map=${encodeURIComponent(m.id)}">3D CAD →</a>
+                <a class="mc-btn is-primary" href="../map-atlas/${ERA.id}/#map=${encodeURIComponent(m.id)}&view=3dworld">3D CAD →</a>
                 ${svgHref ? `<a class="mc-btn" href="${esc(svgHref)}" download="${esc(svg.download || m.name + ".svg")}">SVG</a>` : ""}
                 ${svgHref ? `<button type="button" class="mc-btn" data-cat-png="${esc(svgHref)}" data-cat-name="${esc(m.name)}_transparent.png">PNG α</button>` : ""}
               </div>
@@ -458,6 +546,19 @@
           </article>`;
       })
       .join("");
+
+    if (catalogMoreBar) {
+      const remaining = filtered.length - shownCount;
+      if (remaining > 0) {
+        const nextStep = Math.min(PAGE_SIZE, remaining);
+        catalogMoreBar.innerHTML = `
+          <button type="button" class="btn-outline" data-cat-more="${PAGE_SIZE}">Show more (+${nextStep} · ${remaining} remaining)</button>
+          <button type="button" class="btn-outline" data-cat-more="all">Show all (${filtered.length})</button>
+        `;
+      } else {
+        catalogMoreBar.innerHTML = "";
+      }
+    }
   }
 
   if (catalogGrid) {
@@ -489,6 +590,7 @@
             const btn = e.target.closest("[data-cat-mode]");
             if (!btn) return;
             activeMode = btn.dataset.catMode;
+            visibleLimit = PAGE_SIZE;
             $$(".mchip", modeChipsEl).forEach((x) => x.classList.toggle("is-active", x === btn));
             renderCatalog();
           });
@@ -499,6 +601,7 @@
 
     searchInput?.addEventListener("input", () => {
       searchQuery = searchInput.value || "";
+      visibleLimit = PAGE_SIZE;
       renderCatalog();
     });
 

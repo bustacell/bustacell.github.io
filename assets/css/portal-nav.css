@@ -159,16 +159,23 @@
 
 /* Mobile slide-out drawer behavior */
 @media (max-width: 959px) {
+  body.snav-mobile-open {
+    overflow: hidden;
+  }
   .snav {
     width: min(84vw, 292px);
     transform: translateX(-104%);
     background: var(--snav-bg-open);
     border-right-color: var(--snav-border-strong);
+    visibility: hidden;
+    transition: transform 0.28s var(--snav-ease), box-shadow 0.26s var(--snav-ease), visibility 0s linear 0.28s;
   }
   .snav.is-expanded {
     width: min(84vw, 292px);
     transform: translateX(0);
     box-shadow: 24px 0 64px rgba(0, 0, 0, 0.72);
+    visibility: visible;
+    transition: transform 0.28s var(--snav-ease), box-shadow 0.26s var(--snav-ease), visibility 0s linear 0s;
   }
 }
 
@@ -246,7 +253,7 @@
   color: var(--snav-ink-2);
   cursor: pointer;
   flex-shrink: 0;
-  transition: all 0.18s var(--snav-ease);
+  transition: background 0.18s var(--snav-ease), border-color 0.18s var(--snav-ease), color 0.18s var(--snav-ease);
 }
 .snav-toggle:hover {
   background: var(--snav-hover);
@@ -418,7 +425,7 @@
   color: var(--item-accent, #eef1f7);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  transition: all 0.18s var(--snav-ease);
+  transition: background 0.18s var(--snav-ease), border-color 0.18s var(--snav-ease), color 0.18s var(--snav-ease);
 }
 .snav-link:hover .snav-era-badge {
   border-color: var(--item-accent, #fff);
@@ -432,12 +439,23 @@
 }
 
 .snav-label {
-  display: none;
   flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.snav:not(.is-expanded) .snav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 .snav.is-expanded .snav-label {
   display: block;
@@ -582,6 +600,7 @@
 }
 
 .snav-obs-card {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -591,7 +610,7 @@
   color: var(--snav-ink-2);
   border: 1px solid rgba(255, 140, 56, 0.18);
   background: rgba(255, 140, 56, 0.05);
-  transition: all 0.18s var(--snav-ease);
+  transition: background 0.18s var(--snav-ease), border-color 0.18s var(--snav-ease), color 0.18s var(--snav-ease);
 }
 .snav:not(.is-expanded) .snav-obs-card {
   justify-content: center;
@@ -605,10 +624,22 @@
   color: #fff;
 }
 .snav-obs-text {
-  display: none;
+  display: flex;
   flex-direction: column;
   min-width: 0;
   line-height: 1.2;
+}
+.snav:not(.is-expanded) .snav-obs-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 .snav.is-expanded .snav-obs-text {
   display: flex;

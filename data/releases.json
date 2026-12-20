@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T08:39:34.685Z",
+  "generatedAt": "2026-12-20T13:29:15.383Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -13,8 +13,34 @@
       "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.0.1/unreal-ai-toolkit-v1.0.1.zip",
       "zipSize": 121049,
       "publishedAt": "2026-12-19T14:43:16Z",
-      "totalDownloads": 6,
+      "totalDownloads": 8,
       "releaseCount": 2,
+      "taskSkillCount": 2,
+      "hasStartSkill": true,
+      "skillsSummary": "2 task skills + /start",
+      "skills": [
+        {
+          "id": "map-gen",
+          "cmd": "/map-gen",
+          "title": "Map generation",
+          "summary": "Build a playable Unreal (Unreal Gold, OldUnreal 227) map from code with the Unreal AI Toolkit - write the layout as a Python program that emits brushes, lights, items, monsters, player starts, path nodes and an exit teleporter as .t3d, check the layout, build it through UnrealEd (Build All: geometry, BSP, lighting, paths) without touching the mouse, then check it with the map atlas floor plan and a short game run.",
+          "isStart": false
+        },
+        {
+          "id": "map-atlas",
+          "cmd": "/map-atlas",
+          "title": "Map atlas",
+          "summary": "Make top-down floor plans (PNG + SVG) of Unreal / Unreal Gold / Return to Na Pali maps with the Unreal AI Toolkit - floors by height, items, monsters by family, level start and exit to the next map, lifts, teleporters and bot paths - for one map, a list, or every map of an install, plus campaign world maps (levels in exit order) and website data (catalog.json, per-map JSON, SVGs).",
+          "isStart": false
+        },
+        {
+          "id": "start",
+          "cmd": "/start",
+          "title": "Getting started with the Unreal AI Toolkit",
+          "summary": "First steps with the Unreal AI Toolkit for a newcomer. Check Python, packages and the Unreal Gold folder, write config.json, draw a first floor plan of a stock map, then suggest prompts to try.",
+          "isStart": true
+        }
+      ],
       "releases": [
         {
           "tag_name": "v1.0.1",
@@ -28,7 +54,7 @@
               "name": "unreal-ai-toolkit-v1.0.1.zip",
               "browser_download_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.0.1/unreal-ai-toolkit-v1.0.1.zip",
               "size": 121049,
-              "download_count": 3
+              "download_count": 5
             }
           ]
         },
@@ -56,15 +82,85 @@
         "stargazers_count": 1,
         "forks_count": 1,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-19T14:42:49Z"
+        "pushed_at": "2026-12-20T11:47:29Z"
       },
-      "latestTag": "v1.10.1",
-      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.10.1/ut99-ai-toolkit-v1.10.1.zip",
-      "zipSize": 3383076,
-      "publishedAt": "2026-12-19T14:42:50Z",
-      "totalDownloads": 38,
-      "releaseCount": 12,
+      "latestTag": "v1.11.0",
+      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.11.0/ut99-ai-toolkit-v1.11.0.zip",
+      "zipSize": 3426623,
+      "publishedAt": "2026-12-20T11:47:29Z",
+      "totalDownloads": 43,
+      "releaseCount": 13,
+      "taskSkillCount": 6,
+      "hasStartSkill": true,
+      "skillsSummary": "6 task skills + /start",
+      "skills": [
+        {
+          "id": "frag-movie",
+          "cmd": "/frag-movie",
+          "title": "Frag movie with the Demo Director",
+          "summary": "Make a cinematic, music-synced UT99 frag movie from the user's demo files with the Demo Director of the UT99 AI Toolkit - install (portable on an external drive or local), scan demos, find the best moments, propose concepts, plan, render with OBS, review and fix. Also ONE TAKE films (one continuous camera, no cuts).",
+          "isStart": false
+        },
+        {
+          "id": "blender-studio",
+          "cmd": "/blender-studio",
+          "title": "Blender studio",
+          "summary": "Render scripted scenes from UT99's own assets in Blender with the Blender studio of the UT99 AI Toolkit - extract maps, character meshes, animations, skins, voices and music from the user's install, then build skits, taunt movies, animated shorts, demo moments rebuilt with free cameras, hologram and miniature map showcases, thumbnails and 9:16 Shorts.",
+          "isStart": false
+        },
+        {
+          "id": "mapgen",
+          "cmd": "/mapgen",
+          "title": "Map generation",
+          "summary": "Build a playable UT99 map from code with the map generation module of the UT99 AI Toolkit - design the layout as a Python program that writes brushes, lights, actors and bot paths as .t3d, compile it with the game's own ucc (no UnrealEd GUI), check it with scripted screenshots, wall-safe camera flythroughs, frame-rate checks and bot playtests, tune the layout with numbers from demo scans, custom textures and skyboxes rendered in Blender, and package it for release.",
+          "isStart": false
+        },
+        {
+          "id": "ut-mod",
+          "cmd": "/ut-mod",
+          "title": "UT99 mod",
+          "summary": "Build a UT99 mod with the UT99 AI Toolkit - scaffold an UnrealScript package (mutator or game type), write the code, compile it with the game's own ucc, test it from UT's own menus and the log, and pack a player-ready release zip (System/Maps/Help/Screenshots) with a dependency check and a private-data scan.",
+          "isStart": false
+        },
+        {
+          "id": "bot-film",
+          "cmd": "/bot-film",
+          "title": "Bot film",
+          "summary": "Film a bot match on any UT99 map with the UT99 AI Toolkit, without a demo and without OBS - a director follows the bots and cuts to whoever is fighting (first person, chase camera, gliding camera, fixed TV cameras), ffmpeg records the game window at 60 fps and real game speed, and a picker cuts the best moments of several takes into a highlight reel.",
+          "isStart": false
+        },
+        {
+          "id": "map-atlas",
+          "cmd": "/map-atlas",
+          "title": "Map atlas and map doctor",
+          "summary": "Read existing Unreal Tournament 99 maps with the UT99 AI Toolkit, without the editor or the game - top-down floor plans (PNG + SVG, one sheet per level) with weapons, items, spawns, flags, teleporters, lifts and bot paths for one map, a list or every map of an install, and a map doctor that finds out why a map shows black textures, refuses to load or clashes with another package version.",
+          "isStart": false
+        },
+        {
+          "id": "start",
+          "cmd": "/start",
+          "title": "Getting started with the UT99 AI Toolkit",
+          "summary": "First steps with the UT99 AI Toolkit for a newcomer. Check Python, packages, helper programs and the UT99 folder, write config.json, draw a first floor plan of a stock map, then pick a module (frag movies, maps, Blender scenes, mods) and suggest prompts.",
+          "isStart": true
+        }
+      ],
       "releases": [
+        {
+          "tag_name": "v1.11.0",
+          "name": "UT99 AI Toolkit v1.11.0",
+          "published_at": "2026-12-20T11:47:29Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.11.0",
+          "prerelease": false,
+          "body": "- New command `/bot-film`: films a match between bots on any map, with first-person, chase, gliding and fixed cameras, and cuts the best fights into a highlight reel. No demos and no OBS needed\n- New command `/map-atlas`: floor plans of any UT99 map with items, spawns and bot paths, and the map doctor that finds out why a map shows black textures\n\n### Download\n\n`ut99-ai-toolkit-v1.11.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.10.1</summary>\n\n```\n .agents/skills/bot-film/SKILL.md     |  13 ++\n .agents/skills/map-atlas/SKILL.md    |  13 ++\n .claude/skills/bot-film/SKILL.md     |  66 ++++++++\n .claude/skills/map-atlas/SKILL.md    |  32 ++++\n .claude/skills/start/SKILL.md        |   4 +-\n AGENTS.md                            |   4 +-\n CLAUDE.md                            |   2 +-\n README.md                            |  24 ++-\n START-HERE.md                        |   7 +-\n tests/test_bot_film.py               |  60 +++++++\n tools/Build-DDFilm.ps1               |   8 +\n tools/mapgen/Complete-Take.ps1       |  71 ++++++++\n tools/mapgen/Film-Map.ps1            | 189 +++++++++++++++++++++\n tools/mapgen/film_pick.",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.11.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.11.0/ut99-ai-toolkit-v1.11.0.zip",
+              "size": 3426623,
+              "download_count": 3
+            }
+          ]
+        },
         {
           "tag_name": "v1.10.1",
           "name": "UT99 AI Toolkit v1.10.1",
@@ -77,7 +173,7 @@
               "name": "ut99-ai-toolkit-v1.10.1.zip",
               "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.10.1/ut99-ai-toolkit-v1.10.1.zip",
               "size": 3383076,
-              "download_count": 5
+              "download_count": 7
             }
           ]
         },
@@ -265,15 +361,64 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-19T14:42:51Z"
+        "pushed_at": "2026-12-20T10:16:01Z"
       },
-      "latestTag": "v1.2.0",
-      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.2.0/ut2003-ai-toolkit-v1.2.0.zip",
-      "zipSize": 178716,
-      "publishedAt": "2026-12-19T14:42:51Z",
-      "totalDownloads": 7,
-      "releaseCount": 3,
+      "latestTag": "v1.3.0",
+      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.3.0/ut2003-ai-toolkit-v1.3.0.zip",
+      "zipSize": 183366,
+      "publishedAt": "2026-12-20T10:16:02Z",
+      "totalDownloads": 9,
+      "releaseCount": 4,
+      "taskSkillCount": 3,
+      "hasStartSkill": true,
+      "skillsSummary": "3 task skills + /start",
+      "skills": [
+        {
+          "id": "map-gen",
+          "cmd": "/map-gen",
+          "title": "Map generation",
+          "summary": "Build a playable Unreal Tournament 2003 map from code with the UT2003 AI Toolkit - write the layout as a Python program that emits brushes, lights, items, player starts and path nodes as .t3d, build it through UnrealEd (CSG, BSP, bot paths, lighting) without touching the mouse, then check it with the map atlas floor plan and a short game run with bots.",
+          "isStart": false
+        },
+        {
+          "id": "bot-film",
+          "cmd": "/bot-film",
+          "title": "Bot film",
+          "summary": "Film a bot match on a UT2003 map with the UT2003 AI Toolkit - a director mutator follows the bots and cuts to whoever is fighting (first person, chase camera, gliding drone camera, fixed room cameras), ffmpeg records the game window at 60 fps and real game speed, and a picker cuts the best moments of several takes into a highlight reel.",
+          "isStart": false
+        },
+        {
+          "id": "map-atlas",
+          "cmd": "/map-atlas",
+          "title": "Map atlas",
+          "summary": "Make top-down floor plans (PNG + SVG) of Unreal Tournament 2003 maps with the UT2003 AI Toolkit - floors from BSP, static meshes and terrain, levels, items, spawns, flags, Bombing Run ball and goals, Double Domination points, lifts, teleporters, jump pads and bot paths - for one map, a list, or every map of an install, plus website data (catalog.json, per-map JSON, SVGs).",
+          "isStart": false
+        },
+        {
+          "id": "start",
+          "cmd": "/start",
+          "title": "Getting started with the UT2003 AI Toolkit",
+          "summary": "First steps with the UT2003 AI Toolkit for a newcomer. Check Python, packages and the UT2003 folder, write config.json, draw a first floor plan of a stock map, then suggest prompts to try.",
+          "isStart": true
+        }
+      ],
       "releases": [
+        {
+          "tag_name": "v1.3.0",
+          "name": "UT2003 AI Toolkit v1.3.0",
+          "published_at": "2026-12-20T10:16:02Z",
+          "html_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.3.0",
+          "prerelease": false,
+          "body": "- Example map fixed: the balcony ramps can be walked onto, no weapon is buried in a ramp, and the bots reach everything\n- Bot film: kills are found in more takes\n- README describes the generated maps, photo to map and the bot film; first tests that need no game\n\n### Download\n\n`ut2003-ai-toolkit-v1.3.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2003AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2003 (patch 2225 recommended).\n\n<details><summary>Files changed since v1.2.0</summary>\n\n```\n README.md                    |  22 +++++++--\n tests/test_atlas_geometry.py |  68 +++++++++++++++++++++++++++\n tests/test_mapgen.py         | 157 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n tools/mapgen/arena.py        |  20 ++++----\n tools/mapgen/film_pick.py    |  47 +++++++++++--------\n 5 files changed, 283 insertions(+), 31 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut2003-ai-toolkit-v1.3.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.3.0/ut2003-ai-toolkit-v1.3.0.zip",
+              "size": 183366,
+              "download_count": 2
+            }
+          ]
+        },
         {
           "tag_name": "v1.2.0",
           "name": "UT2003 AI Toolkit v1.2.0",
@@ -330,15 +475,64 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-19T14:43:13Z"
+        "pushed_at": "2026-12-20T10:15:59Z"
       },
-      "latestTag": "v1.3.0",
-      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.3.0/ut2004-ai-toolkit-v1.3.0.zip",
-      "zipSize": 182809,
-      "publishedAt": "2026-12-19T14:43:13Z",
-      "totalDownloads": 10,
-      "releaseCount": 4,
+      "latestTag": "v1.4.0",
+      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.4.0/ut2004-ai-toolkit-v1.4.0.zip",
+      "zipSize": 187744,
+      "publishedAt": "2026-12-20T10:16:00Z",
+      "totalDownloads": 13,
+      "releaseCount": 5,
+      "taskSkillCount": 3,
+      "hasStartSkill": true,
+      "skillsSummary": "3 task skills + /start",
+      "skills": [
+        {
+          "id": "map-gen",
+          "cmd": "/map-gen",
+          "title": "Map generation",
+          "summary": "Build a playable Unreal Tournament 2004 map from code with the UT2004 AI Toolkit - write the layout as a Python program that emits brushes, lights, items, player starts and path nodes as .t3d, build it through UnrealEd (CSG, BSP, bot paths, lighting) without touching the mouse, then check it with the map atlas floor plan and a short game run with bots.",
+          "isStart": false
+        },
+        {
+          "id": "bot-film",
+          "cmd": "/bot-film",
+          "title": "Bot film",
+          "summary": "Film a bot match on a UT2004 map with the UT2004 AI Toolkit - a director mutator follows the bots and cuts to whoever is fighting (first person, chase camera, gliding drone camera, fixed room cameras), ffmpeg records the game window at 60 fps and real game speed, and a picker cuts the best moments of several takes into a highlight reel.",
+          "isStart": false
+        },
+        {
+          "id": "map-atlas",
+          "cmd": "/map-atlas",
+          "title": "Map atlas",
+          "summary": "Make top-down floor plans (PNG + SVG) of Unreal Tournament 2004 maps with the UT2004 AI Toolkit - floors from BSP, static meshes and terrain, levels, items, weapon lockers, spawns, flags, Onslaught cores/nodes/links/vehicles, Bombing Run, Double Domination and Assault objectives, lifts and bot paths - for one map, a list, or every map of an install, plus website data (catalog.json, per-map JSON, SVGs).",
+          "isStart": false
+        },
+        {
+          "id": "start",
+          "cmd": "/start",
+          "title": "Getting started with the UT2004 AI Toolkit",
+          "summary": "First steps with the UT2004 AI Toolkit for a newcomer. Check Python, packages and the UT2004 folder, write config.json, draw a first floor plan of a stock map, then suggest prompts to try.",
+          "isStart": true
+        }
+      ],
       "releases": [
+        {
+          "tag_name": "v1.4.0",
+          "name": "UT2004 AI Toolkit v1.4.0",
+          "published_at": "2026-12-20T10:16:00Z",
+          "html_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.4.0",
+          "prerelease": false,
+          "body": "- Example map fixed: the balcony ramps can be walked onto, no weapon is buried in a ramp, and the bots reach everything\n- Bot film: kills are found in more takes\n- README describes the generated maps, photo to map and the bot film; first tests that need no game\n\n### Download\n\n`ut2004-ai-toolkit-v1.4.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2004AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2004 (the OldUnreal patch is recommended).\n\n<details><summary>Files changed since v1.3.0</summary>\n\n```\n README.md                    |  38 ++++++++++++++--\n tests/test_atlas_geometry.py |  68 +++++++++++++++++++++++++++\n tests/test_mapgen.py         | 157 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n tools/mapgen/arena.py        |  20 ++++----\n tools/mapgen/film_pick.py    |  47 +++++++++++--------\n 5 files changed, 298 insertions(+), 32 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut2004-ai-toolkit-v1.4.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.4.0/ut2004-ai-toolkit-v1.4.0.zip",
+              "size": 187744,
+              "download_count": 2
+            }
+          ]
+        },
         {
           "tag_name": "v1.3.0",
           "name": "UT2004 AI Toolkit v1.3.0",
@@ -351,7 +545,7 @@
               "name": "ut2004-ai-toolkit-v1.3.0.zip",
               "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.3.0/ut2004-ai-toolkit-v1.3.0.zip",
               "size": 182809,
-              "download_count": 3
+              "download_count": 4
             }
           ]
         },
@@ -411,15 +605,64 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-19T14:43:03Z"
+        "pushed_at": "2026-12-20T10:15:48Z"
       },
-      "latestTag": "v1.0.0",
-      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.0.0/ut3-ai-toolkit-v1.0.0.zip",
-      "zipSize": 141350,
-      "publishedAt": "2026-12-19T14:43:04Z",
-      "totalDownloads": 3,
-      "releaseCount": 1,
+      "latestTag": "v1.1.0",
+      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.1.0/ut3-ai-toolkit-v1.1.0.zip",
+      "zipSize": 157952,
+      "publishedAt": "2026-12-20T10:15:49Z",
+      "totalDownloads": 5,
+      "releaseCount": 2,
+      "taskSkillCount": 3,
+      "hasStartSkill": true,
+      "skillsSummary": "3 task skills + /start",
+      "skills": [
+        {
+          "id": "map-gen",
+          "cmd": "/map-gen",
+          "title": "Map generation",
+          "summary": "Build a playable Unreal Tournament 3 map from code with the UT3 AI Toolkit - write the layout as a Python program that emits brushes, lights, items, player starts and path nodes as .t3d, build it in the UT3 editor (geometry, bot paths, baked lighting) without touching the mouse, then check it with a map checker, the atlas floor plan and a short match with bots.",
+          "isStart": false
+        },
+        {
+          "id": "bot-film",
+          "cmd": "/bot-film",
+          "title": "Bot film",
+          "summary": "Film a bot match on a UT3 map with the UT3 AI Toolkit - a director mutator follows the bots on foot and in vehicles and cuts to whoever is fighting or carrying the flag, ffmpeg records the game window with the game sound, and a picker cuts the best moments of several takes into a highlight reel.",
+          "isStart": false
+        },
+        {
+          "id": "map-atlas",
+          "cmd": "/map-atlas",
+          "title": "Map atlas",
+          "summary": "Make top-down floor plans (PNG + SVG) of Unreal Tournament 3 maps with the UT3 AI Toolkit - floors from BSP, static mesh collision and terrain, levels, items, spawns, flags, Warfare cores, nodes and links, vehicles, lifts, teleporters, jump pads and bot paths - for one map, a list, or every map of an install, plus website data (catalog.json, per-map JSON, SVGs).",
+          "isStart": false
+        },
+        {
+          "id": "start",
+          "cmd": "/start",
+          "title": "Getting started with the UT3 AI Toolkit",
+          "summary": "First steps with the UT3 AI Toolkit for a newcomer. Check Python, packages and the UT3 folder, write config.json, draw a first floor plan of a stock map, then suggest prompts to try.",
+          "isStart": true
+        }
+      ],
       "releases": [
+        {
+          "tag_name": "v1.1.0",
+          "name": "UT3 AI Toolkit v1.1.0",
+          "published_at": "2026-12-20T10:15:49Z",
+          "html_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.1.0",
+          "prerelease": false,
+          "body": "- Bot film (`/bot-film`): the camera follows a UT3 bot match, records it with the game's own sound if you like, and cuts the best moments, kills first, into a reel\n- Build-ForgeCam.ps1 shows the compiler's error and stops at once. Compile it again after this update: an old ForgeCam logs no kills\n\n### Download\n\n`ut3-ai-toolkit-v1.1.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT3AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 3 (patch 2.1 recommended).\n\n<details><summary>Files changed since v1.0.0</summary>\n\n```\n .agents/skills/bot-film/SKILL.md             |  14 +++\n .claude/skills/bot-film/SKILL.md             |  53 ++++++++++\n .claude/skills/start/SKILL.md                |   1 +\n AGENTS.md                                    |   1 +\n CLAUDE.md                                    |   4 +-\n README.md                                    |  20 +++-\n START-HERE.md                                |   3 +-\n tests/test_bot_film.py                       |  54 ++++++++++\n tools/mapgen/Build-ForgeCam.ps1              |  10 +-\n tools/mapgen/Complete-Take.ps1               |  71 +++++++++++++\n tools/mapgen/Film-Map.ps1                    |  68 ++++++++++--\n tools/mapgen/ForgeCam/Classes/ForgeCamMut.uc |  27 +++--\n tools/mapgen/ForgeCam/Classes/Forge",
+          "assets": [
+            {
+              "name": "ut3-ai-toolkit-v1.1.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.1.0/ut3-ai-toolkit-v1.1.0.zip",
+              "size": 157952,
+              "download_count": 2
+            }
+          ]
+        },
         {
           "tag_name": "v1.0.0",
           "name": "UT3 AI Toolkit v1.0.0",
@@ -450,8 +693,34 @@
       "zipUrl": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.3.0/ut4-ai-toolkit-v1.3.0.zip",
       "zipSize": 137019,
       "publishedAt": "2026-12-19T14:42:58Z",
-      "totalDownloads": 9,
+      "totalDownloads": 10,
       "releaseCount": 4,
+      "taskSkillCount": 2,
+      "hasStartSkill": true,
+      "skillsSummary": "2 task skills + /start",
+      "skills": [
+        {
+          "id": "map-gen",
+          "cmd": "/map-gen",
+          "title": "UT4 map generation",
+          "summary": "Design or revise an original Unreal Tournament pre-alpha (UT4) arena from a prompt. Generate UE4 T3D, check movement, run a standalone 3D trial, and attempt an editor build and local bot match with the UT4 AI Toolkit.",
+          "isStart": false
+        },
+        {
+          "id": "map-atlas",
+          "cmd": "/map-atlas",
+          "title": "UT4 atlas",
+          "summary": "Generate UT4 navigation floor plans and a local interactive gallery, query heights and pickups, or inspect UTPathNode traversal data from a local UT4 pak.",
+          "isStart": false
+        },
+        {
+          "id": "start",
+          "cmd": "/start",
+          "title": "Getting started with the UT4 AI Toolkit",
+          "summary": "First steps with the UT4 AI Toolkit for a newcomer. Check Python, packages and the UT4 folders, write config.json, build and walk the example arena, then suggest prompts to try.",
+          "isStart": true
+        }
+      ],
       "releases": [
         {
           "tag_name": "v1.3.0",
@@ -465,7 +734,7 @@
               "name": "ut4-ai-toolkit-v1.3.0.zip",
               "browser_download_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.3.0/ut4-ai-toolkit-v1.3.0.zip",
               "size": 137019,
-              "download_count": 3
+              "download_count": 4
             }
           ]
         },

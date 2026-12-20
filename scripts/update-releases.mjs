@@ -30,10 +30,111 @@ if (process.env.GITHUB_TOKEN) {
   headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 }
 
+const SKILL_ORDER = [
+  'frag-movie',
+  'blender-studio',
+  'mapgen',
+  'map-gen',
+  'ut-mod',
+  'bot-film',
+  'map-atlas',
+  'start',
+];
+
 async function fetchJson(url) {
   const res = await fetch(url, { headers });
   if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
   return res.json();
+}
+
+async function fetchText(url) {
+  const res = await fetch(url, { headers: { 'User-Agent': headers['User-Agent'] } });
+  if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
+  return res.text();
+}
+
+function titleCaseSlug(slug) {
+  return slug
+    .split('-')
+    .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
+    .join(' ');
+}
+
+function parseSkillMarkdown(dirName, md) {
+  let name = dirName;
+  let rawDesc = '';
+  const fm = md.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (fm) {
+    const body = fm[1];
+    const nm = body.match(/^name:\s*(.+)$/m);
+    if (nm) name = nm[1].trim().replace(/^["']|["']$/g, '');
+    const dm = body.match(/^description:\s*(.+)$/m);
+    if (dm) rawDesc = dm[1].trim().replace(/^["']|["']$/g, '');
+  }
+
+  // Extract first H1 heading and strip trailing "(UT99 AI Toolkit)" qualifier
+  let title = '';
+  const h1 = md.match(/^#\s+(.+)$/m);
+  if (h1) {
+    title = h1[1].trim().replace(/\s*\([^)]*AI Toolkit[^)]*\)\s*$/i, '').trim();
+  }
+  if (!title) title = titleCaseSlug(name);
+
+  // Trim agent-routing instructions ("Use when...", "For movies from ...") for clean public feature copy
+  let summary = rawDesc
+    .replace(/\s+Use when\b[\s\S]*$/i, '')
+    .replace(/\s+For movies from\b[\s\S]*$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (summary && !/[.!?]$/.test(summary)) summary += '.';
+
+  return {
+    id: name,
+    cmd: `/${name}`,
+    title,
+    summary,
+    isStart: name === 'start',
+  };
+}
+
+async function fetchRepoSkills(slug, ref) {
+  const query = ref ? `?ref=${encodeURIComponent(ref)}` : '';
+  let entries = [];
+  try {
+    const res = await fetchJson(`https://api.github.com/repos/${slug}/contents/.claude/skills${query}`);
+    entries = Array.isArray(res) ? res.filter((e) => e.type === 'dir') : [];
+  } catch {
+    return [];
+  }
+
+  const branchRef = ref || 'main';
+  const skills = await Promise.all(
+    entries.map(async (dir) => {
+      try {
+        const md = await fetchText(
+          `https://raw.githubusercontent.com/${slug}/${encodeURIComponent(branchRef)}/.claude/skills/${encodeURIComponent(dir.name)}/SKILL.md`
+        );
+        return parseSkillMarkdown(dir.name, md);
+      } catch {
+        return {
+          id: dir.name,
+          cmd: `/${dir.name}`,
+          title: titleCaseSlug(dir.name),
+          summary: '',
+          isStart: dir.name === 'start',
+        };
+      }
+    })
+  );
+
+  return skills.sort((a, b) => {
+    const ia = SKILL_ORDER.indexOf(a.id);
+    const ib = SKILL_ORDER.indexOf(b.id);
+    if (ia !== -1 || ib !== -1) {
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    }
+    return a.id.localeCompare(b.id);
+  });
 }
 
 async function fetchRepoManifest(key, slug) {
@@ -68,6 +169,13 @@ async function fetchRepoManifest(key, slug) {
     0
   );
 
+  const skills = await fetchRepoSkills(slug, top ? top.tag_name : repo.default_branch);
+  const taskSkillCount = skills.filter((s) => !s.isStart).length;
+  const hasStartSkill = skills.some((s) => s.isStart);
+  const skillsSummary = taskSkillCount
+    ? `${taskSkillCount} task ${taskSkillCount === 1 ? 'skill' : 'skills'}${hasStartSkill ? ' + /start' : ''}`
+    : '';
+
   return {
     slug,
     repo: {
@@ -82,6 +190,10 @@ async function fetchRepoManifest(key, slug) {
     publishedAt: top ? top.published_at : '',
     totalDownloads,
     releaseCount: pub.length || releases.length,
+    taskSkillCount,
+    hasStartSkill,
+    skillsSummary,
+    skills,
     releases,
   };
 }
@@ -90,7 +202,9 @@ async function main() {
   const repos = {};
   for (const [key, slug] of Object.entries(REPOS)) {
     repos[key] = await fetchRepoManifest(key, slug);
-    console.log(`${key.padEnd(7)} ${repos[key].latestTag.padEnd(8)} releases=${repos[key].releaseCount} dls=${repos[key].totalDownloads}`);
+    console.log(
+      `${key.padEnd(7)} ${repos[key].latestTag.padEnd(8)} releases=${String(repos[key].releaseCount).padEnd(3)} dls=${String(repos[key].totalDownloads).padEnd(4)} skills=[${repos[key].skills.map((s) => s.cmd).join(', ')}]`
+    );
   }
 
   const payload = {

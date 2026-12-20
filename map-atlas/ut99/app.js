@@ -301,11 +301,12 @@
     resetViewCamera();
 
     // Update URL hash cleanly without jumping
-    if (window.location.hash !== `#map=${id}`) {
-      history.replaceState(null, "", `#map=${id}`);
-    }
+    syncLocationHash(id, state.view);
 
     syncSelectionsUI();
+    if (scrollToObs) {
+      $("#observatory")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }
     $("#stageLoading").hidden = false;
 
     try {
@@ -2095,6 +2096,33 @@
     }
     if (mode === "svg" && state.detail) updateSvgViewer(state.detail);
     if (mode === "3dworld" && state.detail) ensure3DWorldLoaded(state.detail);
+    if (state.detail && state.activeId) syncLocationHash(state.activeId, mode);
+  }
+
+  const VALID_VIEWS = new Set(["blueprint", "3dworld", "3d", "xray", "svg"]);
+
+  function parseLocationHash() {
+    const raw = window.location.hash.replace(/^#/, "").trim();
+    if (!raw) return { mapId: null, view: null, hasDeepLink: false };
+    if (raw.includes("=") || raw.includes("&")) {
+      const params = new URLSearchParams(raw);
+      const rawMap = (params.get("map") || "").trim().toLowerCase();
+      const rawView = (params.get("view") || "").trim().toLowerCase();
+      const mapId = rawMap && state.mapsById.has(rawMap) ? rawMap : null;
+      const view = VALID_VIEWS.has(rawView) ? rawView : null;
+      return { mapId, view, hasDeepLink: Boolean(mapId || view) };
+    }
+    const bare = raw.toLowerCase();
+    const mapId = state.mapsById.has(bare) ? bare : null;
+    return { mapId, view: null, hasDeepLink: Boolean(mapId) };
+  }
+
+  function syncLocationHash(id, view = state.view) {
+    if (!id) return;
+    const next = view && view !== "blueprint" ? `#map=${id}&view=${view}` : `#map=${id}`;
+    if (window.location.hash !== next) {
+      history.replaceState(null, "", next);
+    }
   }
 
   function resetViewCamera() {
@@ -3161,11 +3189,21 @@
     renderLedger();
     renderRecordsAndAuthors();
 
-    // Respect URL hash (#map=dm-deck16-2 or #dm-deck16-2)
-    const rawHash = window.location.hash.replace(/^#/, "");
-    const hashMatch = rawHash.match(/^(?:map=)?([a-z0-9\-]+)$/i);
-    const startId = hashMatch && state.mapsById.has(hashMatch[1].toLowerCase()) ? hashMatch[1].toLowerCase() : "ctf-face";
-    await loadMapDetail(startId, false);
+    // Respect URL hash (#map=dm-deck16-2&view=3dworld, #map=dm-deck16-2, or #dm-deck16-2)
+    const { mapId: hashMapId, view: hashView, hasDeepLink } = parseLocationHash();
+    if (hashView) setViewMode(hashView);
+    const startId = hashMapId || "ctf-face";
+    await loadMapDetail(startId, hasDeepLink);
+
+    window.addEventListener("hashchange", () => {
+      const parsed = parseLocationHash();
+      if (parsed.view && parsed.view !== state.view) setViewMode(parsed.view);
+      if (parsed.mapId && parsed.mapId !== state.activeId) {
+        loadMapDetail(parsed.mapId, true);
+      } else if (parsed.hasDeepLink) {
+        $("#observatory")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
 
     requestAnimationFrame(tick);
   }

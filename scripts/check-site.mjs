@@ -314,11 +314,19 @@ async function main() {
     if (!homeCheck.hasSidebar) failures.push('Home missing unified #siteSidebar');
     if (ghApiHits.length) failures.push(`Home hit api.github.com despite cache: ${ghApiHits.join(', ')}`);
 
-    // 4a-2. Unified Collapsible Sidebar test on Home, /ut99/, and /map-atlas/ut99/
+    // 4a-2. Unified Collapsible Sidebar test + a11y link-name check on Home, /ut99/, and /map-atlas/ut99/
+    await send('Accessibility.enable');
     for (const route of ['', 'ut99/', 'map-atlas/ut99/']) {
       await send('Page.navigate', { url: `${baseUrl}/${route}` });
       await new Promise((r) => setTimeout(r, 420));
       const beforeW = await evalJs(`Math.round(document.getElementById('siteSidebar')?.getBoundingClientRect().width || 0)`);
+      const axTree = await send('Accessibility.getFullAXTree');
+      const unnamedLinks = (axTree.nodes || []).filter(
+        (n) => !n.ignored && n.role?.value === 'link' && (!n.name?.value || !String(n.name.value).trim())
+      );
+      if (unnamedLinks.length) {
+        failures.push(`[A11y /${route}] Found ${unnamedLinks.length} links without accessible names in collapsed state`);
+      }
       await evalJs(`document.getElementById('snavToggleBtn')?.click()`);
       await new Promise((r) => setTimeout(r, 320));
       const openState = await evalJs(`({
@@ -331,7 +339,7 @@ async function main() {
       await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
       await new Promise((r) => setTimeout(r, 300));
       const closed = await evalJs(`!document.getElementById('siteSidebar')?.classList.contains('is-expanded')`);
-      console.log(`[Sidebar /${route}]`, JSON.stringify({ beforeW, ...openState, closed }));
+      console.log(`[Sidebar /${route}]`, JSON.stringify({ beforeW, unnamedLinks: unnamedLinks.length, ...openState, closed }));
       if (beforeW < 55 || beforeW > 68) failures.push(`Sidebar collapsed width off on /${route}: ${beforeW}`);
       if (!openState.expanded || openState.width < 240) failures.push(`Sidebar did not expand cleanly on /${route}: ${JSON.stringify(openState)}`);
       if (openState.hasLegacyWarp) failures.push(`Legacy warp button still exists on /${route}`);
@@ -339,11 +347,67 @@ async function main() {
       if (!closed) failures.push(`Sidebar did not collapse on Escape on /${route}`);
     }
 
-    // 4a-3. Verify all 6 upgraded Era Showcase Hubs (/unreal/ .. /ut4/)
+    // 4a-2b. Homepage badge standardization & rapid hover/focus preview-switch regression test
+    await send('Page.navigate', { url: `${baseUrl}/` });
+    await new Promise((r) => setTimeout(r, 500));
+    const homeSwitchRes = await evalJs(`(async () => {
+      const badges = [...document.querySelectorAll('.gw-card .gwc-tag')].map((el) => el.textContent.trim());
+      const ut99 = document.querySelector('[data-gw-era="ut99"]');
+      const ut4 = document.querySelector('[data-gw-era="ut4"]');
+      ut4.dispatchEvent(new Event('focus'));
+      await new Promise((r) => setTimeout(r, 40));
+      ut99.dispatchEvent(new Event('focus'));
+      await new Promise((r) => setTimeout(r, 260));
+      return {
+        badges,
+        activeArena: document.getElementById('gwLiveArena')?.textContent?.trim() || '',
+        ut99Active: ut99.classList.contains('is-active'),
+        ut4Active: ut4.classList.contains('is-active'),
+      };
+    })()`);
+    console.log('[Home Preview Switch & Badges]', JSON.stringify(homeSwitchRes));
+    if (JSON.stringify(homeSwitchRes.badges) !== JSON.stringify(['UE1', 'UE1', 'UE2', 'UE2', 'UE3', 'UE4'])) {
+      failures.push(`Homepage badges not standardized to engine labels: ${JSON.stringify(homeSwitchRes.badges)}`);
+    }
+    if (!homeSwitchRes.activeArena.startsWith('UT99') || !homeSwitchRes.ut99Active || homeSwitchRes.ut4Active) {
+      failures.push(`Homepage preview race regression: ${JSON.stringify(homeSwitchRes)}`);
+    }
+
+    // 4a-2c. Mobile drawer focus trap & background inertness check (375px)
+    await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
+    await send('Page.navigate', { url: `${baseUrl}/ut99/` });
+    await new Promise((r) => setTimeout(r, 450));
+    const drawerTrapRes = await evalJs(`(() => {
+      const aside = document.getElementById('siteSidebar');
+      const closedInert = Boolean(aside?.inert);
+      const opener = document.querySelector('[data-pnav-open]');
+      opener?.click();
+      const openModal = aside?.getAttribute('aria-modal') === 'true';
+      const mainInert = Boolean(document.querySelector('main')?.inert);
+      const focusInsideOnOpen = Boolean(aside?.contains(document.activeElement));
+      // Simulate Shift+Tab from first focusable -> should wrap to last inside aside
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true }));
+      const focusAfterShiftTab = Boolean(aside?.contains(document.activeElement));
+      // Simulate Tab from last focusable -> should wrap to first inside aside
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: false, bubbles: true, cancelable: true }));
+      const focusAfterTab = Boolean(aside?.contains(document.activeElement));
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      const mainRestored = !document.querySelector('main')?.inert;
+      const closedAgainInert = Boolean(aside?.inert);
+      return { closedInert, openModal, mainInert, focusInsideOnOpen, focusAfterShiftTab, focusAfterTab, mainRestored, closedAgainInert };
+    })()`);
+    console.log('[Mobile Drawer Focus Trap]', JSON.stringify(drawerTrapRes));
+    if (Object.values(drawerTrapRes).some((v) => !v)) {
+      failures.push(`Mobile drawer focus trap failed: ${JSON.stringify(drawerTrapRes)}`);
+    }
+    await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+
+    // 4a-3. Verify all 6 upgraded Era Showcase Hubs (/unreal/ .. /ut4/) + 3D CAD links + Show more + BR-Anubis soundtrack
+    const inspect3dLinks = [];
     for (const era of ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4']) {
       pageErrors.length = 0;
       await send('Page.navigate', { url: `${baseUrl}/${era}/` });
-      await new Promise((r) => setTimeout(r, 420));
+      await new Promise((r) => setTimeout(r, 480));
       const eraRes = await evalJs(`({
         hasToolkit: Boolean(document.getElementById('toolkit')),
         hasAtlas: Boolean(document.getElementById('atlas')),
@@ -351,14 +415,66 @@ async function main() {
         hasTransPng: Boolean(document.getElementById('btnPlateTransPng')),
         hasRibbon: Boolean(document.querySelector('.era-ribbon')),
         hasShowcase: Boolean(document.getElementById('showcase')),
+        termTitle: document.getElementById('termTitle')?.textContent?.trim() || '',
+        inspectHref: document.getElementById('btnPlateInspect')?.getAttribute('href') || '',
+        modCount: document.querySelectorAll('[data-mod-idx]').length,
+        initialCards: document.querySelectorAll('#eraCatalogGrid .map-card').length,
+        hasShowMore: Boolean(document.querySelector('#eraCatalogMoreBar [data-cat-more]')),
       })`);
       if (!eraRes.hasToolkit || !eraRes.hasAtlas || !eraRes.hasCatalog || !eraRes.hasTransPng || eraRes.hasRibbon) {
         failures.push(`[Era Hub /${era}/] layout check failed: ${JSON.stringify(eraRes)}`);
       }
-      if (era === 'ut99' && !eraRes.hasShowcase) failures.push('[Era Hub /ut99/] missing #showcase Films & Community section');
+      if (!eraRes.termTitle.startsWith('Example session')) {
+        failures.push(`[Era Hub /${era}/] terminal missing 'Example session' label: ${eraRes.termTitle}`);
+      }
+      if (!eraRes.inspectHref.includes('&view=3dworld')) {
+        failures.push(`[Era Hub /${era}/] Inspect in 3D CAD missing &view=3dworld: ${eraRes.inspectHref}`);
+      } else {
+        inspect3dLinks.push([era, new URL(eraRes.inspectHref, `${baseUrl}/${era}/`).href]);
+      }
+      if (!eraRes.hasShowMore || eraRes.initialCards !== 12) {
+        failures.push(`[Era Hub /${era}/] catalog Show more missing or wrong initial count: ${JSON.stringify(eraRes)}`);
+      } else if (era === 'ut99') {
+        await evalJs(`document.querySelector('#eraCatalogMoreBar [data-cat-more="12"]')?.click()`);
+        await new Promise((r) => setTimeout(r, 120));
+        const afterCards = await evalJs(`document.querySelectorAll('#eraCatalogGrid .map-card').length`);
+        if (afterCards !== 24) failures.push(`[Era Hub /ut99/] Show more did not expand 12 -> 24 (got ${afterCards})`);
+      }
+      if (era === 'ut99' && (!eraRes.hasShowcase || eraRes.modCount < 6)) {
+        failures.push(`[Era Hub /ut99/] missing #showcase or 6 task skills (modCount=${eraRes.modCount})`);
+      }
+      if (era === 'ut2003') {
+        await evalJs(`document.querySelector('[data-plate-map="br-anubis"]')?.click()`);
+        await new Promise((r) => setTimeout(r, 350));
+        const brSound = await evalJs(`document.getElementById('specSound')?.textContent?.trim() || ''`);
+        if (brSound !== '—') failures.push(`[Era Hub /ut2003/] BR-Anubis soundtrack fallback bug still present: "${brSound}"`);
+      }
       if (pageErrors.length) failures.push(`[Era Hub /${era}/] JS errors: ${pageErrors.join('; ')}`);
     }
-    console.log('[Era Hubs] Verified all 6 upgraded era showcase pages');
+    console.log('[Era Hubs] Verified all 6 upgraded era showcase pages, Example session labels, Show more, and BR-Anubis soundtrack');
+
+    // 4a-3b. Verify all 6 'Inspect in 3D CAD' deep links actually open 3D View and auto-scroll to #observatory
+    for (const [era, href] of inspect3dLinks) {
+      pageErrors.length = 0;
+      await send('Page.navigate', { url: href });
+      await new Promise((r) => setTimeout(r, 900));
+      const deepRes = await evalJs(`(() => {
+        const obs = document.getElementById('observatory');
+        const rect = obs ? obs.getBoundingClientRect() : null;
+        return {
+          hash: window.location.hash,
+          activeViewBtn: document.querySelector('#viewSwitch .seg-btn.active')?.dataset?.view || '',
+          webglHidden: Boolean(document.getElementById('webgl3dCanvas')?.hidden),
+          scrollY: Math.round(window.scrollY),
+          obsTop: rect ? Math.round(rect.top) : null,
+        };
+      })()`);
+      if (deepRes.activeViewBtn !== '3dworld' || deepRes.webglHidden || deepRes.scrollY <= 0) {
+        failures.push(`[3D CAD Deep Link ${era}] failed: ${JSON.stringify(deepRes)}`);
+      }
+      if (pageErrors.length) failures.push(`[3D CAD Deep Link ${era}] JS errors: ${pageErrors.join('; ')}`);
+    }
+    console.log(`[3D CAD Deep Links] Verified all ${inspect3dLinks.length}/6 hubs open 3D View & scroll to viewer`);
 
     // 4a-4. Verify transparent PNG export controls exist across all 6 Map Atlases
     for (const era of ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4']) {

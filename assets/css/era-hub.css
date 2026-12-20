@@ -385,6 +385,15 @@ img, svg, canvas { max-width: 100%; display: block; }
 .term-pre .s { color: var(--era); }
 .term-pre .d { color: var(--ink-dim); }
 .term-pre .ok { color: #3ddc97; font-weight: 600; }
+.term-note {
+  margin: 0;
+  padding: 9px 18px 11px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  background: rgba(255, 255, 255, 0.015);
+}
 
 .tk-foot {
   display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
@@ -578,6 +587,17 @@ img, svg, canvas { max-width: 100%; display: block; }
 .mc-btn.is-primary {
   background: rgba(var(--era-rgb), 0.14); color: var(--era); border-color: rgba(var(--era-rgb), 0.42);
   font-weight: 600;
+}
+.catalog-more-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.catalog-more-bar:empty {
+  display: none;
 }
 
 /* ==================== UT99 FLAGSHIP SHOWCASE (FILMS + COMMUNITY) ==================== */

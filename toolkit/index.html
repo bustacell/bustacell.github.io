@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://bustacell.github.io/toolkit/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Unreal AI Toolkits · All 6 Generations (Unreal, UT99, UT2003, UT2004, UT3 &amp; UT4)">
-<meta property="og:description" content="All six Unreal generations, one open-source AI-agent workflow. Cut frag movies, build campaign &amp; arena maps from Python or photos, and study 433 official maps.">
+<meta property="og:description" content="Six Unreal games spanning UE1–UE4, one open-source AI-agent workflow. Cut frag movies, build campaign &amp; arena maps from Python or photos, and study 433 maps and levels.">
 <meta property="og:image" content="https://bustacell.github.io/toolkit/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -42,7 +42,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
 <link rel="stylesheet" href="../assets/css/site.css?v=13">
-<link rel="stylesheet" href="../assets/css/portal-nav.css?v=6">
+<link rel="stylesheet" href="../assets/css/portal-nav.css?v=7">
 <link rel="stylesheet" href="../assets/css/toolkits.css?v=8">
 <link rel="preload" as="image" href="../assets/img/hero.jpg">
 </head>
@@ -95,7 +95,7 @@
   <div class="hub-hero-inner">
     <div class="eyebrow-row reveal">
       <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>All Six Unreal Eras Live <span class="x">×</span> Claude Code &amp; Codex</p>
-      <span class="eyebrow-ver">MIT Open Source · Toolkits Ship 0 Game Files</span>
+      <span class="eyebrow-ver">MIT Open Source · No Original Game Assets Bundled</span>
     </div>
     <h1 id="hub-title" class="hub-title reveal">
       Unreal Lineage
@@ -115,13 +115,15 @@
           </div>
           <h2>UT99 <span>AI Toolkit</span></h2>
           <p class="hub-desc">
-            The complete Unreal Tournament 1999 production suite. Scan <code>.dem</code> replays at 32× for beat-synced frag movies, render Blender 5 Cycles shorts straight from extracted game assets, compile maps from Python without UnrealEd, and ship UnrealScript mutators.
+            The flagship Unreal Tournament 1999 AI suite (six task skills plus <code>/start</code> in v1.11.0). Scan <code>.dem</code> replays at 32× for beat-synced frag movies, film bot matches with <code>/bot-film</code>, render Blender 5 Cycles shorts from extracted assets, compile maps &amp; mods, and extract floor plans with Map Doctor.
           </p>
-          <div class="hub-cmds" aria-label="UT99 slash commands">
+          <div class="hub-cmds" data-skills-list="ut99" aria-label="UT99 slash commands">
             <span class="hub-cmd">/frag-movie</span>
             <span class="hub-cmd">/blender-studio</span>
             <span class="hub-cmd">/mapgen</span>
             <span class="hub-cmd">/ut-mod</span>
+            <span class="hub-cmd">/bot-film</span>
+            <span class="hub-cmd">/map-atlas</span>
             <span class="hub-cmd">/start</span>
           </div>
           <div class="hub-actions">
@@ -131,9 +133,9 @@
           </div>
         </div>
         <div class="hub-mini-stats" aria-label="UT99 highlights">
-          <div class="hub-stat"><b>4</b><span>Full Modules</span></div>
+          <div class="hub-stat"><b data-skill-count="ut99">6 + 1</b><span>Task Skills + /start</span></div>
           <div class="hub-stat"><b data-dls="ut99">MIT</b><span>ZIP Downloads</span></div>
-          <div class="hub-stat"><b>64</b><span>Arenas Mapped</span></div>
+          <div class="hub-stat"><b>64</b><span>Maps (54 + 10)</span></div>
           <div class="hub-stat"><b>12+</b><span>Toolkit Films</span></div>
         </div>
       </div>
@@ -164,11 +166,10 @@
             <div class="hub-ckpi"><b data-dls="unreal">MIT</b><span>ZIP DLs</span></div>
             <div class="hub-ckpi"><b>2</b><span>Campaigns</span></div>
           </div>
-          <div class="hub-cmds" aria-label="Unreal slash commands">
-            <span class="hub-cmd">/map-atlas</span>
+          <div class="hub-cmds" data-skills-list="unreal" aria-label="Unreal slash commands">
             <span class="hub-cmd">/map-gen</span>
+            <span class="hub-cmd">/map-atlas</span>
             <span class="hub-cmd">/start</span>
-            <span class="hub-cmd">Claude &amp; Codex</span>
           </div>
           <div class="hub-actions">
             <a class="btn btn-era" href="unreal/">Explore Unreal →</a>
@@ -199,12 +200,12 @@
           <div class="hub-card-kpis">
             <div class="hub-ckpi"><b>53</b><span>Maps Atlas</span></div>
             <div class="hub-ckpi"><b data-dls="ut2003">MIT</b><span>ZIP DLs</span></div>
-            <div class="hub-ckpi"><b>3</b><span>Core Modules</span></div>
+            <div class="hub-ckpi"><b data-skill-count="ut2003">3 + 1</b><span>Skills + /start</span></div>
           </div>
-          <div class="hub-cmds" aria-label="UT2003 slash commands">
-            <span class="hub-cmd">/map-atlas</span>
+          <div class="hub-cmds" data-skills-list="ut2003" aria-label="UT2003 slash commands">
             <span class="hub-cmd">/map-gen</span>
             <span class="hub-cmd">/bot-film</span>
+            <span class="hub-cmd">/map-atlas</span>
             <span class="hub-cmd">/start</span>
           </div>
           <div class="hub-actions">
@@ -238,7 +239,7 @@
             <div class="hub-ckpi"><b data-dls="ut2004">MIT</b><span>ZIP DLs</span></div>
             <div class="hub-ckpi"><b>60 fps</b><span>Bot Film</span></div>
           </div>
-          <div class="hub-cmds" aria-label="UT2004 slash commands">
+          <div class="hub-cmds" data-skills-list="ut2004" aria-label="UT2004 slash commands">
             <span class="hub-cmd">/map-gen</span>
             <span class="hub-cmd">/bot-film</span>
             <span class="hub-cmd">/map-atlas</span>
@@ -275,10 +276,10 @@
             <div class="hub-ckpi"><b data-dls="ut3">MIT</b><span>ZIP DLs</span></div>
             <div class="hub-ckpi"><b>DM+CTF</b><span>MapGen</span></div>
           </div>
-          <div class="hub-cmds" aria-label="UT3 slash commands">
+          <div class="hub-cmds" data-skills-list="ut3" aria-label="UT3 slash commands">
             <span class="hub-cmd">/map-gen</span>
+            <span class="hub-cmd">/bot-film</span>
             <span class="hub-cmd">/map-atlas</span>
-            <span class="hub-cmd">ue3dump.py</span>
             <span class="hub-cmd">/start</span>
           </div>
           <div class="hub-actions">
@@ -312,11 +313,10 @@
             <div class="hub-ckpi"><b data-dls="ut4">MIT</b><span>ZIP DLs</span></div>
             <div class="hub-ckpi"><b>32</b><span>UE4 Maps</span></div>
           </div>
-          <div class="hub-cmds" aria-label="UT4 slash commands">
+          <div class="hub-cmds" data-skills-list="ut4" aria-label="UT4 slash commands">
             <span class="hub-cmd">/map-gen</span>
             <span class="hub-cmd">/map-atlas</span>
             <span class="hub-cmd">/start</span>
-            <span class="hub-cmd">Claude &amp; Codex</span>
           </div>
           <div class="hub-actions">
             <a class="btn btn-era" href="ut4/">Explore UT4 →</a>
@@ -333,7 +333,7 @@
 <section class="strip" aria-label="Combined toolkit metrics">
   <div class="strip-item reveal"><b>6 / 6</b><span>All Unreal Eras Live</span></div>
   <div class="strip-item reveal"><b id="hubTotalDls">—</b><span>Live GitHub ZIP DLs</span></div>
-  <div class="strip-item reveal"><b>433</b><span>Mapped Official Arenas</span></div>
+  <div class="strip-item reveal"><b>433</b><span>Maps &amp; Levels</span></div>
   <div class="strip-item reveal"><b id="hubTotalRels">MIT</b><span>Published Releases</span></div>
 </section>
 
@@ -691,8 +691,8 @@
   </div>
 </footer>
 
-<script src="../assets/js/toolkits.js?v=5" defer></script>
-<script src="../assets/js/portal-nav.js?v=12" defer></script>
+<script src="../assets/js/toolkits.js?v=6" defer></script>
+<script src="../assets/js/portal-nav.js?v=13" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

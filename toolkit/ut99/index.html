@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=3">
 <link rel="stylesheet" href="../../assets/css/site.css?v=13">
-<link rel="stylesheet" href="../../assets/css/portal-nav.css?v=6">
+<link rel="stylesheet" href="../../assets/css/portal-nav.css?v=7">
 <link rel="preload" as="image" href="../../assets/img/hero.jpg">
 <link rel="stylesheet" href="../../assets/css/toolkits.css?v=8">
 </head>
@@ -99,6 +99,8 @@
       <button type="button" class="cmd-jump" data-jump-session="1" style="--cmd-accent: var(--cyan)"><i aria-hidden="true"></i>/blender-studio</button>
       <button type="button" class="cmd-jump" data-jump-session="2" style="--cmd-accent: var(--red)"><i aria-hidden="true"></i>/mapgen</button>
       <button type="button" class="cmd-jump" data-jump-session="3" style="--cmd-accent: var(--green)"><i aria-hidden="true"></i>/ut-mod</button>
+      <button type="button" class="cmd-jump" data-jump-session="4" style="--cmd-accent: #ff9f43"><i aria-hidden="true"></i>/bot-film</button>
+      <button type="button" class="cmd-jump" data-jump-session="5" style="--cmd-accent: #6ce6ff"><i aria-hidden="true"></i>/map-atlas</button>
     </div>
   </div>
   <a class="scroll-cue" href="#modules" aria-label="Scroll to the modules"><span></span></a>
@@ -107,8 +109,8 @@
 
 <!-- TELEMETRY STRIP -->
 <section class="strip" aria-label="At a glance">
-  <div class="strip-item reveal"><b>4</b><span>Slash-Command Modules</span></div>
-  <div class="strip-item reveal"><b>0</b><span>Game Files Shipped</span></div>
+  <div class="strip-item reveal"><b>6 + 1</b><span>Task Skills + /start</span></div>
+  <div class="strip-item reveal"><b>MIT</b><span>No Original Game Assets Bundled</span></div>
   <div class="strip-item reveal"><b id="strip-ver">MIT</b><span>Latest Open Release</span></div>
   <div class="strip-item reveal"><b>1</b><span>Prompt To Start</span></div>
 </section>
@@ -117,8 +119,8 @@
 <section class="section" id="modules" aria-labelledby="modules-title">
   <header class="section-head reveal">
     <p class="kicker">What's inside</p>
-    <h2 id="modules-title">Four modules. One agent.</h2>
-    <p class="sub">Each module ships with the traps already solved and written down, so the agent doesn't have to find them again.</p>
+    <h2 id="modules-title">Six task skills plus /start. One agent.</h2>
+    <p class="sub">Each skill ships with the engine traps already solved and written down, so the agent doesn't have to rediscover them.</p>
   </header>
 
   <div class="modules">
@@ -209,6 +211,49 @@
         </div>
       </div>
     </article>
+
+    <article class="module reveal" style="--accent: #ff9f43">
+      <a class="module-img yt" href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener" aria-label="Watch UT99 AI Toolkit films on YouTube (opens in a new tab)">
+        <img src="../../assets/img/film-one-take.jpg" alt="UT99 bot match highlight reel filmed with DDFilm director mutator" loading="lazy" width="960" height="540">
+        <span class="yt-badge" aria-hidden="true">▶ Watch on YouTube</span>
+        <span class="module-meta-pill" aria-hidden="true">DDFILM · FFMPEG 60 FPS · NO OBS</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">05 · Bot Film · v1.11.0</p>
+        <h3>Bot match highlight reels without demos</h3>
+        <p>Films a live bot match on any stock, custom, or generated UT99 map — no demos and no OBS needed. The <code>DDFilm</code> director tracks the fights while <code>ffmpeg</code> captures 60 fps takes and cuts the best moments into a reel.</p>
+        <ul class="ticks">
+          <li>First-person, chase, gliding, and fixed TV cameras</li>
+          <li>Records at 60 fps and real game speed via <code>Film-Map.ps1</code></li>
+          <li>Automatic highlight selection with <code>film_pick.py</code></li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="4">/bot-film</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="module reveal" style="--accent: #6ce6ff">
+      <a class="module-img" href="../../map-atlas/ut99/" aria-label="Open the 64-map UT99 Map Atlas">
+        <img src="../../map-atlas/ut99/svg/dm-deck16-2/all.svg" alt="DM-Deck16][ architectural floor plan extracted by /map-atlas" loading="lazy" width="960" height="540">
+        <span class="module-meta-pill" aria-hidden="true">SVG + PNG · MAP DOCTOR · READ-ONLY</span>
+      </a>
+      <div class="module-body">
+        <p class="module-tag">06 · Map Atlas &amp; Map Doctor · v1.11.0</p>
+        <h3>Floor plans &amp; broken-map diagnostics</h3>
+        <p>Reads local UT99 <code>.unr</code> files directly without opening UnrealEd or the game — drawing multi-level SVG/PNG floor plans with items, spawns, and bot paths, plus a Map Doctor that catches missing textures and clashing packages.</p>
+        <ul class="ticks">
+          <li>Per-level floor plans with weapon/item legends &amp; ReachSpecs</li>
+          <li>Batch export for one map, a list, or your entire UT99 install</li>
+          <li>Map Doctor diagnoses black textures &amp; package mismatches</li>
+        </ul>
+        <div class="say">
+          <div class="say-left"><span>You say</span><button type="button" class="say-btn" data-jump-session="5">/map-atlas</button></div>
+          <span class="say-try">Preview →</span>
+        </div>
+      </div>
+    </article>
   </div>
 
 </section>
@@ -227,6 +272,8 @@
       <button type="button" role="tab" aria-selected="false" aria-controls="term" id="tab-1" data-session="1" tabindex="-1">/blender-studio</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="term" id="tab-2" data-session="2" tabindex="-1">/mapgen</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="term" id="tab-3" data-session="3" tabindex="-1">/ut-mod</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="term" id="tab-4" data-session="4" tabindex="-1">/bot-film</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="term" id="tab-5" data-session="5" tabindex="-1">/map-atlas</button>
     </div>
     <div class="term" id="term" role="tabpanel" aria-labelledby="tab-0" aria-live="polite">
       <div class="term-bar">
@@ -394,8 +441,8 @@
   </div>
 </footer>
 
-<script src="../../assets/js/site.js?v=10" defer></script>
-<script src="../../assets/js/portal-nav.js?v=12" defer></script>
+<script src="../../assets/js/site.js?v=11" defer></script>
+<script src="../../assets/js/portal-nav.js?v=13" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

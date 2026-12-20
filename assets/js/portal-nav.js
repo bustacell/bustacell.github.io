@@ -200,8 +200,67 @@
   }
 
   const toggleBtn = aside.querySelector("#snavToggleBtn");
+  const mobileMq = window.matchMedia("(max-width: 959px)");
+  const FOCUSABLE_SEL =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   let isExpanded = false;
   let lastOpener = null;
+  let inertedNodes = [];
+
+  const getDrawerFocusables = () =>
+    [...aside.querySelectorAll(FOCUSABLE_SEL)].filter((el) => {
+      if (el.closest("[hidden], [inert]")) return false;
+      const st = getComputedStyle(el);
+      if (st.display === "none" || st.visibility === "hidden") return false;
+      return el.getClientRects().length > 0;
+    });
+
+  const restoreBackgroundInert = () => {
+    for (const entry of inertedNodes) {
+      entry.el.inert = false;
+      if (entry.prevAriaHidden === null) {
+        entry.el.removeAttribute("aria-hidden");
+      } else {
+        entry.el.setAttribute("aria-hidden", entry.prevAriaHidden);
+      }
+    }
+    inertedNodes = [];
+  };
+
+  const syncDrawerA11y = () => {
+    const isMobile = mobileMq.matches;
+    if (isMobile && isExpanded) {
+      aside.inert = false;
+      aside.removeAttribute("aria-hidden");
+      aside.setAttribute("role", "dialog");
+      aside.setAttribute("aria-modal", "true");
+      body.classList.add("snav-mobile-open");
+      if (!inertedNodes.length) {
+        for (const child of [...body.children]) {
+          if (child === aside || child === scrim) continue;
+          if (child.inert) continue;
+          const prevAriaHidden = child.getAttribute("aria-hidden");
+          child.inert = true;
+          child.setAttribute("aria-hidden", "true");
+          inertedNodes.push({ el: child, prevAriaHidden });
+        }
+      }
+    } else if (isMobile) {
+      restoreBackgroundInert();
+      body.classList.remove("snav-mobile-open");
+      aside.inert = true;
+      aside.setAttribute("aria-hidden", "true");
+      aside.removeAttribute("role");
+      aside.removeAttribute("aria-modal");
+    } else {
+      restoreBackgroundInert();
+      body.classList.remove("snav-mobile-open");
+      aside.inert = false;
+      aside.removeAttribute("aria-hidden");
+      aside.removeAttribute("role");
+      aside.removeAttribute("aria-modal");
+    }
+  };
 
   const setExpanded = (next, opener = null) => {
     isExpanded = Boolean(next);
@@ -210,13 +269,28 @@
     toggleBtn?.setAttribute("aria-expanded", String(isExpanded));
     toggleBtn?.setAttribute("aria-label", isExpanded ? "Collapse navigation sidebar" : "Expand navigation sidebar");
     openTriggers.forEach((b) => b.setAttribute("aria-expanded", String(isExpanded)));
+    syncDrawerA11y();
     if (isExpanded) {
       lastOpener = opener || document.activeElement;
-    } else if (lastOpener && typeof lastOpener.focus === "function" && window.innerWidth < 960) {
+      if (mobileMq.matches) {
+        // Flush visibility: visible & inert=false before moving focus into drawer
+        void aside.offsetHeight;
+        const focusTarget = toggleBtn || getDrawerFocusables()[0];
+        if (focusTarget && typeof focusTarget.focus === "function") {
+          focusTarget.focus();
+        }
+      }
+    } else if (lastOpener && typeof lastOpener.focus === "function" && mobileMq.matches) {
+      void document.body.offsetHeight;
       lastOpener.focus();
       lastOpener = null;
     }
   };
+
+  syncDrawerA11y();
+  if (typeof mobileMq.addEventListener === "function") {
+    mobileMq.addEventListener("change", syncDrawerA11y);
+  }
 
   toggleBtn?.addEventListener("click", () => setExpanded(!isExpanded, toggleBtn));
   openTriggers.forEach((btn) => {
@@ -238,11 +312,41 @@
     });
   });
 
-  // Escape closes expanded sidebar
+  // Escape closes expanded sidebar; Tab stays trapped inside mobile drawer
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isExpanded) {
+    if (!isExpanded) return;
+    if (e.key === "Escape") {
       e.preventDefault();
       setExpanded(false);
+      return;
+    }
+    if (e.key === "Tab" && mobileMq.matches) {
+      const focusables = getDrawerFocusables();
+      if (!focusables.length) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (!aside.contains(active)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  // Safeguard against programmatic focus leaking behind an open mobile drawer
+  document.addEventListener("focusin", (e) => {
+    if (isExpanded && mobileMq.matches && !aside.contains(e.target)) {
+      const first = getDrawerFocusables()[0];
+      if (first) first.focus();
     }
   });
 

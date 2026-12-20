@@ -29,6 +29,10 @@
         if (!latest) continue;
         const el = $(`[data-era-ver="${era.id}"]`);
         if (el) el.textContent = latest.tag_name;
+        const skillEl = $(`[data-era-skills="${era.id}"]`);
+        if (skillEl && entry.skillsSummary) {
+          skillEl.textContent = entry.skillsSummary;
+        }
       }
     })
     .catch(() => {});
@@ -109,10 +113,12 @@
 
   function scheduleEraMorph(eraId) {
     if (!ERA_MAP[eraId]) return;
+    clearTimeout(swapTimer);
+    swapTimer = null;
     setActiveVisual(eraId);
     if (eraId === activeEraId) return;
-    clearTimeout(swapTimer);
     swapTimer = setTimeout(() => {
+      swapTimer = null;
       loadEraArena(eraId);
     }, 140);
   }

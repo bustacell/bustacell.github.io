@@ -5,6 +5,8 @@ on:
     # Every 6 hours, offset from YouTube stats workflow
     - cron: '42 */6 * * *'
   workflow_dispatch:
+  repository_dispatch:
+    types: [toolkit-release]
 
 permissions:
   contents: write
