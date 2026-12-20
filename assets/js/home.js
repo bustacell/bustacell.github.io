@@ -77,29 +77,44 @@
   }
 
   /* =========================================================================
-   * 1. REAL UT99 WEB AUDIO ENGINE + DUAL FFT / OSCILLOSCOPE + SOUNDS.JSON
+   * 1. REAL 6-ERA WEB AUDIO ENGINE + DUAL FFT / OSCILLOSCOPE + HUB-INDEX.JSON
    * ========================================================================= */
-  const CURATED_IDS = ["foregone", "godown", "mech8", "razor-ub", "skyward", "run", "firebr", "utmenu23"];
-  let tracks = [
-    { id: "foregone", title: "Foregone Destruction", composer: "Michiel van den Bos", duration: 251, audio: "sounds/audio/music/foregone.mp3", maps: [{ name: "CTF-Face" }, { name: "CTF-EternalCave" }], wave: [] },
-    { id: "godown", title: "Go Down", composer: "Alexander Brandon", duration: 181, audio: "sounds/audio/music/godown.mp3", maps: [{ name: "DM-Deck16][" }], wave: [] },
-    { id: "mech8", title: "Mechanism Eight", composer: "Andrew Sega (Necros)", duration: 380, audio: "sounds/audio/music/mech8.mp3", maps: [{ name: "AS-HiSpeed" }], wave: [] },
-    { id: "razor-ub", title: "Razorback", composer: "Peter Hajba (Skaven)", duration: 283, audio: "sounds/audio/music/razor-ub.mp3", maps: [{ name: "DM-Liandri" }], wave: [] },
-    { id: "skyward", title: "Skyward Fire", composer: "Michiel van den Bos", duration: 296, audio: "sounds/audio/music/skyward.mp3", maps: [{ name: "CTF-LavaGiant" }], wave: [] },
+  const CURATED_PICKS = [
+    ["ut99",   "foregone"],
+    ["unreal", "dusk"],
+    ["ut99",   "godown"],
+    ["ut2003", "kr-ut2003-menu"],
+    ["ut2004", "kr-ut2004-menu"],
+    ["ut2004", "kr-hyperblast-redux"],
+    ["ut3",    "ut2007menu01"],
+    ["ut4",    "foregone"],
   ];
-  let voicePacks = [];
+  let tracks = [
+    { id: "foregone", era: "ut99", eraLabel: "UT99", accent: "#f4b740", title: "Foregone Destruction", composer: "Michiel van den Bos", duration: 251, audio: "sounds/ut99/audio/music/foregone.mp3", maps: ["CTF-Face", "CTF-EternalCave"], wave: [] },
+    { id: "dusk", era: "unreal", eraLabel: "1998", accent: "#7fe3c8", title: "Dusk Horizon", composer: "Alexander Brandon", duration: 150, audio: "sounds/unreal/audio/music/dusk.m4a", maps: ["NyLeve"], wave: [] },
+    { id: "godown", era: "ut99", eraLabel: "UT99", accent: "#f4b740", title: "Go Down", composer: "Alexander Brandon", duration: 181, audio: "sounds/ut99/audio/music/godown.mp3", maps: ["DM-Deck16]["], wave: [] },
+    { id: "kr-ut2003-menu", era: "ut2003", eraLabel: "UT2003", accent: "#b57dff", title: "UT2003 Main Menu", composer: "Kevin Riepl", duration: 130, audio: "sounds/ut2003/audio/music/kr-ut2003-menu.m4a", maps: [], wave: [] },
+    { id: "kr-ut2004-menu", era: "ut2004", eraLabel: "UT2004", accent: "#38b6ff", title: "UT2004 Main Theme", composer: "Kevin Riepl", duration: 158, audio: "sounds/ut2004/audio/music/kr-ut2004-menu.m4a", maps: [], wave: [] },
+    { id: "kr-hyperblast-redux", era: "ut2004", eraLabel: "UT2004", accent: "#38b6ff", title: "HyperBlast Redux", composer: "Kevin Riepl", duration: 196, audio: "sounds/ut2004/audio/music/kr-hyperblast-redux.m4a", maps: ["DM-Deck17"], wave: [] },
+    { id: "ut2007menu01", era: "ut3", eraLabel: "UT3", accent: "#ff7b29", title: "UT3 Main Theme", composer: "Jesper Kyd & Rom Di Prisco", duration: 188, audio: "sounds/ut3/audio/music/ut2007menu01.m4a", maps: [], wave: [] },
+    { id: "foregone4", era: "ut4", eraLabel: "UT4", accent: "#2ee68a", title: "Foregone Destruction (UT4)", composer: "Michiel van den Bos / Rom Di Prisco", duration: 220, audio: "sounds/ut4/audio/music/foregone.m4a", maps: ["CTF-Face"], wave: [] },
+  ];
 
   const SFX_CLIPS = {
-    firstblood: { src: "sounds/audio/announcer/firstblood.mp3", label: "FIRST BLOOD!" },
-    headshot: { src: "sounds/audio/announcer/headshot.mp3", label: "HEADSHOT!" },
-    monsterkill: { src: "sounds/audio/announcer/monsterkill.mp3", label: "M-M-M-MONSTER KILL!!" },
-    godlike: { src: "sounds/audio/announcer/godlike.mp3", label: "GODLIKE!" },
-    unstoppable: { src: "sounds/audio/announcer/unstoppable.mp3", label: "UNSTOPPABLE!" },
-    rampage: { src: "sounds/audio/announcer/rampage.mp3", label: "RAMPAGE!" },
-    shock: { src: "sounds/audio/sfx/shock-combo.mp3", label: "ASMD SHOCK COMBO!" },
-    redeemer: { src: "sounds/audio/sfx/redeemer-nuke.mp3", label: "REDEEMER DETONATED!" },
-    warp: { src: "sounds/audio/sfx/trans-warp.mp3", label: "" },
-    beep: { src: "sounds/audio/sfx/chat-beep.mp3", label: "" },
+    firstblood: { src: "sounds/ut99/audio/announcer/firstblood.mp3", label: "FIRST BLOOD! (UT99)" },
+    headshot: { src: "sounds/ut99/audio/announcer/headshot.mp3", label: "HEADSHOT! (UT99)" },
+    monsterkill: { src: "sounds/ut99/audio/announcer/monsterkill.mp3", label: "M-M-M-MONSTER KILL!! (UT99)" },
+    godlike: { src: "sounds/ut99/audio/announcer/godlike.mp3", label: "GODLIKE! (UT99)" },
+    godlike3: { src: "sounds/ut3/audio/announcer/godlike.mp3", label: "GODLIKE! (UT3)" },
+    wickedsick: { src: "sounds/ut2003/audio/announcer/sexy/wickedsick.mp3", label: "WICKED SICK! (UT2004 SEXY)" },
+    skaarj: { src: "sounds/unreal/audio/announcer/skaarj-roar.mp3", label: "SKAARJ WARRIOR ROAR (UNREAL '98)" },
+    unstoppable: { src: "sounds/ut99/audio/announcer/unstoppable.mp3", label: "UNSTOPPABLE!" },
+    rampage: { src: "sounds/ut99/audio/announcer/rampage.mp3", label: "RAMPAGE!" },
+    shock: { src: "sounds/ut99/audio/sfx/shock-combo.mp3", label: "ASMD SHOCK COMBO!" },
+    darkwalker: { src: "sounds/ut3/audio/sfx/darkwalker-horn.mp3", label: "NECRIS DARKWALKER HORN (UT3)" },
+    redeemer: { src: "sounds/ut99/audio/sfx/redeemer-nuke.mp3", label: "REDEEMER DETONATED!" },
+    warp: { src: "sounds/ut99/audio/sfx/trans-warp.mp3", label: "" },
+    beep: { src: "sounds/ut99/audio/sfx/chat-beep.mp3", label: "" },
   };
 
   let trackIdx = 0;
@@ -149,13 +164,14 @@
     if (!trackListEl) return;
     trackListEl.innerHTML = tracks
       .map((t, i) => {
-        const w = (t.wave && t.wave.length ? t.wave : Array.from({ length: 24 }, (_, k) => 0.25 + 0.65 * Math.abs(Math.sin(k * 0.45 + i)))).filter((_, k) => k % 2 === 0).slice(0, 24);
+        const w = (t.wave && t.wave.length ? t.wave : Array.from({ length: 24 }, (_, k) => 0.25 + 0.65 * Math.abs(Math.sin(k * 0.45 + i)))).slice(0, 24);
         const bars = w.map((v) => `<i style="height:${Math.max(18, Math.round(v * 100))}%"></i>`).join("");
+        const col = t.accent || "#f4b740";
         return `
-          <button type="button" class="track-btn${i === trackIdx ? " is-active" : ""}" data-track-idx="${i}">
+          <button type="button" class="track-btn${i === trackIdx ? " is-active" : ""}" data-track-idx="${i}" style="--tr-col:${esc(col)}">
             <div class="track-btn-top">
-              <b>${esc(t.title)}</b>
-              <span>${fmtTime(t.duration)}</span>
+              <b><i class="tr-era-dot" aria-hidden="true"></i>${esc(t.title)}</b>
+              <span>${esc(t.eraLabel || "UT99")} · ${fmtTime(t.duration)}</span>
             </div>
             <div class="track-wave" aria-hidden="true">${bars}</div>
           </button>`;
@@ -170,8 +186,8 @@
     const t = tracks[trackIdx] || tracks[0];
     if (deckTrackName) deckTrackName.textContent = t.title;
     if (deckTrackSub) {
-      const maps = (t.maps || []).slice(0, 2).map((m) => m.name).join(" · ");
-      deckTrackSub.textContent = `${t.composer || "UT99 OST"}${maps ? " · " + maps : ""} · ${fmtTime(t.duration)}`;
+      const maps = (t.maps || []).slice(0, 2).map((m) => (typeof m === "string" ? m : m.name)).filter(Boolean).join(" · ");
+      deckTrackSub.textContent = `${t.eraLabel || "UT99"} · ${t.composer || "Unreal OST"}${maps ? " · " + maps : ""} · ${fmtTime(t.duration)}`;
     }
     if (deckPlayBtn) deckPlayBtn.textContent = isMusicPlaying ? "❚❚" : "▶";
     if (topAudioBtn) topAudioBtn.classList.toggle("is-playing", isMusicPlaying);
@@ -230,21 +246,19 @@
     })
   );
 
-  fetch("sounds/data/sounds.json")
+  fetch("sounds/data/hub-index.json?v=1")
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
-      if (!d) return;
-      if (Array.isArray(d.tracks)) {
-        const picked = CURATED_IDS.map((id) => d.tracks.find((t) => t.id === id)).filter(Boolean);
-        if (picked.length) {
-          tracks = picked.map((t) => ({
-            ...t,
-            audio: t.audio.startsWith("sounds/") ? t.audio : "sounds/" + t.audio,
-          }));
-        }
-      }
-      if (Array.isArray(d.voicePacks)) {
-        voicePacks = d.voicePacks;
+      if (!d || !Array.isArray(d.tracks)) return;
+      const picked = CURATED_PICKS
+        .map(([era, id]) => d.tracks.find((t) => t.era === era && t.id === id))
+        .filter(Boolean);
+      if (picked.length) {
+        tracks = picked.map((t) => ({
+          ...t,
+          id: t.era === "ut4" && t.id === "foregone" ? "foregone4" : t.id,
+          audio: t.audio.startsWith("sounds/") ? t.audio : "sounds/" + t.audio,
+        }));
       }
       renderTrackRack();
       syncAudioUi();
@@ -1178,29 +1192,41 @@
   }
 
   /* =========================================================================
-   * 6. ACT V — REAL TEXTURED WEBGL 3D BOT SPECIMEN CHAMBER (UTBotStage)
+   * 6. ACT V — 6-ERA LIVE WEBGL 3D BOT SPECIMEN CHAMBER (UTBotStage)
    * ========================================================================= */
-  const FEATURED_BOT_IDS = [
-    "boss-boss-xan",
-    "commando-goth-grail",
-    "soldier-blkt-malcom",
-    "sgirl-army-lauren",
-    "fcommando-daco-kyla",
-    "soldier-sldr-brock",
-  ];
-  const VOICE_MAP = {
-    "Boss (Xan)": "boss",
-    "Male One": "male1",
-    "Male Two": "male2",
-    "Female One": "female1",
-    "Female Two": "female2",
+  const ERA_RIG_LABELS = {
+    unreal: "1998 · UE1 Vertex Morph",
+    ut99:   "1999 · UE1 LODMesh",
+    ut2003: "2002 · UE2 Skeletal",
+    ut2004: "2004 · UE2 Skeletal",
+    ut3:    "2007 · UE3 Modular Armor",
+    ut4:    "UE4 · C++ Skeletal",
   };
 
   const botGlCanvas = $("#botGlCanvas");
   const botRosterEl = $("#botRoster");
+  const botAnimGroup = $("#botAnimGroup");
   let botStage = null;
   let featuredBots = [];
   let activeBot = null;
+
+  function renderBotAnimButtons(seqs, activeSeqId) {
+    if (!botAnimGroup || !Array.isArray(seqs) || !seqs.length) return;
+    const shown = seqs.slice(0, 5);
+    botAnimGroup.innerHTML = shown
+      .map(
+        (s) =>
+          `<button type="button" class="seg-btn${s.id === activeSeqId ? " is-active" : ""}" data-bot-anim="${esc(s.id)}">${esc(s.label || s.id)}</button>`
+      )
+      .join("");
+    $$("[data-bot-anim]", botAnimGroup).forEach((b) =>
+      b.addEventListener("click", () => {
+        if (!botStage) return;
+        botStage.setAnimation(b.dataset.botAnim);
+        $$("[data-bot-anim]", botAnimGroup).forEach((x) => x.classList.toggle("is-active", x === b));
+      })
+    );
+  }
 
   if (botGlCanvas && window.UTBotStage) {
     botStage = new window.UTBotStage(botGlCanvas, {
@@ -1211,65 +1237,91 @@
       turntable: !reduceMotion,
       turntableSpeed: 0.36,
       mode: 0,
+      onSeqsReady: (seqs, activeId) => renderBotAnimButtons(seqs, activeId),
     });
+  }
+
+  function resolveBotAudioUrl(rel) {
+    if (!rel) return "";
+    if (rel.startsWith("../")) return rel.slice(3); // e.g. ../sounds/ut99/... -> sounds/ut99/...
+    if (rel.startsWith("bots/") || rel.startsWith("sounds/")) return rel;
+    return "bots/" + rel;
   }
 
   function selectSpecimen(bot) {
     if (!bot) return;
     activeBot = bot;
-    if (botStage) botStage.loadBot(bot);
+    const col = bot.accent || "#f4b740";
+    if (botStage) botStage.loadBot(bot, "bots/" + bot.assetBase);
 
-    if ($("#botMeshTag")) $("#botMeshTag").textContent = `LODMESH // ${String(bot.mesh || "BOSS").toUpperCase()}`;
+    if ($("#botMeshTag")) $("#botMeshTag").textContent = `${String(bot.eraLabel || "UT99").toUpperCase()} // ${String(bot.mesh || "3D").toUpperCase()}`;
     if ($("#botPortrait")) {
-      $("#botPortrait").src = "bots/ut99/" + bot.portraitImg;
+      $("#botPortrait").src = "bots/" + bot.portraitImg;
       $("#botPortrait").alt = `${bot.name} portrait`;
     }
-    const alias = bot.practiceNames?.includes("Loque") ? " · AKA LOQUE" : "";
-    if ($("#botFaction")) $("#botFaction").textContent = `${String(bot.team || "").toUpperCase()} · ${String(bot.classification || "").toUpperCase()}${alias}`;
+    if ($("#botFaction")) $("#botFaction").textContent = `${String(bot.team || bot.eraLabel || "").toUpperCase()} · ${String(bot.classification || "").toUpperCase()}`;
     if ($("#botName")) $("#botName").textContent = bot.name;
     if ($("#botBio")) $("#botBio").textContent = bot.bio || "";
 
-    const ai = bot.ai || {};
-    const acc = Math.round((ai.accuracy ?? 0.72) * 100);
-    const str = Math.round((ai.strafing ?? 0.6) * 100);
+    const st = bot._stats || {};
+    const acc = Math.round((st.accuracy ?? 0.88) * 100);
+    const mob = Math.round((st.mobility ?? st.aggression ?? 0.78) * 100);
     if ($("#botAccVal")) $("#botAccVal").textContent = acc + "%";
-    if ($("#botAccBar")) $("#botAccBar").style.width = acc + "%";
-    if ($("#botStrVal")) $("#botStrVal").textContent = str + "%";
-    if ($("#botStrBar")) $("#botStrBar").style.width = str + "%";
-    if ($("#botFavVal")) $("#botFavVal").textContent = ai.favWeapon || "Adaptive (All)";
-    if ($("#botVoiceVal")) $("#botVoiceVal").textContent = bot.voicePack || "—";
+    if ($("#botAccBar")) {
+      $("#botAccBar").style.width = acc + "%";
+      $("#botAccBar").style.background = col;
+    }
+    if ($("#botStrVal")) $("#botStrVal").textContent = mob + "%";
+    if ($("#botStrBar")) $("#botStrBar").style.width = mob + "%";
+    if ($("#botFavVal")) $("#botFavVal").textContent = bot._favWeapon || "Adaptive (All)";
+    if ($("#botVoiceVal")) $("#botVoiceVal").textContent = ERA_RIG_LABELS[bot.era] || bot.eraLabel;
 
-    $$(".roster-chip", botRosterEl || document).forEach((c) => c.classList.toggle("is-active", c.dataset.botId === bot.id));
+    if ($("#botInspectRow")) $("#botInspectRow").style.setProperty("--spec-col", col);
+    if ($("#botEraPill")) $("#botEraPill").textContent = `${bot.year} · ${bot.eraLabel}`;
+    if ($("#botInspectLink")) {
+      $("#botInspectLink").href = "bots/" + bot.href;
+      $("#botInspectLink").textContent = `Inspect ${bot.name} in ${bot.eraLabel} 3D Studio →`;
+    }
+
+    $$(".roster-chip", botRosterEl || document).forEach((c) => c.classList.toggle("is-active", c.dataset.botKey === `${bot.era}:${bot.id}`));
   }
 
-  fetch("bots/ut99/data/bots.json")
+  fetch("bots/data/hub-index.json?v=2")
     .then((r) => (r.ok ? r.json() : null))
-    .then((d) => {
-      if (!d || !Array.isArray(d.bots)) return;
-      featuredBots = FEATURED_BOT_IDS.map((id) => d.bots.find((b) => b.id === id)).filter(Boolean);
-      if (!featuredBots.length) featuredBots = d.bots.slice(0, 6);
+    .then((hub) => {
+      if (!hub || !Array.isArray(hub.heroRoster)) return;
+      const botLookup = new Map((hub.bots || []).map((b) => [`${b.era}:${b.id}`, b]));
+      featuredBots = hub.heroRoster.map((h) => {
+        const meta = botLookup.get(`${h.era}:${h.id}`) || {};
+        return {
+          ...h,
+          _stats: meta.stats || {},
+          _favWeapon: meta.favWeapon || "Adaptive (All)",
+        };
+      });
 
       if (botRosterEl) {
         botRosterEl.innerHTML = featuredBots
           .map(
             (b) => `
-            <button type="button" class="roster-chip" data-bot-id="${esc(b.id)}">
-              <img src="bots/ut99/${esc(b.portraitImg)}" alt="" width="28" height="28" loading="lazy">
+            <button type="button" class="roster-chip" data-bot-key="${esc(b.era + ":" + b.id)}" style="--chip-col:${esc(b.accent || "#f4b740")}">
+              <img src="bots/${esc(b.portraitImg)}" alt="" width="28" height="28" loading="lazy">
               <div style="min-width:0;">
                 <b>${esc(b.name)}</b>
-                <span>${esc(b.mesh)}</span>
+                <span><em class="rc-era" style="font-style:normal">${esc(b.era === "unreal" ? "1998" : b.eraLabel)}</em> · ${esc(b.team || "")}</span>
               </div>
             </button>`
           )
           .join("");
         $$(".roster-chip", botRosterEl).forEach((btn) => {
           btn.addEventListener("click", () => {
-            const found = featuredBots.find((b) => b.id === btn.dataset.botId);
+            const found = featuredBots.find((b) => `${b.era}:${b.id}` === btn.dataset.botKey);
             if (found) selectSpecimen(found);
           });
         });
       }
-      selectSpecimen(featuredBots[0]);
+      // Start on UT99 Xan (index 1) for instant classic recognition, with all 6 eras 1 click away!
+      selectSpecimen(featuredBots[1] || featuredBots[0]);
     })
     .catch(() => {});
 
@@ -1278,13 +1330,6 @@
       if (!botStage) return;
       botStage.setMode(Number(b.dataset.botMode));
       $$("[data-bot-mode]").forEach((x) => x.classList.toggle("is-active", x === b));
-    })
-  );
-  $$("[data-bot-anim]").forEach((b) =>
-    b.addEventListener("click", () => {
-      if (!botStage) return;
-      botStage.setAnimation(b.dataset.botAnim);
-      $$("[data-bot-anim]").forEach((x) => x.classList.toggle("is-active", x === b));
     })
   );
   const btnBotFace = $("#btnBotFace");
@@ -1301,19 +1346,20 @@
   if (btnBotVoice) {
     btnBotVoice.addEventListener("click", () => {
       if (!activeBot) return;
-      const packKey = VOICE_MAP[activeBot.voicePack] || "boss";
-      const pack = voicePacks.find((vp) => vp.id === packKey);
-      const taunts = pack ? pack.lines.filter((l) => l.category === "taunt") : [];
-      if (taunts.length) {
-        const pick = taunts[Math.floor(Math.random() * taunts.length)];
-        const src = pick.audio.startsWith("sounds/") ? pick.audio : "sounds/" + pick.audio;
+      const sv = activeBot.sampleVoice;
+      if (sv && sv.audio) {
+        const src = resolveBotAudioUrl(sv.audio);
         try {
           const a = new Audio(src);
-          a.volume = 0.78;
+          a.volume = 0.82;
           a.play().catch(() => {});
         } catch { /* ignore */ }
-        if (botStage) botStage.setAnimation("Taunt1");
-        showToast(`${activeBot.name.toUpperCase()}: "${pick.text}"`);
+        // Play Taunt/Attack animation if available on current rig
+        if (botStage && botStage.mesh && botStage.mesh.seqs) {
+          const tauntSeq = botStage.mesh.seqs.find((s) => /taunt|threat|victory|attack/i.test(`${s.id} ${s.label || ""}`));
+          if (tauntSeq) botStage.setAnimation(tauntSeq.id);
+        }
+        showToast(`${activeBot.name.toUpperCase()} (${activeBot.eraLabel}): "${sv.text || sv.label}"`);
       } else {
         playSfx("godlike");
       }

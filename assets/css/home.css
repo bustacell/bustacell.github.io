@@ -2221,3 +2221,48 @@ body.is-godmode .hero-chamber {
   .module-row { grid-template-columns: 28px minmax(0, 1fr); }
   .mod-cmd { grid-column: 2; justify-self: start; }
 }
+
+
+/* ==================== 6-ERA BOTS & AUDIO HOME UPGRADES ==================== */
+.action-ghost.has-dot { gap: 7px; padding-left: 12px; padding-right: 12px; font-size: 12px; }
+.action-ghost .era-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--dot-col, var(--amber)); flex-shrink: 0;
+}
+.roster-chip.is-active {
+  border-color: var(--chip-col, var(--amber));
+  background: color-mix(in srgb, var(--chip-col, var(--amber)) 14%, transparent);
+}
+.roster-chip .rc-era {
+  color: var(--chip-col, var(--amber));
+  font-weight: 700;
+}
+.track-btn.is-active {
+  border-color: var(--tr-col, var(--amber));
+  background: color-mix(in srgb, var(--tr-col, var(--amber)) 12%, transparent);
+}
+.track-btn.is-active .track-wave i { background: var(--tr-col, var(--amber)); }
+.tr-era-dot {
+  display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--tr-col, var(--amber)); margin-right: 5px; vertical-align: 1px;
+}
+.specimen-inspect-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-top: 8px; border-top: 1px solid var(--rule);
+}
+.specimen-era-pill {
+  font: 700 10.5px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 5px 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--spec-col, var(--amber)) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--spec-col, var(--amber)) 42%, transparent);
+  color: var(--spec-col, var(--amber));
+}
+.specimen-inspect-link {
+  font: 600 12px/1 var(--font-display); letter-spacing: 0.04em;
+  color: var(--spec-col, var(--amber));
+}
+.specimen-inspect-link:hover { color: #fff; }
+.foley-pad small {
+  display: block; font: 500 9.5px/1 var(--font-mono); color: var(--bone-dim);
+  margin-top: 3px; letter-spacing: 0.06em;
+}

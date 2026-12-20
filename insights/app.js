@@ -22,7 +22,7 @@
     race:     { key: 'race',     label: '50 Caps, One Race',        short: '50 Caps',     color: '#ff5a48', fillClass: 'fill-race',   ramp: ['#162033', '#7a2c26', '#ff5a48', '#ffa397'] },
     atlas:    { key: 'atlas',    label: 'Map Atlas (6 Eras)',       short: 'Map Atlas',   color: '#52d3ff', fillClass: 'fill-cyan',   ramp: ['#162033', '#1c5d78', '#52d3ff', '#b4eeff'] },
     bots:     { key: 'bots',     label: 'Bot Lab (6 Eras)',         short: 'Bot Lab',     color: '#ff8c38', fillClass: 'fill-bots',   ramp: ['#162033', '#7a441a', '#ff8c38', '#ffc89b'] },
-    sounds:   { key: 'sounds',   label: 'UT99 Audio Lab',           short: 'Audio Lab',   color: '#f472b6', fillClass: 'fill-sounds', ramp: ['#162033', '#783459', '#f472b6', '#fbcfe8'] },
+    sounds:   { key: 'sounds',   label: 'Audio Lab (6 Eras)',       short: 'Audio Lab',   color: '#f472b6', fillClass: 'fill-sounds', ramp: ['#162033', '#783459', '#f472b6', '#fbcfe8'] },
     discords: { key: 'discords', label: 'UT99 Discord Directory',   short: 'Discords',    color: '#6c7aff', fillClass: 'fill-discords', ramp: ['#162033', '#313a85', '#6c7aff', '#c4cbff'] },
     youtube:  { key: 'youtube',  label: 'YouTube Telemetry',        short: 'YouTube',     color: '#3ddc97', fillClass: 'fill-green',  ramp: ['#162033', '#1a6646', '#3ddc97', '#a7f3d0'] },
     insights: { key: 'insights', label: 'Insights Observatory',     short: 'Insights',    color: '#a78bfa', fillClass: 'fill-violet', ramp: ['#162033', '#4f3a8a', '#a78bfa', '#ddd6fe'] },
@@ -52,6 +52,13 @@
     'bots:ut2004':    { parent: 'bots',    chip: 'UT2004', label: 'UT2004 Bot Lab (/bots/ut2004/)',      short: 'UT2004 Bots',    color: '#38b6ff', fillClass: 'fill-cyan',    ramp: ['#162033', '#165580', '#38b6ff', '#8ad7ff'] },
     'bots:ut3':       { parent: 'bots',    chip: 'UT3',    label: 'UT3 Bot Lab (/bots/ut3/)',            short: 'UT3 Bots',       color: '#ff7b29', fillClass: 'fill-amber',   ramp: ['#162033', '#7a3c16', '#ff7b29', '#ffba82'] },
     'bots:ut4':       { parent: 'bots',    chip: 'UT4',    label: 'UT4 Bot Lab (/bots/ut4/)',            short: 'UT4 Bots',       color: '#2ee68a', fillClass: 'fill-emerald', ramp: ['#162033', '#15663e', '#2ee68a', '#8df7c3'] },
+    'sounds:hub':     { parent: 'sounds',  chip: 'Hub',    label: 'Audio Observatory Hub (/sounds/)',    short: 'Audio Hub',      color: '#e8edf8', fillClass: 'fill-sounds',  ramp: ['#162033', '#783459', '#f472b6', '#fbcfe8'] },
+    'sounds:unreal':  { parent: 'sounds',  chip: 'Unreal', label: 'Unreal Audio Lab (/sounds/unreal/)',  short: 'Unreal Audio',   color: '#7fe3c8', fillClass: 'fill-portal',  ramp: ['#162033', '#276b5a', '#7fe3c8', '#c4f7e8'] },
+    'sounds:ut99':    { parent: 'sounds',  chip: 'UT99',   label: 'UT99 Audio Lab (/sounds/ut99/)',      short: 'UT99 Audio',     color: '#f4b740', fillClass: '',             ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
+    'sounds:ut2003':  { parent: 'sounds',  chip: 'UT2003', label: 'UT2003 Audio Lab (/sounds/ut2003/)',  short: 'UT2003 Audio',   color: '#b57dff', fillClass: 'fill-violet',  ramp: ['#162033', '#523482', '#b57dff', '#dcc2ff'] },
+    'sounds:ut2004':  { parent: 'sounds',  chip: 'UT2004', label: 'UT2004 Audio Lab (/sounds/ut2004/)',  short: 'UT2004 Audio',   color: '#38b6ff', fillClass: 'fill-cyan',    ramp: ['#162033', '#165580', '#38b6ff', '#8ad7ff'] },
+    'sounds:ut3':     { parent: 'sounds',  chip: 'UT3',    label: 'UT3 Audio Lab (/sounds/ut3/)',        short: 'UT3 Audio',      color: '#ff7b29', fillClass: 'fill-amber',   ramp: ['#162033', '#7a3c16', '#ff7b29', '#ffba82'] },
+    'sounds:ut4':     { parent: 'sounds',  chip: 'UT4',    label: 'UT4 Audio Lab (/sounds/ut4/)',        short: 'UT4 Audio',      color: '#2ee68a', fillClass: 'fill-emerald', ramp: ['#162033', '#15663e', '#2ee68a', '#8df7c3'] },
   };
   const SUB_KEYS = Object.keys(SUB_SCOPES);
 
@@ -79,7 +86,13 @@
     { name: 'UT2004 Bot Lab',              path: '/bots/ut2004/',      url: '../bots/ut2004/',      expectTracked: true },
     { name: 'UT3 Bot Lab',                 path: '/bots/ut3/',         url: '../bots/ut3/',         expectTracked: true },
     { name: 'UT4 Bot Lab',                 path: '/bots/ut4/',         url: '../bots/ut4/',         expectTracked: true },
-    { name: 'UT99 Audio Lab',              path: '/sounds/',           url: '../sounds/',           expectTracked: true },
+    { name: 'Audio Observatory Hub',       path: '/sounds/',           url: '../sounds/',           expectTracked: true },
+    { name: 'Unreal Audio Lab',            path: '/sounds/unreal/',    url: '../sounds/unreal/',    expectTracked: true },
+    { name: 'UT99 Audio Lab',              path: '/sounds/ut99/',      url: '../sounds/ut99/',      expectTracked: true },
+    { name: 'UT2003 Audio Lab',            path: '/sounds/ut2003/',    url: '../sounds/ut2003/',    expectTracked: true },
+    { name: 'UT2004 Audio Lab',            path: '/sounds/ut2004/',    url: '../sounds/ut2004/',    expectTracked: true },
+    { name: 'UT3 Audio Lab',               path: '/sounds/ut3/',       url: '../sounds/ut3/',       expectTracked: true },
+    { name: 'UT4 Audio Lab',               path: '/sounds/ut4/',       url: '../sounds/ut4/',       expectTracked: true },
     { name: 'UT99 Discord Directory',      path: '/discords/',         url: '../discords/',         expectTracked: true },
     { name: 'YouTube Telemetry',           path: '/youtube/',          url: '../youtube/',          expectTracked: true, expectNoIndex: true },
     { name: 'Stealth Insights (this page)',path: '/insights/',         url: './',                   expectTracked: true, expectNoIndex: true },
@@ -189,6 +202,13 @@
     if (p === '/bots/ut3' || p.startsWith('/bots/ut3/')) return 'bots:ut3';
     if (p === '/bots/ut4' || p.startsWith('/bots/ut4/')) return 'bots:ut4';
     if (p === '/bots' || p === '/bots/') return 'bots:hub';
+    if (p === '/sounds/unreal' || p.startsWith('/sounds/unreal/')) return 'sounds:unreal';
+    if (p === '/sounds/ut99' || p.startsWith('/sounds/ut99/')) return 'sounds:ut99';
+    if (p === '/sounds/ut2003' || p.startsWith('/sounds/ut2003/')) return 'sounds:ut2003';
+    if (p === '/sounds/ut2004' || p.startsWith('/sounds/ut2004/')) return 'sounds:ut2004';
+    if (p === '/sounds/ut3' || p.startsWith('/sounds/ut3/')) return 'sounds:ut3';
+    if (p === '/sounds/ut4' || p.startsWith('/sounds/ut4/')) return 'sounds:ut4';
+    if (p === '/sounds' || p === '/sounds/' || p === '/audio' || p === '/audio/') return 'sounds:hub';
     return null;
   }
 
@@ -880,6 +900,7 @@
     renderSubChips('#cardSubsToolkit', ['toolkit:hub', 'toolkit:unreal', 'toolkit:ut99', 'toolkit:ut2003', 'toolkit:ut2004', 'toolkit:ut3', 'toolkit:ut4']);
     renderSubChips('#cardSubsAtlas', ['atlas:hub', 'atlas:unreal', 'atlas:ut99', 'atlas:ut2003', 'atlas:ut2004', 'atlas:ut3', 'atlas:ut4']);
     renderSubChips('#cardSubsBots', ['bots:hub', 'bots:unreal', 'bots:ut99', 'bots:ut2003', 'bots:ut2004', 'bots:ut3', 'bots:ut4']);
+    renderSubChips('#cardSubsSounds', ['sounds:hub', 'sounds:unreal', 'sounds:ut99', 'sounds:ut2003', 'sounds:ut2004', 'sounds:ut3', 'sounds:ut4']);
 
     // Show Other series toggle only if there are other paths
     $('#otherSeriesChip').hidden = b.other.count === 0;
@@ -1632,7 +1653,7 @@
         { k: 'race',     label: '50 Caps, One Race',           c: b.race.count,     d: computeHalfDelta(b.race.daily) },
         { k: 'atlas',    label: 'Map Atlas (All 6 Eras)',    c: b.atlas.count,    d: computeHalfDelta(b.atlas.daily) },
         { k: 'bots',     label: 'Bot Lab (All 6 Eras)',      c: b.bots.count,     d: computeHalfDelta(b.bots.daily) },
-        { k: 'sounds',   label: 'UT99 Audio Lab',              c: b.sounds.count,   d: computeHalfDelta(b.sounds.daily) },
+        { k: 'sounds',   label: 'Audio Lab (All 6 Eras)',      c: b.sounds.count,   d: computeHalfDelta(b.sounds.daily) },
         { k: 'discords', label: 'UT99 Discord Directory',      c: b.discords.count, d: computeHalfDelta(b.discords.daily) },
         { k: 'youtube',  label: 'YouTube Telemetry',           c: b.youtube.count,  d: computeHalfDelta(b.youtube.daily) },
         { k: 'insights', label: 'Insights Observatory',        c: b.insights.count, d: computeHalfDelta(b.insights.daily) },
@@ -1657,20 +1678,22 @@
         });
       }
 
-      // Top Era Breakdown across the 6 Toolkits, 6 Map Atlases & 6 Bot Labs
+      // Top Era Breakdown across the 6 Toolkits, 6 Map Atlases, 6 Bot Labs & 6 Audio Labs
       const eras = ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4'];
       const eraLbl = { unreal: 'Unreal', ut99: 'UT99', ut2003: 'UT2003', ut2004: 'UT2004', ut3: 'UT3', ut4: 'UT4' };
       const topTk = eras.map((e) => [eraLbl[e], b.subs?.['toolkit:' + e]?.count || 0]).sort((a, z) => z[1] - a[1]);
       const topAt = eras.map((e) => [eraLbl[e], b.subs?.['atlas:' + e]?.count || 0]).sort((a, z) => z[1] - a[1]);
       const topBt = eras.map((e) => [eraLbl[e], b.subs?.['bots:' + e]?.count || 0]).sort((a, z) => z[1] - a[1]);
-      if (topTk[0][1] > 0 || topAt[0][1] > 0 || topBt[0][1] > 0) {
+      const topSn = eras.map((e) => [eraLbl[e], b.subs?.['sounds:' + e]?.count || 0]).sort((a, z) => z[1] - a[1]);
+      if (topTk[0][1] > 0 || topAt[0][1] > 0 || topBt[0][1] > 0 || topSn[0][1] > 0) {
         const tkSummary = topTk.filter(([, v]) => v > 0).map(([k, v]) => `${k} (${fmtNum(v)})`).join(' · ') || 'No sub-page hits yet';
         const atSummary = topAt.filter(([, v]) => v > 0).map(([k, v]) => `${k} (${fmtNum(v)})`).join(' · ') || 'No sub-page hits yet';
         const btSummary = topBt.filter(([, v]) => v > 0).map(([k, v]) => `${k} (${fmtNum(v)})`).join(' · ') || 'No sub-page hits yet';
+        const snSummary = topSn.filter(([, v]) => v > 0).map(([k, v]) => `${k} (${fmtNum(v)})`).join(' · ') || 'No sub-page hits yet';
         signals.push({
           ico: '🗺️', cls: 'cyan',
-          title: `6-Era Leaders: ${topTk[0][1] > 0 ? topTk[0][0] + ' Toolkit' : 'Toolkits'} · ${topAt[0][1] > 0 ? topAt[0][0] + ' Atlas' : 'Map Atlas'} · ${topBt[0][1] > 0 ? topBt[0][0] + ' Bots' : 'Bot Lab'}`,
-          body: `Toolkits: ${tkSummary} | Atlases: ${atSummary} | Bots: ${btSummary}.`,
+          title: `6-Era Leaders: ${topTk[0][1] > 0 ? topTk[0][0] + ' Toolkit' : 'Toolkits'} · ${topAt[0][1] > 0 ? topAt[0][0] + ' Atlas' : 'Map Atlas'} · ${topBt[0][1] > 0 ? topBt[0][0] + ' Bots' : 'Bot Lab'} · ${topSn[0][1] > 0 ? topSn[0][0] + ' Audio' : 'Audio Lab'}`,
+          body: `Toolkits: ${tkSummary} | Atlases: ${atSummary} | Bots: ${btSummary} | Audio: ${snSummary}.`,
         });
       }
 
