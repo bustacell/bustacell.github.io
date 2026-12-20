@@ -517,6 +517,13 @@ img, svg, canvas { max-width: 100%; display: block; }
   cursor: pointer; transition: all 0.18s ease;
 }
 .plate-btn:hover { transform: translateY(-1px); background: #fff; }
+.plate-btn:disabled,
+.plate-btn.is-disabled {
+  opacity: 0.55;
+  cursor: wait;
+  pointer-events: none;
+  transform: none;
+}
 .plate-btn.is-solid { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
 .wb-atlas[data-finish="cyanotype"] .plate-btn,
 .wb-atlas[data-finish="obsidian"] .plate-btn {

@@ -100,11 +100,11 @@
 
   aside.innerHTML = `
     <div class="snav-top">
-      <a class="snav-brand" href="${M("")}" aria-label="bustacell home">
+      <a class="snav-brand" href="${M("")}" title="bustacell home">
         <img src="${M("assets/img/logo-96.png")}" alt="" width="26" height="26">
         <span class="snav-brand-text">
           <span class="snav-brand-name">BUSTACELL</span>
-          <span class="snav-brand-sub">UNREAL · 1998—2026</span>
+          <span class="snav-brand-sub" aria-hidden="true">UNREAL · 1998—2026</span>
         </span>
       </a>
       <button type="button" class="snav-toggle" id="snavToggleBtn" aria-expanded="false" aria-controls="siteSidebar" aria-label="Expand navigation sidebar" title="Toggle sidebar">

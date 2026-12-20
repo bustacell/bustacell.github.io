@@ -458,31 +458,62 @@ async function main() {
         if (!mc.ok) failures.push(`[Era Hub /${era}/] module mismatch: clicked ${mc.cmd} -> got "${mc.title}"`);
       }
       if (era === 'ut99') {
-        // Verify slow-network blueprint switching race (Morpheus slow -> Deck16 fast -> Deck16 must win)
+        // Verify slow-network blueprint switching: actions disabled during load, race safe, and failure restores previous selection
         const plateRace = await evalJs(`(async () => {
           const origFetch = window.fetch.bind(window);
+          let failNext = false;
           window.fetch = async (url, opts) => {
+            if (failNext && String(url).includes('dm-phobos.json')) {
+              await new Promise((r) => setTimeout(r, 40));
+              return new Response('Not found', { status: 500 });
+            }
             if (String(url).includes('dm-morpheus.json')) {
               await new Promise((r) => setTimeout(r, 180));
             }
             return origFetch(url, opts);
           };
           try {
+            // 1. Slow switch Morpheus -> verify actions disabled while loading and click is blocked
             document.querySelector('[data-plate-map="dm-morpheus"]')?.click();
-            await new Promise((r) => setTimeout(r, 30));
+            await new Promise((r) => setTimeout(r, 25));
+            const disabledDuringLoad =
+              Boolean(document.getElementById('btnPlateTransPng')?.disabled) &&
+              document.getElementById('btnPlateRawSvg')?.getAttribute('aria-disabled') === 'true' &&
+              document.getElementById('btnPlateInspect')?.getAttribute('aria-disabled') === 'true';
+            const rawClickEv = new MouseEvent('click', { bubbles: true, cancelable: true });
+            document.getElementById('btnPlateRawSvg')?.dispatchEvent(rawClickEv);
+            const rawBlockedDuringLoad = rawClickEv.defaultPrevented;
+
+            // 2. Switch back to Deck16 before Morpheus finishes -> Deck16 must win and re-enable actions
             document.querySelector('[data-plate-map="dm-deck16-2"]')?.click();
             await new Promise((r) => setTimeout(r, 260));
-            return {
-              plateCode: document.getElementById('plateCode')?.textContent?.trim() || '',
-              rawDownload: document.getElementById('btnPlateRawSvg')?.getAttribute('download') || '',
-              deckActive: Boolean(document.querySelector('[data-plate-map="dm-deck16-2"]')?.classList.contains('is-active')),
-            };
+            const deckWon =
+              (document.getElementById('plateCode')?.textContent || '').includes('DECK16') &&
+              (document.getElementById('btnPlateRawSvg')?.getAttribute('download') || '').includes('Deck16') &&
+              Boolean(document.querySelector('[data-plate-map="dm-deck16-2"]')?.classList.contains('is-active')) &&
+              !document.getElementById('btnPlateTransPng')?.disabled;
+
+            // 3. Simulate failed fetch for dm-phobos -> must restore Deck16 active selection and re-enable actions
+            failNext = true;
+            document.querySelector('[data-plate-map="dm-phobos"]')?.click();
+            await new Promise((r) => setTimeout(r, 120));
+            const restoredOnFail =
+              Boolean(document.querySelector('[data-plate-map="dm-deck16-2"]')?.classList.contains('is-active')) &&
+              !document.getElementById('btnPlateTransPng')?.disabled;
+
+            return { disabledDuringLoad, rawBlockedDuringLoad, deckWon, restoredOnFail };
           } finally {
             window.fetch = origFetch;
           }
         })()`);
-        if (!plateRace.plateCode.includes('DECK16') || !plateRace.rawDownload.includes('Deck16') || !plateRace.deckActive) {
-          failures.push(`[Era Hub /ut99/] slow blueprint switch race failed: ${JSON.stringify(plateRace)}`);
+        if (Object.values(plateRace).some((v) => !v)) {
+          failures.push(`[Era Hub /ut99/] blueprint loading/race/rollback check failed: ${JSON.stringify(plateRace)}`);
+        }
+      }
+      if (era === 'unreal') {
+        const sheetsTxt = await evalJs(`document.getElementById('specSheets')?.textContent?.trim() || ''`);
+        if (sheetsTxt !== '1 SVG Sheet') {
+          failures.push(`[Era Hub /unreal/] expected "1 SVG Sheet" singularization, got "${sheetsTxt}"`);
         }
       }
       if (era === 'ut2003') {

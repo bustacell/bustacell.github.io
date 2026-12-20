@@ -985,7 +985,7 @@ code { font-family: var(--mono); }
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.12em;
-  color: var(--dim);
+  color: #9ca9c2;
 }
 
 .ctrl-btn {
@@ -1080,7 +1080,7 @@ code { font-family: var(--mono); }
   border-radius: 999px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.025);
-  color: var(--dim);
+  color: #9aa7bf;
   font-family: var(--mono);
   font-size: 10.5px;
   cursor: pointer;
@@ -1290,11 +1290,23 @@ code { font-family: var(--mono); }
 }
 .mchip:hover { border-color: var(--cyan); background: rgba(56, 226, 255, 0.1); color: #fff; }
 .mchip.is-layer-off {
-  opacity: 0.54;
+  opacity: 1;
   border-style: dashed;
+  background: rgba(255, 255, 255, 0.015);
+  color: #a6b2c8;
+}
+.mchip.is-layer-off .sym-ic {
+  opacity: 0.55;
+}
+.mchip.is-layer-off b {
+  color: #98a6bf;
 }
 .mchip.is-layer-off:hover {
-  opacity: 0.95;
+  opacity: 1;
+  color: #ffffff;
+}
+.mchip.is-layer-off:hover .sym-ic {
+  opacity: 1;
 }
 .mchip.pinged {
   opacity: 1;
@@ -2432,6 +2444,16 @@ code { font-family: var(--mono); }
   max-width: 680px;
   font-size: 12.5px;
   color: var(--dim);
+}
+.footer-copy a {
+  color: var(--cyan-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(168, 232, 255, 0.68);
+}
+.footer-copy a:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
 }
 .footer-right { display: flex; align-items: center; gap: 10px; }
 

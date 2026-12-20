@@ -426,16 +426,61 @@
   const crossX = $("#plateCrossX");
   const crossY = $("#plateCrossY");
   const coordEl = $("#plateCoord");
+  const btnPlateTransPng = $("#btnPlateTransPng");
+  const btnPlateRawSvg = $("#btnPlateRawSvg");
+  const btnPlateInspect = $("#btnPlateInspect");
   let activePlateDetail = null;
   let activePlateSvgUrl = "";
   let activePlateName = "";
+  let lastLoadedPlateId = ERA.featuredMaps[0]?.id || "";
   let plateReqSeq = 0;
+  let plateLoading = false;
+
+  function setPlateLoading(loading) {
+    plateLoading = Boolean(loading);
+    if (btnPlateTransPng) {
+      btnPlateTransPng.disabled = plateLoading;
+      btnPlateTransPng.setAttribute("aria-busy", String(plateLoading));
+    }
+    for (const link of [btnPlateRawSvg, btnPlateInspect]) {
+      if (!link) continue;
+      link.classList.toggle("is-disabled", plateLoading);
+      link.setAttribute("aria-disabled", String(plateLoading));
+      if (plateLoading) {
+        link.dataset.prevTabindex = link.getAttribute("tabindex") ?? "";
+        link.setAttribute("tabindex", "-1");
+      } else {
+        const prev = link.dataset.prevTabindex;
+        if (prev) link.setAttribute("tabindex", prev);
+        else link.removeAttribute("tabindex");
+      }
+    }
+  }
+
+  for (const link of [btnPlateRawSvg, btnPlateInspect]) {
+    link?.addEventListener("click", (e) => {
+      if (plateLoading) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    });
+  }
 
   async function loadPlate(mapId) {
     const reqId = ++plateReqSeq;
     $$("[data-plate-map]").forEach((b) => b.classList.toggle("is-active", b.dataset.plateMap === mapId));
+    setPlateLoading(true);
     const detail = await fetchMapDetail(mapId);
-    if (!detail || reqId !== plateReqSeq) return;
+    if (reqId !== plateReqSeq) return;
+    if (!detail) {
+      // Restore previous selection if loading fails
+      if (lastLoadedPlateId) {
+        $$("[data-plate-map]").forEach((b) => b.classList.toggle("is-active", b.dataset.plateMap === lastLoadedPlateId));
+      }
+      setPlateLoading(false);
+      return;
+    }
+    lastLoadedPlateId = mapId;
     activePlateDetail = detail;
     const svgRel = detail.svgs?.[0]?.file || `svg/${mapId}/all.svg`;
     activePlateSvgUrl = `../map-atlas/${ERA.id}/${svgRel}`;
@@ -465,12 +510,14 @@
     }
     if ($("#specSoundLabel")) $("#specSoundLabel").textContent = ERA.id === "ut4" ? "ARCHIVE TIER" : "SOUNDTRACK";
     if ($("#specSound")) $("#specSound").textContent = ERA.id === "ut4" ? (detail.edition || "—") : (detail.song || "—");
-    if ($("#specSheets")) $("#specSheets").textContent = `${(detail.svgs || []).length} SVG Sheets`;
-    if ($("#btnPlateInspect")) $("#btnPlateInspect").href = `../map-atlas/${ERA.id}/#map=${encodeURIComponent(mapId)}&view=3dworld`;
-    if ($("#btnPlateRawSvg")) {
-      $("#btnPlateRawSvg").href = activePlateSvgUrl;
-      $("#btnPlateRawSvg").download = `${detail.name || mapId}.svg`;
+    const sheetCount = (detail.svgs || []).length;
+    if ($("#specSheets")) $("#specSheets").textContent = `${sheetCount} SVG ${sheetCount === 1 ? "Sheet" : "Sheets"}`;
+    if (btnPlateInspect) btnPlateInspect.href = `../map-atlas/${ERA.id}/#map=${encodeURIComponent(mapId)}&view=3dworld`;
+    if (btnPlateRawSvg) {
+      btnPlateRawSvg.href = activePlateSvgUrl;
+      btnPlateRawSvg.download = `${detail.name || mapId}.svg`;
     }
+    setPlateLoading(false);
   }
 
   $$("[data-plate-map]").forEach((b) => b.addEventListener("click", () => loadPlate(b.dataset.plateMap)));
@@ -480,8 +527,9 @@
       $$("[data-plate-finish]").forEach((x) => x.classList.toggle("is-active", x === b));
     })
   );
-  $("#btnPlateTransPng")?.addEventListener("click", (e) => {
-    if (activePlateSvgUrl) downloadTransparentPng(activePlateSvgUrl, activePlateName, e.currentTarget);
+  btnPlateTransPng?.addEventListener("click", (e) => {
+    if (plateLoading || !activePlateSvgUrl) return;
+    downloadTransparentPng(activePlateSvgUrl, activePlateName, e.currentTarget);
   });
 
   if (plateViewport) {
