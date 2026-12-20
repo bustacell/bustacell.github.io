@@ -41,6 +41,12 @@ const MIME = {
 
 const ROUTES = [
   '',
+  'unreal/',
+  'ut99/',
+  'ut2003/',
+  'ut2004/',
+  'ut3/',
+  'ut4/',
   'toolkit/',
   'toolkit/unreal/',
   'toolkit/ut99/',
@@ -297,9 +303,12 @@ async function main() {
       const hasHeaderRace = Boolean(document.querySelector('.header-nav a[href*="50-caps-one-race"]'));
       const hasFooterRace = Boolean(document.querySelector('footer a[href*="50-caps-one-race"]'));
       const hasDrawerRace = Boolean(document.querySelector('#pnavDrawer a[href*="50-caps-one-race"]'));
+      const hasErasSection = Boolean(document.getElementById('eras'));
+      const eraDockCount = document.querySelectorAll('#eraDock [data-wb-era]').length;
+      const hasHomeTransPng = Boolean(document.getElementById('btnHomeTransPng'));
       const heroVer = document.getElementById('heroToolkitVer')?.textContent?.trim() || '';
       const dlHref = document.querySelector('[data-toolkit-dl]')?.getAttribute('href') || '';
-      return { hasRaceSection, hasBotsSection, hasAudioSection, hasTopAudioBtn, hasCommunitySection, hasSisterLink, hasHeaderRace, hasFooterRace, hasDrawerRace, heroVer, dlHref };
+      return { hasRaceSection, hasBotsSection, hasAudioSection, hasTopAudioBtn, hasCommunitySection, hasSisterLink, hasHeaderRace, hasFooterRace, hasDrawerRace, hasErasSection, eraDockCount, hasHomeTransPng, heroVer, dlHref };
     })()`);
     console.log('[Home]', JSON.stringify(homeCheck));
     if (homeCheck.hasRaceSection) failures.push('Home still has #race section');
@@ -311,9 +320,43 @@ async function main() {
     if (homeCheck.hasHeaderRace) failures.push('Home header nav still links to 50-caps-one-race');
     if (!homeCheck.hasFooterRace) failures.push('Home footer is missing 50-caps-one-race text link');
     if (homeCheck.hasDrawerRace) failures.push('Portals drawer still includes 50-caps-one-race');
+    if (!homeCheck.hasErasSection || homeCheck.eraDockCount !== 6) failures.push(`Home 6-Era Workbench missing or incomplete (count=${homeCheck.eraDockCount})`);
+    if (!homeCheck.hasHomeTransPng) failures.push('Home Blueprint Plate missing Transparent PNG export button');
     if (!homeCheck.heroVer.startsWith('v')) failures.push(`Home release cache did not populate heroToolkitVer (${homeCheck.heroVer})`);
     if (!homeCheck.dlHref.endsWith('.zip')) failures.push(`Home release cache did not populate ZIP URL (${homeCheck.dlHref})`);
     if (ghApiHits.length) failures.push(`Home hit api.github.com despite cache: ${ghApiHits.join(', ')}`);
+
+    // 4a-2. Switch Workbench Era on Home (UT99 -> Unreal -> UT4) and verify live SVG + title update
+    await evalJs(`document.querySelector('[data-wb-era="unreal"]')?.click()`);
+    await new Promise((r) => setTimeout(r, 350));
+    const wbUnreal = await evalJs(`({ title: document.getElementById('wbTitle')?.textContent, hub: document.getElementById('wbHubLink')?.getAttribute('href') })`);
+    if (!wbUnreal.title?.includes('Unreal') || wbUnreal.hub !== 'unreal/') {
+      failures.push(`Home Workbench era switch to Unreal failed: ${JSON.stringify(wbUnreal)}`);
+    }
+    await evalJs(`document.querySelector('[data-wb-era="ut4"]')?.click()`);
+    await new Promise((r) => setTimeout(r, 350));
+    const wbUt4 = await evalJs(`({ title: document.getElementById('wbTitle')?.textContent, hub: document.getElementById('wbHubLink')?.getAttribute('href') })`);
+    if (!wbUt4.title?.includes('4') || wbUt4.hub !== 'ut4/') {
+      failures.push(`Home Workbench era switch to UT4 failed: ${JSON.stringify(wbUt4)}`);
+    }
+    console.log('[Workbench Switch]', JSON.stringify({ wbUnreal, wbUt4 }));
+
+    // 4a-3. Verify transparent PNG export controls exist across all 6 Map Atlases
+    for (const era of ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4']) {
+      await send('Page.navigate', { url: `${baseUrl}/map-atlas/${era}/` });
+      await new Promise((r) => setTimeout(r, 420));
+      const atlasCheck = await evalJs(`(() => ({
+        floatTrans: Boolean(document.getElementById('btnSnapshotPngTrans')),
+        inspTrans: Boolean(document.getElementById('btnExportTransPng')),
+        svgBarTrans: Boolean(document.getElementById('btnDownloadSvgAsPngTransBar')),
+        modalBgTrans: Boolean(document.querySelector('#expBgGroup [data-bg="transparent"]')),
+        modalViewTrans: Boolean(document.getElementById('btnExpSingleViewPngTrans')),
+      }))()`);
+      if (!atlasCheck.floatTrans || !atlasCheck.inspTrans || !atlasCheck.svgBarTrans || !atlasCheck.modalBgTrans || !atlasCheck.modalViewTrans) {
+        failures.push(`[Atlas Transparent PNG] /map-atlas/${era}/ missing control: ${JSON.stringify(atlasCheck)}`);
+      }
+    }
+    console.log('[Atlas Transparent PNG] Verified all 5 transparent PNG controls across all 6 eras');
 
     // 4b. Warp Console focus & typing test on Home and Map Atlas UT99
     for (const route of ['', 'map-atlas/ut99/']) {

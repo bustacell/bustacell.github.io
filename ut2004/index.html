@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unreal Tournament 2004 · AI Toolkit &amp; 119-Map Atlas · bustacell</title>
+<meta name="description" content="The largest arena archive in Unreal history: 119 Stock, ECE &amp; Bonus Pack arenas with live Onslaught PowerNode links &amp; vehicle bays, paired with an AI Toolkit that turns real photographs into playable .ut2 maps and films 60 fps ForgeCam reels.">
+<meta name="theme-color" content="#38b6ff">
+<link rel="canonical" href="https://bustacell.github.io/ut2004/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unreal Tournament 2004 · AI Toolkit &amp; 119-Map Atlas">
+<meta property="og:description" content="The largest arena archive in Unreal history: 119 Stock, ECE &amp; Bonus Pack arenas with live Onslaught PowerNode links &amp; vehicle bays, paired with an AI Toolkit that turns real photographs into playable .ut2 maps and films 60 fps ForgeCam reels.">
+<meta property="og:image" content="https://bustacell.github.io/assets/img/og-portal.jpg?v=2">
+<meta property="og:url" content="https://bustacell.github.io/ut2004/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=3">
+<link rel="stylesheet" href="../assets/css/portal-nav.css?v=5">
+<link rel="stylesheet" href="../assets/css/era-hub.css?v=2">
+<style>:root{--era:#38b6ff;--era-rgb:56, 182, 255;--era-ink:#031524;}</style>
+</head>
+<body data-portal-page="era-ut2004" data-portal-root="../" data-era-id="ut2004">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="scroll-meter" aria-hidden="true"><div class="scroll-meter-fill" id="scrollMeterFill"></div></div>
+
+<header class="era-header" id="eraHeader">
+  <div class="shell header-row">
+    <div class="header-left">
+      <a class="brand-lockup" href="../">
+        <img class="brand-emblem" src="../assets/img/logo-96.png" alt="" width="22" height="22">
+        <span>BUSTACELL</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-era-tag">04 · UT2004</span>
+      </a>
+      <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Index — open bustacell portal switcher">
+        <span class="pnav-gem" aria-hidden="true"></span>
+        <span class="pnav-label">Index</span>
+        <span class="pnav-caret" aria-hidden="true">▾</span>
+      </button>
+    </div>
+
+    <nav class="header-nav" aria-label="Era destinations">
+      <a class="nav-pill" href="../">All 6 Eras</a>
+      <a class="nav-pill is-accent" href="../toolkit/ut2004/">UT2004 Toolkit →</a>
+      <a class="nav-pill" href="../map-atlas/ut2004/">UT2004 Atlas (119) →</a>
+      <a class="nav-pill" href="#catalog">Browse Maps</a>
+    </nav>
+
+    <div class="header-right">
+      <button type="button" class="console-trigger" data-pnav-warp aria-label="~ / ⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">~ / ⌘K</button>
+    </div>
+  </div>
+</header>
+
+<nav class="era-ribbon" aria-label="Switch Unreal era">
+    <div class="shell era-ribbon-inner">
+      <div class="era-ribbon-tabs">
+        <a class="er-tab" href="../unreal/" style="--tab-col:#7fe3c8"><i aria-hidden="true"></i>Unreal <span>1998</span></a>
+        <a class="er-tab" href="../ut99/" style="--tab-col:#f4b740"><i aria-hidden="true"></i>UT99 <span>1999</span></a>
+        <a class="er-tab" href="../ut2003/" style="--tab-col:#b57dff"><i aria-hidden="true"></i>UT2003 <span>2002</span></a>
+        <a class="er-tab is-active" aria-current="page" href="../ut2004/" style="--tab-col:#38b6ff"><i aria-hidden="true"></i>UT2004 <span>2004</span></a>
+        <a class="er-tab" href="../ut3/" style="--tab-col:#ff7b29"><i aria-hidden="true"></i>UT3 <span>2007</span></a>
+        <a class="er-tab" href="../ut4/" style="--tab-col:#2ee68a"><i aria-hidden="true"></i>UT4 <span>UE4</span></a>
+      </div>
+      <div class="era-ribbon-links">
+        <a href="../toolkit/">All Toolkits ↗</a>
+        <a href="../map-atlas/">433-Map Atlas ↗</a>
+      </div>
+    </div>
+  </nav>
+
+<main id="main">
+  <!-- ACT I: LIVE 3D ERA MONUMENT -->
+  <section class="era-hero" id="top" aria-labelledby="era-hero-title">
+    <div class="hero-stage" id="heroCanvasLayer">
+      <canvas id="heroGlCanvas" aria-label="Interactive 3D Unreal Tournament 2004 arena geometry — drag to orbit"></canvas>
+    </div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="shell hero-top-meta">
+      <div class="catalog-stamp">
+        <span class="pulse-pip" aria-hidden="true"></span>
+        <span>ERA 04 OF 06 // 2004 · UE2 · LIVE .UT2 3D GEOMETRY</span>
+      </div>
+      <div class="mesh-readout" aria-live="polite">
+        <span>ARENA <b id="telArena">ONS-TORLAN</b></span>
+        <span>YAW <b id="telYaw">035°</b></span>
+        <span>PITCH <b id="telPitch">+25°</b></span>
+        <span>SLICE <b id="telSlice">100%</b></span>
+      </div>
+    </div>
+
+    <div class="shell hero-grid">
+      <div class="hero-editorial">
+        <p class="hero-kicker">04 · 2004 · UE2 (.ut2) · COMBINED TOOLKIT + MAP ATLAS HUB</p>
+        <h1 class="hero-display" id="era-hero-title">
+          UT2004
+          <em>Unreal Tournament 2004.</em>
+        </h1>
+        <p class="hero-lead">The largest arena archive in Unreal history: 119 Stock, ECE &amp; Bonus Pack arenas with live Onslaught PowerNode links &amp; vehicle bays, paired with an AI Toolkit that turns real photographs into playable .ut2 maps and films 60 fps ForgeCam reels.</p>
+
+        <div class="hero-kpi-strip" aria-label="UT2004 highlights">
+          <span class="hkpi"><b data-era-ver>v1.3.0</b><span>Toolkit Release</span></span>
+          <span class="hkpi"><b>119</b><span>2D/3D Maps</span></span>
+          <span class="hkpi"><b>162</b><span>SVG &amp; PNG α Sheets</span></span>
+          <span class="hkpi"><b>MIT</b><span>0 Game Files Shipped</span></span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn-era" href="../toolkit/ut2004/">Open UT2004 AI Toolkit →</a>
+          <a class="btn-outline" href="../map-atlas/ut2004/">Open 119-Map Atlas →</a>
+          <a class="btn-outline" data-era-zip href="https://github.com/bustacell/ut2004-ai-toolkit/releases/latest">Download ZIP <span class="btn-tag" data-era-ver>v1.3.0</span></a>
+        </div>
+      </div>
+
+      <aside class="instrument-rail" aria-label="Live 3D UT2004 arena controls">
+        <div class="rail-head">
+          <div class="rail-arena-name" id="stageMapName">ONS-Torlan</div>
+          <div class="rail-arena-sub" id="stageMapSub">Torlan · Onslaught PowerNode Valley</div>
+        </div>
+        <div>
+          <span class="rail-label">UT2004 3D ARENAS</span>
+          <div class="rail-buttons" role="group" aria-label="Switch 3D arena">
+          <button type="button" class="rail-btn is-on" data-hero-map="ons-torlan">ONS-Torlan</button>
+          <button type="button" class="rail-btn" data-hero-map="dm-rankin">DM-Rankin</button>
+          <button type="button" class="rail-btn" data-hero-map="dm-deck17">DM-Deck17</button>
+          <button type="button" class="rail-btn" data-hero-map="ctf-faceclassic">CTF-FaceClassic</button>
+          <button type="button" class="rail-btn" data-hero-map="as-convoy">AS-Convoy</button>
+          <button type="button" class="rail-btn" data-hero-map="dm-hyperblast2">DM-HyperBlast2</button>
+          </div>
+        </div>
+        <div>
+          <span class="rail-label">SHADER</span>
+          <div class="rail-buttons is-quad" role="group" aria-label="Shader mode">
+            <button type="button" class="rail-btn is-on" data-hero-style="1">Holo</button>
+            <button type="button" class="rail-btn" data-hero-style="2">CAD</button>
+            <button type="button" class="rail-btn" data-hero-style="0">Studio</button>
+            <button type="button" class="rail-btn is-on" id="btnHeroPaths">Nav</button>
+          </div>
+        </div>
+        <div>
+          <div class="rail-slider-head">
+            <span class="rail-label">Z-SLICE CUTAWAY</span>
+            <span class="rail-val" id="sliceReadout">FULL</span>
+          </div>
+          <input type="range" class="rail-slider" id="heroSliceSlider" min="15" max="100" value="100" aria-label="Slice 3D arena roof-to-floor elevation">
+        </div>
+        <div class="rail-hint">Drag backdrop to orbit · Full 3D Observatory in <a href="../map-atlas/ut2004/" style="color:var(--era);text-decoration:underline;">Map Atlas</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ACT II: UNIFIED AI TOOLKIT + MAP ATLAS WORKBENCH -->
+  <section class="section-band" id="workbench" aria-labelledby="wb-heading">
+    <div class="shell">
+      <div class="section-kicker"><span>01 · UNIFIED ERA SUITE</span><span>/</span><span>AI TOOLKIT × ARCHITECTURAL MAP ATLAS</span></div>
+      <div class="section-head">
+        <h2 class="section-title" id="wb-heading">UT2004 Suite — <em>Toolkit &amp; Blueprints in one view.</em></h2>
+      </div>
+
+      <div class="workbench-grid">
+        <!-- LEFT WING: AI TOOLKIT -->
+        <article class="wb-toolkit" aria-label="UT2004 AI Toolkit">
+          <div class="wing-head">
+            <div>
+              <div class="wing-label">AI TOOLKIT · CLAUDE CODE &amp; CODEX</div>
+              <h3 class="wing-title">UT2004 AI Toolkit</h3>
+            </div>
+            <span class="wing-ver" data-era-ver>v1.3.0</span>
+          </div>
+
+          <div class="mod-list" role="tablist" aria-label="UT2004 toolkit workflows">
+          <button type="button" class="mod-btn is-active" role="tab" aria-selected="true" data-mod-idx="0">
+            <span class="mod-idx">01</span>
+            <span>
+              <span class="mod-title">Photo → Playable Map</span>
+              <span class="mod-desc">Turn a real-world photograph or architectural prompt into a lit, bot-pathed .ut2 arena featuring stock StaticMeshes and your own logo.</span>
+            </span>
+            <code class="mod-cmd">/map-gen</code>
+          </button>
+          <button type="button" class="mod-btn" role="tab" aria-selected="false" data-mod-idx="1">
+            <span class="mod-idx">02</span>
+            <span>
+              <span class="mod-title">60fps ForgeCam Reels</span>
+              <span class="mod-desc">Runs automated Godlike bot matches, cherry-picks the cleanest shock combos and vehicle stunts, and exports a 60 fps cinema reel.</span>
+            </span>
+            <code class="mod-cmd">/bot-film</code>
+          </button>
+          <button type="button" class="mod-btn" role="tab" aria-selected="false" data-mod-idx="2">
+            <span class="mod-idx">03</span>
+            <span>
+              <span class="mod-title">119-Arena Atlas &amp; Onslaught</span>
+              <span class="mod-desc">Extracts all 119 Stock &amp; ECE maps including Onslaught PowerNode links, Assault objectives, vehicle factories, and transparent PNGs.</span>
+            </span>
+            <code class="mod-cmd">/map-atlas</code>
+          </button>
+          </div>
+
+          <div class="term-box">
+            <div class="term-bar">
+              <b id="termTitle">SESSION // /map-gen</b>
+              <span>MIT · bustacell/ut2004-ai-toolkit</span>
+            </div>
+            <pre class="term-pre" id="termPre"></pre>
+          </div>
+
+          <ul class="hl-list">
+          <li>Photo→Map: convert any real photograph into a playable .ut2 arena</li>
+          <li>119 official Stock, ECE &amp; Bonus Pack arenas with Onslaught &amp; vehicles</li>
+          <li>Forge arenas with stock StaticMeshes &amp; custom logo textures</li>
+          <li>60 fps kill-picked ForgeCam reels with Godlike bots</li>
+          </ul>
+
+          <div class="wing-foot">
+            <a class="btn-era" href="../toolkit/ut2004/">Full UT2004 Toolkit Guide →</a>
+            <a class="btn-outline" data-era-zip href="https://github.com/bustacell/ut2004-ai-toolkit/releases/latest">Download ZIP ↓</a>
+            <a class="btn-outline" href="https://github.com/bustacell/ut2004-ai-toolkit" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- RIGHT WING: MAP ATLAS BLUEPRINT PLATE -->
+        <article class="wb-atlas" id="wbAtlas" data-finish="vellum" aria-label="UT2004 Map Atlas Blueprint Plate">
+          <div class="plate-head">
+            <div class="plate-tabs" role="group" aria-label="Featured UT2004 floor plans">
+          <button type="button" class="plate-tab is-active" data-plate-map="ons-torlan">ONS-Torlan</button>
+          <button type="button" class="plate-tab" data-plate-map="dm-rankin">DM-Rankin</button>
+          <button type="button" class="plate-tab" data-plate-map="dm-deck17">DM-Deck17</button>
+          <button type="button" class="plate-tab" data-plate-map="ctf-faceclassic">CTF-FaceClassic</button>
+          <button type="button" class="plate-tab" data-plate-map="as-convoy">AS-Convoy</button>
+            </div>
+            <div class="finish-group" role="group" aria-label="Blueprint paper finish">
+              <button type="button" class="finish-btn is-active" data-plate-finish="vellum">Vellum</button>
+              <button type="button" class="finish-btn" data-plate-finish="cyanotype">Cyanotype</button>
+              <button type="button" class="finish-btn" data-plate-finish="obsidian">CAD Dark</button>
+            </div>
+          </div>
+
+          <div class="plate-viewport" id="plateViewport">
+            <img id="plateSvgImg" class="plate-svg" src="../map-atlas/ut2004/svg/ons-torlan/L1.svg" alt="Architectural floor plan of ONS-Torlan">
+            <div class="plate-cross-x" id="plateCrossX" aria-hidden="true"></div>
+            <div class="plate-cross-y" id="plateCrossY" aria-hidden="true"></div>
+            <div class="plate-coord" id="plateCoord" aria-hidden="true">X +0 UU · Y +0 UU</div>
+            <div class="plate-stamp">
+              <div class="plate-stamp-code" id="plateCode">UT2004 // ONS-TORLAN</div>
+              <div class="plate-stamp-author" id="plateAuthor">Torlan · Onslaught PowerNode Network</div>
+            </div>
+          </div>
+
+          <div class="plate-ledger">
+            <div class="ledger-cell"><span class="ledger-k">ENVELOPE</span><strong class="ledger-v" id="specDims">—</strong></div>
+            <div class="ledger-cell"><span class="ledger-k">FOOTPRINT</span><strong class="ledger-v" id="specArea">—</strong></div>
+            <div class="ledger-cell"><span class="ledger-k">ENTITIES</span><strong class="ledger-v" id="specActors">—</strong></div>
+            <div class="ledger-cell"><span class="ledger-k">NAV GRAPH</span><strong class="ledger-v" id="specNav">—</strong></div>
+            <div class="ledger-cell"><span class="ledger-k" id="specSoundLabel">SOUNDTRACK</span><strong class="ledger-v" id="specSound">—</strong></div>
+            <div class="ledger-cell"><span class="ledger-k">SHEETS</span><strong class="ledger-v" id="specSheets">—</strong></div>
+          </div>
+
+          <div class="plate-actions">
+            <div class="plate-act-group">
+              <button type="button" class="plate-btn" id="btnPlateTransPng">❖ Transparent PNG</button>
+              <a class="plate-btn" id="btnPlateRawSvg" href="../map-atlas/ut2004/svg/ons-torlan/L1.svg" download>⬇ SVG</a>
+            </div>
+            <div class="plate-act-group">
+              <a class="plate-btn is-solid" id="btnPlateInspect" href="../map-atlas/ut2004/#map=ons-torlan">Inspect in 3D CAD →</a>
+              <a class="plate-btn" href="../map-atlas/ut2004/">All 119 Maps →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT III: LIVE ERA MAP DIRECTORY PREVIEW -->
+  <section class="section-band" id="catalog" aria-labelledby="cat-heading">
+    <div class="shell">
+      <div class="section-kicker"><span>02 · LIVE ARCHITECTURAL ARCHIVE</span><span>/</span><span>46 DM · 25 CTF · 13 ONS · 12 BR · 12 DOM · 11 AS</span></div>
+      <div class="section-head">
+        <h2 class="section-title" id="cat-heading">UT2004 Maps — <em>instant SVG &amp; transparent PNG export.</em></h2>
+        <a class="btn-era" href="../map-atlas/ut2004/">Launch Full 119-Map Atlas →</a>
+      </div>
+
+      <div class="catalog-bar">
+        <div class="mode-chips" id="eraModeChips" role="group" aria-label="Filter maps by game mode"></div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span id="eraCatCount" style="font-family:var(--mono);font-size:11px;color:var(--ink-dim);">Loading catalog…</span>
+          <input type="search" class="cat-search" id="eraCatSearch" placeholder="Filter 119 UT2004 maps…" aria-label="Filter UT2004 maps">
+        </div>
+      </div>
+
+      <div class="map-cards" id="eraCatalogGrid"></div>
+    </div>
+  </section>
+
+  <!-- ACT IV: SISTER OBSERVATORY BRIDGE & ERA PAGER -->
+  <section class="section-band" aria-label="Unreal Observatory and neighboring eras">
+    <div class="shell">
+      <aside class="obs-bridge">
+        <div>
+          <div class="section-kicker" style="margin-bottom:4px;">SISTER SITE · UNREAL OBSERVATORY · UT2004</div>
+          <h3>Inspect UT2004 Bots &amp; Soundtracks</h3>
+          <p>Explore <strong>88 animated WebGL 3D specimens</strong> and <strong>64 full-length soundtracks</strong> extracted from Unreal Tournament 2004 on our sister preservation lab.</p>
+        </div>
+        <div class="obs-links">
+          <a class="btn-outline" href="https://unreal-observatory.github.io/bots/ut2004/" target="_blank" rel="noopener">UT2004 Bot Lab (88) ↗</a>
+          <a class="btn-outline" href="https://unreal-observatory.github.io/sounds/ut2004/" target="_blank" rel="noopener">UT2004 Audio Lab (64) ↗</a>
+        </div>
+      </aside>
+
+      <nav class="era-pager" aria-label="Previous and next Unreal era">
+        <a class="pager-card" href="../ut2003/" style="--pg-col:#b57dff">
+          <div>
+            <span>← PREVIOUS ERA · 2002</span>
+            <strong>03 · Unreal Tournament 2003</strong>
+          </div>
+          <span>53 Maps</span>
+        </a>
+        <a class="pager-card" href="../ut3/" style="--pg-col:#ff7b29">
+          <div>
+            <span>NEXT ERA · 2007 →</span>
+            <strong>05 · Unreal Tournament 3</strong>
+          </div>
+          <span>62 Maps</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="era-footer">
+  <div class="shell footer-row">
+    <span><strong>bustacell</strong> · Unreal Tournament 2004 Combined Era Hub · MIT Open Source Toolkits</span>
+    <nav class="footer-links" aria-label="Portal entry points">
+      <a href="../">Home (6 Eras)</a>
+      <a href="../toolkit/">All 6 Toolkits</a>
+      <a href="../map-atlas/">433-Map Atlas</a>
+      <a href="../discords/">UT99 Discords</a>
+      <a href="../50-caps-one-race/">50 Caps</a>
+      <a href="https://unreal-observatory.github.io/" target="_blank" rel="noopener">Unreal Observatory ↗</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../map-atlas/map3d.js?v=3" defer></script>
+<script src="../assets/js/era-data.js?v=1" defer></script>
+<script src="../assets/js/portal-nav.js?v=11" defer></script>
+<script src="../assets/js/era-hub.js?v=1" defer></script>
+<script data-goatcounter="https://bustacell.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

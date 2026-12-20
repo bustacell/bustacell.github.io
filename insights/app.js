@@ -18,19 +18,26 @@
 
   const PAGES = {
     main:     { key: 'main',     label: 'Portal Home · /',          short: 'Portal Home', color: '#2dd4bf', fillClass: 'fill-portal', ramp: ['#162033', '#155e59', '#2dd4bf', '#99f6e4'] },
+    eras:     { key: 'eras',     label: '6 Era Hubs (/<era>/)',     short: '6 Era Hubs',  color: '#7fe3c8', fillClass: 'fill-portal', ramp: ['#162033', '#276b5a', '#7fe3c8', '#c4f7e8'] },
     toolkit:  { key: 'toolkit',  label: 'AI Toolkits (6 Eras)',     short: 'AI Toolkits', color: '#f4b740', fillClass: '',            ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
     race:     { key: 'race',     label: '50 Caps, One Race',        short: '50 Caps',     color: '#ff5a48', fillClass: 'fill-race',   ramp: ['#162033', '#7a2c26', '#ff5a48', '#ffa397'] },
     atlas:    { key: 'atlas',    label: 'Map Atlas (6 Eras)',       short: 'Map Atlas',   color: '#52d3ff', fillClass: 'fill-cyan',   ramp: ['#162033', '#1c5d78', '#52d3ff', '#b4eeff'] },
-    bots:     { key: 'bots',     label: 'Bot Lab (6 Eras)',         short: 'Bot Lab',     color: '#ff8c38', fillClass: 'fill-bots',   ramp: ['#162033', '#7a441a', '#ff8c38', '#ffc89b'] },
-    sounds:   { key: 'sounds',   label: 'Audio Lab (6 Eras)',       short: 'Audio Lab',   color: '#f472b6', fillClass: 'fill-sounds', ramp: ['#162033', '#783459', '#f472b6', '#fbcfe8'] },
+    bots:     { key: 'bots',     label: 'Observatory · Bots (6 Eras)',  short: 'Obs Bots',  color: '#ff8c38', fillClass: 'fill-bots',   ramp: ['#162033', '#7a441a', '#ff8c38', '#ffc89b'] },
+    sounds:   { key: 'sounds',   label: 'Observatory · Audio (6 Eras)', short: 'Obs Audio', color: '#f472b6', fillClass: 'fill-sounds', ramp: ['#162033', '#783459', '#f472b6', '#fbcfe8'] },
     discords: { key: 'discords', label: 'UT99 Discord Directory',   short: 'Discords',    color: '#6c7aff', fillClass: 'fill-discords', ramp: ['#162033', '#313a85', '#6c7aff', '#c4cbff'] },
     youtube:  { key: 'youtube',  label: 'YouTube Telemetry',        short: 'YouTube',     color: '#3ddc97', fillClass: 'fill-green',  ramp: ['#162033', '#1a6646', '#3ddc97', '#a7f3d0'] },
     insights: { key: 'insights', label: 'Insights Observatory',     short: 'Insights',    color: '#a78bfa', fillClass: 'fill-violet', ramp: ['#162033', '#4f3a8a', '#a78bfa', '#ddd6fe'] },
     other:    { key: 'other',    label: 'Other Paths',              short: 'Other',       color: '#64748b', fillClass: '',            ramp: ['#162033', '#3b4a62', '#64748b', '#cbd5e1'] },
-    total:    { key: 'total',    label: 'Total Site',               short: 'Total',       color: '#e8edf8', fillClass: '',            ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
+    total:    { key: 'total',    label: 'Total Tracked',            short: 'Total',       color: '#e8edf8', fillClass: '',            ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
   };
 
   const SUB_SCOPES = {
+    'eras:unreal':    { parent: 'eras',    chip: 'Unreal', label: 'Unreal Era Hub (/unreal/)',            short: 'Unreal Hub',     color: '#7fe3c8', fillClass: 'fill-portal',  ramp: ['#162033', '#276b5a', '#7fe3c8', '#c4f7e8'] },
+    'eras:ut99':      { parent: 'eras',    chip: 'UT99',   label: 'UT99 Era Hub (/ut99/)',                short: 'UT99 Hub',       color: '#f4b740', fillClass: '',             ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
+    'eras:ut2003':    { parent: 'eras',    chip: 'UT2003', label: 'UT2003 Era Hub (/ut2003/)',            short: 'UT2003 Hub',     color: '#b57dff', fillClass: 'fill-violet',  ramp: ['#162033', '#523482', '#b57dff', '#dcc2ff'] },
+    'eras:ut2004':    { parent: 'eras',    chip: 'UT2004', label: 'UT2004 Era Hub (/ut2004/)',            short: 'UT2004 Hub',     color: '#38b6ff', fillClass: 'fill-cyan',    ramp: ['#162033', '#165580', '#38b6ff', '#8ad7ff'] },
+    'eras:ut3':       { parent: 'eras',    chip: 'UT3',    label: 'UT3 Era Hub (/ut3/)',                  short: 'UT3 Hub',        color: '#ff7b29', fillClass: 'fill-amber',   ramp: ['#162033', '#7a3c16', '#ff7b29', '#ffba82'] },
+    'eras:ut4':       { parent: 'eras',    chip: 'UT4',    label: 'UT4 Era Hub (/ut4/)',                  short: 'UT4 Hub',        color: '#2ee68a', fillClass: 'fill-emerald', ramp: ['#162033', '#15663e', '#2ee68a', '#8df7c3'] },
     'toolkit:hub':    { parent: 'toolkit', chip: 'Hub',    label: 'AI Toolkits Hub (/toolkit/)',         short: 'Toolkits Hub',   color: '#e8edf8', fillClass: '',             ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
     'toolkit:unreal': { parent: 'toolkit', chip: 'Unreal', label: 'Unreal AI Toolkit (/toolkit/unreal/)',short: 'Unreal Toolkit', color: '#7fe3c8', fillClass: 'fill-portal',  ramp: ['#162033', '#276b5a', '#7fe3c8', '#c4f7e8'] },
     'toolkit:ut99':   { parent: 'toolkit', chip: 'UT99',   label: 'UT99 AI Toolkit (/toolkit/ut99/)',    short: 'UT99 Toolkit',   color: '#f4b740', fillClass: '',             ramp: ['#162033', '#7a5c1f', '#f4b740', '#ffe08a'] },
@@ -64,6 +71,12 @@
 
   const AUDIT_TARGETS = [
     { name: 'Portal Home',                 path: '/',                  url: '../',                  expectTracked: true },
+    { name: 'Unreal (1998) Era Hub',       path: '/unreal/',           url: '../unreal/',           expectTracked: true },
+    { name: 'UT99 Era Hub',                path: '/ut99/',             url: '../ut99/',             expectTracked: true },
+    { name: 'UT2003 Era Hub',              path: '/ut2003/',           url: '../ut2003/',           expectTracked: true },
+    { name: 'UT2004 Era Hub',              path: '/ut2004/',           url: '../ut2004/',           expectTracked: true },
+    { name: 'UT3 Era Hub',                 path: '/ut3/',              url: '../ut3/',              expectTracked: true },
+    { name: 'UT4 Era Hub',                 path: '/ut4/',              url: '../ut4/',              expectTracked: true },
     { name: 'AI Toolkits Hub',             path: '/toolkit/',          url: '../toolkit/',          expectTracked: true },
     { name: 'Unreal (1998) AI Toolkit',    path: '/toolkit/unreal/',   url: '../toolkit/unreal/',   expectTracked: true },
     { name: 'UT99 AI Toolkit',             path: '/toolkit/ut99/',     url: '../toolkit/ut99/',     expectTracked: true },
@@ -90,7 +103,7 @@
     scope: 'all',          // 'all' | 'main' | 'toolkit' | 'race' | 'atlas' | 'bots' | 'sounds' | 'discords' | 'youtube' | 'insights'
     chartMode: 'lines',    // 'lines' | 'stacked' | 'bars'
     chartGran: 'auto',     // 'auto' | 'hourly' | 'daily' | 'cumulative'
-    visibleSeries: { total: true, main: true, toolkit: true, race: true, atlas: true, bots: true, sounds: true, discords: true, youtube: true, insights: true, other: true },
+    visibleSeries: { total: true, main: true, eras: true, toolkit: true, race: true, atlas: true, bots: true, sounds: true, discords: true, youtube: true, insights: true, other: true },
     tzMode: 'local',       // 'local' | 'utc'
     refTab: 'sources',     // 'sources' | 'channels'
     techTab: 'systems',    // 'systems' | 'browsers' | 'sizes' | 'languages'
@@ -154,6 +167,7 @@
   function classifyPath(rawPath) {
     const p = normalizePath(rawPath);
     if (p === '/' || p === '') return 'main';
+    if (p === '/unreal' || p.startsWith('/unreal/') || p === '/ut99' || p.startsWith('/ut99/') || p === '/ut2003' || p.startsWith('/ut2003/') || p === '/ut2004' || p.startsWith('/ut2004/') || p === '/ut3' || p.startsWith('/ut3/') || p === '/ut4' || p.startsWith('/ut4/')) return 'eras';
     if (p === '/toolkit' || p.startsWith('/toolkit/') || p === '/toolkits' || p.startsWith('/toolkits/') || p === '/ut99-ai-toolkit' || p.startsWith('/ut99-ai-toolkit/') || p === '/start' || p.startsWith('/start/')) return 'toolkit';
     if (p === '/50-caps-one-race' || p.startsWith('/50-caps-one-race/')) return 'race';
     if (p === '/map-atlas' || p.startsWith('/map-atlas/')) return 'atlas';
@@ -167,6 +181,12 @@
 
   function classifySubPath(rawPath) {
     const p = normalizePath(rawPath);
+    if (p === '/unreal' || p.startsWith('/unreal/')) return 'eras:unreal';
+    if (p === '/ut99' || p.startsWith('/ut99/')) return 'eras:ut99';
+    if (p === '/ut2003' || p.startsWith('/ut2003/')) return 'eras:ut2003';
+    if (p === '/ut2004' || p.startsWith('/ut2004/')) return 'eras:ut2004';
+    if (p === '/ut3' || p.startsWith('/ut3/')) return 'eras:ut3';
+    if (p === '/ut4' || p.startsWith('/ut4/')) return 'eras:ut4';
     if (p === '/toolkit/unreal' || p.startsWith('/toolkit/unreal/')) return 'toolkit:unreal';
     if (p === '/toolkit/ut99' || p.startsWith('/toolkit/ut99/') || p === '/ut99-ai-toolkit' || p.startsWith('/ut99-ai-toolkit/')) return 'toolkit:ut99';
     if (p === '/toolkit/ut2003' || p.startsWith('/toolkit/ut2003/')) return 'toolkit:ut2003';
@@ -315,6 +335,7 @@
 
     const buckets = {
       main: mkBucket('main'),
+      eras: mkBucket('eras'),
       toolkit: mkBucket('toolkit'),
       race: mkBucket('race'),
       atlas: mkBucket('atlas'),
@@ -366,10 +387,10 @@
         }
       });
     } else {
-      buckets.total.count = buckets.main.count + buckets.toolkit.count + buckets.race.count + buckets.atlas.count + buckets.bots.count + buckets.sounds.count + buckets.discords.count + buckets.youtube.count + buckets.insights.count + buckets.other.count;
+      buckets.total.count = buckets.main.count + buckets.eras.count + buckets.toolkit.count + buckets.race.count + buckets.atlas.count + buckets.bots.count + buckets.sounds.count + buckets.discords.count + buckets.youtube.count + buckets.insights.count + buckets.other.count;
       days.forEach((_, idx) => {
         const t = buckets.total.daily[idx];
-        ['main', 'toolkit', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights', 'other'].forEach((k) => {
+        ['main', 'eras', 'toolkit', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights', 'other'].forEach((k) => {
           t.count += buckets[k].daily[idx].count;
           for (let hr = 0; hr < 24; hr++) t.hourly[hr] += buckets[k].daily[idx].hourly[hr];
         });
@@ -508,7 +529,7 @@
   async function loadPerPageTopRefs(seq) {
     if (!state.token || !state.buckets) return;
     const { start, end } = state.rangeWindow;
-    for (const k of ['main', 'toolkit', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights']) {
+    for (const k of ['main', 'eras', 'toolkit', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights']) {
       if (seq !== state.syncSeq) return;
       const b = state.buckets[k];
       if (!b || !b.count || !b.rawPaths.length) { state.pageTopRefs[k] = 'No visits yet'; continue; }
@@ -809,11 +830,12 @@
     const b = state.buckets;
     const activeBucket = getScopeBucket(state.scope) || b.total;
     const daysCount = Math.max(1, b.days.length);
-    const pageSum = b.main.count + b.toolkit.count + b.race.count + b.atlas.count + b.bots.count + b.sounds.count + b.discords.count + b.youtube.count + b.insights.count + b.other.count;
+    const pageSum = b.main.count + b.eras.count + b.toolkit.count + b.race.count + b.atlas.count + b.bots.count + b.sounds.count + b.discords.count + b.youtube.count + b.insights.count + b.other.count;
 
     // Scope pills counts
     $('#pillCountAll').textContent = fmtNum(b.total.count);
     $('#pillCountMain').textContent = fmtNum(b.main.count);
+    $('#pillCountEras').textContent = fmtNum(b.eras.count);
     $('#pillCountToolkit').textContent = fmtNum(b.toolkit.count);
     $('#pillCountRace').textContent = fmtNum(b.race.count);
     $('#pillCountAtlas').textContent = fmtNum(b.atlas.count);
@@ -864,6 +886,7 @@
     // Share proportion bar
     const denom = Math.max(1, pageSum);
     $('#sbMain').style.width     = (b.main.count     / denom * 100).toFixed(2) + '%';
+    $('#sbEras').style.width     = (b.eras.count     / denom * 100).toFixed(2) + '%';
     $('#sbToolkit').style.width  = (b.toolkit.count  / denom * 100).toFixed(2) + '%';
     $('#sbRace').style.width     = (b.race.count     / denom * 100).toFixed(2) + '%';
     $('#sbAtlas').style.width    = (b.atlas.count    / denom * 100).toFixed(2) + '%';
@@ -875,20 +898,22 @@
     $('#sbOther').style.width    = (b.other.count    / denom * 100).toFixed(2) + '%';
     $('#shareLegend').innerHTML = [
       `<span style="color:var(--portal)">● Portal ${fmtPct(b.main.count, pageSum)}</span>`,
+      `<span style="color:#7fe3c8">● Era Hubs ${fmtPct(b.eras.count, pageSum)}</span>`,
       `<span style="color:var(--gold)">● Toolkit ${fmtPct(b.toolkit.count, pageSum)}</span>`,
-      `<span style="color:var(--race)">● 50 Caps ${fmtPct(b.race.count, pageSum)}</span>`,
       `<span style="color:var(--cyan)">● Atlas ${fmtPct(b.atlas.count, pageSum)}</span>`,
-      `<span style="color:var(--bots)">● Bots ${fmtPct(b.bots.count, pageSum)}</span>`,
-      `<span style="color:var(--sounds)">● Sounds ${fmtPct(b.sounds.count, pageSum)}</span>`,
+      `<span style="color:var(--race)">● 50 Caps ${fmtPct(b.race.count, pageSum)}</span>`,
       `<span style="color:var(--discords)">● Discords ${fmtPct(b.discords.count, pageSum)}</span>`,
       `<span style="color:var(--green)">● YouTube ${fmtPct(b.youtube.count, pageSum)}</span>`,
       `<span style="color:var(--violet)">● Insights ${fmtPct(b.insights.count, pageSum)}</span>`,
+      `<span style="color:var(--bots)">● Obs Bots ${fmtPct(b.bots.count, pageSum)}</span>`,
+      `<span style="color:var(--sounds)">● Obs Audio ${fmtPct(b.sounds.count, pageSum)}</span>`,
       b.other.count > 0 ? `<span style="color:#94a3b8">● Other ${fmtPct(b.other.count, pageSum)}</span>` : '',
     ].join('');
 
     // Per-Page Cards
     const cardMap = [
       ['main',     'Main',     PAGES.main.color],
+      ['eras',     'Eras',     PAGES.eras.color],
       ['toolkit',  'Toolkit',  PAGES.toolkit.color],
       ['race',     'Race',     PAGES.race.color],
       ['atlas',    'Atlas',    PAGES.atlas.color],
@@ -933,6 +958,7 @@
         });
       });
     };
+    renderSubChips('#cardSubsEras', ['eras:unreal', 'eras:ut99', 'eras:ut2003', 'eras:ut2004', 'eras:ut3', 'eras:ut4']);
     renderSubChips('#cardSubsToolkit', ['toolkit:hub', 'toolkit:unreal', 'toolkit:ut99', 'toolkit:ut2003', 'toolkit:ut2004', 'toolkit:ut3', 'toolkit:ut4']);
     renderSubChips('#cardSubsAtlas', ['atlas:hub', 'atlas:unreal', 'atlas:ut99', 'atlas:ut2003', 'atlas:ut2004', 'atlas:ut3', 'atlas:ut4']);
     renderSubChips('#cardSubsBots', ['bots:hub', 'bots:unreal', 'bots:ut99', 'bots:ut2003', 'bots:ut2004', 'bots:ut3', 'bots:ut4']);
@@ -974,6 +1000,7 @@
               : `${String(h).padStart(2, '0')}h`,
             dayLabel: day.slice(5),
             main:     b.main.daily[i].hourly[h]     || 0,
+            eras:     b.eras.daily[i].hourly[h]     || 0,
             toolkit:  b.toolkit.daily[i].hourly[h]  || 0,
             race:     b.race.daily[i].hourly[h]     || 0,
             atlas:    b.atlas.daily[i].hourly[h]    || 0,
@@ -995,6 +1022,7 @@
           label: day,
           shortLabel: day.slice(5),
           main:     b.main.daily[i].count     || 0,
+          eras:     b.eras.daily[i].count     || 0,
           toolkit:  b.toolkit.daily[i].count  || 0,
           race:     b.race.daily[i].count     || 0,
           atlas:    b.atlas.daily[i].count    || 0,
@@ -1011,7 +1039,7 @@
     }
 
     if (gran === 'cumulative') {
-      const acc = { main: 0, toolkit: 0, race: 0, atlas: 0, bots: 0, sounds: 0, discords: 0, youtube: 0, insights: 0, other: 0, total: 0, sub: 0 };
+      const acc = { main: 0, eras: 0, toolkit: 0, race: 0, atlas: 0, bots: 0, sounds: 0, discords: 0, youtube: 0, insights: 0, other: 0, total: 0, sub: 0 };
       pts.forEach((p) => {
         for (const k of Object.keys(acc)) { acc[k] += p[k]; p[k] = acc[k]; }
       });
@@ -1035,7 +1063,7 @@
     const plotW = W - pad.left - pad.right;
     const plotH = H - pad.top - pad.bottom;
 
-    const pageKeys = ['main', 'toolkit', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights'].concat(state.buckets.other.count > 0 ? ['other'] : []);
+    const pageKeys = ['main', 'eras', 'toolkit', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights'].concat(state.buckets.other.count > 0 ? ['other'] : []);
     const activePageKeys = pageKeys.filter((k) => state.visibleSeries[k]);
     const showTotal = state.visibleSeries.total && state.chartMode === 'lines';
 
@@ -1060,7 +1088,7 @@
 
     const activeSubMeta = SUB_SCOPES[state.scope] || null;
     let out = `<defs>`;
-    ['main', 'toolkit', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights', 'other', 'total'].forEach((k) => {
+    ['main', 'eras', 'toolkit', 'race', 'atlas', 'bots', 'sounds', 'discords', 'youtube', 'insights', 'other', 'total'].forEach((k) => {
       out += `<linearGradient id="cg-${k}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="${PAGES[k].color}" stop-opacity=".30"/>
         <stop offset="100%" stop-color="${PAGES[k].color}" stop-opacity=".02"/>
@@ -1684,15 +1712,16 @@
     if (state.buckets) {
       const b = state.buckets;
       const pages = [
-        { k: 'main',     label: 'Portal Home (/)',             c: b.main.count,     d: computeHalfDelta(b.main.daily) },
-        { k: 'toolkit',  label: 'AI Toolkits (/toolkit/*)',    c: b.toolkit.count,  d: computeHalfDelta(b.toolkit.daily) },
-        { k: 'race',     label: '50 Caps, One Race',           c: b.race.count,     d: computeHalfDelta(b.race.daily) },
-        { k: 'atlas',    label: 'Map Atlas (All 6 Eras)',    c: b.atlas.count,    d: computeHalfDelta(b.atlas.daily) },
-        { k: 'bots',     label: 'Bot Lab (All 6 Eras)',      c: b.bots.count,     d: computeHalfDelta(b.bots.daily) },
-        { k: 'sounds',   label: 'Audio Lab (All 6 Eras)',      c: b.sounds.count,   d: computeHalfDelta(b.sounds.daily) },
-        { k: 'discords', label: 'UT99 Discord Directory',      c: b.discords.count, d: computeHalfDelta(b.discords.daily) },
-        { k: 'youtube',  label: 'YouTube Telemetry',           c: b.youtube.count,  d: computeHalfDelta(b.youtube.daily) },
-        { k: 'insights', label: 'Insights Observatory',        c: b.insights.count, d: computeHalfDelta(b.insights.daily) },
+        { k: 'main',     label: 'Portal Home (/)',                 c: b.main.count,     d: computeHalfDelta(b.main.daily) },
+        { k: 'eras',     label: '6 Era Hubs (/<era>/)',            c: b.eras.count,     d: computeHalfDelta(b.eras.daily) },
+        { k: 'toolkit',  label: 'AI Toolkits (/toolkit/*)',        c: b.toolkit.count,  d: computeHalfDelta(b.toolkit.daily) },
+        { k: 'atlas',    label: 'Map Atlas (All 6 Eras)',          c: b.atlas.count,    d: computeHalfDelta(b.atlas.daily) },
+        { k: 'race',     label: '50 Caps, One Race',               c: b.race.count,     d: computeHalfDelta(b.race.daily) },
+        { k: 'discords', label: 'UT99 Discord Directory',          c: b.discords.count, d: computeHalfDelta(b.discords.daily) },
+        { k: 'youtube',  label: 'YouTube Telemetry',               c: b.youtube.count,  d: computeHalfDelta(b.youtube.daily) },
+        { k: 'insights', label: 'Insights Observatory',            c: b.insights.count, d: computeHalfDelta(b.insights.daily) },
+        { k: 'bots',     label: 'Sister Observatory · Bots',       c: b.bots.count,     d: computeHalfDelta(b.bots.daily) },
+        { k: 'sounds',   label: 'Sister Observatory · Audio',      c: b.sounds.count,   d: computeHalfDelta(b.sounds.daily) },
       ];
       const pageSum = pages.reduce((s, p) => s + p.c, 0);
       const leader = [...pages].sort((a, z) => z.c - a.c)[0];
@@ -1701,7 +1730,7 @@
         signals.push({
           ico: '🏆', cls: '',
           title: `Traffic leader: ${leader.label}`,
-          body: `Captures ${fmtPct(leader.c, pageSum)} (${fmtNum(leader.c)} hits) of tracked visits across your 9 properties in this ${state.range.toUpperCase()} window.`,
+          body: `Captures ${fmtPct(leader.c, pageSum)} (${fmtNum(leader.c)} hits) across bustacell.github.io (8 properties) + sister Observatory (2) in this ${state.range.toUpperCase()} window.`,
         });
       }
 
@@ -1964,6 +1993,7 @@
         pages: state.buckets ? {
           total: state.buckets.total.count,
           main: state.buckets.main.count,
+          eras: state.buckets.eras.count,
           toolkit: state.buckets.toolkit.count,
           race: state.buckets.race.count,
           atlas: state.buckets.atlas.count,

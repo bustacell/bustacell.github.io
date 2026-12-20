@@ -241,6 +241,7 @@
                 <button class="float-tool" id="btnZoomOut" type="button" title="Zoom out (-)">−</button>
                 <button class="float-tool" id="btnResetView" type="button" title="Reset camera / fit view (R)">◎</button>
                 <button class="float-tool" id="btnSnapshotPng" type="button" title="Download current viewport as PNG">⬇</button>
+                  <button class="float-tool" id="btnSnapshotPngTrans" type="button" title="Download current viewport as Transparent PNG">❖</button>
                 <button class="float-tool" id="btnFullscreen" type="button" title="Toggle fullscreen">⛶</button>
               </div>
 
@@ -763,7 +764,8 @@
       </div>
 
       <div class="modal-foot">
-        <button class="btn btn-ghost btn-sm" id="btnExpSingleViewPng" type="button">⬇ Snapshot Current Viewport (PNG)</button>
+        <div class="modal-foot-left" style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn btn-ghost btn-sm" id="btnExpSingleViewPng" type="button">⬇ Snapshot Current Viewport (PNG)</button>
+          <button class="btn btn-ghost btn-sm" id="btnExpSingleViewPngTrans" type="button" title="Download live Observatory canvas with transparent background">❖ Transparent View PNG</button></div>
         <div class="modal-foot-right">
           <button class="btn btn-ghost btn-sm" id="btnCancelExport" type="button" hidden>Cancel</button>
           <button class="btn btn-gold btn-sm" id="btnStartExport" type="button">⬇ Download .ZIP Archive</button>
@@ -774,8 +776,8 @@
 
   <script src="../symbols.js?v=2" defer></script>
   <script src="../map3d.js?v=1" defer></script>
-  <script src="app.js?v=2" defer></script>
-  <script src="../../assets/js/portal-nav.js?v=10" defer></script>
+  <script src="app.js?v=3" defer></script>
+  <script src="../../assets/js/portal-nav.js?v=11" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>

@@ -1,14 +1,15 @@
-/* bustacell.github.io — Architectural Exhibition Engine
- * 100% Real Unreal Assets & Live Data:
- *  - Act I:   Full-bleed WebGL 3D .m3d.gz BSP Monument + Z-Slice Cutaway + 3D Actor HUD
- *  - Act II:  Unreal AI Toolkits Interactive Switchboard + Cached GitHub Releases
- *  - Act III: Archival Vellum / Cyanotype Blueprint Plate + Real UU Coordinate Crosshair + JSON Specs
- *  - Act IV:  Verified UT99 Discord Constellation
- *  - Global:  UT99 Console (~ / ⌘K), Slomo, Godmode, Konami Code, Triple-Click Easter Eggs
+/* bustacell.github.io — Six-Era Architectural Exhibition Engine
+ * 100% Real Unreal Assets & Live Data across ALL 6 ERAS:
+ *  - Act I:   Full-bleed 6-Era WebGL 3D .m3d.gz Monument + Z-Slice Cutaway + 3D Actor HUD
+ *  - Act II:  Unified 6-Era Workbench (AI Toolkit Switchboard + Archival Blueprint Plate w/ Transparent PNG)
+ *  - Act III: Screening Room (Real AI-Directed Unreal Films)
+ *  - Act IV:  Verified UT99 Discord Constellation + Sister Observatory + UT99 Console (~ / ⌘K)
  */
 (() => {
   "use strict";
 
+  const ERAS = window.BUSTACELL_ERAS || [];
+  const ERA_MAP = window.BUSTACELL_ERA_MAP || {};
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,7 +44,7 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -30px 0px" }
     );
     $$(".reveal").forEach((el) => revIo.observe(el));
   } else {
@@ -68,96 +69,9 @@
   }
 
   /* =========================================================================
-   * 1. ACT I — FULL-BLEED LIVE WEBGL 3D .UNR MONUMENT + Z-SLICE + ACTOR HUD
+   * SHARED MAP DETAIL CACHE + TRANSPARENT PNG EXPORTER
    * ========================================================================= */
-  const HERO_ARENAS = {
-    "ctf-face": {
-      id: "ctf-face",
-      name: "CTF-Face",
-      sub: "Facing Worlds · Twin Asteroid Towers",
-      style: 1,
-      paths: false,
-      pitch: 0.34,
-      yaw: 0.58,
-      dist: 1.72,
-    },
-    "dm-deck16-2": {
-      id: "dm-deck16-2",
-      name: "DM-Deck16][",
-      sub: "Deck 16][ · Acid Pit & Bot ReachSpecs",
-      style: 2,
-      paths: true,
-      pitch: 0.54,
-      yaw: 0.78,
-      dist: 1.44,
-    },
-    "ctf-w00tabulousfixed": {
-      id: "ctf-w00tabulousfixed",
-      name: "CTF-w00tabulous",
-      sub: "50 Caps Heat 01 · Jump-Pad Corridor",
-      style: 1,
-      paths: false,
-      pitch: 0.45,
-      yaw: 0.34,
-      dist: 1.42,
-    },
-    "dm-morpheus": {
-      id: "dm-morpheus",
-      name: "DM-Morpheus",
-      sub: "Low-Gravity Skyscraper Trio",
-      style: 1,
-      paths: true,
-      pitch: 0.32,
-      yaw: 0.65,
-      dist: 1.46,
-    },
-    "ctf-lavagiant": {
-      id: "ctf-lavagiant",
-      name: "CTF-LavaGiant",
-      sub: "Volcanic Canyon · Classic CTF",
-      style: 0,
-      paths: false,
-      pitch: 0.44,
-      yaw: 0.44,
-      dist: 1.48,
-    },
-    "ctf-eternalcave": {
-      id: "ctf-eternalcave",
-      name: "CTF-EternalCave",
-      sub: "Caverns · Home of Foregone Destruction",
-      style: 1,
-      paths: true,
-      pitch: 0.5,
-      yaw: 0.88,
-      dist: 1.48,
-    },
-  };
-
-  const heroGlCanvas = $("#heroGlCanvas");
-  const heroHudCanvas = $("#heroHudCanvas");
-  const heroHudCtx = heroHudCanvas ? heroHudCanvas.getContext("2d") : null;
-  const heroCanvasLayer = $("#heroCanvasLayer");
-  const stageMapName = $("#stageMapName");
-  const stageMapSub = $("#stageMapSub");
-  const sliceSlider = $("#heroSliceSlider");
-  const sliceReadout = $("#sliceReadout");
-  const telYaw = $("#telYaw");
-  const telPitch = $("#telPitch");
-  const telSlice = $("#telSlice");
-  const heroTelemetry = $("#heroTelemetry");
-
-  let viewer3d = null;
-  let activeArenaId = "ctf-face";
-  let activeDetail = null;
-  let activeLandmarks = [];
-  let showPaths = false;
-  let slicePct = 100;
-  let basePitch = 0.34;
-  let dragging3d = false;
-  let dragX = 0;
-  let dragY = 0;
   const mapDetailCache = new Map();
-
   async function fetchMapDetail(mapId, era = "ut99") {
     const key = `${era}:${mapId}`;
     if (mapDetailCache.has(key)) return mapDetailCache.get(key);
@@ -172,16 +86,179 @@
     }
   }
 
+  function makeSvgTransparent(svgText) {
+    const vbMatch = svgText.match(/viewBox="0\s+0\s+([0-9.]+)\s+([0-9.]+)"/i);
+    const vw = vbMatch ? parseFloat(vbMatch[1]) : 4096;
+    const vh = vbMatch ? parseFloat(vbMatch[2]) : 2304;
+    const sc = vw / 4096;
+    let out = svgText.replace(/<rect\b[^>]*width="100%"[^>]*height="100%"[^>]*\/?>/i, "");
+    out = out.replace(/<(?:path|polyline|line)\b[^>]*stroke="#182234"[^>]*\/>/gi, "");
+    out = out.replace(
+      /fill="#1e2c42"\s+stroke="#3c4e68"([^>]*?)opacity="0\.550"/gi,
+      'fill="#151f2f" stroke="#253144"$1opacity="1.000"'
+    );
+    const divRe = /<(?:path|polyline)\b[^>]*stroke="#3c4a62"[^>]*\/>/i;
+    const divMatch = out.match(divRe);
+    if (divMatch) {
+      const clipW = (3084 * sc).toFixed(1);
+      const cardX = (3136 * sc).toFixed(1);
+      const cardY = (92 * sc).toFixed(1);
+      const cardW = (880 * sc).toFixed(1);
+      const cardH = (2120 * sc).toFixed(1);
+      const cardR = (28 * sc).toFixed(1);
+      const sw = (2.6 * sc).toFixed(2);
+      const legendCard = `<rect x="${cardX}" y="${cardY}" width="${cardW}" height="${cardH}" rx="${cardR}" ry="${cardR}" fill="#090e18" stroke="#3c4a62" stroke-width="${sw}"/>`;
+      const defsTag = `<defs><clipPath id="atlasPlanClip"><rect x="0" y="0" width="${clipW}" height="${vh}"/></clipPath></defs>`;
+      const openM = out.match(/<g\b[^>]*>/i);
+      if (openM && openM.index < divMatch.index) {
+        const beforeOpen = out.slice(0, openM.index);
+        const openTag = openM[0];
+        const planBody = out.slice(openM.index + openTag.length, divMatch.index);
+        const legendBody = out.slice(divMatch.index + divMatch[0].length);
+        out = `${beforeOpen}${defsTag}${openTag}<g clip-path="url(#atlasPlanClip)">${planBody}</g>${legendCard}${legendBody}`;
+      } else {
+        const svgOpenM = out.match(/<svg\b[^>]*>/i);
+        if (svgOpenM && svgOpenM.index + svgOpenM[0].length < divMatch.index) {
+          const splitAt = svgOpenM.index + svgOpenM[0].length;
+          out = `${out.slice(0, splitAt)}${defsTag}<g clip-path="url(#atlasPlanClip)">${out.slice(splitAt, divMatch.index)}</g>${legendCard}${out.slice(divMatch.index + divMatch[0].length)}`;
+        } else {
+          out = out.replace(divRe, legendCard);
+        }
+      }
+    }
+    return out;
+  }
+
+  async function downloadTransparentPng(svgUrl, fileName, btnEl) {
+    const orig = btnEl ? btnEl.textContent : "";
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = "Rendering…"; }
+    try {
+      const res = await fetch(svgUrl);
+      const raw = await res.text();
+      const srcSvg = makeSvgTransparent(raw);
+      const vbMatch = srcSvg.match(/viewBox="0\s+0\s+([0-9.]+)\s+([0-9.]+)"/i);
+      const aspect = vbMatch ? parseFloat(vbMatch[2]) / parseFloat(vbMatch[1]) : 9 / 16;
+      const width = 2048;
+      const height = Math.round(width * aspect);
+      const blob = new Blob([srcSvg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = () => reject(new Error("SVG decode failed"));
+          im.src = url;
+        });
+        const off = document.createElement("canvas");
+        off.width = width;
+        off.height = height;
+        const octx = off.getContext("2d");
+        octx.clearRect(0, 0, width, height);
+        octx.drawImage(img, 0, 0, width, height);
+        const pngBlob = await new Promise((r) => off.toBlob(r, "image/png"));
+        const dlUrl = URL.createObjectURL(pngBlob);
+        const a = document.createElement("a");
+        a.href = dlUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(dlUrl), 4000);
+        showToast("EXPORTED TRANSPARENT PNG · " + fileName);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    } catch (err) {
+      console.error("Transparent PNG export failed:", err);
+    } finally {
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = orig; }
+    }
+  }
+
+  /* =========================================================================
+   * 1. CACHED GITHUB RELEASES FOR ALL 6 ERAS (ZERO api.github.com CALLS)
+   * ========================================================================= */
+  const releaseByEra = {};
+  fetch("data/releases.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data || !data.repos) return;
+      for (const era of ERAS) {
+        const entry = data.repos[era.id];
+        if (!entry) continue;
+        const latest = (entry.releases || [])
+          .filter((r) => !r.draft && !r.prerelease)
+          .sort((a, b) => new Date(b.published_at) - new Date(a.published_at))[0] || (entry.releases || [])[0];
+        if (!latest) continue;
+        const zip = (latest.assets || []).find((a) => a.name.endsWith(".zip"));
+        releaseByEra[era.id] = {
+          tag: latest.tag_name,
+          zipUrl: zip ? zip.browser_download_url : `https://github.com/${era.repo}/releases/latest`,
+        };
+        const dockVer = $(`[data-dock-ver="${era.id}"]`);
+        if (dockVer) dockVer.textContent = latest.tag_name;
+      }
+      if (releaseByEra.ut99 && $("#heroToolkitVer")) {
+        $("#heroToolkitVer").textContent = releaseByEra.ut99.tag;
+      }
+      // Refresh active workbench tag & ZIP link
+      applyWorkbenchRelease(activeWbEraId);
+    })
+    .catch(() => {});
+
+  function applyWorkbenchRelease(eraId) {
+    const era = ERA_MAP[eraId];
+    if (!era) return;
+    const rel = releaseByEra[eraId];
+    const tag = rel ? rel.tag : era.fallbackTag;
+    const zipUrl = rel ? rel.zipUrl : `https://github.com/${era.repo}/releases/latest`;
+    if ($("#wbVerTag")) $("#wbVerTag").textContent = tag;
+    if ($("#wbZipLink")) $("#wbZipLink").href = zipUrl;
+    if ($("#tkReleaseMeta")) $("#tkReleaseMeta").textContent = `Latest ${tag} · MIT Open Source · 0 game files shipped`;
+  }
+
+  /* =========================================================================
+   * 2. ACT I — 6-ERA FULL-BLEED LIVE WEBGL 3D MONUMENT + Z-SLICE + ACTOR HUD
+   * ========================================================================= */
+  const heroGlCanvas = $("#heroGlCanvas");
+  const heroHudCanvas = $("#heroHudCanvas");
+  const heroHudCtx = heroHudCanvas ? heroHudCanvas.getContext("2d") : null;
+  const heroCanvasLayer = $("#heroCanvasLayer");
+  const stageMapName = $("#stageMapName");
+  const stageMapSub = $("#stageMapSub");
+  const stageEraLink = $("#stageEraLink");
+  const heroStampText = $("#heroStampText");
+  const sliceSlider = $("#heroSliceSlider");
+  const sliceReadout = $("#sliceReadout");
+  const telEra = $("#telEra");
+  const telArena = $("#telArena");
+  const telYaw = $("#telYaw");
+  const telPitch = $("#telPitch");
+  const telSlice = $("#telSlice");
+
+  let viewer3d = null;
+  let activeHeroEraId = "ut99";
+  let activeHeroMapId = "ctf-face";
+  let activeDetail = null;
+  let activeLandmarks = [];
+  let showPaths = false;
+  let slicePct = 100;
+  let basePitch = 0.34;
+  let dragging3d = false;
+  let dragX = 0;
+  let dragY = 0;
+
   function pickLandmarks(detail) {
     if (!detail || !Array.isArray(detail.things)) return [];
     const wanted = [];
     const seen = new Set();
     const priority = [
       { test: (t) => /FlagBase/i.test(t.cls || ""), label: (t) => (t.tm === 0 ? "RED FLAG" : "BLUE FLAG"), color: (t) => (t.tm === 0 ? "#ff4336" : "#3ee8ff") },
-      { test: (t) => /WarheadLauncher/i.test(t.cls || ""), label: () => "REDEEMER", color: () => "#f2a93b" },
-      { test: (t) => /ShieldBelt/i.test(t.cls || ""), label: () => "SHIELD BELT", color: () => "#f2a93b" },
+      { test: (t) => /PowerCore|PowerNode/i.test(t.cls || ""), label: () => "POWER NODE", color: () => "#38b6ff" },
+      { test: (t) => /WarheadLauncher|Redeemer/i.test(t.cls || ""), label: () => "REDEEMER", color: () => "#f2a93b" },
+      { test: (t) => /ShieldBelt|SuperShield/i.test(t.cls || ""), label: () => "SHIELD BELT", color: () => "#f2a93b" },
       { test: (t) => /UDamage/i.test(t.cls || ""), label: () => "DAMAGE AMP", color: () => "#c084fc" },
-      { test: (t) => /SniperRifle/i.test(t.cls || ""), label: () => "SNIPER NEST", color: () => "#3ee8ff" },
+      { test: (t) => /SniperRifle|LightningGun/i.test(t.cls || ""), label: () => "SNIPER NEST", color: () => "#3ee8ff" },
       { test: (t) => /ShockRifle/i.test(t.cls || ""), label: () => "SHOCK RIFLE", color: () => "#3ee8ff" },
     ];
     for (const rule of priority) {
@@ -204,35 +281,45 @@
     if (pathBtn) pathBtn.classList.toggle("is-on", showPaths);
   }
 
-  async function loadHeroArena(arenaId, customStyle = null, customPaths = null) {
-    const cfg = HERO_ARENAS[arenaId] || HERO_ARENAS["ctf-face"];
-    activeArenaId = cfg.id;
-    if (stageMapName) stageMapName.textContent = cfg.name;
-    if (stageMapSub) stageMapSub.textContent = cfg.sub;
-    if (heroTelemetry) {
-      const b = heroTelemetry.querySelector("b");
-      if (b) b.textContent = cfg.name.toUpperCase();
-    }
-    $$("[data-hero-map]").forEach((b) => b.classList.toggle("is-on", b.dataset.heroMap === cfg.id));
+  async function loadHeroEra(eraId, customMapId = null) {
+    const era = ERA_MAP[eraId] || ERA_MAP.ut99 || ERAS[0];
+    if (!era) return;
+    const hm = era.heroMap;
+    const mapId = customMapId || hm.id;
+    const mapMeta = era.featuredMaps.find((m) => m.id === mapId) || { label: hm.name, sub: hm.sub };
+
+    activeHeroEraId = era.id;
+    activeHeroMapId = mapId;
+
+    document.documentElement.style.setProperty("--hero-era", era.accent);
+    document.documentElement.style.setProperty("--hero-era-rgb", era.accentRgb);
+
+    if (stageMapName) stageMapName.textContent = mapMeta.label || hm.name;
+    if (stageMapSub) stageMapSub.textContent = `${era.name} (${era.year}) · ${mapMeta.sub || hm.sub}`;
+    if (stageEraLink) stageEraLink.href = `${era.id}/`;
+    if (heroStampText) heroStampText.textContent = `EXHIBIT ${era.num} // ${era.name.toUpperCase()} · LIVE ${era.format.toUpperCase()} 3D GEOMETRY`;
+    if (telEra) telEra.textContent = era.name.toUpperCase();
+    if (telArena) telArena.textContent = (mapMeta.label || mapId).toUpperCase();
+    $$("[data-hero-era]").forEach((b) => b.classList.toggle("is-on", b.dataset.heroEra === era.id));
 
     if (!viewer3d) return;
-    const detail = await fetchMapDetail(cfg.id);
-    if (activeArenaId !== cfg.id) return;
+    const detail = await fetchMapDetail(mapId, era.id);
+    if (activeHeroEraId !== era.id || activeHeroMapId !== mapId) return;
 
-    const ok = await viewer3d.loadMap(cfg.id, `map-atlas/ut99/data/m3d/${cfg.id}.m3d.gz`, detail);
-    if (!ok || activeArenaId !== cfg.id) return;
+    const ok = await viewer3d.loadMap(mapId, `map-atlas/${era.id}/data/m3d/${mapId}.m3d.gz`, detail);
+    if (!ok || activeHeroEraId !== era.id || activeHeroMapId !== mapId) return;
 
     activeDetail = detail;
     activeLandmarks = pickLandmarks(detail);
-    viewer3d.style = customStyle !== null ? customStyle : cfg.style;
+    viewer3d.style = hm.style;
     viewer3d.showRoofs = false;
     viewer3d.autoOrbit = !reduceMotion;
-    viewer3d.pitch = cfg.pitch;
-    basePitch = cfg.pitch;
-    viewer3d.yaw = cfg.yaw;
-    viewer3d.dist = cfg.dist;
+    viewer3d.pitch = hm.pitch;
+    basePitch = hm.pitch;
+    viewer3d.yaw = hm.yaw;
+    viewer3d.dist = hm.dist;
     viewer3d.target = window.innerWidth > 1060 ? [-0.14, 0.02, 0] : [0, 0.04, 0];
-    showPaths = customPaths !== null ? customPaths : cfg.paths;
+    showPaths = hm.paths;
     slicePct = 100;
     if (sliceSlider) sliceSlider.value = "100";
     if (sliceReadout) sliceReadout.textContent = "FULL";
@@ -252,7 +339,6 @@
     heroHudCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     heroHudCtx.clearRect(0, 0, W, H);
 
-    // Live camera telemetry update
     if (telYaw) {
       const deg = ((Math.round((viewer3d.yaw * 180) / Math.PI) % 360) + 360) % 360;
       telYaw.textContent = String(deg).padStart(3, "0") + "°";
@@ -262,7 +348,7 @@
       telPitch.textContent = (pDeg < 0 ? "-" : "+") + String(Math.abs(pDeg)).padStart(2, "0") + "°";
     }
 
-    // Animated CTF spline arcs between real Red & Blue Flag positions
+    // Animated CTF spline arcs when Red & Blue flags exist
     const redFlag = activeLandmarks.find((l) => l.label === "RED FLAG");
     const blueFlag = activeLandmarks.find((l) => l.label === "BLUE FLAG");
     if (redFlag && blueFlag) {
@@ -283,7 +369,7 @@
           heroHudCtx.save();
           heroHudCtx.beginPath();
           pts.forEach((p, idx) => (idx === 0 ? heroHudCtx.moveTo(p.x, p.y) : heroHudCtx.lineTo(p.x, p.y)));
-          heroHudCtx.strokeStyle = arcIdx === 0 ? "rgba(242, 169, 59, 0.52)" : "rgba(62, 232, 255, 0.34)";
+          heroHudCtx.strokeStyle = arcIdx === 0 ? "rgba(244, 183, 64, 0.52)" : "rgba(62, 232, 255, 0.34)";
           heroHudCtx.lineWidth = arcIdx === 0 ? 1.6 : 1.0;
           heroHudCtx.setLineDash([4, 5]);
           heroHudCtx.lineDashOffset = -nowSec * (arcIdx === 0 ? 26 : -18) * slomo;
@@ -303,14 +389,12 @@
       }
     }
 
-    // 3D-Projected Unreal Actor Callouts (kept strictly clear of left editorial block & right rail)
-    const minX = W > 1060 ? W * 0.49 : 16;
-    const maxX = W > 1060 ? W - 340 : W - 110;
+    const minX = W > 1060 ? W * 0.48 : 16;
+    const maxX = W > 1060 ? W - 355 : W - 110;
     heroHudCtx.font = '600 10px "JetBrains Mono", monospace';
     for (const lm of activeLandmarks) {
       const p = viewer3d.project(lm.x, lm.y, lm.z + 90, W, H);
       if (!p || p.x < minX || p.x > maxX || p.y < 100 || p.y > H - 110) continue;
-
       heroHudCtx.save();
       heroHudCtx.beginPath();
       heroHudCtx.arc(p.x, p.y, 3, 0, Math.PI * 2);
@@ -331,7 +415,7 @@
       heroHudCtx.stroke();
 
       const tw = heroHudCtx.measureText(lm.label).width;
-      heroHudCtx.fillStyle = "rgba(7, 7, 9, 0.84)";
+      heroHudCtx.fillStyle = "rgba(5, 7, 11, 0.86)";
       heroHudCtx.strokeStyle = lm.color;
       heroHudCtx.lineWidth = 0.9;
       heroHudCtx.fillRect(lx + 10, ly - 9, tw + 12, 17);
@@ -344,7 +428,7 @@
 
   if (heroGlCanvas && window.UTMap3DViewer) {
     viewer3d = new window.UTMap3DViewer(heroGlCanvas);
-    loadHeroArena("ctf-face");
+    loadHeroEra("ut99");
 
     if (heroCanvasLayer) {
       heroCanvasLayer.addEventListener("pointerdown", (e) => {
@@ -355,11 +439,9 @@
       });
       heroCanvasLayer.addEventListener("pointermove", (e) => {
         if (!dragging3d || !viewer3d) return;
-        const dx = e.clientX - dragX;
-        const dy = e.clientY - dragY;
+        viewer3d.orbit(e.clientX - dragX, e.clientY - dragY);
         dragX = e.clientX;
         dragY = e.clientY;
-        viewer3d.orbit(dx, dy);
         basePitch = viewer3d.pitch;
       });
       const endDrag = () => { dragging3d = false; };
@@ -367,9 +449,11 @@
       heroCanvasLayer.addEventListener("pointercancel", endDrag);
     }
 
-    $$("[data-hero-map]").forEach((b) =>
+    $$("[data-hero-era]").forEach((b) =>
       b.addEventListener("click", () => {
-        loadHeroArena(b.dataset.heroMap);
+        const eraId = b.dataset.heroEra;
+        loadHeroEra(eraId);
+        selectWorkbenchEra(eraId, false);
       })
     );
     $$("[data-hero-style]").forEach((b) =>
@@ -379,114 +463,71 @@
         syncHeroControls();
       })
     );
-    const pathBtn = $("#btnHeroPaths");
-    if (pathBtn) {
-      pathBtn.addEventListener("click", () => {
-        showPaths = !showPaths;
-        syncHeroControls();
-      });
-    }
-    if (sliceSlider) {
-      sliceSlider.addEventListener("input", () => {
-        slicePct = Number(sliceSlider.value) || 100;
-        const lbl = slicePct >= 99 ? "FULL" : `${slicePct}%`;
-        if (sliceReadout) sliceReadout.textContent = lbl;
-        if (telSlice) telSlice.textContent = `${slicePct}%`;
-      });
-    }
+    $("#btnHeroPaths")?.addEventListener("click", () => {
+      showPaths = !showPaths;
+      syncHeroControls();
+    });
+    sliceSlider?.addEventListener("input", () => {
+      slicePct = Number(sliceSlider.value) || 100;
+      if (sliceReadout) sliceReadout.textContent = slicePct >= 99 ? "FULL" : `${slicePct}%`;
+      if (telSlice) telSlice.textContent = `${slicePct}%`;
+    });
   }
 
   /* =========================================================================
-   * 3. ACT II — UT99 AI TOOLKIT SWITCHBOARD + LIVE GITHUB RELEASES
+   * 3. ACT II — UNIFIED 6-ERA WORKBENCH (AI TOOLKIT + MAP ATLAS IN ONE VIEW)
    * ========================================================================= */
-  const TK_MODULES = [
-    {
-      cmd: "/frag-movie",
-      badge: "DEMO DIRECTOR · REAL 4K OUTPUT",
-      img: "assets/img/film-one-take.jpg",
-      watchText: "▶ Watch ONE TAKE ↗",
-      watchUrl: "https://www.youtube.com/watch?v=cGU7SHQWTK8",
-      lines: [
-        ["u", "> /frag-movie"],
-        ["s", "● Scanning 42 .dem replays in UT99 @ 32× fast-forward…"],
-        ["s", "● 318 moments scored · 61 shock combos · 22 mid-air kills"],
-        ["d", "  Director cut locked: ONE TAKE · clean HUD · Foregone Destruction"],
-        ["ok", "✓ one-take_4k.mp4 rendered · beat-synced · −14 LUFS"],
-      ],
-    },
-    {
-      cmd: "/blender-studio",
-      badge: "BLENDER STUDIO · CYCLES SHORT",
-      img: "assets/img/film-cleaner.jpg",
-      watchText: "▶ Watch The Cleaner ↗",
-      watchUrl: "https://www.youtube.com/watch?v=pKKiVRNFYP4",
-      lines: [
-        ["u", "> /blender-studio short on DM-Deck16][: janitor mops a shock burn"],
-        ["s", "● Extracting BSP arena, Commando LodMesh & .umx audio from local UT99"],
-        ["s", "● Blocking camera rigs + hand grip IK in Blender Cycles"],
-        ["d", "  Style frames approved · denoising volumetric acid pit lighting"],
-        ["ok", "✓ the-cleaner_2160p.mp4 + 9:16 vertical Short exported"],
-      ],
-    },
-    {
-      cmd: "/mapgen",
-      badge: "PYTHON MAPGEN · HEADLESS UCC BUILD",
-      img: "assets/img/film-lumen.jpg",
-      watchText: "▶ Watch CTF-Lumen ↗",
-      watchUrl: "https://www.youtube.com/watch?v=xW-zzuxrJZA",
-      lines: [
-        ["u", "> /mapgen domed ComboGib CTF arena from Python"],
-        ["s", "● Generating parametric BSP brushes, lights, flags & ReachSpecs"],
-        ["s", "● Compiling headless via ucc build → CTF-Lumen.unr"],
-        ["d", "  4-bot automated playtest verified: both flags grabbed & capped"],
-        ["ok", "✓ CTF-Lumen.unr compiled, lit & nav-verified"],
-      ],
-    },
-    {
-      cmd: "/ut-mod",
-      badge: "MOD BUILDER · UNREALSCRIPT PACKAGE",
-      img: "assets/img/film-makingof.jpg",
-      watchText: "▶ Watch Behind the Scenes ↗",
-      watchUrl: "https://youtu.be/RVXOkfPsVSM",
-      lines: [
-        ["u", "> /ut-mod build Low Gravity Plus mutator"],
-        ["s", "● New-UTMod.ps1 → LowGravPlus.uc + .int menu registration"],
-        ["s", "● Build-UTPackage.ps1 → ucc make compiles LowGravPlus.u"],
-        ["d", "  -FORCELOGFLUSH runtime test clean · release_check.py passed"],
-        ["ok", "✓ output\\release\\LowGravPlus.zip ready to distribute"],
-      ],
-    },
-  ];
-
+  const wbModuleLedger = $("#wbModuleLedger");
+  const wbHighlights = $("#wbHighlights");
+  const wbMonitorVisual = $("#wbMonitorVisual");
   const tkFrameImg = $("#tkFrameImg");
   const tkFrameBadge = $("#tkFrameBadge");
   const tkFrameLink = $("#tkFrameLink");
   const tkTermTitle = $("#tkTermTitle");
   const tkTermOut = $("#tkTermOutput");
-  const tkBtns = $$("[data-tk-mod]");
+
+  const plateEl = $("#blueprintPlate");
+  const plateTabsEl = $("#plateTabs");
+  const plateViewport = $("#plateViewport");
+  const atlasImg = $("#atlasSvgImg");
+  const crossX = $("#plateCrossX");
+  const crossY = $("#plateCrossY");
+  const coordPill = $("#plateCoordPill");
+
+  let activeWbEraId = "ut99";
+  let activePlateDetail = null;
+  let activePlateSvgUrl = "";
+  let activePlateName = "";
   let tkRun = 0;
 
-  async function selectToolkitMod(idx) {
-    const mod = TK_MODULES[idx] || TK_MODULES[0];
-    const id = ++tkRun;
-    tkBtns.forEach((b, i) => {
+  async function selectWorkbenchMod(era, idx) {
+    const mod = era.modules[idx] || era.modules[0];
+    const runId = ++tkRun;
+    $$("[data-tk-mod]", wbModuleLedger).forEach((b, i) => {
       const on = i === idx;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
 
-    if (tkFrameImg && tkFrameImg.getAttribute("src") !== mod.img) {
-      tkFrameImg.style.opacity = "0.25";
-      tkFrameImg.src = mod.img;
-      tkFrameImg.onload = () => { tkFrameImg.style.opacity = "1"; };
+    if (wbMonitorVisual) {
+      if (mod.img) {
+        wbMonitorVisual.hidden = false;
+        if (tkFrameImg && tkFrameImg.getAttribute("src") !== mod.img) {
+          tkFrameImg.style.opacity = "0.25";
+          tkFrameImg.src = mod.img;
+          tkFrameImg.onload = () => { tkFrameImg.style.opacity = "1"; };
+        }
+        if (tkFrameBadge) tkFrameBadge.textContent = mod.badge;
+        if (tkFrameLink) {
+          tkFrameLink.href = mod.watchUrl || `toolkit/${era.id}/`;
+          tkFrameLink.textContent = mod.watchText ? `▶ ${mod.watchText}` : `Explore ${era.name} ↗`;
+        }
+      } else {
+        wbMonitorVisual.hidden = true;
+      }
     }
-    if (tkFrameBadge) tkFrameBadge.textContent = mod.badge;
-    if (tkFrameLink) {
-      tkFrameLink.href = mod.watchUrl;
-      tkFrameLink.textContent = mod.watchText;
-    }
-    if (tkTermTitle) tkTermTitle.textContent = `EXAMPLE SESSION // ${mod.cmd}`;
 
+    if (tkTermTitle) tkTermTitle.textContent = `SESSION // ${era.name.toUpperCase()} · ${mod.cmd}`;
     if (!tkTermOut) return;
     if (reduceMotion) {
       tkTermOut.innerHTML = mod.lines.map(([k, t]) => `<span class="${k}">${esc(t)}</span>`).join("\n");
@@ -495,139 +536,181 @@
     tkTermOut.innerHTML = "";
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     for (const [k, t] of mod.lines) {
-      if (id !== tkRun) return;
+      if (runId !== tkRun) return;
       const sp = document.createElement("span");
       sp.className = k;
       tkTermOut.appendChild(sp);
       if (k === "u") {
         for (let c = 0; c < t.length; c++) {
-          if (id !== tkRun) return;
+          if (runId !== tkRun) return;
           sp.textContent = t.slice(0, c + 1);
-          await wait(14);
+          await wait(12);
         }
-        await wait(190);
+        await wait(150);
       } else {
         sp.textContent = t;
-        await wait(260);
+        await wait(200);
       }
       tkTermOut.appendChild(document.createTextNode("\n"));
     }
   }
 
-  tkBtns.forEach((b) => b.addEventListener("click", () => selectToolkitMod(Number(b.dataset.tkMod))));
-  selectToolkitMod(0);
-
-  // Live GitHub Releases for bustacell/ut99-ai-toolkit
-  const REPO = "bustacell/ut99-ai-toolkit";
-  function applyRelease(rels) {
-    const latest = (rels || [])
-      .filter((r) => !r.draft && !r.prerelease)
-      .sort((a, b) => new Date(b.published_at) - new Date(a.published_at))[0];
-    if (!latest) return;
-    const zip = (latest.assets || []).find((a) => a.name.endsWith(".zip"));
-    const verEl = $("#heroToolkitVer");
-    if (verEl) verEl.textContent = latest.tag_name;
-    const metaEl = $("#tkReleaseMeta");
-    if (metaEl) metaEl.textContent = `Latest ${latest.tag_name} · MIT Open Source · Toolkit ships 0 game files`;
-    if (zip) {
-      $$("[data-toolkit-dl]").forEach((a) => { a.href = zip.browser_download_url; });
-    }
-  }
-  const REL_KEY = "ut99kit-releases-v2";
-  let cachedRel = null;
-  try { cachedRel = JSON.parse(sessionStorage.getItem(REL_KEY) || "null"); } catch { /* ignore */ }
-  if (cachedRel && Date.now() - cachedRel.t < 10 * 60 * 1000) {
-    applyRelease(cachedRel.d);
-  } else {
-    fetch("data/releases.json")
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((m) => {
-        const list = m && m.repos && m.repos.ut99 && m.repos.ut99.releases;
-        if (!Array.isArray(list) || !list.length) return Promise.reject("empty");
-        return list;
-      })
-      .catch(() =>
-        fetch(`https://api.github.com/repos/${REPO}/releases?per_page=4`, { headers: { Accept: "application/vnd.github+json" } })
-          .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      )
-      .then((d) => {
-        try { sessionStorage.setItem(REL_KEY, JSON.stringify({ t: Date.now(), d })); } catch { /* ignore */ }
-        applyRelease(d);
-      })
-      .catch(() => {});
-  }
-
-  /* =========================================================================
-   * 4. ACT III — ARCHIVAL BLUEPRINT PLATE (REAL SVG + JSON + UU CROSSHAIR)
-   * ========================================================================= */
-  const ATLAS_TABS = [
-    ["ut99", "dm-deck16-2"],
-    ["unreal", "nyleve"],
-    ["ut99", "ctf-face"],
-    ["ut2003", "dm-asbestos"],
-    ["ut2004", "ons-torlan"],
-    ["ut3", "dm-deck"],
-    ["ut3", "war-torlan"],
-    ["ut4", "dm-outpost23"],
-  ];
-  const plateEl = $("#blueprintPlate");
-  const plateViewport = $("#plateViewport");
-  const atlasImg = $("#atlasSvgImg");
-  const crossX = $("#plateCrossX");
-  const crossY = $("#plateCrossY");
-  const coordPill = $("#plateCoordPill");
-  let activePlateDetail = null;
-
-  async function loadAtlasPlate(mapId, era = "ut99") {
-    const idx = Math.max(0, ATLAS_TABS.findIndex(([e, m]) => e === era && m === mapId));
-    $$("[data-atlas-map]").forEach((b) =>
-      b.classList.toggle("is-active", b.dataset.atlasMap === mapId && (b.dataset.atlasEra || "ut99") === era)
+  async function loadAtlasPlate(mapId, eraId) {
+    const era = ERA_MAP[eraId] || ERA_MAP.ut99;
+    $$("[data-atlas-map]", plateTabsEl).forEach((b) =>
+      b.classList.toggle("is-active", b.dataset.atlasMap === mapId)
     );
-    const detail = await fetchMapDetail(mapId, era);
-    if (!detail) return;
+    const detail = await fetchMapDetail(mapId, era.id);
+    if (!detail || activeWbEraId !== era.id) return;
     activePlateDetail = detail;
 
     const svgFile = detail.svgs?.[0]?.file || `svg/${mapId}/all.svg`;
+    activePlateSvgUrl = `map-atlas/${era.id}/${svgFile}`;
+    activePlateName = `${detail.name || mapId}_transparent.png`;
+
     if (atlasImg) {
       atlasImg.style.opacity = "0.2";
-      atlasImg.src = `map-atlas/${era}/${svgFile}`;
+      atlasImg.src = activePlateSvgUrl;
       atlasImg.onload = () => { atlasImg.style.opacity = "1"; };
       atlasImg.alt = `Extracted architectural vector floor plan of ${detail.name || mapId}`;
     }
-    const unit = era === "ut4" ? "cm" : "UU";
-    const eraTag = era.toUpperCase();
-    const num = String(idx + 1).padStart(2, "0");
-    if ($("#atlasCode")) $("#atlasCode").textContent = `PLATE ${num} // ${eraTag} · ${(detail.name || mapId).toUpperCase()}`;
+
+    const mapIdx = Math.max(0, era.featuredMaps.findIndex((m) => m.id === mapId));
+    const num = String(mapIdx + 1).padStart(2, "0");
+    if ($("#atlasCode")) $("#atlasCode").textContent = `PLATE ${num} // ${era.name.toUpperCase()} · ${(detail.name || mapId).toUpperCase()}`;
     if ($("#atlasAuthor")) $("#atlasAuthor").textContent = `${detail.author || "Epic Games"} · Players ${detail.players || "—"}`;
     if ($("#specDims") && Array.isArray(detail.dims)) {
-      $("#specDims").textContent = detail.dims.map((n) => Math.round(n).toLocaleString("en-US")).join(" × ") + " " + unit;
+      $("#specDims").textContent = detail.dims.map((n) => Math.round(n).toLocaleString("en-US")).join(" × ") + " " + era.unit;
     }
     if ($("#specArea")) $("#specArea").textContent = detail.areaM2 ? `${Math.round(detail.areaM2).toLocaleString("en-US")} m²` : "—";
     if ($("#specThings")) $("#specThings").textContent = `${(detail.things || []).length} Actors`;
     if ($("#specNav")) {
-      if (era === "ut4" && detail.utPathLinks) {
+      if (era.id === "ut4" && detail.utPathLinks) {
         $("#specNav").textContent = `${detail.navPolys || 0} Polys · ${Number(detail.utPathLinks).toLocaleString("en-US")} UTPath`;
       } else {
-        const nodes = detail.nav?.nodes?.length || 0;
-        const edges = detail.nav?.edges?.length || 0;
-        $("#specNav").textContent = `${nodes} Nodes · ${edges} Edges`;
+        $("#specNav").textContent = `${detail.nav?.nodes?.length || 0} Nodes · ${detail.nav?.edges?.length || 0} Edges`;
       }
     }
-    if ($("#specSongLabel")) $("#specSongLabel").textContent = era === "ut4" ? "ARCHIVE TIER" : "SOUNDTRACK";
+    if ($("#specSongLabel")) $("#specSongLabel").textContent = era.id === "ut4" ? "ARCHIVE TIER" : "SOUNDTRACK";
     if ($("#specSong")) $("#specSong").textContent = detail.song || detail.edition || "—";
-    if ($("#specInspectLink")) $("#specInspectLink").href = `map-atlas/${era}/#map=${encodeURIComponent(mapId)}`;
+    if ($("#specModes")) $("#specModes").textContent = era.modesSummary;
+    if ($("#specInspectLink")) $("#specInspectLink").href = `map-atlas/${era.id}/#map=${encodeURIComponent(mapId)}`;
+    if ($("#specEraAtlasLink")) {
+      $("#specEraAtlasLink").href = `map-atlas/${era.id}/`;
+      $("#specEraAtlasLink").textContent = `All ${era.mapCount} Maps →`;
+    }
+    if ($("#btnHomeRawSvg")) {
+      $("#btnHomeRawSvg").href = activePlateSvgUrl;
+      $("#btnHomeRawSvg").download = `${detail.name || mapId}.svg`;
+    }
   }
 
-  $$("[data-atlas-map]").forEach((b) =>
-    b.addEventListener("click", () => loadAtlasPlate(b.dataset.atlasMap, b.dataset.atlasEra || "ut99"))
+  function selectWorkbenchEra(eraId, syncHero = true) {
+    const era = ERA_MAP[eraId] || ERA_MAP.ut99 || ERAS[0];
+    if (!era) return;
+    activeWbEraId = era.id;
+
+    // Shift section chromatic identity
+    document.documentElement.style.setProperty("--era", era.accent);
+    document.documentElement.style.setProperty("--era-rgb", era.accentRgb);
+    document.documentElement.style.setProperty("--era-ink", era.ink);
+
+    $$("[data-wb-era]").forEach((b) => {
+      const on = b.dataset.wbEra === era.id;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+
+    if ($("#wbKicker")) $("#wbKicker").textContent = `ERA ${era.num} OF 06 · ${era.year} · ${era.engine} (${era.format.toUpperCase()}) · MIT OPEN SOURCE`;
+    if ($("#wbTitle")) $("#wbTitle").textContent = era.fullName;
+    if ($("#wbTagline")) $("#wbTagline").textContent = era.tagline;
+    if ($("#wbHubLink")) {
+      $("#wbHubLink").href = `${era.id}/`;
+      $("#wbHubLink").textContent = `Open ${era.name} Era Hub →`;
+    }
+    if ($("#wbToolkitLink")) $("#wbToolkitLink").href = `toolkit/${era.id}/`;
+    if ($("#wbWingTkLink")) $("#wbWingTkLink").href = `toolkit/${era.id}/`;
+    if ($("#wbAtlasLink")) {
+      $("#wbAtlasLink").href = `map-atlas/${era.id}/`;
+      $("#wbAtlasLink").textContent = `${era.mapCount}-Map Atlas →`;
+    }
+    applyWorkbenchRelease(era.id);
+
+    // Populate Left Wing Module Switchboard
+    if (wbModuleLedger) {
+      wbModuleLedger.innerHTML = era.modules
+        .map(
+          (m, i) => `
+          <button type="button" class="module-row${i === 0 ? " is-active" : ""}" role="tab" aria-selected="${i === 0 ? "true" : "false"}" data-tk-mod="${i}">
+            <span class="mod-no">0${i + 1}</span>
+            <span class="mod-copy">
+              <span class="mod-title">${esc(m.title)}</span>
+              <span class="mod-desc">${esc(m.desc)}</span>
+            </span>
+            <code class="mod-cmd">${esc(m.cmd)}</code>
+          </button>`
+        )
+        .join("");
+      $$("[data-tk-mod]", wbModuleLedger).forEach((b) =>
+        b.addEventListener("click", () => selectWorkbenchMod(era, Number(b.dataset.tkMod)))
+      );
+      selectWorkbenchMod(era, 0);
+    }
+
+    if (wbHighlights) {
+      wbHighlights.innerHTML = era.highlights.map((h) => `<li>${esc(h)}</li>`).join("");
+    }
+
+    // Populate Right Wing Featured Map Tabs
+    if (plateTabsEl) {
+      plateTabsEl.innerHTML = era.featuredMaps
+        .slice(0, 5)
+        .map(
+          (m, i) => `<button type="button" class="plate-tab${i === 0 ? " is-active" : ""}" data-atlas-map="${esc(m.id)}">${esc(m.label)}</button>`
+        )
+        .join("");
+      $$("[data-atlas-map]", plateTabsEl).forEach((b) =>
+        b.addEventListener("click", () => loadAtlasPlate(b.dataset.atlasMap, era.id))
+      );
+      loadAtlasPlate(era.featuredMaps[0].id, era.id);
+    }
+
+    if (syncHero && activeHeroEraId !== era.id) {
+      loadHeroEra(era.id);
+    }
+  }
+
+  $$("[data-wb-era]").forEach((b) =>
+    b.addEventListener("click", () => selectWorkbenchEra(b.dataset.wbEra, true))
   );
+
+  // Keyboard navigation on Era Dock
+  $("#eraDock")?.addEventListener("keydown", (e) => {
+    const idx = ERAS.findIndex((x) => x.id === activeWbEraId);
+    if (idx < 0) return;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      const next = ERAS[(idx + 1) % ERAS.length];
+      selectWorkbenchEra(next.id, true);
+      $(`[data-wb-era="${next.id}"]`)?.focus();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      const prev = ERAS[(idx - 1 + ERAS.length) % ERAS.length];
+      selectWorkbenchEra(prev.id, true);
+      $(`[data-wb-era="${prev.id}"]`)?.focus();
+    }
+  });
+
   $$("[data-plate-finish]").forEach((b) =>
     b.addEventListener("click", () => {
-      const finish = b.dataset.plateFinish;
-      if (plateEl) plateEl.dataset.finish = finish;
+      if (plateEl) plateEl.dataset.finish = b.dataset.plateFinish;
       $$("[data-plate-finish]").forEach((x) => x.classList.toggle("is-active", x === b));
     })
   );
+
+  $("#btnHomeTransPng")?.addEventListener("click", (e) => {
+    if (activePlateSvgUrl) downloadTransparentPng(activePlateSvgUrl, activePlateName, e.currentTarget);
+  });
 
   if (plateViewport) {
     plateViewport.addEventListener("pointerenter", () => plateViewport.classList.add("is-hover"));
@@ -639,284 +722,20 @@
       if (crossX) crossX.style.top = `${y}px`;
       if (crossY) crossY.style.left = `${x}px`;
       if (coordPill) {
+        const era = ERA_MAP[activeWbEraId] || ERA_MAP.ut99;
         const b = activePlateDetail?.bounds || [-2500, -2500, -500, 2500, 2500, 1000];
         const ux = Math.round(b[0] + (x / Math.max(1, r.width)) * (b[3] - b[0]));
         const uy = Math.round(b[1] + (y / Math.max(1, r.height)) * (b[4] - b[1]));
-        const sx = (ux >= 0 ? "+" : "") + ux;
-        const sy = (uy >= 0 ? "+" : "") + uy;
-        coordPill.textContent = `X ${sx} UU · Y ${sy} UU`;
+        coordPill.textContent = `X ${ux >= 0 ? "+" : ""}${ux} ${era.unit} · Y ${uy >= 0 ? "+" : ""}${uy} ${era.unit}`;
       }
     });
   }
-  loadAtlasPlate("dm-deck16-2", "ut99");
+
+  // Initialize Unified Workbench with flagship UT99 (without re-triggering hero load)
+  selectWorkbenchEra("ut99", false);
 
   /* =========================================================================
-   * 5. ACT IV — 50 CAPS, ONE RACE (2D TACTICAL + 3D ELEVATION ISOMETRIC)
-   * ========================================================================= */
-  const raceCanvas = $("#raceCanvas");
-  const raceCtx = raceCanvas ? raceCanvas.getContext("2d") : null;
-  const raceArenaName = $("#raceArenaName");
-  const raceClockReadout = $("#raceClockReadout");
-  const raceCapCount = $("#raceCapCount");
-  const raceLeadersEl = $("#raceLeaders");
-  const raceSummaryEl = $("#raceSummary");
-  const raceScrubber = $("#raceScrubber");
-  const btnRacePlay = $("#btnRacePlay");
-
-  let raceData = null;
-  let raceArenaIdx = 0;
-  let raceProj = "iso"; // "iso" or "top"
-  let raceClock = 0;
-  let raceMaxDur = 14;
-  let racePlaying = !reduceMotion;
-  let raceSpeed = 1;
-  let raceScrubbing = false;
-
-  function renderRaceLeaders() {
-    if (!raceData || !raceLeadersEl) return;
-    const arena = raceData.arenas[raceArenaIdx];
-    if (!arena) return;
-    if (raceArenaName) raceArenaName.textContent = arena.map || arena.shortName;
-    if (raceCapCount) raceCapCount.textContent = `${arena.runs.length} RUNS SYNCED`;
-    if (raceSummaryEl && arena.summary) raceSummaryEl.textContent = arena.summary;
-    const durs = arena.runs.map((r) => r.dur || 10);
-    raceMaxDur = Math.min(20, Math.max(...durs) * 0.85);
-
-    const top5 = arena.runs.slice(0, 5);
-    raceLeadersEl.innerHTML = top5
-      .map(
-        (r, i) => `
-        <li class="leader-item" data-finish-t="${r.dur}">
-          <span class="leader-rank">#${i + 1}</span>
-          <div style="min-width:0;">
-            <div class="leader-name">${esc(r.player)}</div>
-            <div class="leader-sub">${esc(r.route || "Direct Line")} · Peak ${Number(r.peakSpd || 0).toFixed(1)} m/s</div>
-          </div>
-          <span class="leader-time">${Number(r.dur || 0).toFixed(3)}s</span>
-        </li>`
-      )
-      .join("");
-  }
-
-  if (raceCanvas) {
-    fetch("50-caps-one-race/data/race-data.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (!d || !Array.isArray(d.arenas)) return;
-        raceData = d;
-        raceClock = reduceMotion ? 6.2 : 0;
-        renderRaceLeaders();
-      })
-      .catch(() => {});
-  }
-
-  $$("[data-race-arena]").forEach((b) =>
-    b.addEventListener("click", () => {
-      raceArenaIdx = Number(b.dataset.raceArena) || 0;
-      raceClock = 0;
-      $$("[data-race-arena]").forEach((x) => x.classList.toggle("is-active", x === b));
-      renderRaceLeaders();
-    })
-  );
-  $$("[data-race-proj]").forEach((b) =>
-    b.addEventListener("click", () => {
-      raceProj = b.dataset.raceProj;
-      $$("[data-race-proj]").forEach((x) => x.classList.toggle("is-active", x === b));
-    })
-  );
-  $$("[data-race-spd]").forEach((b) =>
-    b.addEventListener("click", () => {
-      raceSpeed = Number(b.dataset.raceSpd) || 1;
-      $$("[data-race-spd]").forEach((x) => x.classList.toggle("is-active", x === b));
-    })
-  );
-  if (btnRacePlay) {
-    btnRacePlay.addEventListener("click", () => {
-      racePlaying = !racePlaying;
-      btnRacePlay.textContent = racePlaying ? "❚❚" : "▶";
-    });
-  }
-  if (raceScrubber) {
-    raceScrubber.addEventListener("pointerdown", () => { raceScrubbing = true; });
-    raceScrubber.addEventListener("pointerup", () => { raceScrubbing = false; });
-    raceScrubber.addEventListener("input", () => {
-      raceClock = (Number(raceScrubber.value) / 1000) * raceMaxDur;
-    });
-  }
-
-  function drawRaceCanvas(dt) {
-    if (!raceCtx || !raceCanvas || !raceData) return;
-    const arena = raceData.arenas[raceArenaIdx];
-    if (!arena || !arena.runs?.length) return;
-
-    const rect = raceCanvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(1, Math.round(rect.width * dpr));
-    const h = Math.max(1, Math.round(rect.height * dpr));
-    if (raceCanvas.width !== w || raceCanvas.height !== h) {
-      raceCanvas.width = w;
-      raceCanvas.height = h;
-    }
-
-    if (racePlaying && !raceScrubbing) {
-      raceClock = (raceClock + dt * raceSpeed * slomo) % (raceMaxDur + 1.6);
-    }
-    const clampedT = Math.min(raceClock, raceMaxDur);
-    if (raceScrubber && !raceScrubbing) {
-      raceScrubber.value = String(Math.round((clampedT / Math.max(0.1, raceMaxDur)) * 1000));
-    }
-    if (raceClockReadout) {
-      raceClockReadout.textContent = `t = ${clampedT.toFixed(3)} s`;
-    }
-    if (raceLeadersEl) {
-      $$(".leader-item", raceLeadersEl).forEach((li) => {
-        const ft = Number(li.dataset.finishT || 99);
-        li.classList.toggle("is-finished", clampedT >= ft);
-      });
-    }
-
-    raceCtx.clearRect(0, 0, w, h);
-
-    const [uMin, uMax] = arena.bounds.u;
-    const [vMin, vMax] = arena.bounds.v;
-    const [wMin, wMax] = arena.bounds.w || [-5, 10];
-    const uSpan = Math.max(1, uMax - uMin);
-    const vSpan = Math.max(1, vMax - vMin);
-    const wSpan = Math.max(1, wMax - wMin);
-
-    const isIso = raceProj === "iso";
-
-    // Projection function (Unreal left-handed: +u forward/right, +v runner's right/screen-down, +w up)
-    function proj(u, v, alt = 0) {
-      const nu = (u - uMin) / uSpan - 0.5;
-      const nv = (v - vMin) / vSpan - 0.5;
-      const nw = (alt - wMin) / wSpan;
-      if (!isIso) {
-        const pad = 34 * dpr;
-        const s = Math.min((w - pad * 2) / uSpan, (h - pad * 2) / vSpan);
-        return {
-          x: w * 0.5 + nu * uSpan * s,
-          y: h * 0.5 + nv * vSpan * s,
-        };
-      }
-      // Crisp 2.5D Isometric Elevation camera
-      const sx = w * 0.78;
-      const sy = h * 0.42;
-      const lift = h * 0.24;
-      const isoX = (nu * 0.92 - nv * 0.28) * sx;
-      const isoY = (nv * 0.88 + nu * 0.22) * sy - (nw - 0.25) * lift;
-      return { x: w * 0.5 + isoX, y: h * 0.56 + isoY };
-    }
-
-    // Draw reference floor grid
-    raceCtx.strokeStyle = "rgba(243, 239, 230, 0.06)";
-    raceCtx.lineWidth = 1;
-    for (let i = 0; i <= 8; i++) {
-      const f = i / 8;
-      const p1 = proj(uMin + uSpan * f, vMin, wMin);
-      const p2 = proj(uMin + uSpan * f, vMax, wMin);
-      raceCtx.beginPath();
-      raceCtx.moveTo(p1.x, p1.y);
-      raceCtx.lineTo(p2.x, p2.y);
-      raceCtx.stroke();
-
-      const q1 = proj(uMin, vMin + vSpan * f, wMin);
-      const q2 = proj(uMax, vMin + vSpan * f, wMin);
-      raceCtx.beginPath();
-      raceCtx.moveTo(q1.x, q1.y);
-      raceCtx.lineTo(q2.x, q2.y);
-      raceCtx.stroke();
-    }
-
-    // Draw Start & Capture Flag Markers
-    const startPt = proj(arena.startPos[0], arena.startPos[1], wMin);
-    const endPt = proj(arena.endPos[0], arena.endPos[1], wMin);
-    [
-      { pt: startPt, col: "#ff4336", lbl: "GRAB t=0" },
-      { pt: endPt, col: "#3ee8ff", lbl: "CAPTURE" },
-    ].forEach(({ pt, col, lbl }) => {
-      raceCtx.save();
-      raceCtx.beginPath();
-      raceCtx.arc(pt.x, pt.y, 5 * dpr, 0, Math.PI * 2);
-      raceCtx.strokeStyle = col;
-      raceCtx.lineWidth = 1.6 * dpr;
-      raceCtx.stroke();
-      raceCtx.font = `600 ${Math.round(9.5 * dpr)}px "JetBrains Mono", monospace`;
-      raceCtx.fillStyle = col;
-      raceCtx.fillText(lbl, pt.x + 8 * dpr, pt.y + 3 * dpr);
-      raceCtx.restore();
-    });
-
-    // Draw all 50 runs back-to-front so #1 leader glows on top
-    for (let ri = arena.runs.length - 1; ri >= 0; ri--) {
-      const run = arena.runs[ri];
-      const pts = run.pts;
-      if (!pts || pts.length < 2) continue;
-      const isLeader = ri === 0;
-      const isTop5 = ri < 5;
-
-      // Full ghost path
-      raceCtx.beginPath();
-      for (let i = 0; i < pts.length; i++) {
-        const p = proj(pts[i][1], pts[i][2], isIso ? pts[i][3] || 0 : wMin);
-        if (i === 0) raceCtx.moveTo(p.x, p.y);
-        else raceCtx.lineTo(p.x, p.y);
-      }
-      raceCtx.strokeStyle = isLeader ? "rgba(242, 169, 59, 0.2)" : "rgba(62, 232, 255, 0.05)";
-      raceCtx.lineWidth = (isLeader ? 1.4 : 0.85) * dpr;
-      raceCtx.stroke();
-
-      // Active tail up to clampedT
-      let cur = proj(pts[0][1], pts[0][2], isIso ? pts[0][3] || 0 : wMin);
-      let curGround = proj(pts[0][1], pts[0][2], wMin);
-      raceCtx.beginPath();
-      raceCtx.moveTo(cur.x, cur.y);
-      for (let i = 1; i < pts.length; i++) {
-        const [t1, u1, v1, w1 = 0] = pts[i];
-        if (t1 <= clampedT) {
-          cur = proj(u1, v1, isIso ? w1 : wMin);
-          curGround = proj(u1, v1, wMin);
-          raceCtx.lineTo(cur.x, cur.y);
-        } else {
-          const [t0, u0, v0, w0 = 0] = pts[i - 1];
-          const f = Math.max(0, Math.min(1, (clampedT - t0) / Math.max(0.001, t1 - t0)));
-          const iu = u0 + (u1 - u0) * f;
-          const iv = v0 + (v1 - v0) * f;
-          const iw = w0 + (w1 - w0) * f;
-          cur = proj(iu, iv, isIso ? iw : wMin);
-          curGround = proj(iu, iv, wMin);
-          raceCtx.lineTo(cur.x, cur.y);
-          break;
-        }
-      }
-      raceCtx.strokeStyle = isLeader
-        ? "rgba(255, 211, 130, 0.98)"
-        : isTop5
-          ? "rgba(242, 169, 59, 0.48)"
-          : "rgba(62, 232, 255, 0.26)";
-      raceCtx.lineWidth = (isLeader ? 2.6 : isTop5 ? 1.4 : 0.9) * dpr;
-      raceCtx.stroke();
-
-      // Altitude drop-line for top 5 in 3D Elevation mode
-      if (isIso && isTop5) {
-        raceCtx.beginPath();
-        raceCtx.moveTo(cur.x, cur.y);
-        raceCtx.lineTo(curGround.x, curGround.y);
-        raceCtx.strokeStyle = isLeader ? "rgba(242, 169, 59, 0.35)" : "rgba(62, 232, 255, 0.16)";
-        raceCtx.lineWidth = 1 * dpr;
-        raceCtx.stroke();
-      }
-
-      // Runner spark
-      raceCtx.beginPath();
-      raceCtx.arc(cur.x, cur.y, (isLeader ? 4.2 : isTop5 ? 2.4 : 1.5) * dpr, 0, Math.PI * 2);
-      raceCtx.fillStyle = isLeader ? "#fff5d6" : isTop5 ? "#f2a93b" : "#3ee8ff";
-      raceCtx.fill();
-    }
-  }
-
-  /* =========================================================================
-   * 5. ACT IV — VERIFIED DISCORD NETWORK (REAL servers.json + ICONS)
+   * 4. ACT IV — VERIFIED DISCORD NETWORK (REAL servers.json + ICONS)
    * ========================================================================= */
   const discordGrid = $("#discordGrid");
   fetch("discords/data/servers.json")
@@ -954,7 +773,7 @@
     .catch(() => {});
 
   /* =========================================================================
-   * 6. UT99 CONSOLE COMMANDS + DEMO CHIPS + KONAMI + TRIPLE-CLICK EASTER EGGS
+   * 5. UT99 CONSOLE COMMANDS + DEMO CHIPS + KONAMI + TRIPLE-CLICK EASTER EGGS
    * ========================================================================= */
   window.addEventListener("ut-console-cmd", (e) => {
     const cmd = (e.detail && e.detail.cmd) || "";
@@ -980,30 +799,39 @@
 
     const openMatch = /^open\s+(.+)$/.exec(cmd);
     if (openMatch) {
-      const q = openMatch[1].trim();
+      const q = openMatch[1].trim().toLowerCase();
+      if (ERA_MAP[q]) {
+        loadHeroEra(q);
+        selectWorkbenchEra(q, false);
+        showToast("WARPED TO ERA → " + ERA_MAP[q].fullName.toUpperCase());
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        e.preventDefault();
+        return;
+      }
       const mapAlias = {
-        "ctf-face": "ctf-face",
-        face: "ctf-face",
-        "dm-deck16": "dm-deck16-2",
-        deck16: "dm-deck16-2",
-        "dm-morpheus": "dm-morpheus",
-        morpheus: "dm-morpheus",
-        "ctf-w00t": "ctf-w00tabulousfixed",
-        w00t: "ctf-w00tabulousfixed",
-        "ctf-lavagiant": "ctf-lavagiant",
-        lavagiant: "ctf-lavagiant",
-        "ctf-eternalcave": "ctf-eternalcave",
+        "ctf-face": ["ut99", "ctf-face"],
+        face: ["ut99", "ctf-face"],
+        "dm-deck16": ["ut99", "dm-deck16-2"],
+        deck16: ["ut99", "dm-deck16-2"],
+        "dm-morpheus": ["ut99", "dm-morpheus"],
+        morpheus: ["ut99", "dm-morpheus"],
+        nyleve: ["unreal", "nyleve"],
+        "dm-asbestos": ["ut2003", "dm-asbestos"],
+        "ons-torlan": ["ut2004", "ons-torlan"],
+        "dm-deck": ["ut3", "dm-deck"],
+        "dm-outpost23": ["ut4", "dm-outpost23"],
       };
       if (mapAlias[q]) {
-        loadHeroArena(mapAlias[q]);
-        showToast("WARPED STAGE → " + HERO_ARENAS[mapAlias[q]].name);
+        const [eId, mId] = mapAlias[q];
+        loadHeroEra(eId, mId);
+        selectWorkbenchEra(eId, false);
+        showToast(`WARPED STAGE → ${eId.toUpperCase()} / ${mId.toUpperCase()}`);
         window.scrollTo({ top: 0, behavior: "smooth" });
         e.preventDefault();
       }
     }
   });
 
-  // Footer clickable console command chips
   $$("[data-run-cmd]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const cmd = btn.dataset.runCmd;
@@ -1052,7 +880,7 @@
   }
 
   /* =========================================================================
-   * 7. UNIFIED GPU-GATED ANIMATION LOOP
+   * 6. UNIFIED GPU-GATED ANIMATION LOOP
    * ========================================================================= */
   let lastT = performance.now();
   function frame(now) {
@@ -1062,18 +890,15 @@
     lastT = now;
     const sec = now * 0.001;
 
-    // 1. Live WebGL 3D Hero Monument + Z-Slice Cutaway + 3D Actor HUD
     if (viewer3d && heroCanvasLayer) {
       const rect = heroCanvasLayer.getBoundingClientRect();
       if (rect.bottom > 0 && rect.width > 0 && rect.height > 0) {
-        // Subtle scroll-linked camera tilt as visitor descends
         if (!dragging3d && !reduceMotion) {
           const scrollFrac = Math.max(0, Math.min(1, window.scrollY / Math.max(1, rect.height)));
           viewer3d.pitch = Math.min(1.35, basePitch + scrollFrac * 0.42);
         }
         viewer3d.stepCamera(dt * slomo, dragging3d);
 
-        // Compute real Z-slice plane from activeDetail.bounds
         let clipMaxZ = null;
         if (slicePct < 99 && activeDetail?.bounds?.length >= 6) {
           const zMin = activeDetail.bounds[2];
@@ -1083,14 +908,6 @@
 
         viewer3d.render(rect.width, rect.height, sec * slomo, { showPaths, clipMaxZ });
         drawHeroHud(rect.width, rect.height, sec);
-      }
-    }
-
-    // 2. Optional 50 Caps Live Telemetry Canvas (if present)
-    if (raceCanvas) {
-      const rRect = raceCanvas.getBoundingClientRect();
-      if (rRect.bottom > 0 && rRect.top < window.innerHeight) {
-        drawRaceCanvas(dt);
       }
     }
   }

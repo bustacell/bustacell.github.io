@@ -212,6 +212,9 @@ button, input { font-family: inherit; }
   border-color: rgba(255, 255, 255, .28);
 }
 .scope-pill[data-scope="main"].active { border-color: rgba(45, 212, 191, .55); background: rgba(45, 212, 191, .12); }
+.scope-pill[data-scope="eras"].active { border-color: rgba(127, 227, 200, .6); background: rgba(127, 227, 200, .14); }
+.scope-pill.is-sister { border-style: dashed; opacity: .88; }
+.scope-sep { color: var(--line-2); font: 400 12px/1 var(--mono); margin: 0 2px; }
 .scope-pill[data-scope="toolkit"].active { border-color: rgba(244, 183, 64, .55); background: rgba(244, 183, 64, .12); }
 .scope-pill[data-scope="race"].active { border-color: rgba(255, 90, 72, .55); background: rgba(255, 90, 72, .12); }
 .scope-pill[data-scope="atlas"].active { border-color: rgba(82, 211, 255, .55); background: rgba(82, 211, 255, .12); }
@@ -223,6 +226,7 @@ button, input { font-family: inherit; }
 .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 .dot-all { background: #e6ebf5; }
 .dot-main { background: var(--portal); }
+.dot-eras { background: #7fe3c8; }
 .dot-toolkit { background: var(--gold); }
 .dot-race { background: var(--race); }
 .dot-atlas { background: var(--cyan); }
@@ -432,6 +436,7 @@ h3 {
   gap: 2px;
 }
 .sb-main { background: var(--portal); transition: width .4s ease; }
+.sb-eras { background: #7fe3c8; transition: width .4s ease; }
 .sb-toolkit { background: var(--gold); transition: width .4s ease; }
 .sb-race { background: var(--race); transition: width .4s ease; }
 .sb-atlas { background: var(--cyan); transition: width .4s ease; }
@@ -474,6 +479,9 @@ h3 {
   opacity: .75;
 }
 .page-main { --card-accent: var(--portal); }
+.page-eras { --card-accent: #7fe3c8; }
+.page-card.is-sister-card { border-style: dashed; background: linear-gradient(180deg, rgba(22, 24, 38, .82), rgba(12, 14, 24, .92)); }
+.pc-tag-sister { color: #ffb87a !important; }
 .page-toolkit { --card-accent: var(--gold); }
 .page-race { --card-accent: var(--race); }
 .page-atlas { --card-accent: var(--cyan); }
@@ -594,6 +602,7 @@ h3 {
 .swatch { width: 10px; height: 3px; border-radius: 2px; }
 .sw-total { background: #e8edf8; }
 .sw-main { background: var(--portal); }
+.sw-eras { background: #7fe3c8; }
 .sw-toolkit { background: var(--gold); }
 .sw-race { background: var(--race); }
 .sw-atlas { background: var(--cyan); }

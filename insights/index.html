@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -57,25 +57,21 @@
             <span class="dot dot-main"></span>Portal Home · /
             <span class="pill-count" id="pillCountMain">—</span>
           </button>
+          <button type="button" role="tab" aria-selected="false" data-scope="eras" class="scope-pill">
+            <span class="dot dot-eras"></span>6 Era Hubs
+            <span class="pill-count" id="pillCountEras">—</span>
+          </button>
           <button type="button" role="tab" aria-selected="false" data-scope="toolkit" class="scope-pill">
             <span class="dot dot-toolkit"></span>AI Toolkits
             <span class="pill-count" id="pillCountToolkit">—</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-scope="race" class="scope-pill">
-            <span class="dot dot-race"></span>50 Caps, One Race
-            <span class="pill-count" id="pillCountRace">—</span>
           </button>
           <button type="button" role="tab" aria-selected="false" data-scope="atlas" class="scope-pill">
             <span class="dot dot-atlas"></span>Map Atlas
             <span class="pill-count" id="pillCountAtlas">—</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" data-scope="bots" class="scope-pill">
-            <span class="dot dot-bots"></span>Bot Lab
-            <span class="pill-count" id="pillCountBots">—</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-scope="sounds" class="scope-pill">
-            <span class="dot dot-sounds"></span>Audio Lab
-            <span class="pill-count" id="pillCountSounds">—</span>
+          <button type="button" role="tab" aria-selected="false" data-scope="race" class="scope-pill">
+            <span class="dot dot-race"></span>50 Caps, One Race
+            <span class="pill-count" id="pillCountRace">—</span>
           </button>
           <button type="button" role="tab" aria-selected="false" data-scope="discords" class="scope-pill">
             <span class="dot dot-discords"></span>UT99 Discords
@@ -88,6 +84,15 @@
           <button type="button" role="tab" aria-selected="false" data-scope="insights" class="scope-pill">
             <span class="dot dot-insights"></span>Insights
             <span class="pill-count" id="pillCountInsights">—</span>
+          </button>
+          <span class="scope-sep" aria-hidden="true">|</span>
+          <button type="button" role="tab" aria-selected="false" data-scope="bots" class="scope-pill is-sister" title="Sister site unreal-observatory.github.io (shared GoatCounter)">
+            <span class="dot dot-bots"></span>Observatory · Bots
+            <span class="pill-count" id="pillCountBots">—</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-scope="sounds" class="scope-pill is-sister" title="Sister site unreal-observatory.github.io (shared GoatCounter)">
+            <span class="dot dot-sounds"></span>Observatory · Audio
+            <span class="pill-count" id="pillCountSounds">—</span>
           </button>
         </div>
         <span class="scope-range-readout" id="rangeReadout">—</span>
@@ -152,19 +157,20 @@
       <div class="panel-head">
         <div>
           <p class="kicker">PAGE COMPARISON · CLICK ANY CARD TO FILTER DASHBOARD</p>
-          <h2 id="pagesTitle">All 9 Properties Head-to-Head</h2>
+          <h2 id="pagesTitle">bustacell.github.io (8) + Sister Observatory (2)</h2>
         </div>
-        <div class="share-bar-wrap" id="shareBarWrap" title="Traffic share across your nine properties">
+        <div class="share-bar-wrap" id="shareBarWrap" title="Traffic share across bustacell.github.io and sister site unreal-observatory.github.io">
           <div class="share-bar">
             <span class="sb-main" id="sbMain" style="width:0%"></span>
+            <span class="sb-eras" id="sbEras" style="width:0%"></span>
             <span class="sb-toolkit" id="sbToolkit" style="width:0%"></span>
-            <span class="sb-race" id="sbRace" style="width:0%"></span>
             <span class="sb-atlas" id="sbAtlas" style="width:0%"></span>
-            <span class="sb-bots" id="sbBots" style="width:0%"></span>
-            <span class="sb-sounds" id="sbSounds" style="width:0%"></span>
+            <span class="sb-race" id="sbRace" style="width:0%"></span>
             <span class="sb-discords" id="sbDiscords" style="width:0%"></span>
             <span class="sb-youtube" id="sbYoutube" style="width:0%"></span>
             <span class="sb-insights" id="sbInsights" style="width:0%"></span>
+            <span class="sb-bots" id="sbBots" style="width:0%"></span>
+            <span class="sb-sounds" id="sbSounds" style="width:0%"></span>
             <span class="sb-other" id="sbOther" style="width:0%"></span>
           </div>
           <div class="share-legend" id="shareLegend"></div>
@@ -190,6 +196,28 @@
             <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgMain">—</strong></div>
             <div class="pc-stat"><span>Peak day</span><strong id="cardPeakMain">—</strong></div>
             <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefMain">—</strong></div>
+          </div>
+        </article>
+
+        <!-- 6 Combined Era Hubs Card (/unreal/, /ut99/, /ut2003/, /ut2004/, /ut3/, /ut4/) -->
+        <article class="page-card page-eras" data-scope-card="eras" tabindex="0">
+          <div class="pc-head">
+            <div>
+              <span class="pc-tag">COMBINED HUBS · /&lt;era&gt;/</span>
+              <h3>6 Era Hubs</h3>
+            </div>
+            <span class="delta-badge" id="cardDeltaEras">—</span>
+          </div>
+          <div class="pc-metrics">
+            <div class="pc-big" id="cardCountEras">—</div>
+            <div class="pc-share" id="cardShareEras">—% of site</div>
+          </div>
+          <div class="pc-spark" id="cardSparkEras" aria-hidden="true"></div>
+          <div class="pc-subs" id="cardSubsEras" aria-label="Era Hub sub-pages"></div>
+          <div class="pc-foot">
+            <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgEras">—</strong></div>
+            <div class="pc-stat"><span>Peak day</span><strong id="cardPeakEras">—</strong></div>
+            <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefEras">—</strong></div>
           </div>
         </article>
 
@@ -258,50 +286,6 @@
           </div>
         </article>
 
-        <!-- Bot Observatory Card (All 6 Eras: Unreal / UT99 / UT2003 / UT2004 / UT3 / UT4) -->
-        <article class="page-card page-bots" data-scope-card="bots" tabindex="0">
-          <div class="pc-head">
-            <div>
-              <span class="pc-tag">3D + MIND · /bots/*</span>
-              <h3>Bot Lab (6 Eras)</h3>
-            </div>
-            <span class="delta-badge" id="cardDeltaBots">—</span>
-          </div>
-          <div class="pc-metrics">
-            <div class="pc-big" id="cardCountBots">—</div>
-            <div class="pc-share" id="cardShareBots">—% of site</div>
-          </div>
-          <div class="pc-spark" id="cardSparkBots" aria-hidden="true"></div>
-          <div class="pc-subs" id="cardSubsBots" aria-label="Bot Observatory sub-pages"></div>
-          <div class="pc-foot">
-            <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgBots">—</strong></div>
-            <div class="pc-stat"><span>Peak day</span><strong id="cardPeakBots">—</strong></div>
-            <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefBots">—</strong></div>
-          </div>
-        </article>
-
-        <!-- Audio Observatory Card (All 6 Eras: Unreal / UT99 / UT2003 / UT2004 / UT3 / UT4) -->
-        <article class="page-card page-sounds" data-scope-card="sounds" tabindex="0">
-          <div class="pc-head">
-            <div>
-              <span class="pc-tag">AUDIO + VOICES · /sounds/*</span>
-              <h3>Audio Lab (6 Eras)</h3>
-            </div>
-            <span class="delta-badge" id="cardDeltaSounds">—</span>
-          </div>
-          <div class="pc-metrics">
-            <div class="pc-big" id="cardCountSounds">—</div>
-            <div class="pc-share" id="cardShareSounds">—% of site</div>
-          </div>
-          <div class="pc-spark" id="cardSparkSounds" aria-hidden="true"></div>
-          <div class="pc-subs" id="cardSubsSounds" aria-label="Audio Observatory sub-pages"></div>
-          <div class="pc-foot">
-            <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgSounds">—</strong></div>
-            <div class="pc-stat"><span>Peak day</span><strong id="cardPeakSounds">—</strong></div>
-            <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefSounds">—</strong></div>
-          </div>
-        </article>
-
         <!-- Discord Directory Card -->
         <article class="page-card page-discords" data-scope-card="discords" tabindex="0">
           <div class="pc-head">
@@ -364,6 +348,50 @@
             <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefInsights">—</strong></div>
           </div>
         </article>
+
+        <!-- Bot Observatory Card (Sister Site: unreal-observatory.github.io) -->
+        <article class="page-card page-bots is-sister-card" data-scope-card="bots" tabindex="0">
+          <div class="pc-head">
+            <div>
+              <span class="pc-tag pc-tag-sister">SISTER SITE · /bots/*</span>
+              <h3>Observatory · Bots</h3>
+            </div>
+            <span class="delta-badge" id="cardDeltaBots">—</span>
+          </div>
+          <div class="pc-metrics">
+            <div class="pc-big" id="cardCountBots">—</div>
+            <div class="pc-share" id="cardShareBots">—% of tracked</div>
+          </div>
+          <div class="pc-spark" id="cardSparkBots" aria-hidden="true"></div>
+          <div class="pc-subs" id="cardSubsBots" aria-label="Bot Observatory sub-pages"></div>
+          <div class="pc-foot">
+            <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgBots">—</strong></div>
+            <div class="pc-stat"><span>Peak day</span><strong id="cardPeakBots">—</strong></div>
+            <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefBots">—</strong></div>
+          </div>
+        </article>
+
+        <!-- Audio Observatory Card (Sister Site: unreal-observatory.github.io) -->
+        <article class="page-card page-sounds is-sister-card" data-scope-card="sounds" tabindex="0">
+          <div class="pc-head">
+            <div>
+              <span class="pc-tag pc-tag-sister">SISTER SITE · /sounds/*</span>
+              <h3>Observatory · Audio</h3>
+            </div>
+            <span class="delta-badge" id="cardDeltaSounds">—</span>
+          </div>
+          <div class="pc-metrics">
+            <div class="pc-big" id="cardCountSounds">—</div>
+            <div class="pc-share" id="cardShareSounds">—% of tracked</div>
+          </div>
+          <div class="pc-spark" id="cardSparkSounds" aria-hidden="true"></div>
+          <div class="pc-subs" id="cardSubsSounds" aria-label="Audio Observatory sub-pages"></div>
+          <div class="pc-foot">
+            <div class="pc-stat"><span>Avg / day</span><strong id="cardAvgSounds">—</strong></div>
+            <div class="pc-stat"><span>Peak day</span><strong id="cardPeakSounds">—</strong></div>
+            <div class="pc-stat pc-stat-wide"><span>Top referrer</span><strong id="cardRefSounds">—</strong></div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -391,16 +419,17 @@
       </div>
 
       <div class="series-toggles" id="seriesToggles">
-        <label class="series-chip"><input type="checkbox" data-series="total" checked><span class="swatch sw-total"></span>Total Site</label>
+        <label class="series-chip"><input type="checkbox" data-series="total" checked><span class="swatch sw-total"></span>Total Tracked</label>
         <label class="series-chip"><input type="checkbox" data-series="main" checked><span class="swatch sw-main"></span>Portal Home</label>
+        <label class="series-chip"><input type="checkbox" data-series="eras" checked><span class="swatch sw-eras"></span>6 Era Hubs</label>
         <label class="series-chip"><input type="checkbox" data-series="toolkit" checked><span class="swatch sw-toolkit"></span>AI Toolkits (6 Eras)</label>
-        <label class="series-chip"><input type="checkbox" data-series="race" checked><span class="swatch sw-race"></span>50 Caps, One Race</label>
         <label class="series-chip"><input type="checkbox" data-series="atlas" checked><span class="swatch sw-atlas"></span>Map Atlas (6 Eras)</label>
-        <label class="series-chip"><input type="checkbox" data-series="bots" checked><span class="swatch sw-bots"></span>Bot Lab (6 Eras)</label>
-        <label class="series-chip"><input type="checkbox" data-series="sounds" checked><span class="swatch sw-sounds"></span>Audio Lab (6 Eras)</label>
+        <label class="series-chip"><input type="checkbox" data-series="race" checked><span class="swatch sw-race"></span>50 Caps, One Race</label>
         <label class="series-chip"><input type="checkbox" data-series="discords" checked><span class="swatch sw-discords"></span>UT99 Discords</label>
         <label class="series-chip"><input type="checkbox" data-series="youtube" checked><span class="swatch sw-youtube"></span>YouTube</label>
         <label class="series-chip"><input type="checkbox" data-series="insights" checked><span class="swatch sw-insights"></span>Insights</label>
+        <label class="series-chip"><input type="checkbox" data-series="bots" checked><span class="swatch sw-bots"></span>Observatory · Bots</label>
+        <label class="series-chip"><input type="checkbox" data-series="sounds" checked><span class="swatch sw-sounds"></span>Observatory · Audio</label>
         <label class="series-chip" id="otherSeriesChip" hidden><input type="checkbox" data-series="other" checked><span class="swatch sw-other"></span>Other Paths</label>
       </div>
 
@@ -647,7 +676,7 @@
   </footer>
 
   <script src="world-paths.js"></script>
-  <script src="app.js?v=12" defer></script>
+  <script src="app.js?v=13" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>

@@ -25,6 +25,24 @@
 
   const PORTALS = [
     {
+      id: "eras",
+      featured: true,
+      kicker: "SIX GENERATIONS · COMBINED VIEW",
+      title: "6 Unreal Era Hubs",
+      desc: "Combined AI Toolkit + Map Atlas views organized by Unreal generation — Unreal (1998), UT99, UT2003, UT2004, UT3 & UT4.",
+      href: url("#eras"),
+      accent: "#7fe3c8",
+      sublinks: [
+        { label: "Unreal · 1998", href: url("unreal/"), id: "era-unreal", accent: "#7fe3c8" },
+        { label: "UT99 · Flagship", href: url("ut99/"), id: "era-ut99", accent: "#f4b740" },
+        { label: "UT2003 · UE2", href: url("ut2003/"), id: "era-ut2003", accent: "#b57dff" },
+        { label: "UT2004 · UE2", href: url("ut2004/"), id: "era-ut2004", accent: "#38b6ff" },
+        { label: "UT3 · UE3", href: url("ut3/"), id: "era-ut3", accent: "#ff7b29" },
+        { label: "UT4 · UE4", href: url("ut4/"), id: "era-ut4", accent: "#2ee68a" },
+      ],
+      keywords: "eras six generations combined hub unreal 1998 ut99 ut2003 ut2004 ut3 ut4 toolkit map atlas",
+    },
+    {
       id: "toolkit",
       featured: true,
       kicker: "ALL 6 ERAS LIVE · MIT OPEN SOURCE",
@@ -132,6 +150,12 @@
   ];
 
   const QUICK_JUMPS = [
+    { group: "Combined Era Hubs", title: "01 · Unreal (1998) Combined Era Hub · Toolkit + 103-Map Atlas", sub: "/unreal/", href: url("unreal/"), accent: "#7fe3c8", keywords: "era hub unreal 1998 na pali toolkit map atlas combined" },
+    { group: "Combined Era Hubs", title: "02 · UT99 Combined Era Hub · Flagship Toolkit + 64-Map Atlas", sub: "/ut99/", href: url("ut99/"), accent: "#f4b740", keywords: "era hub ut99 flagship toolkit map atlas combined" },
+    { group: "Combined Era Hubs", title: "03 · UT2003 Combined Era Hub · UE2 Toolkit + 53-Map Atlas", sub: "/ut2003/", href: url("ut2003/"), accent: "#b57dff", keywords: "era hub ut2003 ue2 toolkit map atlas combined" },
+    { group: "Combined Era Hubs", title: "04 · UT2004 Combined Era Hub · Photo→Map Toolkit + 119-Map Atlas", sub: "/ut2004/", href: url("ut2004/"), accent: "#38b6ff", keywords: "era hub ut2004 onslaught toolkit map atlas combined" },
+    { group: "Combined Era Hubs", title: "05 · UT3 Combined Era Hub · LZO1X Toolkit + 62-Map Atlas", sub: "/ut3/", href: url("ut3/"), accent: "#ff7b29", keywords: "era hub ut3 ue3 warfare toolkit map atlas combined" },
+    { group: "Combined Era Hubs", title: "06 · UT4 Combined Era Hub · 0-GB 3D Toolkit + 32-Map Atlas", sub: "/ut4/", href: url("ut4/"), accent: "#2ee68a", keywords: "era hub ut4 ue4 navmesh toolkit map atlas combined" },
     { group: "Direct Jumps", title: "50 Caps, One Race · 150 Flag Runs (3 Heats of 50)", sub: "/50-caps-one-race/", href: url("50-caps-one-race/"), accent: "#f4b740", keywords: "50 caps one race ctf flag w00t bolt duku telemetry 3d eatsleeput" },
     { group: "Direct Jumps", title: "Unreal (1998) Map Atlas · NyLeve (NyLeve's Falls)", sub: "/map-atlas/unreal/#map=nyleve", href: url("map-atlas/unreal/#map=nyleve"), accent: "#7fe3c8", keywords: "unreal 1998 nyleve falls na pali campaign map" },
     { group: "Direct Jumps", title: "Unreal (1998) Map Atlas · TheSunspire", sub: "/map-atlas/unreal/#map=thesunspire", href: url("map-atlas/unreal/#map=thesunspire"), accent: "#7fe3c8", keywords: "unreal 1998 sunspire tower skaarj campaign map" },

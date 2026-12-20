@@ -2377,6 +2377,7 @@
             <td><div class="td-acts">
               <button class="row-btn" data-inspect="${m.id}" type="button">Inspect</button>
               ${primarySvg ? `<a class="row-btn gold" href="${esc(primarySvg.file)}" download="${esc(primarySvg.download)}" data-stop-prop>SVG</a>` : ""}
+              ${primarySvg ? `<button class="row-btn trans" data-ledger-png-trans="${m.id}" data-stop-prop type="button" title="Download transparent PNG (floorplan + solid legend)">PNG α</button>` : ""}
             </div></td>
           </tr>`;
       })
@@ -2935,8 +2936,13 @@
 
     $("#btnExportCanvasPng")?.addEventListener("click", exportCurrentViewportPng);
     $("#btnSnapshotPng")?.addEventListener("click", exportCurrentViewportPng);
+    $("#btnSnapshotPngTrans")?.addEventListener("click", () => exportCurrentViewportPng(true));
     $("#btnExpSingleViewPng")?.addEventListener("click", () => {
       exportCurrentViewportPng();
+      closeExportModal();
+    });
+    $("#btnExpSingleViewPngTrans")?.addEventListener("click", () => {
+      exportCurrentViewportPng(true);
       closeExportModal();
     });
     $("#btnDownloadSvgAsPngBar")?.addEventListener("click", (e) => {
@@ -3065,6 +3071,12 @@
     });
 
     $("#ledgerBody").addEventListener("click", (e) => {
+      const pngTransBtn = e.target.closest("[data-ledger-png-trans]");
+      if (pngTransBtn) {
+        const m = state.mapsById.get(pngTransBtn.dataset.ledgerPngTrans);
+        if (m && m.svgs[0]) downloadSvgSheetAsPng(m.svgs[0], 2048, pngTransBtn, true);
+        return;
+      }
       if (e.target.closest("[data-stop-prop]")) return;
       const row = e.target.closest(".ledger-row");
       const btn = e.target.closest("[data-inspect]");
@@ -3278,7 +3290,16 @@
         const legendBody = out.slice(divMatch.index + divMatch[0].length);
         out = `${beforeOpen}${defsTag}${openTag}<g clip-path="url(#atlasPlanClip)">${planBody}</g>${legendCard}${legendBody}`;
       } else {
-        out = out.replace(divRe, legendCard);
+        const svgOpenM = out.match(/<svg\b[^>]*>/i);
+        if (svgOpenM && svgOpenM.index + svgOpenM[0].length < divMatch.index) {
+          const splitAt = svgOpenM.index + svgOpenM[0].length;
+          const svgOpenTag = out.slice(0, splitAt);
+          const planBody = out.slice(splitAt, divMatch.index);
+          const legendBody = out.slice(divMatch.index + divMatch[0].length);
+          out = `${svgOpenTag}${defsTag}<g clip-path="url(#atlasPlanClip)">${planBody}</g>${legendCard}${legendBody}`;
+        } else {
+          out = out.replace(divRe, legendCard);
+        }
       }
     } else if (/\bCampaign\b|<text\b[^>]*x="120"\s+y="70"/i.test(out)) {
       // Campaign world map sheet: give top title banner a solid backdrop card over transparency
@@ -3338,32 +3359,38 @@
     }
   }
 
-  async function exportCurrentViewportPng() {
+  async function exportCurrentViewportPng(transparent = false) {
+    const isTrans = transparent === true;
     if (!state.detail) return;
     if (state.view === "svg") {
       const sv = state.detail.svgs[state.svgSheetIdx] || state.detail.svgs[0];
-      if (sv) await downloadSvgSheetAsPng(sv, 2048);
+      if (sv) await downloadSvgSheetAsPng(sv, 2048, null, isTrans);
       return;
     }
     const out = document.createElement("canvas");
     out.width = stageCanvas.width;
     out.height = stageCanvas.height;
     const octx = out.getContext("2d");
-    const grad = octx.createRadialGradient(
-      out.width * 0.5, out.height * 0.48, 20,
-      out.width * 0.5, out.height * 0.48, out.width * 0.65
-    );
-    grad.addColorStop(0, "#0d1628");
-    grad.addColorStop(1, "#060a13");
-    octx.fillStyle = grad;
-    octx.fillRect(0, 0, out.width, out.height);
+    if (isTrans) {
+      octx.clearRect(0, 0, out.width, out.height);
+    } else {
+      const grad = octx.createRadialGradient(
+        out.width * 0.5, out.height * 0.48, 20,
+        out.width * 0.5, out.height * 0.48, out.width * 0.65
+      );
+      grad.addColorStop(0, "#0d1628");
+      grad.addColorStop(1, "#060a13");
+      octx.fillStyle = grad;
+      octx.fillRect(0, 0, out.width, out.height);
+    }
     if (state.view === "3dworld" && webgl3dCanvas && !webgl3dCanvas.hidden) {
       octx.drawImage(webgl3dCanvas, 0, 0, out.width, out.height);
     }
     octx.drawImage(stageCanvas, 0, 0);
     const pngBlob = await new Promise((res) => out.toBlob(res, "image/png"));
     const lvTag = state.activeLevel >= 0 ? `_L${state.activeLevel + 1}` : "";
-    triggerBlobDownload(pngBlob, `${state.detail.name}${lvTag}_${state.view}.png`);
+    const suf = isTrans ? "_transparent.png" : ".png";
+    triggerBlobDownload(pngBlob, `${state.detail.name}${lvTag}_${state.view}${suf}`);
   }
 
   function getExportTargets() {
