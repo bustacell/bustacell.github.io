@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghost Coordinates — 52 Hidden CTF-Dreary Bot Markers Inside UT99's 1999 Intro</title>
+  <meta name="description" content="Forensic archaeology inside Unreal Tournament (1999)'s CityIntro.unr: 52 orphaned InventorySpot markers, exact (+1664, +6656, +3840) coordinate translation, 155/156 bit-exact OldLocation axes, and all 529/529 navigation indices matching CTF-DrearyBETA.unr with zero differences.">
+  <meta property="og:title" content="Ghost Coordinates — UT99's 1999 Intro Carries 52 Bot Markers From CTF-Dreary">
+  <meta property="og:description" content="Interactive 2D/3D coordinate shift observatory, 52-marker IEEE-754 inspector, 529-entry navigation audit matrix, and independent SHA-1 verification kit.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bustacell.github.io/ghost-coordinates/">
+  <meta property="og:image" content="https://bustacell.github.io/ghost-coordinates/img/og-ghost-coordinates.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://bustacell.github.io/ghost-coordinates/img/og-ghost-coordinates.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#de824b">
+  <link rel="canonical" href="https://bustacell.github.io/ghost-coordinates/">
+  <link rel="icon" href="favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="../assets/css/portal-nav.css?v=8">
+</head>
+<body data-portal-page="ghost-coordinates" data-portal-root="../">
+  <a class="skip" href="#top">Skip to content</a>
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <img src="img/meridian-emblem.svg" alt="" width="24" height="24" class="brand-emblem">
+        <span class="brand-title">GHOST <span class="brand-sep">/</span> COORDINATES</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#observatory">Shift Lab &amp; 3D</a>
+        <a href="#inspector">52-Marker Inspector</a>
+        <a href="#matrix">529-Path Matrix</a>
+        <a href="#casefile">Case File</a>
+        <a href="#verify">Verify Locally</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="snav-mobile-btn" data-pnav-open aria-label="Open navigation menu">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg>
+        </button>
+        <a class="btn btn-copper btn-sm" href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          4K Film
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+        <div class="hero-astrolabe">
+          <svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="400" cy="400" r="350" stroke="rgba(222,130,75,0.22)" stroke-width="1.2"/>
+            <circle cx="400" cy="400" r="326" stroke="rgba(222,130,75,0.14)" stroke-width="1" stroke-dasharray="3 9"/>
+            <circle cx="400" cy="400" r="270" stroke="rgba(82,211,255,0.12)" stroke-width="1"/>
+            <circle cx="400" cy="400" r="210" stroke="rgba(222,130,75,0.10)" stroke-width="1" stroke-dasharray="1 12"/>
+            <line x1="400" y1="22" x2="400" y2="85" stroke="rgba(222,130,75,0.45)" stroke-width="1.5"/>
+            <line x1="400" y1="715" x2="400" y2="778" stroke="rgba(222,130,75,0.45)" stroke-width="1.5"/>
+            <line x1="22" y1="400" x2="85" y2="400" stroke="rgba(222,130,75,0.45)" stroke-width="1.5"/>
+            <line x1="715" y1="400" x2="778" y2="400" stroke="rgba(222,130,75,0.45)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="hero-vignette"></div>
+        <div class="hero-grid-overlay"></div>
+      </div>
+
+      <div class="wrap hero-content">
+        <div class="hero-eyebrow">
+          <span class="pill-copper">UNREAL TOURNAMENT · 1999</span>
+          <span class="eyebrow-text">FORENSIC ARCHAEOLOGY · CITYINTRO.UNR × CTF-DREARYBETA.UNR</span>
+        </div>
+
+        <h1 class="hero-lockup-heading">
+          <span class="sr-only">Ghost Coordinates — Why Would a 1999 Opening Movie Need Ammo?</span>
+          <img src="img/title-lockup.png" alt="GHOST COORDINATES" class="hero-lockup-img" width="1768" height="463">
+        </h1>
+
+        <p class="hero-question">Why would a 1999 opening movie need <em>ammo</em>?</p>
+
+        <p class="hero-lead">
+          Every time you launched <strong>Unreal Tournament (1999)</strong>, the game loaded <code>CityIntro.unr</code> — a non-playable camera flyby through a dark cyberpunk skyline. Buried <strong>3,840 Unreal units below the city</strong> in pitch-black empty space sit <strong>52 invisible <code>InventorySpot</code> markers</strong> for bots. Every single coordinate, <code>OldLocation</code> vector, and all <strong>529 navigation path indices</strong> match an archived pre-release beta of <strong>CTF-Dreary</strong> with <strong>zero differences</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-copper btn-lg" href="#observatory">
+            Launch Interactive Proof
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a class="btn btn-glass btn-lg" href="#inspector" data-jump-marker="14">
+            Inspect Marker #14
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#verify">
+            Verify With Python (SHA-1)
+          </a>
+        </div>
+
+        <!-- 4 Executive Forensic Stat Tiles -->
+        <div class="hero-stats" aria-label="Forensic proof summary">
+          <div class="stat-tile is-copper">
+            <div class="stat-label">Paired Bot Markers</div>
+            <div class="stat-val">52 <span class="unit">/ 52</span></div>
+            <div class="stat-sub">InventorySpot0 → 51 · 1:1 actor match</div>
+          </div>
+          <div class="stat-tile is-cyan">
+            <div class="stat-label">Navigation Indices</div>
+            <div class="stat-val">529 <span class="unit">/ 529</span></div>
+            <div class="stat-sub">166 Paths · 167 Upstream · 196 Pruned</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Max Position Error</div>
+            <div class="stat-val stat-silver">0.00051 <span class="unit">uu</span></div>
+            <div class="stat-sub">After single shift (+1664, +6656, +3840)</div>
+          </div>
+          <div class="stat-tile is-gold">
+            <div class="stat-label">Bit-Exact OldLocation</div>
+            <div class="stat-val stat-gold">155 <span class="unit">/ 156</span></div>
+            <div class="stat-sub">Remaining Z on #48 = 2.4 × 10⁻⁷ uu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXHIBIT 01: INTERACTIVE SHIFT LAB & 3D OBSERVATORY ==================== -->
+    <section class="section" id="observatory">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">EXHIBIT 01 · INTERACTIVE SHIFT OBSERVATORY</div>
+            <h2 class="section-title">Slide All 52 Coordinates Together — Watch Them Lock</h2>
+          </div>
+          <p class="section-note">
+            No rotating. No scaling. No cherry-picking. Drag the translation slider below to apply a single rigid vector <code>(+1664, +6656, +3840)</code> to all 52 markers from <code>CityIntro.unr</code>, tilt into Side Elevation to check Z heights, or switch to <strong>True 3D World Space</strong> to orbit both maps at real 1:1 Unreal Engine coordinates.
+          </p>
+        </div>
+
+        <div class="blueprint-frame">
+          <!-- Meridian Blueprint Header Bar -->
+          <div class="bp-head">
+            <div class="bp-crumb">
+              <img src="img/meridian-emblem.svg" alt="" width="26" height="26">
+              <span class="bp-title" id="obsBreadcrumb">One shift &nbsp;/&nbsp; Top view</span>
+            </div>
+            <div class="bp-legend-right">
+              <span class="leg-item"><i class="dot-copper"></i>CityIntro (52)</span>
+              <span class="leg-item" id="legCyan"><i class="dot-cyan"></i>Dreary beta (52)</span>
+              <span class="leg-item" id="legRetail" hidden><i class="dot-rose"></i>Retail Dreary (56)</span>
+              <span class="bp-fig"><small>FIG.</small><strong id="obsFigNum">08</strong></span>
+            </div>
+          </div>
+          <div class="bp-ruler" aria-hidden="true"></div>
+
+          <!-- Controls Bar -->
+          <div class="obs-controls">
+            <div class="mode-tabs" role="tablist" aria-label="Observatory view mode">
+              <button type="button" class="mode-btn is-active" data-mode="top" role="tab" aria-selected="true">Top View · Shift Lab</button>
+              <button type="button" class="mode-btn" data-mode="side" role="tab" aria-selected="false">Side Elevation (Z)</button>
+              <button type="button" class="mode-btn" data-mode="world3d" role="tab" aria-selected="false">True 3D World Space</button>
+              <button type="button" class="mode-btn" data-mode="retail" role="tab" aria-selected="false">Retail 56 vs Beta 52</button>
+            </div>
+
+            <div class="obs-toggles">
+              <label class="toggle-chip" id="wrapFloorplan">
+                <input type="checkbox" id="chkFloorplan" checked>
+                <span>Dreary Floorplan</span>
+              </label>
+              <label class="toggle-chip" id="wrapVectors">
+                <input type="checkbox" id="chkVectors" checked>
+                <span>Shift Vectors</span>
+              </label>
+              <label class="toggle-chip" id="wrapCity3d" hidden>
+                <input type="checkbox" id="chkCity3d" checked>
+                <span>CityIntro Skyline</span>
+              </label>
+              <label class="toggle-chip" id="wrapOrbit3d" hidden>
+                <input type="checkbox" id="chkOrbit3d" checked>
+                <span>Auto-Orbit</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Interactive Canvas Stage -->
+          <div class="stage-wrap" id="obsStageWrap">
+            <canvas id="obsCanvas" class="obs-canvas" width="1200" height="520" role="img" aria-label="Interactive coordinate alignment canvas comparing CityIntro.unr and CTF-DrearyBETA.unr"></canvas>
+
+            <!-- Live HUD Readouts -->
+            <div class="stage-badge-tl" id="obsStatusBadge">
+              <span class="status-dot"></span>
+              <span id="obsStatusText">ALIGNED · 52 / 52 MATCH (MAX Δ 0.00051 UU)</span>
+            </div>
+
+            <div class="stage-badge-tr" id="obsHintBadge">Click any marker to inspect</div>
+
+            <!-- 3D Camera Presets (visible in world3d mode only) -->
+            <div class="stage-3d-presets" id="presets3d" hidden>
+              <button type="button" class="preset-btn is-active" data-cam="dual">Dual World</button>
+              <button type="button" class="preset-btn" data-cam="void">Void Below (-3840)</button>
+              <button type="button" class="preset-btn" data-cam="top3d">Top-Down 3D</button>
+            </div>
+
+            <!-- Floating Hover Tooltip -->
+            <div class="obs-tooltip" id="obsTooltip" hidden></div>
+          </div>
+
+          <!-- Bottom Shift Slider Scrubber -->
+          <div class="shift-bar" id="shiftBar">
+            <button type="button" class="btn-play" id="btnPlayShift" aria-label="Animate translation shift">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M5.5 3.8v12.4L16 10 5.5 3.8z"/></svg>
+              <span id="playShiftLabel">Animate Shift</span>
+            </button>
+
+            <div class="slider-group">
+              <div class="slider-labels">
+                <span>Saved Positions <code>(0%)</code></span>
+                <span class="slider-vector" id="sliderVectorReadout">ΔX <strong>+1664</strong> &nbsp; ΔY <strong>+6656</strong> &nbsp; ΔZ <strong>+3840</strong></span>
+                <span>Aligned <code>(100%)</code></span>
+              </div>
+              <input type="range" id="shiftSlider" min="0" max="1000" value="1000" aria-label="Coordinate translation shift from 0% to 100%">
+            </div>
+
+            <div class="shift-quick">
+              <button type="button" class="chip-btn" id="btnShift0">0%</button>
+              <button type="button" class="chip-btn is-active" id="btnShift100">100%</button>
+            </div>
+          </div>
+
+          <div class="bp-ruler" aria-hidden="true"></div>
+          <div class="bp-foot">
+            <span id="obsFootNote">All 52 actors paired by exact name (<code>InventorySpot0</code>..<code>InventorySpot51</code>). Adding <code>(+1664, +6656, +3840)</code> aligns every marker within <code>0.000513</code> Unreal units.</span>
+            <span class="bp-verdict" id="obsVerdict">52 / 52 MATCH</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXHIBIT 02: 52-MARKER GRID & FORENSIC INSPECTOR ==================== -->
+    <section class="section section-alt" id="inspector">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">EXHIBIT 02 · DIGIT-FOR-DIGIT ACTOR INSPECTOR</div>
+            <h2 class="section-title">Inspect Every Single Marker — Including Marker #14</h2>
+          </div>
+          <p class="section-note">
+            Unreal Engine 1 stores an actor's previous editor position inside <code>OldLocation</code>. Select any of the 52 markers below to compare its IEEE-754 floating-point coordinates and every stored ReachSpec navigation array side-by-side against <code>CTF-DrearyBETA.unr</code>.
+          </p>
+        </div>
+
+        <!-- FIG. 01 / 10 Interactive 52-Orb Selector Grid -->
+        <div class="blueprint-frame mb-24">
+          <div class="bp-head">
+            <div class="bp-crumb">
+              <img src="img/meridian-emblem.svg" alt="" width="24" height="24">
+              <span class="bp-title">CityIntro.unr &nbsp;/&nbsp; 52 Invisible InventorySpot Actors</span>
+            </div>
+            <div class="bp-legend-right">
+              <span class="bp-fig"><small>FIG.</small><strong>10</strong></span>
+            </div>
+          </div>
+          <div class="bp-ruler" aria-hidden="true"></div>
+
+          <div class="orb-grid" id="orbGrid" role="listbox" aria-label="Select one of 52 InventorySpot markers"></div>
+
+          <div class="inspector-quickbar">
+            <div class="quick-pills" aria-label="Notable markers">
+              <span class="qp-label">Notable:</span>
+              <button type="button" class="qp-btn is-active" data-pick="14">#14 Sludge0 (Film)</button>
+              <button type="button" class="qp-btn" data-pick="48">#48 Amplifier0 (2.4e-7 Z)</button>
+              <button type="button" class="qp-btn" data-pick="0">#00 Translocator0</button>
+              <button type="button" class="qp-btn" data-pick="9">#09 FlakCannon0</button>
+              <button type="button" class="qp-btn" data-pick="51">#51 ShieldBelt0</button>
+            </div>
+            <div class="step-controls">
+              <button type="button" class="step-btn" id="btnPrevMarker" aria-label="Previous marker">‹ Prev</button>
+              <select id="selMarker" class="marker-select" aria-label="Select InventorySpot"></select>
+              <button type="button" class="step-btn" id="btnNextMarker" aria-label="Next marker">Next ›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deep-Dive Split Card: Coordinates (FIG. 11/12) + Navigation Arrays (FIG. 13) -->
+        <div class="inspector-grid">
+          <!-- Left: IEEE-754 Coordinates -->
+          <article class="forensic-card">
+            <div class="fc-head">
+              <div>
+                <span class="fc-kicker">FIG. 11–12 · POSITION HISTORY &amp; OLDLOCATION</span>
+                <h3 class="fc-title"><span id="inspName" class="text-copper">InventorySpot14</span> <span class="fc-item-badge" id="inspItem">Sludge0</span></h3>
+              </div>
+              <span class="exact-pill" id="inspExactBadge">3 / 3 AXES EXACT</span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Stored Property</th>
+                    <th>X</th>
+                    <th>Y</th>
+                    <th>Z</th>
+                  </tr>
+                </thead>
+                <tbody id="inspCoordBody"></tbody>
+              </table>
+            </div>
+
+            <div class="fc-metrics">
+              <div class="mini-metric">
+                <span class="mm-k">3D Residual After Shift</span>
+                <code class="mm-v text-cyan" id="inspDelta">0.000244141 uu</code>
+              </div>
+              <div class="mini-metric">
+                <span class="mm-k">OldLocation vs Beta Max Axis Δ</span>
+                <code class="mm-v text-gold" id="inspOldDiff">0.000000000 uu</code>
+              </div>
+            </div>
+
+            <p class="fc-note" id="inspNote"></p>
+          </article>
+
+          <!-- Right: Stored Navigation Path Arrays -->
+          <article class="forensic-card">
+            <div class="fc-head">
+              <div>
+                <span class="fc-kicker">FIG. 13 · STORED REACHSPEC INDICES</span>
+                <h3 class="fc-title">Navigation Array Match</h3>
+              </div>
+              <span class="exact-pill is-cyan" id="inspNavCount">13 / 13 IDENTICAL</span>
+            </div>
+
+            <div class="nav-compare" id="inspNavBody"></div>
+
+            <div class="beta-weapon-callout">
+              <span class="bwc-tag">PRE-RELEASE UT99 ARTIFACT</span>
+              <p>
+                Notice the <code>markedItem</code> names in <code>CTF-DrearyBETA.unr</code>: <code>ASMD</code>, <code>Eightball</code>, <code>Razorjack</code>, <code>Stinger</code>, <code>Amplifier</code>, and <code>Sludge</code>. Those are original <strong>Unreal 1</strong> weapon &amp; pickup classes — proof that the beta predates UT99's final weapon rename pass (Shock Rifle, Rocket Launcher, Ripper, Pulse Gun, UDamage).
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXHIBIT 03: ALL 529 NAVIGATION ENTRIES MATRIX ==================== -->
+    <section class="section" id="matrix">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">EXHIBIT 03 · EXHAUSTIVE REACHSPEC AUDIT</div>
+            <h2 class="section-title">All 529 Navigation Entries — Zero Differences</h2>
+          </div>
+          <p class="section-note">
+            Coordinates alone could hypothetically be copied by hand. ReachSpec path indices cannot: UnrealEd generates them sequentially across the entire map's navigation graph during <em>Build Paths</em>. Every single one of the 529 integer entries stored across all 52 markers matches <code>CTF-DrearyBETA.unr</code> down to its exact array slot.
+          </p>
+        </div>
+
+        <div class="blueprint-frame">
+          <div class="bp-head">
+            <div class="bp-crumb">
+              <img src="img/meridian-emblem.svg" alt="" width="24" height="24">
+              <span class="bp-title">Navigation entries &nbsp;/&nbsp; Exhaustive 529-Index Verification</span>
+            </div>
+            <div class="bp-legend-right">
+              <span class="bp-fig"><small>FIG.</small><strong>14</strong></span>
+            </div>
+          </div>
+          <div class="bp-ruler" aria-hidden="true"></div>
+
+          <div class="matrix-layout">
+            <div class="matrix-sidebar">
+              <div class="matrix-counter">
+                <div class="mc-big" id="matCount">529</div>
+                <div class="mc-sub">of 529 entries verified</div>
+                <div class="mc-verdict" id="matVerdict">ZERO DIFFERENCES</div>
+              </div>
+
+              <div class="matrix-breakdown">
+                <button type="button" class="mb-row is-active" data-mfilter="all">
+                  <span class="mb-n">529</span><span class="mb-l">All entries</span>
+                </button>
+                <button type="button" class="mb-row" data-mfilter="Paths">
+                  <span class="mb-n text-cyan">166</span><span class="mb-l">outgoing Paths</span>
+                </button>
+                <button type="button" class="mb-row" data-mfilter="upstreamPaths">
+                  <span class="mb-n text-copper">167</span><span class="mb-l">upstreamPaths</span>
+                </button>
+                <button type="button" class="mb-row" data-mfilter="PrunedPaths">
+                  <span class="mb-n text-gold">196</span><span class="mb-l">PrunedPaths</span>
+                </button>
+              </div>
+
+              <button type="button" class="btn btn-copper btn-sm" id="btnReplayAudit">
+                ↻ Replay 529-Entry Sweep
+              </button>
+
+              <div class="cell-readout" id="cellReadout">
+                <div class="cr-kicker">HOVER OR CLICK ANY CELL</div>
+                <div class="cr-actor" id="crActor">InventorySpot14 · Paths[0]</div>
+                <div class="cr-vals" id="crVals">
+                  <span>CityIntro: <strong class="text-copper">1183</strong></span>
+                  <span>Dreary beta: <strong class="text-cyan">1183</strong></span>
+                </div>
+                <div class="cr-item" id="crItem">Beta pickup: Sludge0 · EXACT MATCH</div>
+              </div>
+            </div>
+
+            <div class="matrix-grid-wrap">
+              <div class="matrix-grid" id="matrixGrid" role="grid" aria-label="529 verified navigation path indices"></div>
+            </div>
+          </div>
+
+          <div class="bp-ruler" aria-hidden="true"></div>
+          <div class="bp-foot">
+            <span>Note: These are 529 stored ReachSpec index values across the three arrays (not 529 distinct physical routes).</span>
+            <span class="bp-verdict">529 / 529 IDENTICAL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXHIBIT 04: THE CASE FILE & SCIENTIFIC HONESTY ==================== -->
+    <section class="section section-alt" id="casefile">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">EXHIBIT 04 · THE INVESTIGATION &amp; CORROBORATION</div>
+            <h2 class="section-title">How a 1999 Intro Carried Another Map's Skeleton</h2>
+          </div>
+          <p class="section-note">
+            Every step of the discovery — plus a second independent binary fingerprint inside <code>SkyZoneInfo0</code>, and an explicit boundary on what the data can and cannot prove.
+          </p>
+        </div>
+
+        <!-- Film Stills Gallery Strip -->
+        <div class="stills-strip">
+          <figure class="still-card">
+            <img src="img/still-need-ammo.jpg" alt="Opening split-frame from Ghost Coordinates: Why would a movie need ammo?" loading="lazy" width="1280" height="720">
+            <figcaption><span>00:01</span> Opening hook — Liandri tower in <code>CityIntro.unr</code></figcaption>
+          </figure>
+          <figure class="still-card">
+            <img src="img/still-fig08.jpg" alt="FIG. 08 top view comparing CityIntro and Dreary beta coordinates" loading="lazy" width="1280" height="720">
+            <figcaption><span>01:18</span> FIG. 08 — Unshifted top view before the rigid translation</figcaption>
+          </figure>
+          <figure class="still-card">
+            <img src="img/still-fig09.jpg" alt="FIG. 09 side view showing 52 out of 52 elevation matches" loading="lazy" width="1280" height="720">
+            <figcaption><span>01:32</span> FIG. 09 — Side elevation lock (52 / 52 match)</figcaption>
+          </figure>
+        </div>
+
+        <!-- 6-Step Forensic Chain -->
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="sc-num">01</span>
+            <h3>The Movie Is a Real Level</h3>
+            <p><code>CityIntro.unr</code> (2,429,905 bytes) isn't a pre-rendered Bink video — it's an Unreal Engine 1 map with 530 brushes, 105 lights, 63 <code>InterpolationPoint</code> camera nodes, and <strong>52 <code>InventorySpot</code> actors</strong> that have no business existing in an intro cutscene.</p>
+          </article>
+          <article class="step-card">
+            <span class="sc-num">02</span>
+            <h3>A Symmetrical CTF Footprint</h3>
+            <p>Hiding all city geometry reveals 52 floating markers arranged with unmistakable mirror symmetry: matched triplets of pickups at opposite ends, side alcoves, and a tight central bottleneck — a textbook Capture the Flag layout.</p>
+          </article>
+          <article class="step-card">
+            <span class="sc-num">03</span>
+            <h3>Retail Dreary: Four Too Many</h3>
+            <p>Both <code>CityIntro</code> and <code>CTF-Dreary</code> were designed by Shane Caudle. Opening retail <code>CTF-Dreary.unr</code> yields <strong>56</strong> <code>InventorySpot</code>s — four too many, and shifted thousands of units away.</p>
+          </article>
+          <article class="step-card">
+            <span class="sc-num">04</span>
+            <h3>The Archived Beta (<code>52 / 52</code>)</h3>
+            <p>Checking <code>CTF-DrearyBETA.unr</code> inside <code>UTBETAMaps.rar</code> (preserved by Unreal Archive) produces <strong>exactly 52</strong> <code>InventorySpot</code>s. Translating <code>CityIntro</code>'s markers by <code>(+1664, +6656, +3840)</code> aligns every single pair within <code>0.000513 uu</code>.</p>
+          </article>
+          <article class="step-card">
+            <span class="sc-num">05</span>
+            <h3><code>OldLocation</code> &amp; 529 Path Indices</h3>
+            <p>All 52 actors retain their pre-move coordinates in <code>OldLocation</code>: <strong>155 of 156</strong> axis floats match <code>CTF-DrearyBETA.unr</code> bit-for-bit (the 156th on #48 differs by <code>2.4 × 10⁻⁷ uu</code>). All <strong>529 / 529</strong> <code>Paths</code>, <code>upstreamPaths</code>, and <code>PrunedPaths</code> indices match identically.</p>
+          </article>
+          <article class="step-card is-highlight">
+            <span class="sc-num">06</span>
+            <h3>Bonus Clues: <code>SkyZoneInfo0</code></h3>
+            <p>Even the skybox anchor agrees: <code>CTF-Dreary.SkyZoneInfo0.X</code> (<code>2302.143798828125</code>) minus <code>CityIntro.SkyZoneInfo0.X</code> (<code>638.143798828125</code>) equals <strong><code>1664.000000000000</code></strong> exact to 12 decimal places, sharing <code>ShaneSky.STARS</code> and <code>ShaneSky.moon-2</code>.</p>
+          </article>
+        </div>
+
+        <!-- Scientific Honesty Box -->
+        <div class="honesty-box">
+          <div class="hb-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          </div>
+          <div>
+            <h3>What the Evidence Proves — and What It Does Not</h3>
+            <p>
+              The binary data proves that <code>CityIntro.unr</code> (both the 2,429,905-byte retail/469 copy and the 2,452,871-byte GOTY disc copy) preserves the exact bot navigation markers and ReachSpec index arrays of an early build matching <code>CTF-DrearyBETA.unr</code>. <strong>There is no hidden playable arena behind a skyscraper</strong>, and file forensics alone cannot prove which exact UnrealEd menu steps Shane Caudle clicked in 1999 or authenticate a specific build date for the archived beta file.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXHIBIT 05: INDEPENDENT VERIFICATION KIT ==================== -->
+    <section class="section" id="verify">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">EXHIBIT 05 · REPRODUCE IT YOURSELF</div>
+            <h2 class="section-title">Independent Verification Kit &amp; SHA-1 Fingerprints</h2>
+          </div>
+          <p class="section-note">
+            Don't take a video's word for it. Put your own copies of the three <code>.unr</code> maps in one folder, clone <code>ut99-ai-toolkit</code>, and run this 46-line read-only Python script to assert every single number live.
+          </p>
+        </div>
+
+        <div class="verify-grid">
+          <!-- Left: SHA-1 Table + CLI Command + Downloads -->
+          <div class="verify-left">
+            <div class="forensic-card">
+              <div class="fc-head">
+                <div>
+                  <span class="fc-kicker">CRYPTOGRAPHIC FINGERPRINTS</span>
+                  <h3 class="fc-title">Verified Map SHA-1 Hashes</h3>
+                </div>
+              </div>
+              <div class="sha-list">
+                <div class="sha-row">
+                  <div class="sha-meta"><strong>CityIntro.unr</strong><span>In-engine / 469 (2,429,905 B)</span></div>
+                  <div class="sha-hash">
+                    <code>07ea8b2224195687f5e44a8d7b414667a9d132b6</code>
+                    <button type="button" class="copy-mini" data-copy="07ea8b2224195687f5e44a8d7b414667a9d132b6">Copy</button>
+                  </div>
+                </div>
+                <div class="sha-row">
+                  <div class="sha-meta"><strong>CityIntro.unr</strong><span>GOTY disc (2,452,871 B)</span></div>
+                  <div class="sha-hash">
+                    <code>2bce5ae348b2d7ef33d54a78f859fe55189192cd</code>
+                    <button type="button" class="copy-mini" data-copy="2bce5ae348b2d7ef33d54a78f859fe55189192cd">Copy</button>
+                  </div>
+                </div>
+                <div class="sha-row">
+                  <div class="sha-meta"><strong>CTF-DrearyBETA.unr</strong><span>Unreal Archive · UTBETAMaps.rar (52 markers)</span></div>
+                  <div class="sha-hash">
+                    <code>e603b132e0b5897bcdea0de0a1f71a5bb3a1fc3e</code>
+                    <button type="button" class="copy-mini" data-copy="e603b132e0b5897bcdea0de0a1f71a5bb3a1fc3e">Copy</button>
+                  </div>
+                </div>
+                <div class="sha-row">
+                  <div class="sha-meta"><strong>CTF-Dreary.unr</strong><span>Retail release (56 markers)</span></div>
+                  <div class="sha-hash">
+                    <code>609c5320f36e825908bc23f26ed3a6a0d098e116</code>
+                    <button type="button" class="copy-mini" data-copy="609c5320f36e825908bc23f26ed3a6a0d098e116">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="forensic-card">
+              <div class="fc-head">
+                <div>
+                  <span class="fc-kicker">RUN LOCALLY (READ-ONLY)</span>
+                  <h3 class="fc-title">Command &amp; Downloads</h3>
+                </div>
+              </div>
+              <div class="cmd-box">
+                <code>python verify.py "C:\Games\ut99-ai-toolkit" "C:\Games\MapComparison"</code>
+                <button type="button" class="copy-mini" data-copy='python verify.py "C:\Games\ut99-ai-toolkit" "C:\Games\MapComparison"'>Copy</button>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-copper btn-sm" href="data/verify.py" download="verify.py">⬇ Download verify.py</a>
+                <button type="button" class="btn btn-glass btn-sm" id="btnDownloadJson">⬇ Export 52 Markers (JSON)</button>
+              </div>
+              <div class="source-links">
+                <a href="https://unrealarchive.org/unreal-tournament/mappacks/mixed/U/utbetamaps_5f0aaa3f.html" target="_blank" rel="noopener">Unreal Archive · UTBETAMaps.rar ↗</a>
+                <a href="https://liandri.beyondunreal.com/CityIntro" target="_blank" rel="noopener">Liandri Archives · CityIntro ↗</a>
+                <a href="https://unrealarchive.org/wikis/the-liandri-archives/CTF-Dreary.html" target="_blank" rel="noopener">Liandri Archives · CTF-Dreary ↗</a>
+                <a href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">UT99 AI Toolkit (rev 61a5eff) ↗</a>
+                <a href="../map-atlas/ut99/#CTF-Dreary">Explore CTF-Dreary in Map Atlas →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Full verify.py Viewer -->
+          <div class="forensic-card code-card">
+            <div class="fc-head">
+              <div>
+                <span class="fc-kicker">46 LINES · ZERO EXTERNAL DEPENDENCIES</span>
+                <h3 class="fc-title">verify.py</h3>
+              </div>
+              <button type="button" class="copy-mini" id="btnCopyVerify">Copy Script</button>
+            </div>
+            <pre class="code-block" id="verifyCode">Loading verify.py…</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="img/meridian-emblem.svg" alt="" width="28" height="28">
+        <div>
+          <strong>GHOST COORDINATES · A BUSTACELL INVESTIGATION</strong>
+          <p>Unreal Tournament (1999) © Epic Games, Inc. · CityIntro &amp; CTF-Dreary by Shane Caudle · Unofficial fan archaeology, unaffiliated with Epic Games.</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Related bustacell hubs">
+        <a href="../ut99/">UT99 Hub</a>
+        <a href="../50-caps-one-race/">50 Caps, One Race</a>
+        <a href="../map-atlas/ut99/">UT99 Map Atlas</a>
+        <a href="../toolkit/ut99/">UT99 AI Toolkit</a>
+        <a href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">YouTube ↗</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/portal-nav.js?v=16" defer></script>
+  <script src="app.js?v=2" defer></script>
+  <script data-goatcounter="https://bustacell.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

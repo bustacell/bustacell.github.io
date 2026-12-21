@@ -27,6 +27,7 @@
     atlas: 'All Map Atlases',
     discords: 'Unreal Discords',
     race: '50 Caps, One Race',
+    ghost: 'Ghost Coordinates',
     youtube: 'YouTube Stats',
     insights: 'Insights',
     bots: 'Bot Observatory (Sister)',
@@ -71,6 +72,7 @@
     { name: 'UT4 Map Atlas',         path: '/map-atlas/ut4/',    url: '../map-atlas/ut4/',    expectTracked: true },
     { name: 'Unreal Discords',       path: '/discords/',         url: '../discords/',         expectTracked: true },
     { name: '50 Caps, One Race',     path: '/50-caps-one-race/', url: '../50-caps-one-race/', expectTracked: true },
+    { name: 'Ghost Coordinates',     path: '/ghost-coordinates/',url: '../ghost-coordinates/',expectTracked: true },
     { name: 'YouTube Telemetry',     path: '/youtube/',          url: '../youtube/',          expectTracked: true, expectNoIndex: true },
     { name: 'Insights Workspace',    path: '/insights/',         url: './',                   expectTracked: true, expectNoIndex: true },
   ];
@@ -126,6 +128,7 @@
     if (p === '/toolkit' || p.startsWith('/toolkit/') || p === '/toolkits' || p.startsWith('/toolkits/') || p === '/ut99-ai-toolkit' || p.startsWith('/ut99-ai-toolkit/') || p === '/start' || p.startsWith('/start/')) return 'toolkit';
     if (p === '/map-atlas' || p.startsWith('/map-atlas/')) return 'atlas';
     if (p === '/50-caps-one-race' || p.startsWith('/50-caps-one-race/')) return 'race';
+    if (p === '/ghost-coordinates' || p.startsWith('/ghost-coordinates/')) return 'ghost';
     if (p === '/discords' || p.startsWith('/discords/')) return 'discords';
     if (p === '/youtube' || p.startsWith('/youtube/')) return 'youtube';
     if (p === '/insights' || p.startsWith('/insights/')) return 'insights';
@@ -280,7 +283,7 @@
       });
     };
 
-    const keys = ['main', 'eras', 'toolkit', 'atlas', 'race', 'discords', 'youtube', 'insights', 'bots', 'sounds', 'other', 'total', 'mainSite', 'sisterSite'];
+    const keys = ['main', 'eras', 'toolkit', 'atlas', 'race', 'ghost', 'discords', 'youtube', 'insights', 'bots', 'sounds', 'other', 'total', 'mainSite', 'sisterSite'];
     const buckets = {};
     keys.forEach((k) => { buckets[k] = mkBucket(k); });
     buckets.subs = {};
@@ -422,6 +425,7 @@
       { key: 'atlas',    label: 'Map Atlas (/map-atlas/*)',  count: b.atlas.count,    cls: 'fill-cyan' },
       { key: 'discords', label: 'Unreal Discords (/discords/)',count: b.discords.count, cls: 'fill-cyan' },
       { key: 'race',     label: '50 Caps, One Race',         count: b.race.count,     cls: '' },
+      { key: 'ghost',    label: 'Ghost Coordinates',         count: b.ghost.count,    cls: '' },
       { key: 'bots',     label: 'Sister · Bot Observatory',  count: b.bots.count,     cls: 'fill-obs' },
       { key: 'sounds',   label: 'Sister · Audio Observatory',count: b.sounds.count,   cls: 'fill-obs' },
     ].sort((a, z) => z.count - a.count);
@@ -693,6 +697,7 @@
       { scope: 'atlas:hub',   kicker: '/map-atlas/',        title: '433-Map Atlas Hub', count: b.subs['atlas:hub']?.count || 0 },
       { scope: 'discords',    kicker: '/discords/',         title: 'Unreal Discords',   count: b.discords.count },
       { scope: 'race',        kicker: '/50-caps-one-race/', title: '50 Caps, One Race', count: b.race.count },
+      { scope: 'ghost',       kicker: '/ghost-coordinates/',title: 'Ghost Coordinates', count: b.ghost.count },
       { scope: 'youtube',     kicker: '/youtube/',          title: 'YouTube Stats',     count: b.youtube.count },
       { scope: 'insights',    kicker: '/insights/',         title: 'Insights',          count: b.insights.count },
       { scope: 'bots',        kicker: 'obs /bots/*',        title: 'Bot Observatory',   count: b.bots.count },

@@ -49,6 +49,7 @@
     atlas: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.2L7.5 3.5l5 2 5-1.7v11l-5 1.7-5-2-5 1.7v-11z"/><path d="M7.5 3.5v11"/><path d="M12.5 5.5v11"/></svg>`,
     discords: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h7A2.5 2.5 0 0 1 16 5.5v6A2.5 2.5 0 0 1 13.5 14H8l-3.5 3v-3H6.5A2.5 2.5 0 0 1 4 11.5v-6z"/></svg>`,
     race: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3v14"/><path d="M4.5 4h10l-2.2 3.5L14.5 11h-10"/></svg>`,
+    ghost: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3"/></svg>`,
     obs: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 2.5a7.5 7.5 0 0 1 7.5 7.5"/><path d="M17.5 10a7.5 7.5 0 0 1-7.5 7.5"/><path d="M10 17.5A7.5 7.5 0 0 1 2.5 10"/><path d="M2.5 10A7.5 7.5 0 0 1 10 2.5" stroke-dasharray="2.5 2.5"/></svg>`,
     chevron: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>`,
   };
@@ -151,6 +152,11 @@
           <span class="snav-ico">${ICONS.race}</span>
           <span class="snav-label">50 Caps, One Race</span>
           <span class="snav-meta">3D</span>
+        </a>
+        <a class="snav-link${CURRENT === "ghost-coordinates" ? " is-active" : ""}" href="${M("ghost-coordinates/")}" data-tooltip="Ghost Coordinates · 52 Markers" style="--item-accent:#de824b"${CURRENT === "ghost-coordinates" ? ' aria-current="page"' : ""}>
+          <span class="snav-ico">${ICONS.ghost}</span>
+          <span class="snav-label">Ghost Coordinates</span>
+          <span class="snav-meta">52</span>
         </a>
       </div>
     </nav>
