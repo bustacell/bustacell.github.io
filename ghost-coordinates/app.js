@@ -151,7 +151,7 @@
         const a = 0.25 + 0.42 * (0.5 + 0.5 * Math.sin(t * 1.4 + s.ph));
         ctx.beginPath();
         ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = s.warm ? `rgba(244,167,114,${a.toFixed(3)})` : `rgba(82,211,255,${a.toFixed(3)})`;
+        ctx.fillStyle = s.warm ? `rgba(244,183,64,${a.toFixed(3)})` : `rgba(82,211,255,${a.toFixed(3)})`;
         ctx.fill();
       }
       requestAnimationFrame(tick);
@@ -271,7 +271,7 @@
 
     // Shift trajectory rails during transition
     if (showVec) {
-      ctx.strokeStyle = "rgba(222,130,75,0.22)";
+      ctx.strokeStyle = "rgba(244,183,64,0.22)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (const m of DATA.markers) {
@@ -315,8 +315,8 @@
       // Glow halo
       const grd = ctx.createRadialGradient(px, py, 1, px, py, i === selectedIdx ? 15 : 10);
       grd.addColorStop(0, "rgba(255,220,165,0.95)");
-      grd.addColorStop(0.42, "rgba(222,130,75,0.55)");
-      grd.addColorStop(1, "rgba(222,130,75,0)");
+      grd.addColorStop(0.42, "rgba(244,183,64,0.55)");
+      grd.addColorStop(1, "rgba(244,183,64,0)");
       ctx.fillStyle = grd;
       ctx.beginPath();
       ctx.arc(px, py, i === selectedIdx ? 15 : 10, 0, Math.PI * 2);
@@ -324,7 +324,7 @@
 
       ctx.beginPath();
       ctx.arc(px, py, i === selectedIdx || i === hoverIdx ? 4.8 : 3.4, 0, Math.PI * 2);
-      ctx.fillStyle = i === selectedIdx ? "#fff6e5" : "#f4a772";
+      ctx.fillStyle = i === selectedIdx ? "#fff6e5" : "#f4b740";
       ctx.fill();
 
       if (i === selectedIdx) {
@@ -407,13 +407,13 @@
       ctx.beginPath();
       ctx.moveTo(px, baseLineY);
       ctx.lineTo(px, py);
-      ctx.strokeStyle = i === selectedIdx ? "rgba(244,167,114,0.85)" : "rgba(222,130,75,0.28)";
+      ctx.strokeStyle = i === selectedIdx ? "rgba(244,183,64,0.85)" : "rgba(244,183,64,0.28)";
       ctx.lineWidth = i === selectedIdx ? 1.8 : 1;
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(px, py, i === selectedIdx ? 5 : 3.6, 0, Math.PI * 2);
-      ctx.fillStyle = i === selectedIdx ? "#fff6e5" : "#f4a772";
+      ctx.fillStyle = i === selectedIdx ? "#fff6e5" : "#f4b740";
       ctx.fill();
 
       if (i === selectedIdx) {
@@ -562,7 +562,7 @@
     const pTop = proj3(-1472, -8960, -400);
     const pBot = proj3(-1472, -8960, -3563);
     if (pTop && pBot) {
-      ctx.strokeStyle = "rgba(222,130,75,0.62)";
+      ctx.strokeStyle = "rgba(244,183,64,0.62)";
       ctx.setLineDash([5, 5]);
       ctx.lineWidth = 1.5;
       ctx.beginPath();
@@ -570,7 +570,7 @@
       ctx.lineTo(pBot[0], pBot[1]);
       ctx.stroke();
       ctx.setLineDash([]);
-      draw3DTag("−3,840 UU BELOW CITY", (pTop[0] + pBot[0]) * 0.5 + 14, (pTop[1] + pBot[1]) * 0.5, "#f4a772", "left");
+      draw3DTag("−3,840 UU BELOW CITY", (pTop[0] + pBot[0]) * 0.5 + 14, (pTop[1] + pBot[1]) * 0.5, "#f4b740", "left");
     }
 
     // 4. CTF-Dreary 3D hologram wireframe shifted by (-1664, -6656, -3840) right around the 52 ghosts!
@@ -595,7 +595,7 @@
       const rad = i === selectedIdx ? 5.2 : 3.2;
       ctx.beginPath();
       ctx.arc(p[0], p[1], rad, 0, Math.PI * 2);
-      ctx.fillStyle = i === selectedIdx ? "#ffffff" : "#f4a772";
+      ctx.fillStyle = i === selectedIdx ? "#ffffff" : "#f4b740";
       ctx.fill();
       if (i === selectedIdx) {
         ctx.beginPath();
@@ -1137,7 +1137,7 @@
       if (best) {
         hoverIdx = best.i;
         const m = best.m;
-        tip.innerHTML = `<strong style="color:#f4a772">${m.name}</strong> · <span style="color:#52d3ff">${m.item}</span><br>Δ = ${m.delta.toFixed(6)} uu · Z = ${m.beta[2].toFixed(1)}`;
+        tip.innerHTML = `<strong style="color:#f4b740">${m.name}</strong> · <span style="color:#52d3ff">${m.item}</span><br>Δ = ${m.delta.toFixed(6)} uu · Z = ${m.beta[2].toFixed(1)}`;
         tip.style.left = `${Math.min(w - 230, Math.max(12, x + 14))}px`;
         tip.style.top = `${Math.max(12, y - 54)}px`;
         tip.hidden = false;

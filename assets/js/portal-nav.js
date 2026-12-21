@@ -157,7 +157,7 @@
           <span class="snav-label">50 Caps, One Race</span>
           <span class="snav-meta">3D</span>
         </a>
-        <a class="snav-link${CURRENT === "ghost-coordinates" ? " is-active" : ""}" href="${M("ghost-coordinates/")}" data-tooltip="Ghost Coordinates · 52 Markers" style="--item-accent:#de824b"${CURRENT === "ghost-coordinates" ? ' aria-current="page"' : ""}>
+        <a class="snav-link${CURRENT === "ghost-coordinates" ? " is-active" : ""}" href="${M("ghost-coordinates/")}" data-tooltip="Ghost Coordinates · 52 Markers" style="--item-accent:#f4b740"${CURRENT === "ghost-coordinates" ? ' aria-current="page"' : ""}>
           <span class="snav-ico">${ICONS.ghost}</span>
           <span class="snav-label">Ghost Coordinates</span>
           <span class="snav-meta">52</span>

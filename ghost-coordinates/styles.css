@@ -1,14 +1,14 @@
 /* Ghost Coordinates — Meridian Forensic Showcase Stylesheet
- * Harmonizes bustacell Meridian film identity (obsidian, burnished copper, hologram cyan, silver)
- * with bustacell.github.io shared design tokens (../assets/css/tokens.css).
+ * Silver and gold like the other bustacell.github.io pages (../assets/css/tokens.css).
+ * The "copper" names are historical: since 2026-12-22 they hold the site's gold.
  */
 :root {
-  --copper: #de824b;
-  --copper-2: #f4a772;
-  --copper-glow: rgba(222, 130, 75, 0.28);
+  --copper: #e09b26;
+  --copper-2: #f4b740;
+  --copper-glow: rgba(244, 183, 64, 0.28);
   --silver: #dde4ef;
   --slate-bp: #0b0f17;
-  --bp-line: rgba(222, 130, 75, 0.32);
+  --bp-line: rgba(244, 183, 64, 0.32);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -32,10 +32,10 @@ code {
   font-family: var(--mono);
   font-size: 0.9em;
   color: var(--copper-2);
-  background: rgba(222, 130, 75, 0.1);
+  background: rgba(244, 183, 64, 0.1);
   padding: 1px 6px;
   border-radius: 5px;
-  border: 1px solid rgba(222, 130, 75, 0.18);
+  border: 1px solid rgba(244, 183, 64, 0.18);
 }
 
 .sr-only {
@@ -57,6 +57,7 @@ code {
 .text-copper { color: var(--copper-2) !important; }
 .text-cyan { color: var(--cyan) !important; }
 .text-gold { color: var(--gold) !important; }
+.text-violet { color: var(--violet) !important; }
 
 /* ==================== TOP BAR ==================== */
 .topbar {
@@ -126,13 +127,13 @@ code {
 .btn-lg { padding: 13px 24px; font-size: 14px; }
 
 .btn-copper {
-  background: linear-gradient(135deg, var(--copper-2) 0%, var(--copper) 55%, #b95e2d 100%);
+  background: linear-gradient(135deg, var(--copper-2) 0%, var(--copper) 55%, #c47d14 100%);
   color: #090604;
   box-shadow: 0 8px 28px var(--copper-glow);
 }
 .btn-copper:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 34px rgba(222, 130, 75, 0.42);
+  box-shadow: 0 12px 34px rgba(244, 183, 64, 0.42);
 }
 
 .btn-glass {
@@ -198,7 +199,7 @@ code {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 68% 58% at 50% 34%, rgba(222, 130, 75, 0.13) 0%, rgba(5, 7, 12, 0.45) 55%, var(--bg) 100%),
+    radial-gradient(ellipse 68% 58% at 50% 34%, rgba(244, 183, 64, 0.13) 0%, rgba(5, 7, 12, 0.45) 55%, var(--bg) 100%),
     linear-gradient(180deg, rgba(5, 7, 12, 0.35) 0%, rgba(5, 7, 12, 0.1) 45%, var(--bg) 100%);
 }
 
@@ -237,8 +238,8 @@ code {
   letter-spacing: 0.14em;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(222, 130, 75, 0.16);
-  border: 1px solid rgba(222, 130, 75, 0.45);
+  background: rgba(244, 183, 64, 0.16);
+  border: 1px solid rgba(244, 183, 64, 0.45);
   color: var(--copper-2);
 }
 
@@ -250,14 +251,14 @@ code {
 }
 
 .hero-lockup-heading {
-  margin: 0 0 14px;
-  width: min(760px, 94vw);
+  margin: 0 0 18px;
+  width: 100%;
+  font-size: clamp(36px, 8.4vw, 84px);
 }
 
-.hero-lockup-img {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 14px 40px rgba(0, 0, 0, 0.72));
+.hero-lockup-heading img {
+  margin-inline: auto;
+  object-position: center;
 }
 
 .hero-question {
@@ -315,7 +316,7 @@ code {
 }
 .stat-tile.is-copper::before { background: linear-gradient(90deg, var(--copper-2), transparent); }
 .stat-tile.is-cyan::before { background: linear-gradient(90deg, var(--cyan), transparent); }
-.stat-tile.is-gold::before { background: linear-gradient(90deg, var(--gold), transparent); }
+.stat-tile.is-green::before { background: linear-gradient(90deg, var(--green), transparent); }
 
 .stat-label {
   font-family: var(--mono);
@@ -334,7 +335,7 @@ code {
 }
 .stat-tile.is-cyan .stat-val { color: var(--cyan); }
 .stat-val.stat-silver { color: var(--silver); }
-.stat-val.stat-gold { color: var(--gold); }
+.stat-val.stat-green { color: var(--green); }
 .stat-val .unit { font-size: 0.56em; font-weight: 600; opacity: 0.72; }
 .stat-sub {
   margin-top: 6px;
@@ -388,7 +389,7 @@ code {
 /* ==================== MERIDIAN FORENSIC BLUEPRINT FRAME ==================== */
 .blueprint-frame {
   background: var(--slate-bp);
-  border: 1px solid rgba(222, 130, 75, 0.24);
+  border: 1px solid rgba(244, 183, 64, 0.24);
   border-radius: var(--radius-lg);
   padding: 20px 24px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
@@ -465,7 +466,7 @@ code {
   border-top: 1px solid var(--bp-line);
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(222, 130, 75, 0.42) 0 1px,
+    rgba(244, 183, 64, 0.42) 0 1px,
     transparent 1px 16px
   );
   background-size: 100% 5px;
@@ -530,8 +531,8 @@ code {
 }
 .mode-btn:hover { color: var(--text); }
 .mode-btn.is-active {
-  background: rgba(222, 130, 75, 0.18);
-  border-color: rgba(222, 130, 75, 0.45);
+  background: rgba(244, 183, 64, 0.18);
+  border-color: rgba(244, 183, 64, 0.45);
   color: var(--copper-2);
 }
 
@@ -654,7 +655,7 @@ code {
   z-index: 10;
   pointer-events: none;
   background: rgba(7, 11, 18, 0.94);
-  border: 1px solid rgba(222, 130, 75, 0.5);
+  border: 1px solid rgba(244, 183, 64, 0.5);
   border-radius: 10px;
   padding: 8px 12px;
   font-family: var(--mono);
@@ -684,8 +685,8 @@ code {
   gap: 8px;
   padding: 9px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(222, 130, 75, 0.5);
-  background: rgba(222, 130, 75, 0.16);
+  border: 1px solid rgba(244, 183, 64, 0.5);
+  background: rgba(244, 183, 64, 0.16);
   color: var(--copper-2);
   font-family: var(--display);
   font-size: 13px;
@@ -693,7 +694,7 @@ code {
   cursor: pointer;
   flex-shrink: 0;
 }
-.btn-play:hover { background: rgba(222, 130, 75, 0.28); }
+.btn-play:hover { background: rgba(244, 183, 64, 0.28); }
 
 .slider-group {
   flex: 1 1 320px;
@@ -741,7 +742,7 @@ code {
 .chip-btn.is-active, .chip-btn:hover {
   border-color: var(--copper);
   color: var(--copper-2);
-  background: rgba(222, 130, 75, 0.15);
+  background: rgba(244, 183, 64, 0.15);
 }
 
 /* ==================== 52-ORB SELECTOR & INSPECTOR ==================== */
@@ -765,19 +766,19 @@ code {
   transition: all 0.15s ease;
 }
 .orb-btn:hover {
-  background: rgba(222, 130, 75, 0.09);
-  border-color: rgba(222, 130, 75, 0.25);
+  background: rgba(244, 183, 64, 0.09);
+  border-color: rgba(244, 183, 64, 0.25);
 }
 .orb-btn.is-active {
-  background: rgba(222, 130, 75, 0.16);
+  background: rgba(244, 183, 64, 0.16);
   border-color: var(--copper-2);
 }
 
 .orb-dot {
   width: 13px; height: 13px;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 35%, #fff2d6, var(--copper-2) 48%, #a64a17 100%);
-  box-shadow: 0 0 12px rgba(222, 130, 75, 0.65);
+  background: radial-gradient(circle at 38% 35%, #fff2d6, var(--copper-2) 48%, #8f5a08 100%);
+  box-shadow: 0 0 12px rgba(244, 183, 64, 0.65);
   transition: transform 0.15s ease;
 }
 .orb-btn.is-active .orb-dot {
@@ -825,8 +826,8 @@ code {
   cursor: pointer;
 }
 .qp-btn:hover, .qp-btn.is-active {
-  border-color: rgba(222, 130, 75, 0.55);
-  background: rgba(222, 130, 75, 0.14);
+  border-color: rgba(244, 183, 64, 0.55);
+  background: rgba(244, 183, 64, 0.14);
   color: var(--copper-2);
 }
 
@@ -1002,8 +1003,8 @@ code {
   margin-top: auto;
   padding: 14px 16px;
   border-radius: 10px;
-  background: rgba(222, 130, 75, 0.08);
-  border: 1px solid rgba(222, 130, 75, 0.28);
+  background: rgba(244, 183, 64, 0.08);
+  border: 1px solid rgba(244, 183, 64, 0.28);
   font-size: 13px;
   color: #cdd5e3;
 }
@@ -1107,8 +1108,8 @@ code {
   background: rgba(82, 211, 255, 0.72);
   transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
 }
-.m-cell.t-upstreamPaths { background: rgba(222, 130, 75, 0.78); }
-.m-cell.t-PrunedPaths { background: rgba(244, 183, 64, 0.72); }
+.m-cell.t-upstreamPaths { background: rgba(244, 183, 64, 0.78); }
+.m-cell.t-PrunedPaths { background: rgba(167, 139, 250, 0.72); }
 .m-cell.is-pending { background: rgba(255, 255, 255, 0.08) !important; }
 .m-cell.is-dim { opacity: 0.15; }
 .m-cell:hover, .m-cell.is-selected {
@@ -1122,7 +1123,7 @@ code {
   margin-bottom: 26px;
   border-radius: var(--radius);
   overflow: hidden;
-  border: 1px solid rgba(222, 130, 75, 0.34);
+  border: 1px solid rgba(244, 183, 64, 0.34);
   background: var(--panel);
   box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
 }
@@ -1184,13 +1185,13 @@ code {
   justify-content: center;
   background: linear-gradient(135deg, var(--copper-2), var(--copper));
   color: #0b0e14;
-  box-shadow: 0 0 0 10px rgba(222, 130, 75, 0.2), 0 12px 34px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 0 0 10px rgba(244, 183, 64, 0.2), 0 12px 34px rgba(0, 0, 0, 0.65);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .film-play-ring svg { margin-left: 3px; }
 .film-poster-btn:hover .film-play-ring {
   transform: scale(1.08);
-  box-shadow: 0 0 0 14px rgba(222, 130, 75, 0.28), 0 14px 42px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 0 0 14px rgba(244, 183, 64, 0.28), 0 14px 42px rgba(0, 0, 0, 0.75);
 }
 .film-play-meta {
   display: flex;
@@ -1264,7 +1265,7 @@ code {
   color: var(--copper-2);
   padding: 2px 6px;
   border-radius: 4px;
-  background: rgba(222, 130, 75, 0.14);
+  background: rgba(244, 183, 64, 0.14);
 }
 
 .steps-grid {
@@ -1305,13 +1306,13 @@ code {
   gap: 16px;
   padding: 22px 24px;
   border-radius: var(--radius);
-  background: rgba(222, 130, 75, 0.08);
-  border: 1px solid rgba(222, 130, 75, 0.34);
+  background: rgba(244, 183, 64, 0.08);
+  border: 1px solid rgba(244, 183, 64, 0.34);
 }
 .hb-icon {
   width: 40px; height: 40px;
   border-radius: 10px;
-  background: rgba(222, 130, 75, 0.16);
+  background: rgba(244, 183, 64, 0.16);
   color: var(--copper-2);
   display: grid;
   place-items: center;
