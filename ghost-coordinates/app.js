@@ -13,14 +13,72 @@
   let animPlaying = false;
   let animDir = 1;
 
-  // 3D World Space camera state (full orbit + screen-space pan + zoom + smooth preset flight)
+  // Map-Atlas-identical 3D World Space camera (Unreal (x,y,z) -> GL (x,z,y) + mat4Perspective/LookAt)
+  const WORLD_CENTER = [1000, -4500, -800];
+  const WORLD_SCALE = 2.0 / 14000;
+  function worldToGl(ux, uy, uz) {
+    return [
+      (ux - WORLD_CENTER[0]) * WORLD_SCALE,
+      (uz - WORLD_CENTER[2]) * WORLD_SCALE,
+      (uy - WORLD_CENTER[1]) * WORLD_SCALE,
+    ];
+  }
+
+  function mat4Perspective(fovy, aspect, near, far) {
+    const f = 1.0 / Math.tan(fovy * 0.5);
+    const nf = 1.0 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, 2 * far * near * nf, 0,
+    ]);
+  }
+
+  function mat4LookAt(eye, target, up) {
+    let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+    let len = Math.hypot(zx, zy, zz) || 1;
+    zx /= len; zy /= len; zz /= len;
+    let xx = up[1] * zz - up[2] * zy;
+    let xy = up[2] * zx - up[0] * zz;
+    let xz = up[0] * zy - up[1] * zx;
+    len = Math.hypot(xx, xy, xz) || 1;
+    xx /= len; xy /= len; xz /= len;
+    const yx = zy * xz - zz * xy;
+    const yy = zz * xx - zx * xz;
+    const yz = zx * xy - zy * xx;
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+      1,
+    ]);
+  }
+
+  function mat4Mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        o[c * 4 + r] =
+          a[r] * b[c * 4] +
+          a[4 + r] * b[c * 4 + 1] +
+          a[8 + r] * b[c * 4 + 2] +
+          a[12 + r] * b[c * 4 + 3];
+      }
+    }
+    return o;
+  }
+
   const cam3d = {
-    yaw: -0.78,
+    yaw: -0.62,
     pitch: 0.42,
-    dist: 15800,
-    target: [500, -4800, -1450],
+    dist: 2.75,
+    target: worldToGl(500, -4500, -1100),
     tool: "orbit", // "orbit" | "pan" (Right-drag / Middle-drag / Shift+drag ALWAYS pans!)
-    dragMode: null, // null | "orbit" | "pan"
+    dragMode: null,
     dragging: false,
     moved: false,
     lastX: 0,
@@ -28,7 +86,25 @@
     pointers: new Map(),
     lastPinchDist: 0,
     lastPinchMid: null,
-    goal: null, // smooth animated preset target
+    keys: new Set(),
+    goal: null,
+    orbit(dx, dy) {
+      this.yaw -= dx * 0.0075;
+      this.pitch = Math.max(-1.54, Math.min(1.54, this.pitch + dy * 0.0068));
+    },
+    pan(dx, dy) {
+      const panSpeed = this.dist * 0.0018;
+      const sy = Math.sin(this.yaw), cy = Math.cos(this.yaw);
+      const sp = Math.sin(this.pitch), cp = Math.cos(this.pitch);
+      const rx = cy, rz = -sy;
+      const ux = -sy * sp, uy = cp, uz = -cy * sp;
+      this.target[0] += (-dx * rx + dy * ux) * panSpeed;
+      this.target[1] += (dy * uy) * panSpeed;
+      this.target[2] += (-dx * rz + dy * uz) * panSpeed;
+    },
+    zoom(factor) {
+      this.dist = Math.max(0.08, Math.min(5.5, this.dist / factor));
+    },
   };
 
   // Screen-space hit cache for clicking/hovering markers on canvas
@@ -358,24 +434,55 @@
   function drawWorld3D(ctx, w, h) {
     const showCity = $("chkCity3d").checked;
     const showDreary = $("chkFloorplan").checked;
-    const cy = Math.cos(cam3d.yaw), sy = Math.sin(cam3d.yaw);
-    const cp = Math.cos(cam3d.pitch), sp = Math.sin(cam3d.pitch);
-    const fov = Math.min(w, h) * 0.92;
+    const aspect = w / Math.max(1, h);
+    const proj = mat4Perspective((42 * Math.PI) / 180, aspect, 0.015, 40.0);
+    const sy = Math.sin(cam3d.yaw), cy = Math.cos(cam3d.yaw);
+    const sp = Math.sin(cam3d.pitch), cp = Math.cos(cam3d.pitch);
+    const camPos = [
+      cam3d.target[0] + sy * cp * cam3d.dist,
+      cam3d.target[1] + sp * cam3d.dist,
+      cam3d.target[2] + cy * cp * cam3d.dist,
+    ];
+    const vp = mat4Mul(proj, mat4LookAt(camPos, cam3d.target, [0, 1, 0]));
 
-    function proj3(x, y, z) {
-      const dx = x - cam3d.target[0];
-      const dy = -(y - cam3d.target[1]);
-      const dz = z - cam3d.target[2];
-      // Yaw around Z
-      const rx = dx * cy - dy * sy;
-      const ry = dx * sy + dy * cy;
-      // Pitch
-      const py = ry * cp - dz * sp;
-      const pz = ry * sp + dz * cp;
-      const depth = cam3d.dist - py;
-      if (depth < 80) return null;
-      const sc = fov / depth;
-      return [w * 0.5 + rx * sc, h * 0.52 - pz * sc, depth];
+    function toClip(ux, uy, uz) {
+      const gx = (ux - WORLD_CENTER[0]) * WORLD_SCALE;
+      const gy = (uz - WORLD_CENTER[2]) * WORLD_SCALE;
+      const gz = (uy - WORLD_CENTER[1]) * WORLD_SCALE;
+      return [
+        vp[0] * gx + vp[4] * gy + vp[8] * gz + vp[12],
+        vp[1] * gx + vp[5] * gy + vp[9] * gz + vp[13],
+        vp[2] * gx + vp[6] * gy + vp[10] * gz + vp[14],
+        vp[3] * gx + vp[7] * gy + vp[11] * gz + vp[15],
+      ];
+    }
+
+    function proj3(ux, uy, uz) {
+      const c = toClip(ux, uy, uz);
+      if (c[3] <= 0.02) return null;
+      return [(c[0] / c[3] * 0.5 + 0.5) * w, (0.5 - c[1] / c[3] * 0.5) * h, c[3]];
+    }
+
+    function traceEdge(ux1, uy1, uz1, ux2, uy2, uz2) {
+      const NEAR = 0.02;
+      const a = toClip(ux1, uy1, uz1);
+      const b = toClip(ux2, uy2, uz2);
+      let ax = a[0], ay = a[1], aw = a[3];
+      let bx = b[0], by = b[1], bw = b[3];
+      if (aw < NEAR && bw < NEAR) return;
+      if (aw < NEAR) {
+        const t = (NEAR - aw) / (bw - aw);
+        ax += (bx - ax) * t;
+        ay += (by - ay) * t;
+        aw = NEAR;
+      } else if (bw < NEAR) {
+        const t = (NEAR - bw) / (aw - bw);
+        bx += (ax - bx) * t;
+        by += (ay - by) * t;
+        bw = NEAR;
+      }
+      ctx.moveTo((ax / aw * 0.5 + 0.5) * w, (0.5 - ay / aw * 0.5) * h);
+      ctx.lineTo((bx / bw * 0.5 + 0.5) * w, (0.5 - by / bw * 0.5) * h);
     }
 
     function draw3DTag(text, x, y, color, align = "center") {
@@ -387,7 +494,7 @@
       if (align === "center") bx = x - (tw + padX * 2) * 0.5;
       else if (align === "right") bx = x - (tw + padX * 2);
       bx = Math.max(10, Math.min(w - tw - padX * 2 - 10, bx));
-      const by = Math.max(50, Math.min(h - 54 - boxH, y - boxH * 0.5));
+      const by = Math.max(58, Math.min(h - 56 - boxH, y - boxH * 0.5));
       ctx.fillStyle = "rgba(5, 8, 14, 0.86)";
       ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
       ctx.lineWidth = 1;
@@ -404,30 +511,23 @@
 
     // 1. CityIntro skyline wireframe (above, Z = -800..+3700)
     if (showCity) {
-      ctx.strokeStyle = "rgba(125,155,195,0.18)";
+      // 1. CityIntro skyline wireframe (above, Z = -800..+3700)
+      ctx.strokeStyle = "rgba(125,155,195,0.20)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (const e of DATA.city_edges) {
-        const a = proj3(e[0], e[1], e[2]);
-        const b = proj3(e[3], e[4], e[5]);
-        if (a && b) {
-          ctx.moveTo(a[0], a[1]);
-          ctx.lineTo(b[0], b[1]);
-        }
+        traceEdge(e[0], e[1], e[2], e[3], e[4], e[5]);
       }
       ctx.stroke();
 
       // CityIntro 63-point camera spline ribbon
-      ctx.strokeStyle = "rgba(244,183,64,0.72)";
+      ctx.strokeStyle = "rgba(244,183,64,0.78)";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      let started = false;
-      for (const pt of DATA.city_spline) {
-        const p = proj3(pt[0], pt[1], pt[2]);
-        if (p) {
-          if (!started) { ctx.moveTo(p[0], p[1]); started = true; }
-          else ctx.lineTo(p[0], p[1]);
-        }
+      for (let i = 1; i < DATA.city_spline.length; i++) {
+        const a = DATA.city_spline[i - 1];
+        const b = DATA.city_spline[i];
+        traceEdge(a[0], a[1], a[2], b[0], b[1], b[2]);
       }
       ctx.stroke();
 
@@ -479,12 +579,10 @@
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (const e of DATA.dreary_edges) {
-        const a = proj3(e[0] - OFFSET[0], e[1] - OFFSET[1], e[2] - OFFSET[2]);
-        const b = proj3(e[3] - OFFSET[0], e[4] - OFFSET[1], e[5] - OFFSET[2]);
-        if (a && b) {
-          ctx.moveTo(a[0], a[1]);
-          ctx.lineTo(b[0], b[1]);
-        }
+        traceEdge(
+          e[0] - OFFSET[0], e[1] - OFFSET[1], e[2] - OFFSET[2],
+          e[3] - OFFSET[0], e[4] - OFFSET[1], e[5] - OFFSET[2]
+        );
       }
       ctx.stroke();
     }
@@ -541,8 +639,8 @@
       $("obsBreadcrumb").innerHTML = "True 1:1 Unreal World Space &nbsp;/&nbsp; 3D Observatory";
       $("obsFigNum").textContent = "3D";
       $("obsHintBadge").textContent = cam3d.tool === "pan"
-        ? "Hand Pan active · Drag to move · Right-drag to orbit · Scroll to zoom"
-        : "Drag to orbit · Right-drag or Shift+drag to pan · Scroll to zoom";
+        ? "Hand Pan · Drag to pan · Right-drag to orbit · Scroll zoom · WASD/QE"
+        : "Drag orbit · Right-drag or Shift+drag pan · Scroll zoom · WASD/QE";
       $("obsFootNote").innerHTML = 'Real unshifted <code>CityIntro.unr</code> coordinates: skyline at <code>Z = -800..+3700</code>, skybox at <code>Z = -2326</code>, and 52 ghost markers buried <code>-3,840 uu</code> below.';
     } else {
       $("obsBreadcrumb").innerHTML = "Retail CTF-Dreary (56) vs CityIntro (52)";
@@ -752,7 +850,10 @@
 
   // ==================== ANIMATION LOOP ====================
   function startMainLoop() {
-    function tick() {
+    let lastNow = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+      lastNow = now;
       let dirty = false;
       if (animPlaying && (mode === "top" || mode === "side")) {
         shiftU += animDir * 0.0085;
@@ -768,33 +869,62 @@
         updateShiftStatus();
         dirty = true;
       }
-      if (mode === "world3d" && cam3d.goal && !cam3d.dragging) {
-        const g = cam3d.goal;
-        const k = 0.16;
-        // Shortest-angle yaw interpolation
-        let dyaw = ((g.yaw - cam3d.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-        cam3d.yaw += dyaw * k;
-        cam3d.pitch += (g.pitch - cam3d.pitch) * k;
-        cam3d.dist += (g.dist - cam3d.dist) * k;
-        cam3d.target[0] += (g.target[0] - cam3d.target[0]) * k;
-        cam3d.target[1] += (g.target[1] - cam3d.target[1]) * k;
-        cam3d.target[2] += (g.target[2] - cam3d.target[2]) * k;
-        const done =
-          Math.abs(dyaw) < 0.002 &&
-          Math.abs(g.pitch - cam3d.pitch) < 0.002 &&
-          Math.abs(g.dist - cam3d.dist) < 12 &&
-          Math.hypot(g.target[0] - cam3d.target[0], g.target[1] - cam3d.target[1], g.target[2] - cam3d.target[2]) < 12;
-        if (done) {
-          cam3d.yaw = g.yaw;
-          cam3d.pitch = g.pitch;
-          cam3d.dist = g.dist;
-          cam3d.target = [...g.target];
-          cam3d.goal = null;
+      if (mode === "world3d") {
+        if (cam3d.goal && !cam3d.dragging) {
+          const g = cam3d.goal;
+          const k = 0.16;
+          let dyaw = ((g.yaw - cam3d.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+          cam3d.yaw += dyaw * k;
+          cam3d.pitch += (g.pitch - cam3d.pitch) * k;
+          cam3d.dist += (g.dist - cam3d.dist) * k;
+          cam3d.target[0] += (g.target[0] - cam3d.target[0]) * k;
+          cam3d.target[1] += (g.target[1] - cam3d.target[1]) * k;
+          cam3d.target[2] += (g.target[2] - cam3d.target[2]) * k;
+          const done =
+            Math.abs(dyaw) < 0.002 &&
+            Math.abs(g.pitch - cam3d.pitch) < 0.002 &&
+            Math.abs(g.dist - cam3d.dist) < 0.003 &&
+            Math.hypot(g.target[0] - cam3d.target[0], g.target[1] - cam3d.target[1], g.target[2] - cam3d.target[2]) < 0.003;
+          if (done) {
+            cam3d.yaw = g.yaw;
+            cam3d.pitch = g.pitch;
+            cam3d.dist = g.dist;
+            cam3d.target = [...g.target];
+            cam3d.goal = null;
+          }
+          dirty = true;
+        } else if (cam3d.keys.size > 0) {
+          // Exact Map-Atlas WASD / Arrows / Q-E fly step
+          const speed = Math.max(0.24, cam3d.dist * 0.72) * dt;
+          const sy = Math.sin(cam3d.yaw), cy = Math.cos(cam3d.yaw);
+          const sp = Math.sin(cam3d.pitch), cp = Math.cos(cam3d.pitch);
+          const fx = -sy * cp, fy = -sp, fz = -cy * cp;
+          const rx = cy, rz = -sy;
+          if (cam3d.keys.has("w") || cam3d.keys.has("arrowup")) {
+            cam3d.target[0] += fx * speed;
+            cam3d.target[1] += fy * speed;
+            cam3d.target[2] += fz * speed;
+          }
+          if (cam3d.keys.has("s") || cam3d.keys.has("arrowdown")) {
+            cam3d.target[0] -= fx * speed;
+            cam3d.target[1] -= fy * speed;
+            cam3d.target[2] -= fz * speed;
+          }
+          if (cam3d.keys.has("d") || cam3d.keys.has("arrowright")) {
+            cam3d.target[0] += rx * speed;
+            cam3d.target[2] += rz * speed;
+          }
+          if (cam3d.keys.has("a") || cam3d.keys.has("arrowleft")) {
+            cam3d.target[0] -= rx * speed;
+            cam3d.target[2] -= rz * speed;
+          }
+          if (cam3d.keys.has("e")) cam3d.target[1] += speed;
+          if (cam3d.keys.has("q")) cam3d.target[1] -= speed;
+          dirty = true;
+        } else if ($("chkOrbit3d").checked && !cam3d.dragging) {
+          cam3d.yaw += dt * 0.18;
+          dirty = true;
         }
-        dirty = true;
-      } else if (mode === "world3d" && $("chkOrbit3d").checked && !cam3d.dragging) {
-        cam3d.yaw += 0.0032;
-        dirty = true;
       }
       if (dirty) drawObservatory();
       requestAnimationFrame(tick);
@@ -858,12 +988,12 @@
       }
     });
 
-    // 3D camera presets (smooth animated transitions) + Orbit/Pan tool + Zoom buttons
+    // 3D camera presets (normalized GL coords matching map-atlas/map3d.js)
     const CAM_PRESETS = {
-      dual: { yaw: -0.78, pitch: 0.42, dist: 15800, target: [500, -4800, -1450] },
-      city: { yaw: -0.68, pitch: 0.24, dist: 9400, target: [2600, 500, 1250] },
-      void: { yaw: -1.56, pitch: 0.48, dist: 8600, target: [-1472, -8950, -3700] },
-      top3d: { yaw: -1.57, pitch: 1.46, dist: 17500, target: [400, -5200, -1800] },
+      dual: { yaw: -0.62, pitch: 0.42, dist: 2.75, target: worldToGl(500, -4500, -1100) },
+      city: { yaw: -0.58, pitch: 0.28, dist: 1.25, target: worldToGl(2600, 500, 1250) },
+      void: { yaw: -1.56, pitch: 0.48, dist: 1.15, target: worldToGl(-1472, -8950, -3700) },
+      top3d: { yaw: -1.57, pitch: 1.48, dist: 2.45, target: worldToGl(400, -5200, -1800) },
     };
     document.querySelectorAll(".preset-btn[data-cam]").forEach((b) => {
       b.addEventListener("click", () => {
@@ -886,37 +1016,39 @@
     $("btnToolPan").addEventListener("click", () => set3DTool("pan"));
     $("btnZoomIn").addEventListener("click", () => {
       cam3d.goal = null;
-      cam3d.dist = Math.max(900, cam3d.dist * 0.78);
+      $("chkOrbit3d").checked = false;
+      cam3d.zoom(1.28);
       drawObservatory();
     });
     $("btnZoomOut").addEventListener("click", () => {
       cam3d.goal = null;
-      cam3d.dist = Math.min(34000, cam3d.dist * 1.28);
+      $("chkOrbit3d").checked = false;
+      cam3d.zoom(1 / 1.28);
       drawObservatory();
     });
 
-    // Screen-space 1:1 camera pan along exact camera Right & Up axes
-    function panCamera3D(mouseDx, mouseDy) {
-      const cv = $("obsCanvas");
-      const w = cv.clientWidth || 1000;
-      const h = cv.clientHeight || 480;
-      const fov = Math.min(w, h) * 0.92;
-      const scale = cam3d.dist / fov;
-      const cy = Math.cos(cam3d.yaw), sy = Math.sin(cam3d.yaw);
-      const cp = Math.cos(cam3d.pitch), sp = Math.sin(cam3d.pitch);
+    // Keyboard WASD / Arrows / Q-E fly & R reset (exact Map Atlas bindings)
+    const FLY_KEYS = new Set(["w", "a", "s", "d", "q", "e", "arrowup", "arrowdown", "arrowleft", "arrowright"]);
+    window.addEventListener("keydown", (e) => {
+      if (mode !== "world3d") return;
+      if (e.target && e.target.matches && e.target.matches("input, select, textarea")) return;
+      const k = e.key.toLowerCase();
+      if (FLY_KEYS.has(k)) {
+        if (k.startsWith("arrow")) e.preventDefault();
+        cam3d.goal = null;
+        $("chkOrbit3d").checked = false;
+        cam3d.keys.add(k);
+        return;
+      }
+      if (k === "r") {
+        const p = CAM_PRESETS.dual;
+        cam3d.goal = { yaw: p.yaw, pitch: p.pitch, dist: p.dist, target: [...p.target] };
+      }
+    });
+    window.addEventListener("keyup", (e) => cam3d.keys.delete(e.key.toLowerCase()));
+    window.addEventListener("blur", () => cam3d.keys.clear());
 
-      // Drag right -> world moves right; Drag down -> world moves down (pulls upper city into view!)
-      cam3d.target[0] += (-mouseDx * cy + mouseDy * sy * sp) * scale;
-      cam3d.target[1] += (-mouseDx * sy - mouseDy * cy * sp) * scale;
-      cam3d.target[2] += (mouseDy * cp) * scale;
-
-      // Soft world bounds so the user can never pan into infinity
-      cam3d.target[0] = Math.max(-14000, Math.min(18000, cam3d.target[0]));
-      cam3d.target[1] = Math.max(-22000, Math.min(14000, cam3d.target[1]));
-      cam3d.target[2] = Math.max(-9000, Math.min(9000, cam3d.target[2]));
-    }
-
-    // Canvas pointer interaction (click/hover markers + 3D orbit/pan/pinch/wheel)
+    // Canvas pointer interaction (exact Map Atlas orbit / pan / pinch / wheel feel)
     const cv = $("obsCanvas");
     const tip = $("obsTooltip");
 
@@ -946,19 +1078,16 @@
           cam3d.lastPinchMid = { x: (pts[0].x + pts[1].x) * 0.5, y: (pts[0].y + pts[1].y) * 0.5 };
           cam3d.dragMode = "pan";
         } else {
-          // Right-click, middle-click, Shift+click, or Pan tool => Pan; Right-click in Pan tool => Orbit
           const isAltButton = ev.button === 1 || ev.button === 2 || ev.shiftKey;
-          if (cam3d.tool === "pan") {
-            cam3d.dragMode = isAltButton ? "orbit" : "pan";
-          } else {
-            cam3d.dragMode = isAltButton ? "pan" : "orbit";
-          }
+          cam3d.dragMode = cam3d.tool === "pan"
+            ? (isAltButton ? "orbit" : "pan")
+            : (isAltButton ? "pan" : "orbit");
           cam3d.lastX = ev.clientX;
           cam3d.lastY = ev.clientY;
         }
         cam3d.dragging = true;
         cam3d.moved = false;
-        cv.setPointerCapture(ev.pointerId);
+        try { cv.setPointerCapture(ev.pointerId); } catch {}
         return;
       }
       const { best } = findNearestHit(ev);
@@ -975,10 +1104,10 @@
           const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
           const mid = { x: (pts[0].x + pts[1].x) * 0.5, y: (pts[0].y + pts[1].y) * 0.5 };
           if (cam3d.lastPinchDist > 10 && dist > 10) {
-            cam3d.dist = Math.max(900, Math.min(34000, cam3d.dist * (cam3d.lastPinchDist / dist)));
+            cam3d.zoom(dist / cam3d.lastPinchDist);
           }
           if (cam3d.lastPinchMid) {
-            panCamera3D(mid.x - cam3d.lastPinchMid.x, mid.y - cam3d.lastPinchMid.y);
+            cam3d.pan(mid.x - cam3d.lastPinchMid.x, mid.y - cam3d.lastPinchMid.y);
           }
           cam3d.lastPinchDist = dist;
           cam3d.lastPinchMid = mid;
@@ -998,12 +1127,8 @@
           $("chkOrbit3d").checked = false;
         }
 
-        if (cam3d.dragMode === "pan") {
-          panCamera3D(dx, dy);
-        } else {
-          cam3d.yaw += dx * 0.007;
-          cam3d.pitch = Math.max(-1.45, Math.min(1.48, cam3d.pitch + dy * 0.0065));
-        }
+        if (cam3d.dragMode === "pan") cam3d.pan(dx, dy);
+        else cam3d.orbit(dx, dy);
         drawObservatory();
         tip.hidden = true;
         return;
@@ -1055,8 +1180,8 @@
       ev.preventDefault();
       cam3d.goal = null;
       $("chkOrbit3d").checked = false;
-      const factor = Math.exp(ev.deltaY * 0.0012);
-      cam3d.dist = Math.max(900, Math.min(34000, cam3d.dist * factor));
+      const factor = ev.deltaY < 0 ? 1.14 : 1 / 1.14;
+      cam3d.zoom(factor);
       drawObservatory();
     }, { passive: false });
 
