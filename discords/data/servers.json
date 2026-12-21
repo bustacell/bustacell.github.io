@@ -1,6 +1,6 @@
 {
   "verifiedAt": "2026-12-21T05:56:44Z",
-  "serverCount": 36,
+  "serverCount": 37,
   "servers": [
     {
       "slug": "oldunreal",
@@ -1076,6 +1076,35 @@
       "website": "https://www.teamfbi.org/",
       "summary": "Active UT99 MonsterHunt (MH), custom weapon/mutator, and DeathMatch community running curated servers with live stats and custom map rotations.",
       "bestFor": "Co-op UT99 MonsterHunt (MH) & custom weapon servers",
+      "officialDesc": ""
+    },
+    {
+      "slug": "liandri-central-core",
+      "name": "Liandri Central Core",
+      "guildId": "1256921737409335347",
+      "inviteCode": "HBRvnUkz85",
+      "inviteUrl": "https://discord.gg/HBRvnUkz85",
+      "permanent": true,
+      "members": 6,
+      "online": 0,
+      "icon": "img/icons/liandri-central-core.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
+      "category": "core",
+      "region": "Global",
+      "featured": false,
+      "franchiseWide": false,
+      "modes": [
+        "Resources",
+        "Guides",
+        "Mutators",
+        "Streams & VODs"
+      ],
+      "website": "https://www.liandri-central-core.com/",
+      "summary": "Companion Discord for Liandri Central Core — a curated UT99 resource hub cataloguing patches, mutators, server tools, tutorials, live Twitch streams, and tournament VODs.",
+      "bestFor": "UT99 resource suggestions, guides & Liandri Central Core updates",
       "officialDesc": ""
     }
   ]

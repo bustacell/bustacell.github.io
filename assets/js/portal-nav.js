@@ -142,10 +142,10 @@
 
       <div class="snav-group">
         <span class="snav-section-label">Community &amp; Features</span>
-        <a class="snav-link${CURRENT === "discords" ? " is-active" : ""}" href="${M("discords/")}" data-tooltip="Unreal &amp; UT Discords (36)" style="--item-accent:#6c7aff"${CURRENT === "discords" ? ' aria-current="page"' : ""}>
+        <a class="snav-link${CURRENT === "discords" ? " is-active" : ""}" href="${M("discords/")}" data-tooltip="Unreal &amp; UT Discords (37)" style="--item-accent:#6c7aff"${CURRENT === "discords" ? ' aria-current="page"' : ""}>
           <span class="snav-ico">${ICONS.discords}</span>
           <span class="snav-label">Unreal Discords</span>
-          <span class="snav-meta">36</span>
+          <span class="snav-meta">37</span>
         </a>
         <a class="snav-link${CURRENT === "50-caps" ? " is-active" : ""}" href="${M("50-caps-one-race/")}" data-tooltip="50 Caps, One Race" style="--item-accent:#ff5a48"${CURRENT === "50-caps" ? ' aria-current="page"' : ""}>
           <span class="snav-ico">${ICONS.race}</span>
