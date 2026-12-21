@@ -87,7 +87,6 @@ code {
   font-size: 16px;
   letter-spacing: 0.09em;
 }
-.brand-emblem { width: 24px; height: 24px; flex-shrink: 0; }
 .brand-sep { color: var(--copper); }
 
 .nav-links {
