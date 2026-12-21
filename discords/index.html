@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UT99 Discord Directory — 20 Verified Unreal Tournament (1999) Servers</title>
-  <meta name="description" content="Curated, live-verified directory of 20 active Unreal Tournament 1999 (UT99) Discord communities: OldUnreal, UT99.org, PassionateGaming, PlayUnreal, Unreal Arena, NA Pugs, BunnyTrack, Siege, Assault, Gibblets, and more.">
+  <title>UT99 Discord Directory — 20 Live-Verified Unreal Tournament (1999) Servers</title>
+  <meta name="description" content="Curated, live-refreshed directory of 20 active Unreal Tournament 1999 (UT99) Discord communities: OldUnreal, UT99.org, PassionateGaming, PlayUnreal, Unreal Arena, NA Pugs, BunnyTrack, Siege, Assault, Gibblets, and more.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="UT99 Discord Directory — Where Unreal Tournament 1999 Still Plays">
   <meta property="og:description" content="20 verified, permanent-invite UT99 Discord communities across Core/v469, Competitive PUGs, BunnyTrack, Siege, Assault, MonsterHunt, Casual Frag Nights, and Regional hubs.">
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css?v=4">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
   <link rel="stylesheet" href="../assets/css/portal-nav.css?v=8">
 </head>
 <body data-portal-page="discords" data-portal-root="../">
@@ -31,7 +31,7 @@
   <header class="topbar" id="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#top">
-        <span class="brand-pulse" aria-hidden="true"></span>
+        <span class="brand-pulse" id="brandPulseDot" aria-hidden="true"></span>
         <span class="brand-title">UT99 <span class="brand-sep">/</span> DISCORDS</span>
       </a>
       <nav class="nav-links" aria-label="Page sections">
@@ -43,107 +43,167 @@
         <button type="button" class="snav-mobile-btn" data-pnav-open aria-label="Open navigation menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg></button>
         <button class="btn btn-blurple btn-sm" id="btnLivePulse" type="button" title="Refresh live online &amp; member counts directly from Discord">
           <span class="pulse-ico" aria-hidden="true">↻</span>
-          <span id="livePulseLabel">Live Pulse</span>
+          <span id="livePulseLabel">Refresh Live</span>
         </button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- ==================== HERO ==================== -->
+    <!-- ==================== HERO COMMAND DECK ==================== -->
     <section class="hero">
       <div class="hero-backdrop" aria-hidden="true">
         <div class="hero-grid"></div>
         <div class="hero-glow hero-glow-blurple"></div>
         <div class="hero-glow hero-glow-gold"></div>
+        <div class="hero-glow hero-glow-emerald"></div>
       </div>
 
       <div class="wrap hero-inner">
-        <div class="hero-eyebrow">
-          <span class="pill-live"><span class="live-dot" aria-hidden="true"></span>ALL INVITES VERIFIED LIVE</span>
-          <span class="eyebrow-text" id="verifiedStamp">PERMANENT INVITES · ZERO DEAD LINKS</span>
+        <div class="hero-deck">
+          <!-- Left: Editorial Intro -->
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="pill-live" id="heroLivePill">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="heroLivePillText">AUTO-SYNCING LIVE COUNTS</span>
+              </span>
+              <span class="eyebrow-text" id="verifiedStamp">20 PERMANENT INVITES · ZERO DEAD LINKS</span>
+            </div>
+
+            <h1 class="hero-title">
+              WHERE UT99<br>
+              <span class="title-accent">STILL PLAYS.</span>
+            </h1>
+
+            <p class="hero-lead">
+              Every major <strong>Unreal Tournament (1999)</strong> Discord community in one live-monitored directory — from the official <strong>OldUnreal v469</strong> patch devs and <strong>UT99.org</strong> mappers to daily EU/NA/SA Pick-Up Games, BunnyTrack speedrunners, Siege builders, Assault leagues, and weekly frag nights.
+            </p>
+
+            <div class="hero-cta-row">
+              <a class="btn btn-blurple btn-md" href="#directory">Browse All 20 Servers ↓</a>
+              <a class="btn btn-ghost btn-md" href="#quick-start">Find Your Niche</a>
+            </div>
+          </div>
+
+          <!-- Right: Live Telemetry Card -->
+          <aside class="telemetry-card" aria-label="Live Discord activity summary">
+            <div class="tel-head">
+              <span class="tel-kicker">
+                <span class="tel-beacon" id="telBeacon" aria-hidden="true"></span>
+                <span id="statOnlineLabel">Online Right Now</span>
+              </span>
+              <span class="tel-sync-tag" id="statPulseState">Loading…</span>
+            </div>
+
+            <div class="tel-hero-num">
+              <div class="tel-online-val" id="statOnline">—</div>
+              <div class="tel-online-split" id="statOnlineSplit">Across 20 verified communities</div>
+            </div>
+
+            <!-- Live Category Activity Distribution Bar -->
+            <div class="tel-mix" aria-label="Online share by category">
+              <div class="tel-mix-bar" id="catMixBar" role="img" aria-label="Category online share distribution"></div>
+              <div class="tel-mix-legend" id="catMixLegend"></div>
+            </div>
+
+            <div class="tel-kpis">
+              <div class="tel-kpi">
+                <span class="tel-kpi-label">UT99 Members</span>
+                <strong class="tel-kpi-val is-gold" id="statUtMembers">—</strong>
+                <span class="tel-kpi-sub" id="statFranchiseNote">+84.3k franchise hub</span>
+              </div>
+              <div class="tel-kpi">
+                <span class="tel-kpi-label">Verified Hubs</span>
+                <strong class="tel-kpi-val is-blurple" id="statServers">20</strong>
+                <span class="tel-kpi-sub">100% permanent invites</span>
+              </div>
+              <div class="tel-kpi">
+                <span class="tel-kpi-label">Regions</span>
+                <strong class="tel-kpi-val">5</strong>
+                <span class="tel-kpi-sub">Global · EU · NA/SA · OCE · DE</span>
+              </div>
+            </div>
+          </aside>
         </div>
 
-        <h1 class="hero-title">
-          WHERE UT99<br>
-          <span class="title-accent">STILL PLAYS.</span>
-        </h1>
-
-        <p class="hero-lead">
-          Every major <strong>Unreal Tournament (1999)</strong> Discord community in one filterable directory — from the official <strong>OldUnreal v469</strong> patch devs and <strong>UT99.org</strong> mappers to daily EU/NA/SA Pick-Up Games, BunnyTrack speedrunners, Siege builders, Assault leagues, and casual weekly frag nights.
-        </p>
-
-        <div class="hero-stats" aria-label="Directory summary">
-          <div class="stat-tile">
-            <div class="stat-label">Verified Servers</div>
-            <div class="stat-val stat-blurple" id="statServers">20</div>
-            <div class="stat-sub">100% permanent invites</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-label">UT99 Community</div>
-            <div class="stat-val stat-gold" id="statUtMembers">—</div>
-            <div class="stat-sub" id="statFranchiseNote">+84.3k franchise hub</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-label" id="statOnlineLabel">Online (Snapshot)</div>
-            <div class="stat-val stat-green" id="statOnline">—</div>
-            <div class="stat-sub" id="statPulseState">Verified snapshot</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-label">Regions Covered</div>
-            <div class="stat-val">5</div>
-            <div class="stat-sub">Global · EU · NA/SA · OCE · DE</div>
-          </div>
+        <!-- Live Busiest Dedicated UT99 Hubs Strip -->
+        <div class="active-strip" id="activeStrip" aria-label="Most active dedicated UT99 servers right now">
+          <span class="active-strip-label">
+            <span class="live-dot-sm" aria-hidden="true"></span>
+            BUSIEST UT99 HUBS
+          </span>
+          <div class="active-strip-items" id="activeStripItems"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== QUICK START ==================== -->
+    <!-- ==================== QUICK START MISSION PICKER ==================== -->
     <section class="section-sm" id="quick-start" aria-labelledby="qsHeading">
       <div class="wrap">
         <div class="section-head compact">
           <div>
             <p class="kicker">START HERE · PICK YOUR MISSION</p>
-            <h2 id="qsHeading">New or Returning? Jump Straight In</h2>
+            <h2 id="qsHeading">Jump Straight Into the Right Room</h2>
           </div>
           <span class="qs-hint">Click any path to filter the directory below</span>
         </div>
 
         <div class="qs-grid">
           <button type="button" class="qs-card" data-preset="core" style="--qs-accent: var(--cyan)">
-            <span class="qs-icon" aria-hidden="true">🛠️</span>
+            <span class="qs-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </span>
             <span class="qs-body">
               <strong>Install, Patch &amp; Mod UT99</strong>
               <span>Get the OldUnreal v469 patch, modern renderers, UnrealEd tips &amp; custom maps.</span>
             </span>
-            <span class="qs-go">Filter →</span>
+            <span class="qs-foot-row">
+              <span class="qs-live-count" data-preset-online="core"></span>
+              <span class="qs-go">Filter →</span>
+            </span>
           </button>
 
           <button type="button" class="qs-card" data-preset="competitive" style="--qs-accent: var(--gold)">
-            <span class="qs-icon" aria-hidden="true">⚡</span>
+            <span class="qs-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
             <span class="qs-body">
               <strong>Play Competitive PUGs &amp; Cups</strong>
               <span>Daily iCTF, NWCTF, TDM, Sniper &amp; Duel pick-up games across EU, NA &amp; SA.</span>
             </span>
-            <span class="qs-go">Filter →</span>
+            <span class="qs-foot-row">
+              <span class="qs-live-count" data-preset-online="competitive"></span>
+              <span class="qs-go">Filter →</span>
+            </span>
           </button>
 
-          <button type="button" class="qs-card" data-preset="modes" style="--qs-accent: var(--blurple)">
-            <span class="qs-icon" aria-hidden="true">🐰</span>
+          <button type="button" class="qs-card" data-preset="modes" style="--qs-accent: var(--violet)">
+            <span class="qs-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="2.5"/></svg>
+            </span>
             <span class="qs-body">
               <strong>BunnyTrack, Siege, Assault &amp; MH</strong>
               <span>Dedicated specialist hubs for BT parkour, Siege warfare, Assault &amp; co-op.</span>
             </span>
-            <span class="qs-go">Filter →</span>
+            <span class="qs-foot-row">
+              <span class="qs-live-count" data-preset-online="modes"></span>
+              <span class="qs-go">Filter →</span>
+            </span>
           </button>
 
           <button type="button" class="qs-card" data-preset="casual" style="--qs-accent: var(--green)">
-            <span class="qs-icon" aria-hidden="true">🍻</span>
+            <span class="qs-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
             <span class="qs-body">
               <strong>Casual Frag Nights &amp; Welcome Hubs</strong>
               <span>Relaxed weekly public games, Low-Grav InstaGib &amp; friendly starter servers.</span>
             </span>
-            <span class="qs-go">Filter →</span>
+            <span class="qs-foot-row">
+              <span class="qs-live-count" data-preset-online="casual"></span>
+              <span class="qs-go">Filter →</span>
+            </span>
           </button>
         </div>
       </div>
@@ -163,7 +223,7 @@
           </div>
         </div>
 
-        <!-- Sticky Controls -->
+        <!-- Controls Deck -->
         <div class="controls-panel" id="controlsPanel">
           <div class="controls-top">
             <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Filter by category">
@@ -179,34 +239,54 @@
               <div class="search-wrap">
                 <svg class="search-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                 <input type="search" id="searchInput" placeholder="Search servers, modes (iCTF, BT, Siege, v469)…" aria-label="Search UT99 Discord servers">
-                <kbd class="search-kbd" aria-hidden="true">/</kbd>
+                <button type="button" class="search-clear" id="btnClearSearch" aria-label="Clear search" hidden>✕</button>
+                <kbd class="search-kbd" id="searchKbd" aria-hidden="true">/</kbd>
               </div>
               <select id="sortSelect" aria-label="Sort servers">
                 <option value="featured">Sort: Featured &amp; Active</option>
                 <option value="online">Sort: Most Online Now</option>
                 <option value="members">Sort: Most Members</option>
+                <option value="ratio">Sort: Highest Activity %</option>
                 <option value="name">Sort: A → Z</option>
               </select>
             </div>
           </div>
 
           <div class="controls-bottom">
-            <span class="filter-label">REGION</span>
-            <div class="region-pills" id="regionPills" role="group" aria-label="Filter by region">
-              <button type="button" class="reg-pill active" data-region="all">All Regions</button>
-              <button type="button" class="reg-pill" data-region="Global">Global</button>
-              <button type="button" class="reg-pill" data-region="EU">Europe</button>
-              <button type="button" class="reg-pill" data-region="NA">NA / SA</button>
-              <button type="button" class="reg-pill" data-region="OCE">Oceania</button>
-              <button type="button" class="reg-pill" data-region="DACH">DACH (DE)</button>
+            <div class="controls-bottom-left">
+              <span class="filter-label">REGION</span>
+              <div class="region-pills" id="regionPills" role="group" aria-label="Filter by region">
+                <button type="button" class="reg-pill active" data-region="all">All Regions</button>
+                <button type="button" class="reg-pill" data-region="Global">Global</button>
+                <button type="button" class="reg-pill" data-region="EU">Europe</button>
+                <button type="button" class="reg-pill" data-region="NA">NA / SA</button>
+                <button type="button" class="reg-pill" data-region="OCE">Oceania</button>
+                <button type="button" class="reg-pill" data-region="DACH">DACH (DE)</button>
+              </div>
+            </div>
+
+            <div class="view-toggle" role="group" aria-label="Directory layout">
+              <button type="button" class="view-btn active" data-view="cards" aria-pressed="true" title="Card view">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="2" width="5.5" height="5" rx="1"/><rect x="9" y="2" width="5.5" height="5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5" rx="1"/><rect x="9" y="9" width="5.5" height="5" rx="1"/></svg>
+                Cards
+              </button>
+              <button type="button" class="view-btn" data-view="compact" aria-pressed="false" title="Compact list view">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+                Compact
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- Live Pulse Status Banner (shown during / after live check) -->
-        <div class="pulse-bar" id="pulseBar" hidden>
-          <span class="pulse-bar-dot" aria-hidden="true"></span>
-          <span id="pulseBarText">Checking live Discord counts…</span>
+        <!-- Subtle Live Sync Progress Banner -->
+        <div class="pulse-bar" id="pulseBar" hidden aria-live="polite">
+          <div class="pulse-bar-row">
+            <span class="pulse-bar-dot" aria-hidden="true"></span>
+            <span id="pulseBarText">Syncing live Discord counts…</span>
+          </div>
+          <div class="pulse-progress" aria-hidden="true">
+            <div class="pulse-progress-fill" id="pulseProgressFill"></div>
+          </div>
         </div>
 
         <!-- Server Cards Grid -->
@@ -282,14 +362,14 @@
     <div class="wrap footer-inner">
       <div class="footer-left">
         <span class="footer-brand">UT99 <span class="brand-sep">/</span> DISCORD DIRECTORY</span>
-        <span class="footer-meta">Curated by bustacell · Invite metadata verified against Discord's public API · Fan community directory, not affiliated with Epic Games or Discord.</span>
+        <span class="footer-meta">Curated by bustacell · Live presence refreshed automatically via Discord's public Invite API · Fan community directory, not affiliated with Epic Games or Discord.</span>
       </div>
       <div class="footer-right">
-        <a class="btn btn-ghost btn-sm" href="../">← UT99 AI Toolkit</a>
+        <a class="btn btn-ghost btn-sm" href="../">← Six Eras Home</a>
+        <a class="btn btn-ghost btn-sm" href="../toolkit/">AI Toolkits</a>
         <a class="btn btn-ghost btn-sm" href="../map-atlas/">Map Atlas</a>
         <a class="btn btn-ghost btn-sm" href="../50-caps-one-race/">50 Caps</a>
-        <a class="btn btn-ghost btn-sm" href="https://unreal-observatory.github.io/bots/" target="_blank" rel="noopener">Bot Lab ↗</a>
-        <a class="btn btn-ghost btn-sm" href="https://unreal-observatory.github.io/sounds/" target="_blank" rel="noopener">Audio Lab ↗</a>
+        <a class="btn btn-ghost btn-sm" href="https://unreal-observatory.github.io/" target="_blank" rel="noopener">Observatory ↗</a>
         <a class="btn btn-ghost btn-sm" href="#top">Back to top ↑</a>
       </div>
     </div>
@@ -297,7 +377,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=3" defer></script>
   <script src="../assets/js/portal-nav.js?v=14" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
