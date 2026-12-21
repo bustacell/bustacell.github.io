@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /insights/
-Disallow: /youtube/
 
 Sitemap: https://bustacell.github.io/sitemap.xml
