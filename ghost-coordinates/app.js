@@ -13,15 +13,22 @@
   let animPlaying = false;
   let animDir = 1;
 
-  // 3D World Space camera state
+  // 3D World Space camera state (full orbit + screen-space pan + zoom + smooth preset flight)
   const cam3d = {
     yaw: -0.78,
     pitch: 0.42,
     dist: 15800,
     target: [500, -4800, -1450],
+    tool: "orbit", // "orbit" | "pan" (Right-drag / Middle-drag / Shift+drag ALWAYS pans!)
+    dragMode: null, // null | "orbit" | "pan"
     dragging: false,
+    moved: false,
     lastX: 0,
     lastY: 0,
+    pointers: new Map(),
+    lastPinchDist: 0,
+    lastPinchMid: null,
+    goal: null, // smooth animated preset target
   };
 
   // Screen-space hit cache for clicking/hovering markers on canvas
@@ -366,7 +373,7 @@
       const py = ry * cp - dz * sp;
       const pz = ry * sp + dz * cp;
       const depth = cam3d.dist - py;
-      if (depth < 200) return null;
+      if (depth < 80) return null;
       const sc = fov / depth;
       return [w * 0.5 + rx * sc, h * 0.52 - pz * sc, depth];
     }
@@ -533,7 +540,9 @@
     } else if (mode === "world3d") {
       $("obsBreadcrumb").innerHTML = "True 1:1 Unreal World Space &nbsp;/&nbsp; 3D Observatory";
       $("obsFigNum").textContent = "3D";
-      $("obsHintBadge").textContent = "Drag to orbit · Scroll to zoom";
+      $("obsHintBadge").textContent = cam3d.tool === "pan"
+        ? "Hand Pan active · Drag to move · Right-drag to orbit · Scroll to zoom"
+        : "Drag to orbit · Right-drag or Shift+drag to pan · Scroll to zoom";
       $("obsFootNote").innerHTML = 'Real unshifted <code>CityIntro.unr</code> coordinates: skyline at <code>Z = -800..+3700</code>, skybox at <code>Z = -2326</code>, and 52 ghost markers buried <code>-3,840 uu</code> below.';
     } else {
       $("obsBreadcrumb").innerHTML = "Retail CTF-Dreary (56) vs CityIntro (52)";
@@ -759,8 +768,32 @@
         updateShiftStatus();
         dirty = true;
       }
-      if (mode === "world3d" && $("chkOrbit3d").checked && !cam3d.dragging) {
-        cam3d.yaw += 0.0035;
+      if (mode === "world3d" && cam3d.goal && !cam3d.dragging) {
+        const g = cam3d.goal;
+        const k = 0.16;
+        // Shortest-angle yaw interpolation
+        let dyaw = ((g.yaw - cam3d.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+        cam3d.yaw += dyaw * k;
+        cam3d.pitch += (g.pitch - cam3d.pitch) * k;
+        cam3d.dist += (g.dist - cam3d.dist) * k;
+        cam3d.target[0] += (g.target[0] - cam3d.target[0]) * k;
+        cam3d.target[1] += (g.target[1] - cam3d.target[1]) * k;
+        cam3d.target[2] += (g.target[2] - cam3d.target[2]) * k;
+        const done =
+          Math.abs(dyaw) < 0.002 &&
+          Math.abs(g.pitch - cam3d.pitch) < 0.002 &&
+          Math.abs(g.dist - cam3d.dist) < 12 &&
+          Math.hypot(g.target[0] - cam3d.target[0], g.target[1] - cam3d.target[1], g.target[2] - cam3d.target[2]) < 12;
+        if (done) {
+          cam3d.yaw = g.yaw;
+          cam3d.pitch = g.pitch;
+          cam3d.dist = g.dist;
+          cam3d.target = [...g.target];
+          cam3d.goal = null;
+        }
+        dirty = true;
+      } else if (mode === "world3d" && $("chkOrbit3d").checked && !cam3d.dragging) {
+        cam3d.yaw += 0.0032;
         dirty = true;
       }
       if (dirty) drawObservatory();
@@ -825,26 +858,65 @@
       }
     });
 
-    // 3D camera presets
+    // 3D camera presets (smooth animated transitions) + Orbit/Pan tool + Zoom buttons
     const CAM_PRESETS = {
       dual: { yaw: -0.78, pitch: 0.42, dist: 15800, target: [500, -4800, -1450] },
-      void: { yaw: -1.56, pitch: 0.48, dist: 10200, target: [-1472, -8950, -3700] },
-      top3d: { yaw: -1.57, pitch: 1.48, dist: 17500, target: [400, -5200, -1800] },
+      city: { yaw: -0.68, pitch: 0.24, dist: 9400, target: [2600, 500, 1250] },
+      void: { yaw: -1.56, pitch: 0.48, dist: 8600, target: [-1472, -8950, -3700] },
+      top3d: { yaw: -1.57, pitch: 1.46, dist: 17500, target: [400, -5200, -1800] },
     };
-    document.querySelectorAll(".preset-btn").forEach((b) => {
+    document.querySelectorAll(".preset-btn[data-cam]").forEach((b) => {
       b.addEventListener("click", () => {
         const p = CAM_PRESETS[b.dataset.cam];
         if (!p) return;
-        cam3d.yaw = p.yaw;
-        cam3d.pitch = p.pitch;
-        cam3d.dist = p.dist;
-        cam3d.target = [...p.target];
-        document.querySelectorAll(".preset-btn").forEach((x) => x.classList.toggle("is-active", x === b));
-        drawObservatory();
+        $("chkOrbit3d").checked = false;
+        cam3d.goal = { yaw: p.yaw, pitch: p.pitch, dist: p.dist, target: [...p.target] };
+        document.querySelectorAll(".preset-btn[data-cam]").forEach((x) => x.classList.toggle("is-active", x === b));
       });
     });
 
-    // Canvas pointer interaction (click/hover markers + 3D drag orbit + wheel zoom)
+    function set3DTool(tool) {
+      cam3d.tool = tool;
+      $("btnToolOrbit").classList.toggle("is-active", tool === "orbit");
+      $("btnToolPan").classList.toggle("is-active", tool === "pan");
+      $("obsCanvas").classList.toggle("is-pan", tool === "pan");
+      if (mode === "world3d") updateModeChrome();
+    }
+    $("btnToolOrbit").addEventListener("click", () => set3DTool("orbit"));
+    $("btnToolPan").addEventListener("click", () => set3DTool("pan"));
+    $("btnZoomIn").addEventListener("click", () => {
+      cam3d.goal = null;
+      cam3d.dist = Math.max(900, cam3d.dist * 0.78);
+      drawObservatory();
+    });
+    $("btnZoomOut").addEventListener("click", () => {
+      cam3d.goal = null;
+      cam3d.dist = Math.min(34000, cam3d.dist * 1.28);
+      drawObservatory();
+    });
+
+    // Screen-space 1:1 camera pan along exact camera Right & Up axes
+    function panCamera3D(mouseDx, mouseDy) {
+      const cv = $("obsCanvas");
+      const w = cv.clientWidth || 1000;
+      const h = cv.clientHeight || 480;
+      const fov = Math.min(w, h) * 0.92;
+      const scale = cam3d.dist / fov;
+      const cy = Math.cos(cam3d.yaw), sy = Math.sin(cam3d.yaw);
+      const cp = Math.cos(cam3d.pitch), sp = Math.sin(cam3d.pitch);
+
+      // Drag right -> world moves right; Drag down -> world moves down (pulls upper city into view!)
+      cam3d.target[0] += (-mouseDx * cy + mouseDy * sy * sp) * scale;
+      cam3d.target[1] += (-mouseDx * sy - mouseDy * cy * sp) * scale;
+      cam3d.target[2] += (mouseDy * cp) * scale;
+
+      // Soft world bounds so the user can never pan into infinity
+      cam3d.target[0] = Math.max(-14000, Math.min(18000, cam3d.target[0]));
+      cam3d.target[1] = Math.max(-22000, Math.min(14000, cam3d.target[1]));
+      cam3d.target[2] = Math.max(-9000, Math.min(9000, cam3d.target[2]));
+    }
+
+    // Canvas pointer interaction (click/hover markers + 3D orbit/pan/pinch/wheel)
     const cv = $("obsCanvas");
     const tip = $("obsTooltip");
 
@@ -860,12 +932,34 @@
       return { best, x, y, w: rect.width, h: rect.height };
     }
 
+    cv.addEventListener("contextmenu", (ev) => {
+      if (mode === "world3d") ev.preventDefault();
+    });
+
     cv.addEventListener("pointerdown", (ev) => {
       if (mode === "world3d") {
+        cam3d.goal = null;
+        cam3d.pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        if (cam3d.pointers.size === 2) {
+          const pts = [...cam3d.pointers.values()];
+          cam3d.lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          cam3d.lastPinchMid = { x: (pts[0].x + pts[1].x) * 0.5, y: (pts[0].y + pts[1].y) * 0.5 };
+          cam3d.dragMode = "pan";
+        } else {
+          // Right-click, middle-click, Shift+click, or Pan tool => Pan; Right-click in Pan tool => Orbit
+          const isAltButton = ev.button === 1 || ev.button === 2 || ev.shiftKey;
+          if (cam3d.tool === "pan") {
+            cam3d.dragMode = isAltButton ? "orbit" : "pan";
+          } else {
+            cam3d.dragMode = isAltButton ? "pan" : "orbit";
+          }
+          cam3d.lastX = ev.clientX;
+          cam3d.lastY = ev.clientY;
+        }
         cam3d.dragging = true;
-        cam3d.lastX = ev.clientX;
-        cam3d.lastY = ev.clientY;
+        cam3d.moved = false;
         cv.setPointerCapture(ev.pointerId);
+        return;
       }
       const { best } = findNearestHit(ev);
       if (best) selectMarker(best.i);
@@ -873,12 +967,43 @@
 
     cv.addEventListener("pointermove", (ev) => {
       if (mode === "world3d" && cam3d.dragging) {
+        if (cam3d.pointers.has(ev.pointerId)) {
+          cam3d.pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        }
+        if (cam3d.pointers.size === 2) {
+          const pts = [...cam3d.pointers.values()];
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          const mid = { x: (pts[0].x + pts[1].x) * 0.5, y: (pts[0].y + pts[1].y) * 0.5 };
+          if (cam3d.lastPinchDist > 10 && dist > 10) {
+            cam3d.dist = Math.max(900, Math.min(34000, cam3d.dist * (cam3d.lastPinchDist / dist)));
+          }
+          if (cam3d.lastPinchMid) {
+            panCamera3D(mid.x - cam3d.lastPinchMid.x, mid.y - cam3d.lastPinchMid.y);
+          }
+          cam3d.lastPinchDist = dist;
+          cam3d.lastPinchMid = mid;
+          cam3d.moved = true;
+          $("chkOrbit3d").checked = false;
+          drawObservatory();
+          tip.hidden = true;
+          return;
+        }
+
         const dx = ev.clientX - cam3d.lastX;
         const dy = ev.clientY - cam3d.lastY;
         cam3d.lastX = ev.clientX;
         cam3d.lastY = ev.clientY;
-        cam3d.yaw += dx * 0.007;
-        cam3d.pitch = Math.max(-0.2, Math.min(1.52, cam3d.pitch + dy * 0.006));
+        if (Math.abs(dx) + Math.abs(dy) > 1.5) {
+          cam3d.moved = true;
+          $("chkOrbit3d").checked = false;
+        }
+
+        if (cam3d.dragMode === "pan") {
+          panCamera3D(dx, dy);
+        } else {
+          cam3d.yaw += dx * 0.007;
+          cam3d.pitch = Math.max(-1.45, Math.min(1.48, cam3d.pitch + dy * 0.0065));
+        }
         drawObservatory();
         tip.hidden = true;
         return;
@@ -899,14 +1024,49 @@
       }
     });
 
-    cv.addEventListener("pointerup", () => { cam3d.dragging = false; });
-    cv.addEventListener("pointerleave", () => { cam3d.dragging = false; hoverIdx = -1; tip.hidden = true; drawObservatory(); });
+    function endPointer3D(ev) {
+      const wasClick = mode === "world3d" && cam3d.dragging && !cam3d.moved && ev && ev.type === "pointerup";
+      if (ev && cam3d.pointers.has(ev.pointerId)) {
+        cam3d.pointers.delete(ev.pointerId);
+      }
+      if (cam3d.pointers.size === 0) {
+        cam3d.dragging = false;
+        cam3d.dragMode = null;
+        cam3d.lastPinchDist = 0;
+        cam3d.lastPinchMid = null;
+      }
+      if (wasClick) {
+        const { best } = findNearestHit(ev);
+        if (best) selectMarker(best.i);
+      }
+    }
+
+    cv.addEventListener("pointerup", endPointer3D);
+    cv.addEventListener("pointercancel", endPointer3D);
+    cv.addEventListener("pointerleave", () => {
+      if (!cam3d.dragging) {
+        hoverIdx = -1;
+        tip.hidden = true;
+        drawObservatory();
+      }
+    });
     cv.addEventListener("wheel", (ev) => {
       if (mode !== "world3d") return;
       ev.preventDefault();
-      cam3d.dist = Math.max(4200, Math.min(28000, cam3d.dist * (1 + ev.deltaY * 0.001)));
+      cam3d.goal = null;
+      $("chkOrbit3d").checked = false;
+      const factor = Math.exp(ev.deltaY * 0.0012);
+      cam3d.dist = Math.max(900, Math.min(34000, cam3d.dist * factor));
       drawObservatory();
     }, { passive: false });
+
+    // Embedded 4K YouTube Film click-to-play loader (privacy-friendly youtube-nocookie)
+    const playFilmBtn = $("btnPlayFilm");
+    if (playFilmBtn) {
+      playFilmBtn.addEventListener("click", () => {
+        $("filmStage").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/yfBCu6PGMVk?autoplay=1&rel=0" title="Ghost Coordinates — UT99 Forensic Documentary (4K)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      });
+    }
 
     window.addEventListener("resize", drawObservatory);
 

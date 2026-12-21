@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
   <link rel="stylesheet" href="../assets/css/portal-nav.css?v=8">
 </head>
 <body data-portal-page="ghost-coordinates" data-portal-root="../">
@@ -46,7 +46,7 @@
         <button type="button" class="snav-mobile-btn" data-pnav-open aria-label="Open navigation menu">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg>
         </button>
-        <a class="btn btn-copper btn-sm" href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">
+        <a class="btn btn-copper btn-sm" href="https://youtu.be/yfBCu6PGMVk" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           4K Film
         </a>
@@ -97,11 +97,15 @@
             Launch Interactive Proof
             <span aria-hidden="true">↓</span>
           </a>
-          <a class="btn btn-glass btn-lg" href="#inspector" data-jump-marker="14">
+          <a class="btn btn-glass btn-lg" href="https://youtu.be/yfBCu6PGMVk" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Watch 4K Film (2:25)
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#inspector" data-jump-marker="14">
             Inspect Marker #14
           </a>
           <a class="btn btn-ghost btn-lg" href="#verify">
-            Verify With Python (SHA-1)
+            Verify With Python
           </a>
         </div>
 
@@ -201,11 +205,20 @@
 
             <div class="stage-badge-tr" id="obsHintBadge">Click any marker to inspect</div>
 
-            <!-- 3D Camera Presets (visible in world3d mode only) -->
+            <!-- 3D Camera Presets & Orbit/Pan Tool (visible in world3d mode only) -->
             <div class="stage-3d-presets" id="presets3d" hidden>
-              <button type="button" class="preset-btn is-active" data-cam="dual">Dual World</button>
-              <button type="button" class="preset-btn" data-cam="void">Void Below (-3840)</button>
-              <button type="button" class="preset-btn" data-cam="top3d">Top-Down 3D</button>
+              <div class="preset-group" role="group" aria-label="3D camera viewpoints">
+                <button type="button" class="preset-btn is-active" data-cam="dual">Dual World</button>
+                <button type="button" class="preset-btn" data-cam="city">CityIntro Skyline</button>
+                <button type="button" class="preset-btn" data-cam="void">Void Below (-3840)</button>
+                <button type="button" class="preset-btn" data-cam="top3d">Top-Down 3D</button>
+              </div>
+              <div class="preset-group" role="group" aria-label="3D drag tool and zoom">
+                <button type="button" class="preset-btn is-active" id="btnToolOrbit" title="Left-drag to orbit · Right-drag or Shift+drag to pan">Orbit</button>
+                <button type="button" class="preset-btn" id="btnToolPan" title="Left-drag with hand to move camera up, down, left, right">Pan (Hand)</button>
+                <button type="button" class="preset-btn" id="btnZoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+                <button type="button" class="preset-btn" id="btnZoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+              </div>
             </div>
 
             <!-- Floating Hover Tooltip -->
@@ -441,6 +454,29 @@
           </p>
         </div>
 
+        <!-- Embedded 4K Documentary Player (click-to-load YouTube nocookie) -->
+        <div class="film-theater" id="film">
+          <div class="film-stage" id="filmStage">
+            <button type="button" class="film-poster-btn" id="btnPlayFilm" aria-label="Play Ghost Coordinates 4K documentary on YouTube">
+              <img src="img/still-need-ammo.jpg" alt="Ghost Coordinates — 4K UT99 forensic documentary poster" width="1280" height="720" loading="lazy">
+              <span class="film-poster-scrim" aria-hidden="true"></span>
+              <span class="film-play-core" aria-hidden="true">
+                <span class="film-play-ring">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <span class="film-play-meta">
+                  <strong>PLAY 4K DOCUMENTARY</strong>
+                  <span>Ghost Coordinates · 02:25 · YouTube (2160p)</span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="film-bar">
+            <span><strong>Ghost Coordinates</strong> — Full 4K forensic breakdown rendered directly from <code>CityIntro.unr</code> and <code>CTF-DrearyBETA.unr</code>.</span>
+            <a class="film-yt-link" href="https://youtu.be/yfBCu6PGMVk" target="_blank" rel="noopener">Open on YouTube ↗</a>
+          </div>
+        </div>
+
         <!-- Film Stills Gallery Strip -->
         <div class="stills-strip">
           <figure class="still-card">
@@ -617,13 +653,14 @@
         <a href="../50-caps-one-race/">50 Caps, One Race</a>
         <a href="../map-atlas/ut99/">UT99 Map Atlas</a>
         <a href="../toolkit/ut99/">UT99 AI Toolkit</a>
+        <a href="https://youtu.be/yfBCu6PGMVk" target="_blank" rel="noopener">Watch 4K Film ↗</a>
         <a href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">YouTube ↗</a>
       </nav>
     </div>
   </footer>
 
-  <script src="../assets/js/portal-nav.js?v=16" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <script src="../assets/js/portal-nav.js?v=17" defer></script>
+  <script src="app.js?v=3" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>

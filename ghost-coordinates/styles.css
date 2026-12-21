@@ -580,6 +580,8 @@ code {
 }
 .obs-canvas.is-3d { cursor: grab; }
 .obs-canvas.is-3d:active { cursor: grabbing; }
+.obs-canvas.is-3d.is-pan { cursor: grab; }
+.obs-canvas.is-3d.is-pan:active { cursor: grabbing; }
 
 .stage-badge-tl, .stage-badge-tr {
   position: absolute;
@@ -616,9 +618,21 @@ code {
   position: absolute;
   bottom: 14px;
   left: 14px;
-  display: inline-flex;
-  gap: 6px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   z-index: 5;
+  pointer-events: none;
+}
+.preset-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: auto;
 }
 .preset-btn {
   padding: 6px 11px;
@@ -1103,6 +1117,124 @@ code {
   z-index: 3;
   box-shadow: 0 0 0 2px #fff;
 }
+
+/* ==================== 4K FILM THEATER ==================== */
+.film-theater {
+  margin-bottom: 26px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(222, 130, 75, 0.34);
+  background: var(--panel);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
+}
+.film-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #04060b;
+}
+.film-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.film-poster-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #04060b;
+  cursor: pointer;
+  overflow: hidden;
+}
+.film-poster-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+.film-poster-btn:hover img {
+  transform: scale(1.025);
+  filter: brightness(1.06);
+}
+.film-poster-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(5, 7, 12, 0.25), rgba(5, 7, 12, 0.72));
+}
+.film-play-core {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+}
+.film-play-ring {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--copper-2), var(--copper));
+  color: #0b0e14;
+  box-shadow: 0 0 0 10px rgba(222, 130, 75, 0.2), 0 12px 34px rgba(0, 0, 0, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.film-play-ring svg { margin-left: 3px; }
+.film-poster-btn:hover .film-play-ring {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 14px rgba(222, 130, 75, 0.28), 0 14px 42px rgba(0, 0, 0, 0.75);
+}
+.film-play-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: rgba(5, 7, 12, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+}
+.film-play-meta strong {
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--silver);
+}
+.film-play-meta span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--copper-2);
+}
+.film-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 13px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.film-bar strong { color: var(--text); }
+.film-yt-link {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--copper-2);
+  white-space: nowrap;
+}
+.film-yt-link:hover { color: var(--cyan); }
 
 /* ==================== CASE FILE, STILLS & HONESTY ==================== */
 .stills-strip {
