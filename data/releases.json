@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T23:36:51.361Z",
+  "generatedAt": "2026-12-21T01:39:29.492Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -7,23 +7,30 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-20T23:36:00Z"
+        "pushed_at": "2026-12-21T01:39:02Z"
       },
-      "latestTag": "v1.0.2",
-      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.0.2/unreal-ai-toolkit-v1.0.2.zip",
-      "zipSize": 123820,
-      "publishedAt": "2026-12-20T23:36:00Z",
+      "latestTag": "v1.1.0",
+      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.1.0/unreal-ai-toolkit-v1.1.0.zip",
+      "zipSize": 158990,
+      "publishedAt": "2026-12-21T01:39:02Z",
       "totalDownloads": 10,
       "releaseCount": 3,
-      "taskSkillCount": 2,
+      "taskSkillCount": 3,
       "hasStartSkill": true,
-      "skillsSummary": "2 task skills + /start",
+      "skillsSummary": "3 task skills + /start",
       "skills": [
         {
           "id": "map-gen",
           "cmd": "/map-gen",
           "title": "Map generation",
           "summary": "Build a playable Unreal (Unreal Gold, OldUnreal 227) map from code with the Unreal AI Toolkit - write the layout as a Python program that emits brushes, lights, items, monsters, player starts, path nodes and an exit teleporter as .t3d, check the layout, build it through UnrealEd (Build All: geometry, BSP, lighting, paths) without touching the mouse, then check it with the map atlas floor plan and a short game run.",
+          "isStart": false
+        },
+        {
+          "id": "bot-film",
+          "cmd": "/bot-film",
+          "title": "Bot film",
+          "summary": "Film bots on an Unreal (Unreal Gold, OldUnreal 227) map with the Unreal AI Toolkit - on a deathmatch map the bots fight each other, on a campaign level they fight their way through the level's monsters as one armed team; a director cuts to whoever is fighting (first person, chase camera, gliding drone camera, fixed TV cameras), ffmpeg records the game window at 60 fps and a picker cuts the best moments of several takes into a highlight reel.",
           "isStart": false
         },
         {
@@ -43,17 +50,17 @@
       ],
       "releases": [
         {
-          "tag_name": "v1.0.2",
-          "name": "Unreal AI Toolkit v1.0.2",
-          "published_at": "2026-12-20T23:36:00Z",
-          "html_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.0.2",
+          "tag_name": "v1.1.0",
+          "name": "Unreal AI Toolkit v1.1.0",
+          "published_at": "2026-12-21T01:39:02Z",
+          "html_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.1.0",
           "prerelease": false,
-          "body": "### What's new\n\n- First tests for the map atlas and the level generator\n- Website shows new releases right away\n\n### Download\n\n`unreal-ai-toolkit-v1.0.2.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UnrealAI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal or Unreal Gold (OldUnreal patch 227 recommended).\n\n<details><summary>Files changed since v1.0.1</summary>\n\n```\n .github/workflows/release.yml | 14 +++++++++++++\n README.md                     |  6 ++++++\n tests/test_atlas.py           | 56 ++++++++++++++++++++++++++++++++++++++++++++++++++\n tests/test_mapgen.py          | 70 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n 4 files changed, 146 insertions(+)\n```\n</details>\n",
+          "body": "- Bot film: bots fight each other on deathmatch maps and the monsters on campaign levels, filmed by an automatic director and cut into a highlight reel (`/bot-film`)\n- First tests for the map atlas and the level generator\n- Website shows new releases right away\n\n### Download\n\n`unreal-ai-toolkit-v1.1.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UnrealAI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal or Unreal Gold (OldUnreal patch 227 recommended).\n\n<details><summary>Files changed since v1.0.1</summary>\n\n```\n .agents/skills/bot-film/SKILL.md         |  14 ++\n .claude/skills/bot-film/SKILL.md         |  69 +++++++\n .github/workflows/release.yml            |  14 ++\n AGENTS.md                                |   1 +\n CLAUDE.md                                |   4 +\n README.md                                |  33 +++-\n START-HERE.md                            |   6 +-\n tests/test_atlas.py                      |  56 ++++++\n tests/test_bot_film.py                   |  75 ++++++++\n tests/test_mapgen.py                     |  70 +++++++\n tools/mapgen/Build-DDFilm.ps1            |  59 ++++++\n tools/mapgen/Complete-Take.ps1           |  71 +++++++\n tools/mapgen/Film-Map.ps1                | 249 ++++++++++++++++++++++++\n tools/mapgen/film_pick.py              ",
           "assets": [
             {
-              "name": "unreal-ai-toolkit-v1.0.2.zip",
-              "browser_download_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.0.2/unreal-ai-toolkit-v1.0.2.zip",
-              "size": 123820,
+              "name": "unreal-ai-toolkit-v1.1.0.zip",
+              "browser_download_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.1.0/unreal-ai-toolkit-v1.1.0.zip",
+              "size": 158990,
               "download_count": 0
             }
           ]
@@ -104,7 +111,7 @@
       "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.11.1/ut99-ai-toolkit-v1.11.1.zip",
       "zipSize": 3426893,
       "publishedAt": "2026-12-20T23:36:07Z",
-      "totalDownloads": 45,
+      "totalDownloads": 46,
       "releaseCount": 14,
       "taskSkillCount": 6,
       "hasStartSkill": true,
@@ -173,7 +180,7 @@
               "name": "ut99-ai-toolkit-v1.11.1.zip",
               "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.11.1/ut99-ai-toolkit-v1.11.1.zip",
               "size": 3426893,
-              "download_count": 0
+              "download_count": 1
             }
           ]
         },
@@ -399,7 +406,7 @@
       "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.3.1/ut2003-ai-toolkit-v1.3.1.zip",
       "zipSize": 183638,
       "publishedAt": "2026-12-20T23:35:52Z",
-      "totalDownloads": 11,
+      "totalDownloads": 12,
       "releaseCount": 5,
       "taskSkillCount": 3,
       "hasStartSkill": true,
@@ -447,7 +454,7 @@
               "name": "ut2003-ai-toolkit-v1.3.1.zip",
               "browser_download_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.3.1/ut2003-ai-toolkit-v1.3.1.zip",
               "size": 183638,
-              "download_count": 0
+              "download_count": 1
             }
           ]
         },
@@ -529,7 +536,7 @@
       "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.4.1/ut2004-ai-toolkit-v1.4.1.zip",
       "zipSize": 188016,
       "publishedAt": "2026-12-20T23:35:54Z",
-      "totalDownloads": 15,
+      "totalDownloads": 16,
       "releaseCount": 6,
       "taskSkillCount": 3,
       "hasStartSkill": true,
@@ -577,7 +584,7 @@
               "name": "ut2004-ai-toolkit-v1.4.1.zip",
               "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.4.1/ut2004-ai-toolkit-v1.4.1.zip",
               "size": 188016,
-              "download_count": 0
+              "download_count": 1
             }
           ]
         },
@@ -675,7 +682,7 @@
       "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.1.1/ut3-ai-toolkit-v1.1.1.zip",
       "zipSize": 158224,
       "publishedAt": "2026-12-20T23:35:56Z",
-      "totalDownloads": 7,
+      "totalDownloads": 8,
       "releaseCount": 3,
       "taskSkillCount": 3,
       "hasStartSkill": true,
@@ -723,7 +730,7 @@
               "name": "ut3-ai-toolkit-v1.1.1.zip",
               "browser_download_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.1.1/ut3-ai-toolkit-v1.1.1.zip",
               "size": 158224,
-              "download_count": 0
+              "download_count": 1
             }
           ]
         },
@@ -773,7 +780,7 @@
       "zipUrl": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.3.1/ut4-ai-toolkit-v1.3.1.zip",
       "zipSize": 137290,
       "publishedAt": "2026-12-20T23:36:17Z",
-      "totalDownloads": 12,
+      "totalDownloads": 13,
       "releaseCount": 5,
       "taskSkillCount": 2,
       "hasStartSkill": true,
@@ -814,7 +821,7 @@
               "name": "ut4-ai-toolkit-v1.3.1.zip",
               "browser_download_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.3.1/ut4-ai-toolkit-v1.3.1.zip",
               "size": 137290,
-              "download_count": 0
+              "download_count": 1
             }
           ]
         },
