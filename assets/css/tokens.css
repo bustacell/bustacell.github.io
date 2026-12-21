@@ -70,3 +70,21 @@
 .skip:focus {
   left: 16px;
 }
+
+/* Hero titles as metal lettering (images from the private brand repository; the alt texts form the heading) */
+.metal-title { line-height: 1; }
+.metal-title img {
+  display: block;
+  height: 1.02em;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  margin-left: -0.05em;
+}
+.metal-title.is-inline img {
+  display: inline-block;
+  vertical-align: middle;
+  object-position: center;
+  margin: 0 0.06em;
+}
