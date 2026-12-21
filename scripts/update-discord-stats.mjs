@@ -10,6 +10,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { syncDiscordsSeo } from './sync-discords-seo.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = path.resolve(__dirname, '..', 'discords', 'data', 'servers.json');
@@ -95,6 +96,7 @@ async function main() {
 
   await fs.writeFile(DATA_PATH, JSON.stringify(data, null, 2) + '\n', 'utf8');
   console.log(`Wrote ${DATA_PATH} (verifiedAt=${data.verifiedAt})`);
+  await syncDiscordsSeo();
 }
 
 main().catch((err) => {

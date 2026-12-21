@@ -28,15 +28,15 @@ jobs:
       - name: Fetch latest Discord server stats
         run: node scripts/update-discord-stats.mjs
 
-      - name: Commit updated discords/data/servers.json
+      - name: Commit updated discords snapshot
         run: |
-          if git diff --quiet -- discords/data/servers.json; then
-            echo "No changes to discords/data/servers.json"
+          if git diff --quiet -- discords/data/servers.json discords/index.html; then
+            echo "No changes to discords snapshot"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add discords/data/servers.json
+          git add discords/data/servers.json discords/index.html
           git commit -m "Discords: stats snapshot ($(date -u +%Y-%m-%d))"
           git pull --rebase origin master
           git push

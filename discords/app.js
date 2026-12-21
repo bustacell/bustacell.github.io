@@ -1,38 +1,167 @@
-/* UT99 Discord Directory — bustacell.github.io/discords/
- * Zero dependencies · Verified permanent invites · Automatic live Discord presence sync
+/* Unreal & Unreal Tournament Discord Hub — bustacell.github.io/discords/
+ * Zero dependencies · Six Eras + Spin-Offs · Verified permanent invites · Live Discord presence sync
  */
 (() => {
   'use strict';
 
-  const CACHE_KEY = 'ut99_discords_live_v2';
-  const VIEW_KEY = 'ut99_discords_view_v1';
-  const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
-  const AUTO_REFRESH_INTERVAL_MS = 5 * 60 * 1000; // background re-sync while visible
+  const CACHE_KEY = 'unreal_discords_live_v3';
+  const VIEW_KEY = 'unreal_discords_view_v2';
+  const CACHE_TTL_MS = 5 * 60 * 1000;
+  const AUTO_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
+
+  const ERAS = [
+    {
+      id: 'all',
+      code: 'ALL · 98–26',
+      short: 'All Eras',
+      name: 'All Unreal Eras',
+      engine: 'UE1–UE4',
+      accent: '#6c7aff',
+      rgb: '108, 122, 255',
+      hubHref: '../',
+      hubLabel: 'Six Eras Home',
+      guideKicker: 'MULTI-ERA ONLINE PLAY GUIDE',
+      guideHtml: 'Epic Games retired the official legacy master servers, but <strong>every Unreal generation is actively playable online today</strong> via community patches: <strong>OldUnreal</strong> (Unreal v227, UT99 v469, UT2004 v3374), <strong>333networks</strong>, <strong>OpenSpy</strong> (UT3), and <strong>UT4UU / ut4ever</strong> (UT4).',
+      guideJump: 'oldunreal',
+      guideJumpLabel: 'Start at OldUnreal',
+    },
+    {
+      id: 'unreal',
+      code: '01 · 1998',
+      short: 'Unreal',
+      name: 'Unreal (1998) & Gold',
+      engine: 'UE1',
+      accent: '#7fe3c8',
+      rgb: '127, 227, 200',
+      hubHref: '../unreal/',
+      hubLabel: 'Unreal Era Hub',
+      guideKicker: 'PLAYING UNREAL (1998) & RETURN TO NA PALI TODAY',
+      guideHtml: 'Grab the official <strong>OldUnreal v227</strong> community patch for modern Windows/Linux/macOS renderers, widescreen, and live <strong>333networks</strong> server browsing. Visit <strong>UnrealSP.org</strong> for co-op & single-player campaign packs.',
+      guideJump: 'oldunreal',
+      guideJumpLabel: 'OldUnreal v227',
+    },
+    {
+      id: 'ut99',
+      code: '02 · 1999',
+      short: 'UT99',
+      name: 'Unreal Tournament (1999)',
+      engine: 'UE1',
+      accent: '#f4b740',
+      rgb: '244, 183, 64',
+      hubHref: '../ut99/',
+      hubLabel: 'UT99 Era Hub',
+      guideKicker: 'PLAYING UT99 ONLINE TODAY',
+      guideHtml: 'Install the Epic-authorized <strong>OldUnreal v469</strong> patch for raw mouse input, Vulkan/D3D11, widescreen HUD, and live master servers — then drop into <strong>PassionateGaming</strong>, <strong>PlayUnreal</strong>, <strong>UTBT</strong>, or <strong>FridayFragNights</strong>.',
+      guideJump: 'oldunreal',
+      guideJumpLabel: 'OldUnreal v469',
+    },
+    {
+      id: 'ut2003',
+      code: '03 · 2002',
+      short: 'UT2003',
+      name: 'Unreal Tournament 2003',
+      engine: 'UE2',
+      accent: '#b57dff',
+      rgb: '181, 125, 255',
+      hubHref: '../ut2003/',
+      hubLabel: 'UT2003 Era Hub',
+      guideKicker: 'PLAYING UT2003 ONLINE TODAY',
+      guideHtml: 'Point your <code>UT2003.ini</code> master server to <strong>333networks</strong> to restore the in-game browser, and connect with UE2 veterans across the international <strong>UT2004 / UE2</strong> Discord hubs.',
+      guideJump: '333networks',
+      guideJumpLabel: '333networks Setup',
+    },
+    {
+      id: 'ut2004',
+      code: '04 · 2004',
+      short: 'UT2004',
+      name: 'Unreal Tournament 2004',
+      engine: 'UE2',
+      accent: '#38b6ff',
+      rgb: '56, 182, 255',
+      hubHref: '../ut2004/',
+      hubLabel: 'UT2004 Era Hub',
+      guideKicker: 'PLAYING UT2004 ONLINE TODAY',
+      guideHtml: 'Install the modern <strong>OldUnreal UT2004 v3374</strong> patch (64-bit, modern OS & master server fixes) or configure <strong>333networks</strong> — then join <strong>Unreal Fight Club</strong> (NA TAM), <strong>The Usual Suspects</strong> (EU), <strong>Silly Hats Only</strong> (iCTF), or <strong>CEONSS</strong> (Onslaught).',
+      guideJump: 'ut2004-fight-club',
+      guideJumpLabel: 'Unreal Fight Club',
+    },
+    {
+      id: 'ut3',
+      code: '05 · 2007',
+      short: 'UT3',
+      name: 'Unreal Tournament 3',
+      engine: 'UE3',
+      accent: '#ff7b29',
+      rgb: '255, 123, 41',
+      hubHref: '../ut3/',
+      hubLabel: 'UT3 Era Hub',
+      guideKicker: 'PLAYING UT3 BLACK EDITION ONLINE TODAY',
+      guideHtml: 'Update to <strong>Patch 2.1 + Titan Pack</strong> (included in Black Edition) and apply the community <strong>OpenSpy</strong> master server patch from <strong>The UT3 Hub</strong> or <strong>UT3 Ultimate EU Servers</strong> to restore live Warfare, vCTF, DM & TAM servers.',
+      guideJump: 'ut3-hub',
+      guideJumpLabel: 'The UT3 Hub',
+    },
+    {
+      id: 'ut4',
+      code: '06 · UE4',
+      short: 'UT4',
+      name: 'Unreal Tournament 4',
+      engine: 'UE4',
+      accent: '#2ee68a',
+      rgb: '46, 230, 138',
+      hubHref: '../ut4/',
+      hubLabel: 'UT4 Era Hub',
+      guideKicker: 'PLAYING UT4 ONLINE POST-SHUTDOWN',
+      guideHtml: 'Download the community installer and <strong>UT4UU</strong> patch via <strong>ut4ever.org</strong> to connect to the community master server and live hubs — then queue daily PUGs in <strong>UTPugs</strong> (NA) or <strong>UnrealPUGs</strong> (EU).',
+      guideJump: 'ut4uu',
+      guideJumpLabel: 'UT4UU / ut4ever',
+    },
+    {
+      id: 'spinoffs',
+      code: 'SP · XMP/UC',
+      short: 'Spin-Offs',
+      name: 'Unreal II XMP & Championship',
+      engine: 'UE2',
+      accent: '#ff6b9d',
+      rgb: '255, 107, 157',
+      hubHref: '../',
+      hubLabel: 'Six Eras Home',
+      guideKicker: 'PLAYING UNREAL II: XMP & UNREAL CHAMPIONSHIP TODAY',
+      guideHtml: 'Restore <strong>Unreal II: Expanded Multiplayer (XMP)</strong> via the <strong>XMP Community</strong> master server patch, or play <strong>Unreal Championship 1 &amp; 2</strong> on OG Xbox &amp; emulators over <strong>Insignia</strong> and XLink Kai.',
+      guideJump: 'xmp-community',
+      guideJumpLabel: 'XMP Community',
+    },
+  ];
+
+  const ERA_MAP = Object.fromEntries(ERAS.map((e) => [e.id, e]));
+  ERA_MAP.multi = {
+    id: 'multi',
+    code: 'CORE · ALL ERAS',
+    short: 'Multi-Era',
+    name: 'Multi-Era & Core Infrastructure',
+    engine: 'UE1–UE4',
+    accent: '#6c7aff',
+    rgb: '108, 122, 255',
+  };
+
+  const GROUP_ORDER = ['multi', 'unreal', 'ut99', 'ut2004', 'ut3', 'ut4', 'spinoffs'];
 
   const CAT_LABELS = {
-    core: 'Core & Dev',
+    core: 'Core & Patches',
     competitive: 'Competitive & PUGs',
     modes: 'Mode Specialist',
     casual: 'Casual & Nights',
     regional: 'Regional',
   };
 
-  const CAT_COLORS = {
-    core: '#52d3ff',
-    competitive: '#f4b740',
-    modes: '#a78bfa',
-    casual: '#3ddc97',
-    regional: '#ff9f56',
-  };
-
   const state = {
     verifiedAt: '',
     servers: [],
+    era: 'all',
     cat: 'all',
     region: 'all',
     query: '',
     sort: 'featured',
-    view: 'cards',
+    view: 'cards', // 'cards' | 'grouped' | 'compact'
     liveRefreshing: false,
     liveUpdated: false,
     liveSyncedAt: 0,
@@ -83,6 +212,11 @@
     return (words[0] || 'UT').slice(0, 2).toUpperCase();
   }
 
+  function serverMatchesEra(s, eraId) {
+    if (eraId === 'all') return true;
+    return Array.isArray(s.eras) && s.eras.includes(eraId);
+  }
+
   let toastTimer = null;
   function showToast(msg) {
     const el = $('#toast');
@@ -104,12 +238,24 @@
     return true;
   }
 
+  function getEraScopedServers() {
+    return state.servers.filter((s) => serverMatchesEra(s, state.era));
+  }
+
   function getFilteredServers() {
     const q = state.query.trim().toLowerCase();
-    const list = state.servers.filter((s) => {
-      if (state.cat !== 'all' && s.category !== state.cat) return false;
+    const list = getEraScopedServers().filter((s) => {
+      if (state.cat === 'casual_regional') {
+        if (s.category !== 'casual' && s.category !== 'regional') return false;
+      } else if (state.cat !== 'all' && s.category !== state.cat) {
+        return false;
+      }
       if (!matchRegion(s.region, state.region)) return false;
       if (q) {
+        const eraNames = (s.eras || []).map((id) => {
+          const e = ERA_MAP[id];
+          return e ? `${id} ${e.short} ${e.name}` : id;
+        });
         const hay = [
           s.name,
           s.region,
@@ -117,6 +263,7 @@
           s.summary,
           s.bestFor,
           s.inviteCode,
+          ...eraNames,
           ...(s.modes || []),
         ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
@@ -129,94 +276,211 @@
       if (state.sort === 'online') return (b.online || 0) - (a.online || 0);
       if (state.sort === 'ratio') return activityPct(b) - activityPct(a) || (b.online || 0) - (a.online || 0);
       if (state.sort === 'name') return a.name.localeCompare(b.name);
-      // Default: Featured UT99-dedicated hubs first, then online activity
-      const fa = a.featured ? 1 : 0;
-      const fb = b.featured ? 1 : 0;
-      if (fa !== fb) return fb - fa;
+      // Featured: prioritize native servers of selected era, then featured dedicated hubs, then online activity
+      if (state.era !== 'all') {
+        const na = a.primaryEra === state.era ? 1 : 0;
+        const nb = b.primaryEra === state.era ? 1 : 0;
+        if (na !== nb) return nb - na;
+      }
       const wa = a.franchiseWide ? 0 : 1;
       const wb = b.franchiseWide ? 0 : 1;
       if (wa !== wb) return wb - wa;
+      const fa = a.featured ? 1 : 0;
+      const fb = b.featured ? 1 : 0;
+      if (fa !== fb) return fb - fa;
       return (b.online || 0) - (a.online || 0);
     });
 
     return list;
   }
 
-  function updateCategoryMix(utOnly) {
-    const bar = $('#catMixBar');
-    const legend = $('#catMixLegend');
+  function applyEraTheme() {
+    const meta = ERA_MAP[state.era] || ERA_MAP.all;
+    document.documentElement.style.setProperty('--era-accent', meta.accent);
+    document.documentElement.style.setProperty('--era-rgb', meta.rgb);
+
+    // Update contextual Era Play Guide banner
+    const guide = $('#eraGuideBanner');
+    if (guide) {
+      const kicker = $('#eraGuideKicker');
+      const text = $('#eraGuideText');
+      const jumpBtn = $('#eraGuideJump');
+      const hubLink = $('#eraGuideHub');
+      if (kicker) kicker.textContent = meta.guideKicker;
+      if (text) text.innerHTML = meta.guideHtml;
+      if (jumpBtn) {
+        jumpBtn.dataset.jumpSlug = meta.guideJump || 'oldunreal';
+        jumpBtn.textContent = `${meta.guideJumpLabel || 'Jump to Hub'} ↓`;
+      }
+      if (hubLink) {
+        hubLink.setAttribute('href', meta.hubHref || '../');
+        hubLink.textContent = `${meta.hubLabel || 'Six Eras Home'} →`;
+      }
+    }
+
+    // Update section heading & hero CTA dynamically
+    const dirKicker = $('#dirKicker');
+    const dirHeading = $('#dirHeading');
+    const heroCta = $('#heroBrowseCta');
+    const scopedCount = getEraScopedServers().length;
+    if (dirKicker && dirHeading) {
+      if (state.era === 'all') {
+        dirKicker.textContent = 'COMPLETE UNREAL & UT DISCORD INDEX · 1998—2026';
+        dirHeading.textContent = 'All Verified Communities';
+      } else {
+        dirKicker.textContent = `${meta.code} · ${meta.engine} GENERATION HUB`;
+        dirHeading.textContent = `${meta.name} Discords`;
+      }
+    }
+    if (heroCta && state.servers.length) {
+      heroCta.textContent = state.era === 'all'
+        ? `Browse All ${state.servers.length} Servers ↓`
+        : `Browse ${scopedCount} ${meta.short} Servers ↓`;
+    }
+  }
+
+  function updateEraDeck() {
+    const grid = $('#eraGrid');
+    if (!grid) return;
+
+    const dedicated = state.servers.filter((s) => !s.franchiseWide);
+
+    grid.innerHTML = ERAS.map((era) => {
+      const matched = era.id === 'all'
+        ? state.servers
+        : state.servers.filter((s) => serverMatchesEra(s, era.id));
+      const online = era.id === 'all'
+        ? dedicated.reduce((acc, s) => acc + (s.online || 0), 0)
+        : matched.filter((s) => !s.franchiseWide).reduce((acc, s) => acc + (s.online || 0), 0);
+      const isActive = state.era === era.id;
+      return `
+        <button type="button"
+                class="era-tile${isActive ? ' active' : ''}"
+                data-era="${era.id}"
+                aria-pressed="${isActive}"
+                style="--ec:${era.accent};--ec-rgb:${era.rgb}">
+          <span class="era-tile-top">
+            <span class="era-tile-num">${esc(era.code)}</span>
+            <span class="era-tile-eng">${esc(era.engine)}</span>
+          </span>
+          <span class="era-tile-name">${esc(era.short)}</span>
+          <span class="era-tile-foot">
+            <span>${matched.length} ${matched.length === 1 ? 'hub' : 'hubs'}</span>
+            <span class="era-tile-online">${fmtNum(online)}</span>
+          </span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function updateEraSpectrum(dedicated) {
+    const bar = $('#eraMixBar');
+    const legend = $('#eraMixLegend');
     if (!bar || !legend) return;
 
-    const order = ['core', 'competitive', 'modes', 'casual', 'regional'];
-    const sums = {};
-    for (const k of order) sums[k] = 0;
-    for (const s of utOnly) {
-      if (sums[s.category] !== undefined) sums[s.category] += (s.online || 0);
+    const buckets = ['multi', 'ut99', 'ut4', 'ut2004', 'ut3', 'unreal', 'spinoffs'];
+    const sums = Object.fromEntries(buckets.map((k) => [k, 0]));
+    for (const s of dedicated) {
+      const k = sums[s.primaryEra] !== undefined ? s.primaryEra : 'multi';
+      sums[k] += (s.online || 0);
     }
-    const total = order.reduce((acc, k) => acc + sums[k], 0) || 1;
+    const total = buckets.reduce((acc, k) => acc + sums[k], 0) || 1;
 
-    bar.innerHTML = order
+    bar.innerHTML = buckets
       .filter((k) => sums[k] > 0)
       .map((k) => {
+        const meta = ERA_MAP[k] || ERA_MAP.multi;
         const pct = ((sums[k] / total) * 100).toFixed(2);
-        return `<span class="tel-mix-seg" style="width:${pct}%;background:${CAT_COLORS[k]}" title="${esc(CAT_LABELS[k])}: ${fmtNum(sums[k])} online"></span>`;
+        const targetEra = k === 'multi' ? 'all' : k;
+        return `<button type="button" class="tel-mix-seg" data-mix-era="${targetEra}" style="width:${pct}%;background:${meta.accent}" title="${esc(meta.short)}: ${fmtNum(sums[k])} online" aria-label="Filter by ${esc(meta.short)} (${fmtNum(sums[k])} online)"></button>`;
       })
       .join('');
 
-    legend.innerHTML = order
+    legend.innerHTML = buckets
       .filter((k) => sums[k] > 0)
-      .map((k) => `
-        <button type="button" class="tel-mix-item" data-mix-cat="${k}" title="Filter by ${esc(CAT_LABELS[k])}">
-          <span class="tel-mix-dot" style="background:${CAT_COLORS[k]}"></span>
-          <span>${esc(CAT_LABELS[k].split(' ')[0])} ${fmtNum(sums[k])}</span>
-        </button>
-      `)
+      .map((k) => {
+        const meta = ERA_MAP[k] || ERA_MAP.multi;
+        const targetEra = k === 'multi' ? 'all' : k;
+        const active = state.era === targetEra && k !== 'multi';
+        return `
+          <button type="button" class="tel-mix-item${active ? ' is-active' : ''}" data-mix-era="${targetEra}" title="Filter by ${esc(meta.name)}">
+            <span class="tel-mix-dot" style="background:${meta.accent}"></span>
+            <span>${esc(meta.short)} ${fmtNum(sums[k])}</span>
+          </button>
+        `;
+      })
       .join('');
 
-    // Also update live online badges inside the 4 Quick-Start mission cards
-    for (const k of ['core', 'competitive', 'modes', 'casual']) {
+    // Update live online badges inside the 4 Quick-Start mission cards
+    const catSums = { core: 0, competitive: 0, modes: 0, casual_regional: 0 };
+    for (const s of dedicated) {
+      if (s.category === 'casual' || s.category === 'regional') {
+        catSums.casual_regional += (s.online || 0);
+      } else if (catSums[s.category] !== undefined) {
+        catSums[s.category] += (s.online || 0);
+      }
+    }
+    for (const [k, val] of Object.entries(catSums)) {
       const el = document.querySelector(`[data-preset-online="${k}"]`);
-      if (el) el.textContent = sums[k] > 0 ? `${fmtNum(sums[k])} online` : '';
+      if (el) el.textContent = val > 0 ? `${fmtNum(val)} online` : '';
     }
   }
 
-  function updateActiveStrip(utOnly) {
+  function updateActiveStrip() {
     const wrap = $('#activeStripItems');
+    const lbl = $('#activeStripLabelText');
     if (!wrap) return;
-    const top = [...utOnly]
-      .sort((a, b) => (b.online || 0) - (a.online || 0))
-      .slice(0, 4);
 
-    wrap.innerHTML = top.map((s) => `
-      <a class="active-chip" href="#${esc(s.slug)}" data-jump-slug="${esc(s.slug)}">
-        ${s.icon ? `<img src="${esc(s.icon)}" alt="" width="22" height="22">` : ''}
-        <span>${esc(s.name)}</span>
-        <span class="active-chip-num">${fmtNum(s.online)}</span>
-      </a>
-    `).join('');
+    const scoped = getEraScopedServers().filter((s) => !s.franchiseWide);
+    const top = [...scoped]
+      .sort((a, b) => (b.online || 0) - (a.online || 0))
+      .slice(0, 5);
+
+    if (lbl) {
+      const meta = ERA_MAP[state.era] || ERA_MAP.all;
+      lbl.textContent = state.era === 'all' ? 'BUSIEST ACROSS ALL ERAS' : `BUSIEST IN ${meta.short.toUpperCase()}`;
+    }
+
+    wrap.innerHTML = top.map((s) => {
+      const em = ERA_MAP[s.primaryEra] || ERA_MAP.multi;
+      return `
+        <a class="active-chip" href="#${esc(s.slug)}" data-jump-slug="${esc(s.slug)}">
+          ${s.icon ? `<img src="${esc(s.icon)}" alt="" width="22" height="22">` : ''}
+          <span class="active-chip-era" style="background:${em.accent}" aria-hidden="true"></span>
+          <span>${esc(s.name)}</span>
+          <span class="active-chip-num">${fmtNum(s.online)}</span>
+        </a>
+      `;
+    }).join('');
   }
 
   function updateHeroStats() {
-    const utOnly = state.servers.filter((s) => !s.franchiseWide);
+    const dedicated = state.servers.filter((s) => !s.franchiseWide);
     const franchise = state.servers.filter((s) => s.franchiseWide);
-    const utMembers = utOnly.reduce((sum, s) => sum + (s.members || 0), 0);
+    const dedMembers = dedicated.reduce((sum, s) => sum + (s.members || 0), 0);
     const franchiseMembers = franchise.reduce((sum, s) => sum + (s.members || 0), 0);
-    const utOnline = utOnly.reduce((sum, s) => sum + (s.online || 0), 0);
+    const dedOnline = dedicated.reduce((sum, s) => sum + (s.online || 0), 0);
     const franchiseOnline = franchise.reduce((sum, s) => sum + (s.online || 0), 0);
-    const totalOnline = utOnline + franchiseOnline;
+    const totalOnline = dedOnline + franchiseOnline;
 
-    $('#statServers').textContent = state.servers.length;
-    $('#statUtMembers').textContent = fmtNum(utMembers);
-    $('#statFranchiseNote').textContent = franchiseMembers > 0
-      ? `+${fmtCompact(franchiseMembers)} franchise hub`
-      : 'Dedicated UT99 hubs';
-    $('#statOnline').textContent = fmtNum(totalOnline);
+    const statServers = $('#statServers');
+    const statMembers = $('#statUtMembers');
+    const statFranchiseNote = $('#statFranchiseNote');
+    const statOnline = $('#statOnline');
+    if (statServers) statServers.textContent = state.servers.length;
+    if (statMembers) statMembers.textContent = fmtNum(dedMembers);
+    if (statFranchiseNote) {
+      statFranchiseNote.textContent = franchiseMembers > 0
+        ? `+${fmtCompact(franchiseMembers)} official hub`
+        : 'Dedicated Unreal hubs';
+    }
+    if (statOnline) statOnline.textContent = fmtNum(totalOnline);
 
     const splitEl = $('#statOnlineSplit');
     if (splitEl) {
       splitEl.textContent = franchiseOnline > 0
-        ? `${fmtNum(utOnline)} in ${utOnly.length} UT99 hubs · ${fmtNum(franchiseOnline)} in franchise hub`
-        : `Across ${state.servers.length} verified UT99 communities`;
+        ? `${fmtNum(dedOnline)} in ${dedicated.length} dedicated hubs · ${fmtNum(franchiseOnline)} in official hub`
+        : `Across ${state.servers.length} verified Unreal communities`;
     }
 
     const onlineLabel = $('#statOnlineLabel');
@@ -259,33 +523,114 @@
       if (telBeacon) telBeacon.classList.remove('is-syncing');
     }
 
-    if (state.verifiedAt) {
-      $('#verifiedStamp').textContent = `${state.servers.length} PERMANENT INVITES · SNAPSHOT ${state.verifiedAt.slice(0, 10)}`;
+    const stamp = $('#verifiedStamp');
+    if (stamp && state.verifiedAt) {
+      stamp.textContent = `${state.servers.length} PERMANENT INVITES · 6 ERAS + SPIN-OFFS · SNAPSHOT ${state.verifiedAt.slice(0, 10)}`;
     }
 
-    updateCategoryMix(utOnly);
-    updateActiveStrip(utOnly);
+    updateEraSpectrum(dedicated);
+    updateEraDeck();
+    updateActiveStrip();
     updateResultMeta();
   }
 
   function updateResultMeta() {
     const filtered = getFilteredServers();
+    const scoped = getEraScopedServers();
     const filteredOnline = filtered.reduce((sum, s) => sum + (s.online || 0), 0);
     const el = $('#resultCount');
     if (el) {
-      el.textContent = `Showing ${filtered.length} of ${state.servers.length} servers · ${fmtNum(filteredOnline)} online`;
+      const meta = ERA_MAP[state.era] || ERA_MAP.all;
+      const scopeSuffix = state.era === 'all' ? `${state.servers.length} servers` : `${scoped.length} ${meta.short} servers`;
+      el.textContent = `Showing ${filtered.length} of ${scopeSuffix} · ${fmtNum(filteredOnline)} online`;
     }
   }
 
   function updateCategoryCounts() {
-    const counts = { all: state.servers.length, core: 0, competitive: 0, modes: 0, casual: 0, regional: 0 };
-    for (const s of state.servers) {
+    const scoped = getEraScopedServers();
+    const counts = { all: scoped.length, core: 0, competitive: 0, modes: 0, casual: 0, regional: 0 };
+    for (const s of scoped) {
       if (counts[s.category] !== undefined) counts[s.category]++;
     }
     $$('[data-count]').forEach((el) => {
       const k = el.getAttribute('data-count');
       if (counts[k] !== undefined) el.textContent = counts[k];
     });
+  }
+
+  function renderEraPills(s) {
+    if (s.franchiseWide) {
+      return `<button type="button" class="badge badge-era" data-era-pick="all" style="--b-col:#6c7aff;--b-rgb:108,122,255" title="Covers all Unreal & Unreal Tournament titles">All Eras</button>`;
+    }
+    const list = Array.isArray(s.eras) && s.eras.length ? s.eras : [s.primaryEra || 'ut99'];
+    // Display up to 3 compact era badges (or "Multi-Era" if >= 4)
+    if (list.length >= 4) {
+      return `<button type="button" class="badge badge-era" data-era-pick="all" style="--b-col:#6c7aff;--b-rgb:108,122,255" title="Supports ${esc(list.join(', '))}">Multi-Era</button>`;
+    }
+    return list.map((id) => {
+      const meta = ERA_MAP[id] || ERA_MAP.multi;
+      return `<button type="button" class="badge badge-era" data-era-pick="${esc(id)}" style="--b-col:${meta.accent};--b-rgb:${meta.rgb}" title="Filter by ${esc(meta.name)}">${esc(meta.short)}</button>`;
+    }).join('');
+  }
+
+  function renderCardHtml(s, qLower) {
+    const catLabel = CAT_LABELS[s.category] || s.category;
+    const pct = activityPct(s);
+    const cardEraMeta = ERA_MAP[s.primaryEra] || ERA_MAP.multi;
+    const iconHtml = s.icon
+      ? `<img class="srv-icon" src="${esc(s.icon)}" alt="${esc(s.name)} icon" width="54" height="54" loading="lazy">`
+      : `<span class="srv-monogram" aria-hidden="true">${esc(monogram(s.name))}</span>`;
+
+    const modesHtml = (s.modes || []).map((m) => {
+      const matched = qLower && m.toLowerCase() === qLower;
+      return `<button type="button" class="mode-chip${matched ? ' is-matched' : ''}" data-mode="${esc(m)}" title="Filter by ${esc(m)}">${esc(m)}</button>`;
+    }).join('');
+
+    const websiteHtml = s.website
+      ? `<a class="btn btn-ghost btn-xs" href="${esc(s.website)}" target="_blank" rel="noopener" title="Open ${esc(s.name)} website">Site ↗</a>`
+      : '';
+
+    return `
+      <article class="srv-card${s.featured ? ' featured' : ''}" id="${esc(s.slug)}" data-slug="${esc(s.slug)}" style="--card-era:${cardEraMeta.accent};--card-era-rgb:${cardEraMeta.rgb}">
+        <div class="srv-head">
+          <div class="srv-icon-wrap">${iconHtml}</div>
+          <div class="srv-title-col">
+            <div class="srv-title-row">
+              <h3 class="srv-name">${esc(s.name)}</h3>
+              ${renderEraPills(s)}
+              <span class="badge badge-cat-${esc(s.category)}">${esc(catLabel)}</span>
+              <span class="badge badge-region">${esc(s.region)}</span>
+            </div>
+            <div class="srv-metrics">
+              <span class="metric-online" data-card-online>${fmtNum(s.online)} online</span>
+              <span class="metric-members" data-card-members>${fmtNum(s.members)} members</span>
+              <span class="metric-ratio" title="${pct}% of members currently online">
+                <span class="ratio-track" aria-hidden="true"><span class="ratio-fill" data-card-ratio-bar style="width:${Math.min(100, pct * 2.5)}%"></span></span>
+                <span data-card-ratio-txt>${pct}% active</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <p class="srv-summary">${esc(s.summary)}</p>
+
+        <p class="srv-best"><strong>Best for:</strong> ${esc(s.bestFor)}</p>
+
+        <div class="srv-modes" aria-label="Game modes and focus">${modesHtml}</div>
+
+        <div class="srv-foot">
+          <div class="srv-foot-left">
+            <button type="button" class="btn btn-ghost btn-xs" data-copy="${esc(s.inviteUrl)}" title="Copy invite link">Copy Invite</button>
+            ${websiteHtml}
+            <span class="srv-code-pill">discord.gg/${esc(s.inviteCode)}</span>
+          </div>
+          <div class="srv-foot-right">
+            <a class="btn btn-blurple btn-join" href="${esc(s.inviteUrl)}" target="_blank" rel="noopener">
+              Join Discord ↗
+            </a>
+          </div>
+        </div>
+      </article>`;
   }
 
   function renderCards() {
@@ -295,10 +640,9 @@
     const qLower = state.query.trim().toLowerCase();
 
     updateResultMeta();
-    const isFiltered = state.cat !== 'all' || state.region !== 'all' || state.query.trim() !== '';
+    const isFiltered = state.era !== 'all' || state.cat !== 'all' || state.region !== 'all' || state.query.trim() !== '';
     $('#btnResetFilters').hidden = !isFiltered;
 
-    // Sync Quick-Start active state
     $$('.qs-card').forEach((card) => {
       card.classList.toggle('active', card.dataset.preset === state.cat);
     });
@@ -312,68 +656,32 @@
     }
 
     empty.hidden = true;
-    grid.innerHTML = filtered.map((s) => {
-      const catLabel = CAT_LABELS[s.category] || s.category;
-      const pct = activityPct(s);
-      const iconHtml = s.icon
-        ? `<img class="srv-icon" src="${esc(s.icon)}" alt="${esc(s.name)} icon" width="54" height="54" loading="lazy">`
-        : `<span class="srv-monogram" aria-hidden="true">${esc(monogram(s.name))}</span>`;
 
-      const modesHtml = (s.modes || []).map((m) => {
-        const matched = qLower && m.toLowerCase() === qLower;
-        return `<button type="button" class="mode-chip${matched ? ' is-matched' : ''}" data-mode="${esc(m)}" title="Filter by ${esc(m)}">${esc(m)}</button>`;
-      }).join('');
-
-      const websiteHtml = s.website
-        ? `<a class="btn btn-ghost btn-xs" href="${esc(s.website)}" target="_blank" rel="noopener" title="Open ${esc(s.name)} website">Site ↗</a>`
-        : '';
-
-      const franchiseBadge = s.franchiseWide
-        ? `<span class="badge badge-franchise" title="Covers all Unreal Tournament titles with UT99 channels">All UT Titles</span>`
-        : '';
-
-      return `
-        <article class="srv-card${s.featured ? ' featured' : ''}" id="${esc(s.slug)}" data-slug="${esc(s.slug)}">
-          <div class="srv-head">
-            <div class="srv-icon-wrap">${iconHtml}</div>
-            <div class="srv-title-col">
-              <div class="srv-title-row">
-                <h3 class="srv-name">${esc(s.name)}</h3>
-                <span class="badge badge-cat-${esc(s.category)}">${esc(catLabel)}</span>
-                <span class="badge badge-region">${esc(s.region)}</span>
-                ${franchiseBadge}
-              </div>
-              <div class="srv-metrics">
-                <span class="metric-online" data-card-online>${fmtNum(s.online)} online</span>
-                <span class="metric-members" data-card-members>${fmtNum(s.members)} members</span>
-                <span class="metric-ratio" title="${pct}% of members currently online">
-                  <span class="ratio-track" aria-hidden="true"><span class="ratio-fill" data-card-ratio-bar style="width:${Math.min(100, pct * 2.5)}%"></span></span>
-                  <span data-card-ratio-txt>${pct}% active</span>
-                </span>
-              </div>
+    if (state.view === 'grouped' && state.era === 'all') {
+      const htmlParts = [];
+      for (const grpId of GROUP_ORDER) {
+        const items = filtered.filter((s) => (s.primaryEra || 'multi') === grpId);
+        if (!items.length) continue;
+        const meta = ERA_MAP[grpId] || ERA_MAP.multi;
+        const grpOnline = items.filter((s) => !s.franchiseWide).reduce((acc, s) => acc + (s.online || 0), 0);
+        htmlParts.push(`
+          <div class="era-group-header" style="--grp-accent:${meta.accent};--grp-rgb:${meta.rgb}">
+            <div class="era-group-left">
+              <span class="era-group-code">${esc(meta.code)}</span>
+              <h3 class="era-group-title">${esc(meta.name)}</h3>
             </div>
+            <span class="era-group-meta">${items.length} ${items.length === 1 ? 'hub' : 'hubs'}${grpOnline > 0 ? ` · ${fmtNum(grpOnline)} dedicated online` : ''}</span>
           </div>
+        `);
+        for (const s of items) {
+          htmlParts.push(renderCardHtml(s, qLower));
+        }
+      }
+      grid.innerHTML = htmlParts.join('');
+      return;
+    }
 
-          <p class="srv-summary">${esc(s.summary)}</p>
-
-          <p class="srv-best"><strong>Best for:</strong> ${esc(s.bestFor)}</p>
-
-          <div class="srv-modes" aria-label="Game modes and focus">${modesHtml}</div>
-
-          <div class="srv-foot">
-            <div class="srv-foot-left">
-              <button type="button" class="btn btn-ghost btn-xs" data-copy="${esc(s.inviteUrl)}" title="Copy invite link">Copy Invite</button>
-              ${websiteHtml}
-              <span class="srv-code-pill">discord.gg/${esc(s.inviteCode)}</span>
-            </div>
-            <div class="srv-foot-right">
-              <a class="btn btn-blurple btn-join" href="${esc(s.inviteUrl)}" target="_blank" rel="noopener">
-                Join Discord ↗
-              </a>
-            </div>
-          </div>
-        </article>`;
-    }).join('');
+    grid.innerHTML = filtered.map((s) => renderCardHtml(s, qLower)).join('');
   }
 
   function updateCardNumbersInPlace(server) {
@@ -504,12 +812,12 @@
           if (fill) fill.style.width = `${Math.round((done / total) * 100)}%`;
         }
         if (cursor < total && !rateLimited) {
-          await new Promise((r) => setTimeout(r, 90));
+          await new Promise((r) => setTimeout(r, 110));
         }
       }
     }
 
-    // 3 polite parallel workers finish 20 invites in ~1.2s without tripping Discord rate limits
+    // 3 polite parallel workers finish 36 invites in ~2.0s without tripping Discord rate limits
     await Promise.all([worker(), worker(), worker()]);
 
     state.liveRefreshing = false;
@@ -522,7 +830,6 @@
       writeLiveCache(counts, now);
       updateHeroStats();
 
-      // Only re-render grid order if user is explicitly sorting by live counts and not locked onto a hash target
       if (state.sort === 'online' || state.sort === 'members' || state.sort === 'ratio') {
         renderCards();
       }
@@ -549,12 +856,44 @@
     }
   }
 
+  function syncUrlEra(eraId) {
+    try {
+      const url = new URL(window.location.href);
+      if (eraId && eraId !== 'all') {
+        url.searchParams.set('era', eraId);
+      } else {
+        url.searchParams.delete('era');
+      }
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch { /* ignore */ }
+  }
+
+  function selectEra(eraId, { updateUrl = true, scrollToDir = false } = {}) {
+    const valid = ERAS.some((e) => e.id === eraId) ? eraId : 'all';
+    state.era = valid;
+    if (updateUrl) syncUrlEra(valid);
+    applyEraTheme();
+    updateEraDeck();
+    updateActiveStrip();
+    updateCategoryCounts();
+    renderCards();
+    if (scrollToDir) {
+      $('#directory')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   function resetFilters() {
+    state.era = 'all';
     state.cat = 'all';
     state.region = 'all';
     state.query = '';
     $('#searchInput').value = '';
     syncSearchChrome();
+    syncUrlEra('all');
+    applyEraTheme();
+    updateEraDeck();
+    updateActiveStrip();
+    updateCategoryCounts();
     $$('.cat-tab').forEach((b) => {
       const active = b.dataset.cat === 'all';
       b.classList.toggle('active', active);
@@ -567,7 +906,7 @@
   function selectCategory(cat) {
     state.cat = cat;
     $$('.cat-tab').forEach((b) => {
-      const active = b.dataset.cat === cat;
+      const active = b.dataset.cat === cat || (cat === 'casual_regional' && b.dataset.cat === 'casual');
       b.classList.toggle('active', active);
       b.setAttribute('aria-selected', String(active));
     });
@@ -575,7 +914,7 @@
   }
 
   function setView(view) {
-    state.view = view === 'compact' ? 'compact' : 'cards';
+    state.view = (view === 'compact' || view === 'grouped') ? view : 'cards';
     try { localStorage.setItem(VIEW_KEY, state.view); } catch { /* ignore */ }
     $$('.view-btn').forEach((b) => {
       const on = b.dataset.view === state.view;
@@ -593,7 +932,41 @@
     if (kbd) kbd.hidden = hasVal;
   }
 
+  function jumpToServer(slug) {
+    if (!slug) return;
+    history.replaceState(null, '', window.location.pathname + window.location.search + `#${slug}`);
+    scrollToHashTarget(true);
+  }
+
   function wireEvents() {
+    // Era Generation Deck clicks
+    $('#eraGrid')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-era]');
+      if (!btn) return;
+      const picked = btn.dataset.era;
+      selectEra(picked === state.era && picked !== 'all' ? 'all' : picked, { updateUrl: true });
+    });
+
+    // Spectrum bar & legend clicks
+    $('#eraMixBar')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-mix-era]');
+      if (!btn) return;
+      const target = btn.dataset.mixEra;
+      selectEra(state.era === target ? 'all' : target, { updateUrl: true, scrollToDir: true });
+    });
+    $('#eraMixLegend')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-mix-era]');
+      if (!btn) return;
+      const target = btn.dataset.mixEra;
+      selectEra(state.era === target ? 'all' : target, { updateUrl: true, scrollToDir: true });
+    });
+
+    // Era Guide jump CTA
+    $('#eraGuideJump')?.addEventListener('click', (e) => {
+      const slug = e.currentTarget.dataset.jumpSlug;
+      jumpToServer(slug);
+    });
+
     $('#catTabs').addEventListener('click', (e) => {
       const btn = e.target.closest('.cat-tab');
       if (!btn) return;
@@ -635,22 +1008,12 @@
     $('#btnEmptyReset').addEventListener('click', resetFilters);
     $('#btnLivePulse').addEventListener('click', () => refreshLivePulse({ auto: false }));
 
-    // Clicking category mix legend filters by that category
-    $('#catMixLegend')?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-mix-cat]');
-      if (!btn) return;
-      selectCategory(state.cat === btn.dataset.mixCat ? 'all' : btn.dataset.mixCat);
-      $('#directory').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    // Clicking a busiest-hub chip scrolls & highlights that card
+    // Busiest hubs strip jump
     $('#activeStripItems')?.addEventListener('click', (e) => {
       const link = e.target.closest('[data-jump-slug]');
       if (!link) return;
       e.preventDefault();
-      const slug = link.dataset.jumpSlug;
-      history.replaceState(null, '', `#${slug}`);
-      scrollToHashTarget(true);
+      jumpToServer(link.dataset.jumpSlug);
     });
 
     // Quick-start mission cards
@@ -667,7 +1030,7 @@
       });
     });
 
-    // Delegate Copy Invite & Mode Tag filter inside grid
+    // Delegate Copy Invite, Mode Tag, and Era Pill filter inside grid
     $('#serverGrid').addEventListener('click', async (e) => {
       const copyBtn = e.target.closest('[data-copy]');
       if (copyBtn) {
@@ -685,6 +1048,13 @@
         } catch {
           showToast(link);
         }
+        return;
+      }
+
+      const eraBtn = e.target.closest('[data-era-pick]');
+      if (eraBtn) {
+        const picked = eraBtn.getAttribute('data-era-pick');
+        selectEra(state.era === picked ? 'all' : picked, { updateUrl: true });
         return;
       }
 
@@ -709,10 +1079,10 @@
       }
     });
 
-    // Hash deep links (#gibblets, #oldunreal, etc.)
+    // Hash deep links (#gibblets, #oldunreal, #ut4uu, etc.)
     window.addEventListener('hashchange', () => scrollToHashTarget(true));
 
-    // Keep relative "Updated Xm ago" timestamp fresh and auto-refresh when tab becomes active after TTL
+    // Periodic timestamp & background refresh
     setInterval(() => {
       if (state.liveUpdated && !state.liveRefreshing) {
         const pulseState = $('#statPulseState');
@@ -758,16 +1128,33 @@
   async function init() {
     try {
       const savedView = localStorage.getItem(VIEW_KEY);
-      if (savedView === 'compact') {
-        state.view = 'compact';
+      if (savedView === 'compact' || savedView === 'grouped') {
+        state.view = savedView;
         $$('.view-btn').forEach((b) => {
-          const on = b.dataset.view === 'compact';
+          const on = b.dataset.view === state.view;
           b.classList.toggle('active', on);
           b.setAttribute('aria-pressed', String(on));
         });
       }
     } catch { /* ignore */ }
 
+    // Support ?era=ut2004, ?era=ut3, ?era=ut4, ?era=unreal, ?era=ut99, ?era=ut2003, ?era=spinoffs
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qEra = (params.get('era') || '').toLowerCase().trim();
+      if (qEra && ERAS.some((e) => e.id === qEra)) {
+        state.era = qEra;
+      }
+      const qSearch = params.get('q');
+      if (qSearch) {
+        state.query = qSearch;
+        const inp = $('#searchInput');
+        if (inp) inp.value = qSearch;
+        syncSearchChrome();
+      }
+    } catch { /* ignore */ }
+
+    applyEraTheme();
     wireEvents();
 
     try {
@@ -778,12 +1165,12 @@
       state.servers = Array.isArray(data.servers) ? data.servers : [];
 
       const hadFreshCache = applyLiveCache();
+      applyEraTheme();
       updateCategoryCounts();
       updateHeroStats();
       renderCards();
       requestAnimationFrame(() => scrollToHashTarget(false));
 
-      // Automatically sync fresh live counts from Discord on load if cache is absent/stale
       if (!hadFreshCache) {
         setTimeout(() => refreshLivePulse({ auto: true }), 250);
       } else {
@@ -791,7 +1178,10 @@
         if (label) label.textContent = 'Live ✓';
       }
     } catch (err) {
-      $('#serverGrid').innerHTML = `<div class="loading-state">Failed to load server directory (${esc(err.message)}).</div>`;
+      // Keep pre-rendered SSR HTML intact if servers.json fails to fetch
+      if (!$('#serverGrid .srv-card')) {
+        $('#serverGrid').innerHTML = `<div class="loading-state">Failed to load server directory (${esc(err.message)}).</div>`;
+      }
     }
   }
 

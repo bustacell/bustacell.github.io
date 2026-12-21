@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-21T00:04:14Z",
-  "serverCount": 20,
+  "verifiedAt": "2026-12-21T01:00:52Z",
+  "serverCount": 36,
   "servers": [
     {
       "slug": "oldunreal",
@@ -10,21 +10,57 @@
       "inviteUrl": "https://discord.gg/thURucxzs6",
       "permanent": true,
       "members": 8308,
-      "online": 2385,
+      "online": 2295,
       "icon": "img/icons/oldunreal.png",
+      "primaryEra": "multi",
+      "eras": [
+        "unreal",
+        "ut99",
+        "ut2004"
+      ],
       "category": "core",
       "region": "Global",
       "featured": true,
       "franchiseWide": false,
       "modes": [
-        "Patches v469",
-        "Tech Support",
+        "Unreal v227",
+        "UT99 v469",
+        "UT2004 v3374",
         "UnrealEd",
         "Engine Dev"
       ],
       "website": "https://www.oldunreal.com/",
-      "summary": "Official home of the OldUnreal team maintaining modern community patches for Unreal (v227), UT99 (v469), and UT2004 (v3374). The #1 place for modern Windows/Linux/macOS installs, renderers, and bug fixes.",
-      "bestFor": "Getting UT99 v469 running smoothly & engine troubleshooting",
+      "summary": "Official home of the OldUnreal team maintaining Epic-authorized modern patches for Unreal (v227), UT99 (v469), and UT2004 (v3374). The #1 hub for Windows/Linux/macOS installs, modern renderers, and bug fixes.",
+      "bestFor": "Installing & patching Unreal 1998, UT99 v469, or UT2004 v3374 on modern OSes",
+      "officialDesc": ""
+    },
+    {
+      "slug": "ut4uu",
+      "name": "UT4UU",
+      "guildId": "609306433921744935",
+      "inviteCode": "2DaCWkK",
+      "inviteUrl": "https://discord.gg/2DaCWkK",
+      "permanent": true,
+      "members": 3442,
+      "online": 698,
+      "icon": "img/icons/ut4uu.png",
+      "primaryEra": "ut4",
+      "eras": [
+        "ut4"
+      ],
+      "category": "core",
+      "region": "Global",
+      "featured": true,
+      "franchiseWide": false,
+      "modes": [
+        "UT4UU Patch",
+        "ut4ever Master",
+        "Hubs",
+        "Tech Support"
+      ],
+      "website": "https://www.ut4ever.org/",
+      "summary": "Essential hub for the Unreal Tournament 4 Unofficial Update (UT4UU) and ut4ever community master server restoration—providing installers, login fixes, and live hub access after Epic's shutdown.",
+      "bestFor": "Getting Unreal Tournament 4 installed & playable online today",
       "officialDesc": ""
     },
     {
@@ -35,8 +71,13 @@
       "inviteUrl": "https://discord.gg/6CP2UjZ",
       "permanent": true,
       "members": 3056,
-      "online": 750,
+      "online": 710,
       "icon": "img/icons/ut99-org.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99",
+        "unreal"
+      ],
       "category": "core",
       "region": "Global",
       "featured": true,
@@ -48,9 +89,70 @@
         "General"
       ],
       "website": "https://ut99.org/",
-      "summary": "The central international UT99 forum community for general chat, custom maps, UnrealEd tutorials, mutators, skins, server administration, and community mappacks.",
+      "summary": "The central international UT99 & UE1 forum community for general chat, custom maps, UnrealEd tutorials, mutators, skins, server administration, and community mappacks.",
       "bestFor": "Mapping, modding, UnrealScript & general UT99 hangout",
       "officialDesc": "Keeping Unreal Tournament immortal!"
+    },
+    {
+      "slug": "utpugs",
+      "name": "UTPugs",
+      "guildId": "192460940409700352",
+      "inviteCode": "BbPPCBx",
+      "inviteUrl": "https://discord.gg/BbPPCBx",
+      "permanent": true,
+      "members": 2768,
+      "online": 380,
+      "icon": "img/icons/utpugs.png",
+      "primaryEra": "ut4",
+      "eras": [
+        "ut4"
+      ],
+      "category": "competitive",
+      "region": "NA / SA",
+      "featured": true,
+      "franchiseWide": false,
+      "modes": [
+        "Elimination",
+        "CTF",
+        "Duel",
+        "PUGs",
+        "Cups"
+      ],
+      "website": "https://www.ut4pugs.us/",
+      "summary": "Flagship North & South American Unreal Tournament 4 competitive PUG community organizing daily Elimination, Capture the Flag, and 1v1 Duel matches with automated queues.",
+      "bestFor": "North American UT4 Elimination, CTF & Duel Pick-Up Games",
+      "officialDesc": "UT's NA Community where we play Capture The Flag, Duel, & Eliminations"
+    },
+    {
+      "slug": "unrealpugs",
+      "name": "UnrealPUGs",
+      "guildId": "139817859479109633",
+      "inviteCode": "4QCDyBuS4n",
+      "inviteUrl": "https://discord.gg/4QCDyBuS4n",
+      "permanent": true,
+      "members": 2864,
+      "online": 313,
+      "icon": "img/icons/unrealpugs.png",
+      "primaryEra": "ut4",
+      "eras": [
+        "ut4"
+      ],
+      "category": "competitive",
+      "region": "EU",
+      "featured": true,
+      "franchiseWide": false,
+      "modes": [
+        "Elimination",
+        "Blitz",
+        "CTF",
+        "iCTF",
+        "TDM",
+        "Assault"
+      ],
+      "website": "",
+      "summary": "Europe's largest Unreal Tournament 4 competitive community hosting daily automated Pick-Up Games and seasonal tournaments across Elimination, Blitz, CTF, iCTF, TDM, and Assault.",
+      "bestFor": "European UT4 Pick-Up Games, Blitz & Elimination cups",
+      "officialDesc": "We are an Unreal Tournament 4 European community hosting Assault, Blitz, CTF, TDM, iCTF and Elim Pick-Up-Games and Events."
     },
     {
       "slug": "passionategaming",
@@ -60,8 +162,12 @@
       "inviteUrl": "https://discord.gg/TEr5dv4cjB",
       "permanent": true,
       "members": 2153,
-      "online": 392,
+      "online": 358,
       "icon": "img/icons/passionategaming.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
       "category": "competitive",
       "region": "EU / Global",
       "featured": true,
@@ -76,8 +182,40 @@
       ],
       "website": "https://www.passionategaming.eu/",
       "summary": "The largest InstaGib-oriented UT99 community worldwide (founded 2013), running daily automated Pick-Up Games and seasonal Draft Cups across iCTF, Sniper Arena, iDOM, and TDM.",
-      "bestFor": "Daily InstaGib PUGs & competitive seasonal Draft Cups",
+      "bestFor": "Daily UT99 InstaGib PUGs & competitive seasonal Draft Cups",
       "officialDesc": "PassionateGaming is the largest InstaGib-oriented UT99 community, connecting gamers around the world for daily pickup games and seasonal events in game mods such as iCTF, iDOM, saCTF and xTDM. Want some competitive action? PG is the place to be! Join us via: www.passionategaming.eu/discord"
+    },
+    {
+      "slug": "ut2004-fight-club",
+      "name": "Unreal Fight Club",
+      "guildId": "793724353962835988",
+      "inviteCode": "gZR2RYZTff",
+      "inviteUrl": "https://discord.gg/gZR2RYZTff",
+      "permanent": true,
+      "members": 1433,
+      "online": 332,
+      "icon": "img/icons/ut2004-fight-club.png",
+      "primaryEra": "ut2004",
+      "eras": [
+        "ut2004",
+        "ut2003"
+      ],
+      "category": "competitive",
+      "region": "NA / Global",
+      "featured": true,
+      "franchiseWide": false,
+      "modes": [
+        "TAM",
+        "Freon",
+        "Duel",
+        "CTF",
+        "PUGs",
+        "Tournaments"
+      ],
+      "website": "",
+      "summary": "North America's flagship Unreal Tournament 2004 hub running active Team Arena Master (TAM), Freon, 1v1 Duel, and CTF Pick-Up Games, beginner-friendly mixers, and organized cups.",
+      "bestFor": "UT2004 TAM, Freon, Duel PUGs & active North American matches",
+      "officialDesc": ""
     },
     {
       "slug": "playunreal",
@@ -87,8 +225,12 @@
       "inviteUrl": "https://discord.gg/XJmzHfd",
       "permanent": true,
       "members": 1663,
-      "online": 299,
+      "online": 273,
       "icon": "img/icons/playunreal.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
       "category": "competitive",
       "region": "EU",
       "featured": true,
@@ -102,8 +244,39 @@
       ],
       "website": "https://playunreal.eu/",
       "summary": "One of Europe's largest active Normal Weapons UT99 hubs, dedicated to competitive Capture the Flag, Team Deathmatch, 1v1 Duels, and multi-week European cups.",
-      "bestFor": "European Normal Weapons CTF, TDM & organized cups",
+      "bestFor": "European UT99 Normal Weapons CTF, TDM & organized cups",
       "officialDesc": "PlayUnreal is the largest Unreal Tournament 1999 NW TDM/CTF community in the world"
+    },
+    {
+      "slug": "ut3-hub",
+      "name": "The UT3 Hub",
+      "guildId": "367731806902026250",
+      "inviteCode": "SAk4HmYxC8",
+      "inviteUrl": "https://discord.gg/SAk4HmYxC8",
+      "permanent": true,
+      "members": 1166,
+      "online": 163,
+      "icon": "img/icons/ut3-hub.png",
+      "primaryEra": "ut3",
+      "eras": [
+        "ut3"
+      ],
+      "category": "core",
+      "region": "Global",
+      "featured": true,
+      "franchiseWide": false,
+      "modes": [
+        "OpenSpy Setup",
+        "Black Edition",
+        "Warfare",
+        "vCTF",
+        "TAM",
+        "Duel"
+      ],
+      "website": "",
+      "summary": "The central international Unreal Tournament 3 community for Black Edition / Patch 2.1 + OpenSpy master server setup, troubleshooting, custom mods, and cross-region match organization.",
+      "bestFor": "Getting UT3 online via OpenSpy & finding UT3 matches worldwide",
+      "officialDesc": ""
     },
     {
       "slug": "gibblets",
@@ -113,8 +286,12 @@
       "inviteUrl": "https://discord.gg/5AG6Zj96PG",
       "permanent": true,
       "members": 1085,
-      "online": 198,
+      "online": 193,
       "icon": "img/icons/gibblets.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
       "category": "regional",
       "region": "OCE (AU / NZ)",
       "featured": true,
@@ -132,6 +309,159 @@
       "officialDesc": "Unreal Tournament 99 Pugs and other Arena FPS"
     },
     {
+      "slug": "tus-ut2004",
+      "name": "The Usual Suspects - TUS #rturd",
+      "guildId": "698973227212341430",
+      "inviteCode": "u379KVU3Kw",
+      "inviteUrl": "https://discord.gg/u379KVU3Kw",
+      "permanent": true,
+      "members": 1010,
+      "online": 151,
+      "icon": "img/icons/tus-ut2004.png",
+      "primaryEra": "ut2004",
+      "eras": [
+        "ut2004"
+      ],
+      "category": "competitive",
+      "region": "EU",
+      "featured": true,
+      "franchiseWide": false,
+      "modes": [
+        "TAM",
+        "Freon",
+        "EU Servers",
+        "Custom Maps"
+      ],
+      "website": "https://theusualsuspects.eu/",
+      "summary": "Major European Unreal Tournament 2004 community running active EU TAM & Freon public servers, custom map development, mod maintenance, and lively nightly matches.",
+      "bestFor": "European UT2004 TAM & Freon servers and nightly games",
+      "officialDesc": ""
+    },
+    {
+      "slug": "333networks",
+      "name": "333networks",
+      "guildId": "439774507952111616",
+      "inviteCode": "P6XaYSvden",
+      "inviteUrl": "https://discord.gg/P6XaYSvden",
+      "permanent": true,
+      "members": 763,
+      "online": 152,
+      "icon": "img/icons/333networks.png",
+      "primaryEra": "multi",
+      "eras": [
+        "unreal",
+        "ut99",
+        "ut2003",
+        "ut2004",
+        "spinoffs"
+      ],
+      "category": "core",
+      "region": "Global",
+      "featured": true,
+      "franchiseWide": false,
+      "modes": [
+        "Master Servers",
+        "Server Browser",
+        "Unreal 1",
+        "UT2003 / 2004",
+        "Admin Help"
+      ],
+      "website": "https://333networks.com/",
+      "summary": "Volunteer-run master server infrastructure preserving in-game server browsers for Unreal (1998), UT99, UT2003, UT2004, Unreal II: XMP, and classic GameSpy-era titles.",
+      "bestFor": "Restoring in-game server browsers & hosting classic Unreal servers",
+      "officialDesc": "333networks is a community project dedicated to preserving online play for games reliant on GameSpy services."
+    },
+    {
+      "slug": "unreal-carnage",
+      "name": "Unreal Carnage",
+      "guildId": "189984496655925258",
+      "inviteCode": "mje6YkJ",
+      "inviteUrl": "https://discord.gg/mje6YkJ",
+      "permanent": true,
+      "members": 910,
+      "online": 153,
+      "icon": "img/icons/unreal-carnage.png",
+      "primaryEra": "ut4",
+      "eras": [
+        "ut4"
+      ],
+      "category": "casual",
+      "region": "NA / Global",
+      "featured": false,
+      "franchiseWide": false,
+      "modes": [
+        "UT4 Hubs",
+        "Blitz",
+        "CTF",
+        "DM",
+        "Community Events"
+      ],
+      "website": "",
+      "summary": "Long-running North American Unreal Tournament 4 community operating popular public hubs, Blitz and CTF nights, custom map rotations, and welcoming drop-in play.",
+      "bestFor": "Public UT4 hubs, Blitz nights & welcoming drop-in play",
+      "officialDesc": ""
+    },
+    {
+      "slug": "ut2004-community",
+      "name": "Unreal Tournament 2004",
+      "guildId": "293491777904574465",
+      "inviteCode": "qG9SA2xkwn",
+      "inviteUrl": "https://discord.gg/qG9SA2xkwn",
+      "permanent": true,
+      "members": 777,
+      "online": 132,
+      "icon": "img/icons/ut2004-community.png",
+      "primaryEra": "ut2004",
+      "eras": [
+        "ut2004",
+        "ut2003"
+      ],
+      "category": "core",
+      "region": "Global",
+      "featured": true,
+      "franchiseWide": false,
+      "modes": [
+        "General UT2004",
+        "UT2003",
+        "Setup & Fixes",
+        "Mods & Maps"
+      ],
+      "website": "",
+      "summary": "Established international Unreal Tournament 2004 & UE2 hangout for setup help, widescreen/master-server fixes, custom maps, mod sharing, and finding servers across every mode.",
+      "bestFor": "General UT2004 / UT2003 discussion, fixes & finding players",
+      "officialDesc": ""
+    },
+    {
+      "slug": "ut2004-central",
+      "name": "UT2004 Central",
+      "guildId": "1152258311291404288",
+      "inviteCode": "mb9VrbPJwJ",
+      "inviteUrl": "https://discord.gg/mb9VrbPJwJ",
+      "permanent": true,
+      "members": 566,
+      "online": 113,
+      "icon": "img/icons/ut2004-central.png",
+      "primaryEra": "ut2004",
+      "eras": [
+        "ut2004",
+        "ut2003"
+      ],
+      "category": "core",
+      "region": "Global",
+      "featured": false,
+      "franchiseWide": false,
+      "modes": [
+        "Community Hub",
+        "Events",
+        "Patches",
+        "Server Finder"
+      ],
+      "website": "",
+      "summary": "International UT2004 Central community connecting players across Europe and the Americas with server directories, community announcements, and casual/competitive event alerts.",
+      "bestFor": "Cross-region UT2004 news, server finder & community events",
+      "officialDesc": ""
+    },
+    {
       "slug": "unrealtournament-official",
       "name": "UnrealTournament",
       "guildId": "109891165154738176",
@@ -139,22 +469,121 @@
       "inviteUrl": "https://discord.gg/unrealtournament",
       "permanent": true,
       "members": 84274,
-      "online": 2447,
+      "online": 2327,
       "icon": "img/icons/unrealtournament-official.png",
+      "primaryEra": "multi",
+      "eras": [
+        "unreal",
+        "ut99",
+        "ut2003",
+        "ut2004",
+        "ut3",
+        "ut4",
+        "spinoffs"
+      ],
       "category": "core",
       "region": "Global",
       "featured": false,
       "franchiseWide": true,
       "modes": [
-        "All UT Titles",
-        "UT99 Channels",
-        "Legacy",
-        "Community"
+        "All Unreal Eras",
+        "UT99 / UT2004",
+        "UT3 / UT4",
+        "Franchise Hub"
       ],
       "website": "",
-      "summary": "The overarching Unreal Tournament franchise Discord spanning UT99, UT2004, UT3, and UT4, with dedicated channels for classic UT99 discussion, media, and nostalgia.",
-      "bestFor": "Franchise-wide news, cross-game fans & general UT chat",
+      "summary": "The overarching Official Unreal Tournament franchise Discord spanning Unreal, UT99, UT2003, UT2004, UT3, and UT4 with dedicated per-game channels, media, and franchise history.",
+      "bestFor": "Franchise-wide news, cross-era fans & general Unreal chat",
       "officialDesc": "Official Unreal Tournament Discord server."
+    },
+    {
+      "slug": "utbt",
+      "name": "UTBT",
+      "guildId": "818071527144554497",
+      "inviteCode": "utbt",
+      "inviteUrl": "https://discord.gg/utbt",
+      "permanent": true,
+      "members": 754,
+      "online": 158,
+      "icon": "img/icons/utbt.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
+      "category": "modes",
+      "region": "Global",
+      "featured": true,
+      "franchiseWide": false,
+      "modes": [
+        "BunnyTrack",
+        "Speedruns",
+        "Records",
+        "BT Cups"
+      ],
+      "website": "https://utbt.net/",
+      "summary": "The main hub for UT99 BunnyTrack (BT) obstacle-course speedrunning, world records, custom movement techniques, dedicated BT servers, and seasonal tournaments.",
+      "bestFor": "UT99 BunnyTrack parkour, world records & BT tournaments",
+      "officialDesc": "The home of Unreal Tournament 1999 BunnyTrack 💖"
+    },
+    {
+      "slug": "friday-frag-nights",
+      "name": "ClassicUT99 FridayFragNights!",
+      "guildId": "728389742965817407",
+      "inviteCode": "ym2NXGdtEM",
+      "inviteUrl": "https://discord.gg/ym2NXGdtEM",
+      "permanent": true,
+      "members": 771,
+      "online": 154,
+      "icon": "img/icons/friday-frag-nights.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
+      "category": "casual",
+      "region": "EU",
+      "featured": false,
+      "franchiseWide": false,
+      "modes": [
+        "DM",
+        "CTF",
+        "DOM",
+        "Multi-Mode",
+        "Weekly Events"
+      ],
+      "website": "",
+      "summary": "Friendly weekly European community frag nights rotating classic and custom UT99 gametypes and maps—welcoming both rusty 1999 veterans and brand-new players.",
+      "bestFor": "Relaxed weekly EU UT99 frag nights with zero PUG pressure",
+      "officialDesc": ""
+    },
+    {
+      "slug": "unreal-arena",
+      "name": "Unreal Arena",
+      "guildId": "1147597502942560257",
+      "inviteCode": "unreal-arena",
+      "inviteUrl": "https://discord.gg/unreal-arena",
+      "permanent": true,
+      "members": 539,
+      "online": 123,
+      "icon": "img/icons/unreal-arena.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
+      "category": "competitive",
+      "region": "SA / LATAM",
+      "featured": true,
+      "franchiseWide": false,
+      "modes": [
+        "iCTF",
+        "NWCTF",
+        "Sniper",
+        "PUGs",
+        "Español / PT"
+      ],
+      "website": "https://unrealarena.org/",
+      "summary": "Leading Latin American & South American UT99 PUG community organizing daily Pick-Up Games, regional cups, and competitive matches across the Americas.",
+      "bestFor": "South American & Latin American UT99 PUGs (ES/PT/EN)",
+      "officialDesc": "Comunidad dedicada a organizar Pick Up Games (PUGs) de Unreal Tournament 99 en la región Latinoamerica y Americana. Únete, juega con otros fans del clásico, comparte tips, mapas y vive el mejor ambiente competitivo y amistoso en tu idioma. ¡Fraggea con nosotros!  https://unrealarena.org"
     },
     {
       "slug": "unrealkillers",
@@ -164,8 +593,12 @@
       "inviteUrl": "https://discord.gg/QbQkR2k",
       "permanent": true,
       "members": 924,
-      "online": 115,
+      "online": 105,
       "icon": "img/icons/unrealkillers.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
       "category": "modes",
       "region": "Global",
       "featured": false,
@@ -182,132 +615,6 @@
       "officialDesc": ""
     },
     {
-      "slug": "friday-frag-nights",
-      "name": "ClassicUT99 FridayFragNights!",
-      "guildId": "728389742965817407",
-      "inviteCode": "ym2NXGdtEM",
-      "inviteUrl": "https://discord.gg/ym2NXGdtEM",
-      "permanent": true,
-      "members": 771,
-      "online": 169,
-      "icon": "img/icons/friday-frag-nights.png",
-      "category": "casual",
-      "region": "EU",
-      "featured": false,
-      "franchiseWide": false,
-      "modes": [
-        "DM",
-        "CTF",
-        "DOM",
-        "Multi-Mode",
-        "Weekly Events"
-      ],
-      "website": "",
-      "summary": "Friendly weekly European community frag nights rotating classic and custom UT99 gametypes and maps—welcoming both rusty 1999 veterans and brand-new players.",
-      "bestFor": "Relaxed weekly EU frag nights with zero PUG pressure",
-      "officialDesc": ""
-    },
-    {
-      "slug": "utbt",
-      "name": "UTBT",
-      "guildId": "818071527144554497",
-      "inviteCode": "utbt",
-      "inviteUrl": "https://discord.gg/utbt",
-      "permanent": true,
-      "members": 754,
-      "online": 175,
-      "icon": "img/icons/utbt.png",
-      "category": "modes",
-      "region": "Global",
-      "featured": true,
-      "franchiseWide": false,
-      "modes": [
-        "BunnyTrack",
-        "Speedruns",
-        "Records",
-        "BT Cups"
-      ],
-      "website": "https://utbt.net/",
-      "summary": "The main hub for UT99 BunnyTrack (BT) obstacle-course speedrunning, world records, custom movement techniques, dedicated BT servers, and seasonal tournaments.",
-      "bestFor": "BunnyTrack parkour, world records & BT tournaments",
-      "officialDesc": "The home of Unreal Tournament 1999 BunnyTrack 💖"
-    },
-    {
-      "slug": "unreal-arena",
-      "name": "Unreal Arena",
-      "guildId": "1147597502942560257",
-      "inviteCode": "unreal-arena",
-      "inviteUrl": "https://discord.gg/unreal-arena",
-      "permanent": true,
-      "members": 539,
-      "online": 133,
-      "icon": "img/icons/unreal-arena.png",
-      "category": "competitive",
-      "region": "SA / LATAM",
-      "featured": true,
-      "franchiseWide": false,
-      "modes": [
-        "iCTF",
-        "NWCTF",
-        "Sniper",
-        "PUGs",
-        "Español / PT"
-      ],
-      "website": "",
-      "summary": "Leading Latin American & South American UT99 PUG community organizing daily Pick-Up Games, regional cups, and competitive matches across the Americas.",
-      "bestFor": "South American & Latin American UT99 PUGs (ES/PT/EN)",
-      "officialDesc": "Comunidad dedicada a organizar Pick Up Games (PUGs) de Unreal Tournament 99 en la región Latinoamerica y Americana. Únete, juega con otros fans del clásico, comparte tips, mapas y vive el mejor ambiente competitivo y amistoso en tu idioma. ¡Fraggea con nosotros!  https://unrealarena.org"
-    },
-    {
-      "slug": "unrealsp",
-      "name": "UnrealSP.org",
-      "guildId": "348029403659370496",
-      "inviteCode": "6ufW8CjUKj",
-      "inviteUrl": "https://discord.gg/6ufW8CjUKj",
-      "permanent": true,
-      "members": 484,
-      "online": 88,
-      "icon": "img/icons/unrealsp.png",
-      "category": "modes",
-      "region": "Global",
-      "featured": false,
-      "franchiseWide": false,
-      "modes": [
-        "Single Player",
-        "Co-op",
-        "Campaigns",
-        "Mapping"
-      ],
-      "website": "https://www.unrealsp.org/",
-      "summary": "The longtime home of Unreal Engine 1 Single Player and Co-op mapping, custom campaigns, level-design contests, and classic Unreal / UT99 solo adventures.",
-      "bestFor": "Single-player campaigns, co-op packs & UE1 level design",
-      "officialDesc": ""
-    },
-    {
-      "slug": "utassault",
-      "name": "UTA utassault.net",
-      "guildId": "250997389308067841",
-      "inviteCode": "xXFWgTamuB",
-      "inviteUrl": "https://discord.gg/xXFWgTamuB",
-      "permanent": true,
-      "members": 443,
-      "online": 78,
-      "icon": "img/icons/utassault.png",
-      "category": "modes",
-      "region": "EU / Global",
-      "featured": false,
-      "franchiseWide": false,
-      "modes": [
-        "Assault",
-        "AS PUGs",
-        "Assault League"
-      ],
-      "website": "https://www.utassault.net/",
-      "summary": "Dedicated UT99 Assault (AS) hub running automated 5v5/6v6 Assault PUGs, official UTAssault League seasons, demos, and classic objective-map strategies.",
-      "bestFor": "Competitive & casual UT99 Assault (AS) matches",
-      "officialDesc": ""
-    },
-    {
       "slug": "frag-factory",
       "name": "The Frag Factory",
       "guildId": "1044017706233512018",
@@ -315,8 +622,13 @@
       "inviteUrl": "https://discord.gg/HthtxF43kC",
       "permanent": true,
       "members": 436,
-      "online": 114,
+      "online": 113,
       "icon": "img/icons/frag-factory.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99",
+        "ut2004"
+      ],
       "category": "casual",
       "region": "NA",
       "featured": false,
@@ -328,8 +640,68 @@
         "Casual Public"
       ],
       "website": "",
-      "summary": "Casual North American vanilla multi-gametype servers (Nano's Frag Factory) running classic DM, TDM, CTF, Assault, and Domination rotations for UT99 & classic UT.",
-      "bestFor": "Casual North American vanilla UT99 public play",
+      "summary": "Casual North American vanilla multi-gametype servers (Nano's Frag Factory) running classic DM, TDM, CTF, Assault, and Domination rotations for UT99 & UT2004.",
+      "bestFor": "Casual North American vanilla UT99 & UT2004 public play",
+      "officialDesc": ""
+    },
+    {
+      "slug": "silly-hats-only",
+      "name": "Silly Hats Only",
+      "guildId": "983944863613603881",
+      "inviteCode": "EbWt7F3tfk",
+      "inviteUrl": "https://discord.gg/EbWt7F3tfk",
+      "permanent": true,
+      "members": 426,
+      "online": 102,
+      "icon": "img/icons/silly-hats-only.png",
+      "primaryEra": "ut2004",
+      "eras": [
+        "ut2004"
+      ],
+      "category": "modes",
+      "region": "NA",
+      "featured": false,
+      "franchiseWide": false,
+      "modes": [
+        "iCTF",
+        "Low-Grav",
+        "Ladders",
+        "Pub Nights"
+      ],
+      "website": "",
+      "summary": "The dedicated home of Unreal Tournament 2004 InstaGib Capture the Flag (iCTF) and Low-Grav action in North America—running pub nights, ladders, and tournaments.",
+      "bestFor": "UT2004 iCTF & Low-Grav InstaGib pub nights and ladders",
+      "officialDesc": "The Home of iCTF in Unreal Tournament 2004! Drop in for fun pub nights, compete in regular ladders and tournaments, or just kick back with the community—centered around fast-paced iCTF competition."
+    },
+    {
+      "slug": "unrealsp",
+      "name": "UnrealSP.org",
+      "guildId": "348029403659370496",
+      "inviteCode": "6ufW8CjUKj",
+      "inviteUrl": "https://discord.gg/6ufW8CjUKj",
+      "permanent": true,
+      "members": 484,
+      "online": 80,
+      "icon": "img/icons/unrealsp.png",
+      "primaryEra": "unreal",
+      "eras": [
+        "unreal",
+        "ut99"
+      ],
+      "category": "modes",
+      "region": "Global",
+      "featured": true,
+      "franchiseWide": false,
+      "modes": [
+        "Unreal 1998",
+        "Return to Na Pali",
+        "Single Player",
+        "Co-op",
+        "Mapping"
+      ],
+      "website": "https://www.unrealsp.org/",
+      "summary": "The premier community for Unreal (1998), Unreal Gold, and Return to Na Pali single-player campaigns, co-op map packs, UnrealEd 1 level-design contests, and classic solo adventures.",
+      "bestFor": "Unreal 1998 / Gold single-player campaigns, co-op & UE1 mapping",
       "officialDesc": ""
     },
     {
@@ -340,11 +712,15 @@
       "inviteUrl": "https://discord.gg/4p9vq9A",
       "permanent": true,
       "members": 416,
-      "online": 87,
+      "online": 82,
       "icon": "img/icons/na-pugs.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
       "category": "competitive",
       "region": "NA / SA",
-      "featured": true,
+      "featured": false,
       "franchiseWide": false,
       "modes": [
         "iCTF",
@@ -365,8 +741,12 @@
       "inviteUrl": "https://discord.gg/q3NMZHptp2",
       "permanent": true,
       "members": 359,
-      "online": 88,
+      "online": 84,
       "icon": "img/icons/unreal-heaven.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
       "category": "competitive",
       "region": "EU / Global",
       "featured": false,
@@ -380,8 +760,36 @@
       ],
       "website": "",
       "summary": "Multi-mode UT99 community covering InstaGib, Normal Weapons, Flak Arena, Sniper Arena, TDM, CTF, 1v1 Duels, and BunnyTrack.",
-      "bestFor": "Variety modes (Flak Arena, Sniper, Duel & NW/InstaGib)",
+      "bestFor": "Variety UT99 modes (Flak Arena, Sniper, Duel & NW/InstaGib)",
       "officialDesc": "Unreal Heaven is a friendly, all welcome and very active Unreal Tournament community. Come join in the fun and games :)"
+    },
+    {
+      "slug": "utassault",
+      "name": "UTA utassault.net",
+      "guildId": "250997389308067841",
+      "inviteCode": "xXFWgTamuB",
+      "inviteUrl": "https://discord.gg/xXFWgTamuB",
+      "permanent": true,
+      "members": 443,
+      "online": 68,
+      "icon": "img/icons/utassault.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
+      "category": "modes",
+      "region": "EU / Global",
+      "featured": false,
+      "franchiseWide": false,
+      "modes": [
+        "Assault",
+        "AS PUGs",
+        "Assault League"
+      ],
+      "website": "https://www.utassault.net/",
+      "summary": "Dedicated UT99 Assault (AS) hub running automated 5v5/6v6 Assault PUGs, official UTAssault League seasons, demos, and classic objective-map strategies.",
+      "bestFor": "Competitive & casual UT99 Assault (AS) matches",
+      "officialDesc": ""
     },
     {
       "slug": "friends-with-benefits",
@@ -391,8 +799,12 @@
       "inviteUrl": "https://discord.gg/zjPktFy",
       "permanent": true,
       "members": 341,
-      "online": 73,
+      "online": 67,
       "icon": "img/icons/friends-with-benefits.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
       "category": "modes",
       "region": "Global",
       "featured": false,
@@ -408,6 +820,65 @@
       "officialDesc": ""
     },
     {
+      "slug": "utcc",
+      "name": "UTCC",
+      "guildId": "250271140772052993",
+      "inviteCode": "abby4YVFqg",
+      "inviteUrl": "https://discord.gg/abby4YVFqg",
+      "permanent": true,
+      "members": 447,
+      "online": 64,
+      "icon": "img/icons/utcc.png",
+      "primaryEra": "ut4",
+      "eras": [
+        "ut4"
+      ],
+      "category": "modes",
+      "region": "Global",
+      "featured": false,
+      "franchiseWide": false,
+      "modes": [
+        "UT4 Mapping",
+        "Custom Content",
+        "UE4 Editor",
+        "Mutators"
+      ],
+      "website": "",
+      "summary": "Unreal Tournament Custom Content (UTCC) — the creative hub for UT4 level designers, UE4 Editor mappers, mutator coders, and custom skins/weapon packs.",
+      "bestFor": "UT4 custom maps, UE4 Editor builds & community content creation",
+      "officialDesc": ""
+    },
+    {
+      "slug": "ut3-ultimate",
+      "name": "UT3 Ultimate EU Servers",
+      "guildId": "920769329442734090",
+      "inviteCode": "UqdYTMqVFR",
+      "inviteUrl": "https://discord.gg/UqdYTMqVFR",
+      "permanent": true,
+      "members": 301,
+      "online": 41,
+      "icon": "img/icons/ut3-ultimate.png",
+      "primaryEra": "ut3",
+      "eras": [
+        "ut3"
+      ],
+      "category": "competitive",
+      "region": "EU",
+      "featured": true,
+      "franchiseWide": false,
+      "modes": [
+        "Warfare",
+        "vCTF",
+        "DM",
+        "BTA / TAM",
+        "EU Servers"
+      ],
+      "website": "https://ut3-ultimate.com/",
+      "summary": "European Unreal Tournament 3 server network hosting live Warfare, Vehicle CTF, Deathmatch, and BTA/TAM servers alongside streamlined OpenSpy setup guides.",
+      "bestFor": "Active European UT3 servers (Warfare, vCTF, DM & TAM)",
+      "officialDesc": ""
+    },
+    {
       "slug": "bunnytrack-net",
       "name": "BunnyTrack.net (UT99)",
       "guildId": "332978895013937154",
@@ -415,8 +886,12 @@
       "inviteUrl": "https://discord.gg/ACppaYk",
       "permanent": true,
       "members": 278,
-      "online": 45,
+      "online": 41,
       "icon": "img/icons/bunnytrack-net.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
       "category": "modes",
       "region": "Global",
       "featured": false,
@@ -432,6 +907,35 @@
       "officialDesc": ""
     },
     {
+      "slug": "xmp-community",
+      "name": "XMP Community",
+      "guildId": "692053526570074112",
+      "inviteCode": "UD9yTt2",
+      "inviteUrl": "https://discord.gg/UD9yTt2",
+      "permanent": true,
+      "members": 203,
+      "online": 39,
+      "icon": "img/icons/xmp-community.png",
+      "primaryEra": "spinoffs",
+      "eras": [
+        "spinoffs"
+      ],
+      "category": "modes",
+      "region": "Global",
+      "featured": true,
+      "franchiseWide": false,
+      "modes": [
+        "Unreal II XMP",
+        "Class Warfare",
+        "Vehicles",
+        "Community Patch"
+      ],
+      "website": "",
+      "summary": "Dedicated community keeping Unreal II: Expanded Multiplayer (XMP) alive with modern community patches, master server restoration, and organized artifact-capture match nights.",
+      "bestFor": "Playing Unreal II: XMP online & class-based Unreal vehicle warfare",
+      "officialDesc": ""
+    },
+    {
       "slug": "ut99-meeting-place",
       "name": "UT99 ~ Meeting place",
       "guildId": "1216396333427196084",
@@ -439,8 +943,12 @@
       "inviteUrl": "https://discord.gg/KHxTqkc4mE",
       "permanent": true,
       "members": 230,
-      "online": 40,
+      "online": 35,
       "icon": "img/icons/ut99-meeting-place.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
       "category": "casual",
       "region": "Global",
       "featured": false,
@@ -456,6 +964,64 @@
       "officialDesc": "A friendly hub for everyone who loves Unreal Tournament 1999. Here you can learn to get familiar with Discord before jumping on to other servers. Find like-minded people to play with."
     },
     {
+      "slug": "unreal-championship",
+      "name": "Unreal Championship (OG Xbox)",
+      "guildId": "792837665086242826",
+      "inviteCode": "t7kuzCbnNq",
+      "inviteUrl": "https://discord.gg/t7kuzCbnNq",
+      "permanent": true,
+      "members": 156,
+      "online": 29,
+      "icon": "img/icons/unreal-championship.png",
+      "primaryEra": "spinoffs",
+      "eras": [
+        "spinoffs"
+      ],
+      "category": "modes",
+      "region": "Global",
+      "featured": false,
+      "franchiseWide": false,
+      "modes": [
+        "Unreal Championship",
+        "UC2 Liandri Conflict",
+        "Insignia",
+        "XLink Kai"
+      ],
+      "website": "",
+      "summary": "Console Unreal community coordinating Unreal Championship (2002) and Unreal Championship 2: The Liandri Conflict matches over Insignia Xbox Live replacement and XLink Kai.",
+      "bestFor": "Unreal Championship 1 & 2 online play via Insignia / XLink Kai",
+      "officialDesc": ""
+    },
+    {
+      "slug": "ceonss",
+      "name": "CEONSS",
+      "guildId": "310878149158240257",
+      "inviteCode": "X4V8THM",
+      "inviteUrl": "https://discord.gg/X4V8THM",
+      "permanent": true,
+      "members": 271,
+      "online": 25,
+      "icon": "img/icons/ceonss.png",
+      "primaryEra": "ut2004",
+      "eras": [
+        "ut2004"
+      ],
+      "category": "modes",
+      "region": "EU",
+      "featured": false,
+      "franchiseWide": false,
+      "modes": [
+        "Onslaught",
+        "32-Player ONS",
+        "Custom Vehicles",
+        "ONS Mapping"
+      ],
+      "website": "https://www.ceonss.net/",
+      "summary": "Central European Onslaught Server (CEONSS) — legendary UT2004 32-player Onslaught community hosting massive vehicle battles, custom ONS maps, and balanced nightly matches.",
+      "bestFor": "Massive 32-player UT2004 Onslaught (ONS) vehicle battles",
+      "officialDesc": ""
+    },
+    {
       "slug": "ufd-deutschland",
       "name": "UFD - unreal forum deutschland",
       "guildId": "221288604704440321",
@@ -463,8 +1029,13 @@
       "inviteUrl": "https://discord.gg/rSB54mJuse",
       "permanent": true,
       "members": 39,
-      "online": 5,
+      "online": 3,
       "icon": "img/icons/ufd-deutschland.png",
+      "primaryEra": "unreal",
+      "eras": [
+        "unreal",
+        "ut99"
+      ],
       "category": "regional",
       "region": "DACH (DE)",
       "featured": false,
@@ -475,8 +1046,8 @@
         "LAN / Community"
       ],
       "website": "",
-      "summary": "Unreal Forum Deutschland (UFD) — German-speaking community for Unreal and UT99 enthusiasts, mapping, server talk, and retro LAN meetups.",
-      "bestFor": "German-speaking UT99 players & DACH community",
+      "summary": "Unreal Forum Deutschland (UFD) — German-speaking community for Unreal (1998) and UT99 enthusiasts, mapping, server talk, and retro LAN meetups.",
+      "bestFor": "German-speaking Unreal & UT99 players in the DACH region",
       "officialDesc": "wir sind das unreal forum deutschland. oder besser gesagt das was davon übrig ist."
     },
     {
@@ -489,6 +1060,10 @@
       "members": 31,
       "online": 4,
       "icon": "img/icons/team-fbi.png",
+      "primaryEra": "ut99",
+      "eras": [
+        "ut99"
+      ],
       "category": "modes",
       "region": "EU / Global",
       "featured": false,
@@ -500,7 +1075,7 @@
       ],
       "website": "https://www.teamfbi.org/",
       "summary": "Active UT99 MonsterHunt (MH), custom weapon/mutator, and DeathMatch community running curated servers with live stats and custom map rotations.",
-      "bestFor": "Co-op MonsterHunt (MH) & custom weapon servers",
+      "bestFor": "Co-op UT99 MonsterHunt (MH) & custom weapon servers",
       "officialDesc": ""
     }
   ]
