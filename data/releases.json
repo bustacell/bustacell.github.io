@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T16:15:58.906Z",
+  "generatedAt": "2026-12-22T01:00:28.778Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -111,7 +111,7 @@
       "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.11.1/ut99-ai-toolkit-v1.11.1.zip",
       "zipSize": 3426893,
       "publishedAt": "2026-12-20T23:36:07Z",
-      "totalDownloads": 46,
+      "totalDownloads": 48,
       "releaseCount": 14,
       "taskSkillCount": 6,
       "hasStartSkill": true,
@@ -180,7 +180,7 @@
               "name": "ut99-ai-toolkit-v1.11.1.zip",
               "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.11.1/ut99-ai-toolkit-v1.11.1.zip",
               "size": 3426893,
-              "download_count": 1
+              "download_count": 3
             }
           ]
         },
@@ -780,7 +780,7 @@
       "zipUrl": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.3.1/ut4-ai-toolkit-v1.3.1.zip",
       "zipSize": 137290,
       "publishedAt": "2026-12-20T23:36:17Z",
-      "totalDownloads": 13,
+      "totalDownloads": 14,
       "releaseCount": 5,
       "taskSkillCount": 2,
       "hasStartSkill": true,
@@ -821,7 +821,7 @@
               "name": "ut4-ai-toolkit-v1.3.1.zip",
               "browser_download_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.3.1/ut4-ai-toolkit-v1.3.1.zip",
               "size": 137290,
-              "download_count": 1
+              "download_count": 2
             }
           ]
         },
