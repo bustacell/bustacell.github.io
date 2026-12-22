@@ -447,7 +447,7 @@
             <h2 class="section-title">How a 1999 Intro Carried Another Map's Skeleton</h2>
           </div>
           <p class="section-note">
-            Every step of the discovery — plus a second independent binary fingerprint inside <code>SkyZoneInfo0</code>, and an explicit boundary on what the data can and cannot prove.
+            Every step of the discovery — plus a clue to why only these 52 markers were left behind, and an explicit boundary on what the data can and cannot prove.
           </p>
         </div>
 
@@ -519,8 +519,8 @@
           </article>
           <article class="step-card is-highlight">
             <span class="sc-num">06</span>
-            <h3>Bonus Clues: <code>SkyZoneInfo0</code></h3>
-            <p>Even the skybox anchor agrees: <code>CTF-Dreary.SkyZoneInfo0.X</code> (<code>2302.143798828125</code>) minus <code>CityIntro.SkyZoneInfo0.X</code> (<code>638.143798828125</code>) equals <strong><code>1664.000000000000</code></strong> exact to 12 decimal places, sharing <code>ShaneSky.STARS</code> and <code>ShaneSky.moon-2</code>.</p>
+            <h3>Bonus Clue: Hidden in the Editor</h3>
+            <p>The beta also holds <strong>148 <code>PathNode</code>s</strong>, which a mapper can see in UnrealEd. <code>CityIntro</code> has none of them. <code>InventorySpot</code> is the exception: its class sets <code>bHiddenEd=True</code>, so the editor hides it by default. The 52 leftovers are exactly the kind of marker that is easy to miss.</p>
           </article>
         </div>
 
@@ -533,6 +533,9 @@
             <h3>What the Evidence Proves — and What It Does Not</h3>
             <p>
               The binary data proves that <code>CityIntro.unr</code> (both the 2,429,905-byte retail/469 copy and the 2,452,871-byte GOTY disc copy) preserves the exact bot navigation markers and ReachSpec index arrays of an early build matching <code>CTF-DrearyBETA.unr</code>. <strong>There is no hidden playable arena behind a skyscraper</strong>, and file forensics alone cannot prove which exact UnrealEd menu steps Shane Caudle clicked in 1999 or authenticate a specific build date for the archived beta file.
+            </p>
+            <p style="margin-top: 10px">
+              The skybox is <strong>not</strong> a Dreary clue: <code>CityIntro</code>'s <code>SkyZoneInfo0</code>, 11 lights and one brush sit at exactly the same coordinates as in <code>DM-Tempest.unr</code>.
             </p>
           </div>
         </div>
