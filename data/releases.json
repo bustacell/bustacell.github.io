@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T18:04:20.266Z",
+  "generatedAt": "2026-12-22T23:33:58.235Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -406,7 +406,7 @@
       "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.3.2/ut2003-ai-toolkit-v1.3.2.zip",
       "zipSize": 183682,
       "publishedAt": "2026-12-22T18:03:44Z",
-      "totalDownloads": 13,
+      "totalDownloads": 14,
       "releaseCount": 6,
       "taskSkillCount": 3,
       "hasStartSkill": true,
@@ -454,7 +454,7 @@
               "name": "ut2003-ai-toolkit-v1.3.2.zip",
               "browser_download_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.3.2/ut2003-ai-toolkit-v1.3.2.zip",
               "size": 183682,
-              "download_count": 0
+              "download_count": 1
             }
           ]
         },
@@ -552,7 +552,7 @@
       "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.4.2/ut2004-ai-toolkit-v1.4.2.zip",
       "zipSize": 188060,
       "publishedAt": "2026-12-22T18:03:41Z",
-      "totalDownloads": 17,
+      "totalDownloads": 18,
       "releaseCount": 7,
       "taskSkillCount": 3,
       "hasStartSkill": true,
@@ -600,7 +600,7 @@
               "name": "ut2004-ai-toolkit-v1.4.2.zip",
               "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.4.2/ut2004-ai-toolkit-v1.4.2.zip",
               "size": 188060,
-              "download_count": 0
+              "download_count": 1
             }
           ]
         },
