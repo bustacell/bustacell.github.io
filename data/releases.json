@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T23:33:58.235Z",
+  "generatedAt": "2026-12-23T00:19:13.891Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -708,17 +708,17 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-20T23:35:55Z"
+        "pushed_at": "2026-12-23T00:18:43Z"
       },
-      "latestTag": "v1.1.1",
-      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.1.1/ut3-ai-toolkit-v1.1.1.zip",
-      "zipSize": 158224,
-      "publishedAt": "2026-12-20T23:35:56Z",
+      "latestTag": "v1.2.0",
+      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.2.0/ut3-ai-toolkit-v1.2.0.zip",
+      "zipSize": 238839,
+      "publishedAt": "2026-12-23T00:18:43Z",
       "totalDownloads": 9,
-      "releaseCount": 3,
-      "taskSkillCount": 3,
+      "releaseCount": 4,
+      "taskSkillCount": 4,
       "hasStartSkill": true,
-      "skillsSummary": "3 task skills + /start",
+      "skillsSummary": "4 task skills + /start",
       "skills": [
         {
           "id": "map-gen",
@@ -747,9 +747,32 @@
           "title": "Getting started with the UT3 AI Toolkit",
           "summary": "First steps with the UT3 AI Toolkit for a newcomer. Check Python, packages and the UT3 folder, write config.json, draw a first floor plan of a stock map, then suggest prompts to try.",
           "isStart": true
+        },
+        {
+          "id": "port-map",
+          "cmd": "/port-map",
+          "title": "Port a UT2003 map to UT3",
+          "summary": "Port an Unreal Tournament 2003 map to Unreal Tournament 3 with the UT3 AI Toolkit - read the .ut2 from the user's own UT2003, rebuild its shapes, materials, ground, water, sky, fog, light, lifts, items and bot paths as UT3 packages and a level, let the UT3 editor build it, check it and play it with bots.",
+          "isStart": false
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.2.0",
+          "name": "UT3 AI Toolkit v1.2.0",
+          "published_at": "2026-12-23T00:18:43Z",
+          "html_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.2.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Bring your UT2003 maps to UT3 (`/port-map`), with working lifts and doors and with bots that know their way\n- The light comes along: the strength of every lamp is worked out from the original map\n- Tested with all 57 stock maps of UT2003, six of them built and compared picture by picture\n\nA port rebuilds the models, ground, textures, fog, sky, water, items and jump pads of the original. Flames, smoke and the sounds of a place stay behind; the report of each port says what is missing.\n\nYou need your own UT2003 and UT3, and both installs are only read. The maps belong to Epic Games and their authors: a port is for your own PC, please do not upload it. A map you made yourself is yours to share.\n\n### Download\n\n`ut3-ai-toolkit-v1.2.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT3AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 3 (patch 2.1 recommended).\n\n<details><summary>Files changed since v1.1.1</summary>\n\n```\n .agents/skills/map-gen/SKILL.md  |    9 +-\n .agents/skills/port-map/SKILL.md |   14 +\n .claude/skills/map-gen/SKILL.md  |    9 +-\n .claude/skills/port-map/SKILL.md |  112 +++++\n .claude/skills/start/SKILL.md    |    1 +\n AGENTS.md                        |    1 +\n CLAUDE.md                        |    5 +-\n README",
+          "assets": [
+            {
+              "name": "ut3-ai-toolkit-v1.2.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.2.0/ut3-ai-toolkit-v1.2.0.zip",
+              "size": 238839,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.1.1",
           "name": "UT3 AI Toolkit v1.1.1",
