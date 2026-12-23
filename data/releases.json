@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T14:22:46.657Z",
+  "generatedAt": "2026-12-23T16:34:23.387Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -105,14 +105,14 @@
         "stargazers_count": 1,
         "forks_count": 1,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-20T23:36:07Z"
+        "pushed_at": "2026-12-23T16:33:54Z"
       },
-      "latestTag": "v1.11.1",
-      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.11.1/ut99-ai-toolkit-v1.11.1.zip",
-      "zipSize": 3426893,
-      "publishedAt": "2026-12-20T23:36:07Z",
+      "latestTag": "v1.12.0",
+      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.12.0/ut99-ai-toolkit-v1.12.0.zip",
+      "zipSize": 3457536,
+      "publishedAt": "2026-12-23T16:33:55Z",
       "totalDownloads": 51,
-      "releaseCount": 14,
+      "releaseCount": 15,
       "taskSkillCount": 6,
       "hasStartSkill": true,
       "skillsSummary": "6 task skills + /start",
@@ -168,6 +168,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.12.0",
+          "name": "UT99 AI Toolkit v1.12.0",
+          "published_at": "2026-12-23T16:33:55Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.12.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Smooth first-person slow motion: `tools\\steady_slowmo.py` evens out the small steps a demo's view makes when it is slowed down, and keeps the crosshair in place.\n- Only one flag per team: demos no longer show a second flag of the same team at the base, on the ground or on a player who has already lost it.\n- Empty maps and the memory sphere: `ddempty` films a map without its players, and `tools\\mind\\memory_sphere.py` lets a blast bring the match back into the empty hall.\n- No more blood flashes: with `ddnogore 1`, gibs and blood no longer show up for one or two pictures.\n- `Shoot-MindSequence.ps1 -Exec` sends extra console commands together with the camera setup.\n\n### Download\n\n`ut99-ai-toolkit-v1.12.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.11.1</summary>\n\n```\n .claude/skills/frag-movie/SKILL.md    |   6 +\n docs/BLENDER.md                       |   1 +\n docs/HANDOVER.md                      |  33 +++++\n tests/test_memory_sphere.py           |  44 ++++++\n tests/test_steady_slowmo.py           |  72 +++++++++\n tools/mind/Shoot-MindSequence.ps1     |   2 +\n tools/mind/memory_sphere.py      ",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.12.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.12.0/ut99-ai-toolkit-v1.12.0.zip",
+              "size": 3457536,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.11.1",
           "name": "UT99 AI Toolkit v1.11.1",
