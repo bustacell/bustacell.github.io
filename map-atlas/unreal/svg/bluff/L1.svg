@@ -604,10 +604,6 @@
 <path d="M1681,1017L1681,1025.3 M1685,1017L1685,1025.3 M1689,1017L1689,1025.3" fill="none" stroke="#9bb2d4" stroke-width="2.5"/>
 <path d="M1674.5,1012.5L1692,1012.5L1692,1028.1L1674.5,1028.1Z" fill="#090e18" stroke="#9bb2d4" stroke-width="2.5"/>
 <path d="M1679.3,1016.1L1679.3,1024.4 M1683.3,1016.1L1683.3,1024.4 M1687.3,1016.1L1687.3,1024.4" fill="none" stroke="#9bb2d4" stroke-width="2.5"/>
-<path d="M1790.6,1102.8L1808.1,1102.8L1808.1,1118.4L1790.6,1118.4Z" fill="#090e18" stroke="#9bb2d4" stroke-width="2.5"/>
-<path d="M1795.4,1106.4L1795.4,1114.8 M1799.4,1106.4L1799.4,1114.8 M1803.3,1106.4L1803.3,1114.8" fill="none" stroke="#9bb2d4" stroke-width="2.5"/>
-<path d="M1783.6,1103.6L1801,1103.6L1801,1119.1L1783.6,1119.1Z" fill="#090e18" stroke="#9bb2d4" stroke-width="2.5"/>
-<path d="M1788.3,1107.2L1788.3,1115.5 M1792.3,1107.2L1792.3,1115.5 M1796.3,1107.2L1796.3,1115.5" fill="none" stroke="#9bb2d4" stroke-width="2.5"/>
 <path d="M2164.9,1239.7L2177.2,1239.7L2177.2,1260.8L2164.9,1260.8Z" fill="#090e18" stroke="#96f06e" stroke-width="2.9"/>
 <path d="M2167.9,1248.1L2174.1,1248.1L2174.1,1257.5L2167.9,1257.5Z" fill="#96f06e"/>
 <path d="M2167.1,1239.9L2175,1239.9" fill="none" stroke="#ffffff" stroke-width="2.6"/>
@@ -755,7 +751,7 @@
 <circle cx="3223.5" cy="1017.9" r="15.5" fill="#090e18" stroke="#ff5e5e" stroke-width="2.8"/>
 <path d="M3223.5,1006.1L3227.8,1014.5L3227.8,1023.8L3232.4,1028.1L3226.9,1026.3L3223.5,1029.1L3220,1026.3L3214.5,1028.1L3219.1,1023.8L3219.1,1014.5Z" fill="#ff5e5e"/>
 <circle cx="3223.5" cy="1016.4" r="2.2" fill="#ffffff"/>
-<text x="3255.2" y="1017.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">ROCKET LAUNCHER</text>
+<text x="3255.2" y="1017.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">EIGHTBALL LAUNCHER</text>
 <circle cx="3223.5" cy="1071.9" r="15.5" fill="#090e18" stroke="#e8f1ff" stroke-width="2.8"/>
 <circle cx="3223.5" cy="1071.9" r="8.4" fill="none" stroke="#e8f1ff" stroke-width="2.2"/>
 <path d="M3223.5,1057.6L3223.5,1067.6 M3223.5,1076.2L3223.5,1086.2 M3209.2,1071.9L3219.1,1071.9 M3227.8,1071.9L3237.7,1071.9" fill="none" stroke="#e8f1ff" stroke-width="2.3"/>

@@ -520,7 +520,8 @@ async function main() {
         await evalJs(`document.querySelector('[data-plate-map="br-anubis"]')?.click()`);
         await new Promise((r) => setTimeout(r, 350));
         const brSound = await evalJs(`document.getElementById('specSound')?.textContent?.trim() || ''`);
-        if (brSound !== '—') failures.push(`[Era Hub /ut2003/] BR-Anubis soundtrack fallback bug still present: "${brSound}"`);
+        const brSong = JSON.parse(fs.readFileSync(path.join(ROOT, 'map-atlas/ut2003/data/catalog.json'), 'utf8')).maps.find((m) => m.id === 'br-anubis').song || '—';
+        if (brSound !== brSong) failures.push(`[Era Hub /ut2003/] BR-Anubis soundtrack fallback bug still present: "${brSound}"`);
       }
       if (pageErrors.length) failures.push(`[Era Hub /${era}/] JS errors: ${pageErrors.join('; ')}`);
     }

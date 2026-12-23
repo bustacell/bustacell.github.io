@@ -891,7 +891,7 @@
 <circle cx="3223.5" cy="909.9" r="15.5" fill="#090e18" stroke="#ff5e5e" stroke-width="2.8"/>
 <path d="M3223.5,898.1L3227.8,906.5L3227.8,915.8L3232.4,920.1L3226.9,918.3L3223.5,921.1L3220,918.3L3214.5,920.1L3219.1,915.8L3219.1,906.5Z" fill="#ff5e5e"/>
 <circle cx="3223.5" cy="908.4" r="2.2" fill="#ffffff"/>
-<text x="3255.2" y="909.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">ROCKET LAUNCHER</text>
+<text x="3255.2" y="909.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">EIGHTBALL LAUNCHER</text>
 <circle cx="3223.5" cy="963.9" r="15.5" fill="#090e18" stroke="#a4ff3d" stroke-width="2.8"/>
 <circle cx="3223.5" cy="958.3" r="4.5" fill="#a4ff3d"/>
 <circle cx="3218.2" cy="968.2" r="4.5" fill="#a4ff3d"/>

@@ -423,17 +423,10 @@
 <circle cx="1814.2" cy="583.2" r="3.8" fill="#eca0e6"/>
 <path d="M1105.6,786.4L1117.6,798.4L1105.6,810.4L1093.6,798.4Z" fill="#090e18" stroke="#eca0e6" stroke-width="2.9"/>
 <circle cx="1105.6" cy="798.4" r="3.8" fill="#eca0e6"/>
-<path d="M444.6,704L456.6,716L444.6,728L432.6,716Z" fill="#090e18" stroke="#eca0e6" stroke-width="2.9"/>
-<circle cx="444.6" cy="716" r="3.8" fill="#eca0e6"/>
 <path d="M1041.3,894.7L1055.8,909.2L1041.3,923.7L1026.8,909.2Z" fill="#090e18" stroke="#f8fafc" stroke-width="3.5"/>
 <circle cx="1041.3" cy="909.2" r="4.6" fill="#f8fafc"/>
 <circle cx="1880.1" cy="504.7" r="15.5" fill="#090e18" stroke="#ffab38" stroke-width="2.8"/>
 <path d="M1880.1,513.4L1877.3,494.2L1882.9,494.2Z M1877.9,512.8L1868.9,500.4L1873.6,496.6Z M1882.2,512.8L1886.6,496.6L1891.2,500.4Z" fill="#ffab38"/>
-<circle cx="445.5" cy="744.5" r="16" fill="#090e18" stroke="#ff5e5e" stroke-width="2.9"/>
-<path d="M445.5,732.4L450,741L450,750.6L454.8,755.1L449,753.2L445.5,756.1L442,753.2L436.2,755.1L441,750.6L441,741Z" fill="#ff5e5e"/>
-<circle cx="445.5" cy="742.9" r="2.2" fill="#ffffff"/>
-<path d="M472.6,710.7L487.1,725.2L472.6,739.7L458.1,725.2Z" fill="#090e18" stroke="#f8fafc" stroke-width="3.5"/>
-<circle cx="472.6" cy="725.2" r="4.6" fill="#f8fafc"/>
 <circle cx="427.6" cy="577.2" r="22.8" fill="#090e18" stroke="#78ffaa" stroke-width="3"/>
 <path d="M412.9,587.7L428.1,561.5L430.1,575.5L442.6,581.9Z" fill="#78ffaa"/>
 <path d="M436.5,575.5L458.2,569.7L452.3,577.9L455.5,587.5Z M433.5,569.6L428.2,547.7L436.3,553.8L445.9,550.8Z M427.2,581.5L433.6,603.1L425.2,597.4L415.7,600.9Z M424.6,577.7L402.5,581.9L409,574.2L406.5,564.4Z" fill="#ef4840" stroke="#090e18" stroke-width="2.5" opacity="0.950"/>
@@ -471,13 +464,9 @@
 <circle cx="3223.5" cy="1037.9" r="15.5" fill="#090e18" stroke="#ffab38" stroke-width="2.8"/>
 <path d="M3223.5,1046.6L3220.7,1027.4L3226.2,1027.4Z M3221.3,1046L3212.3,1033.6L3216.9,1029.8Z M3225.6,1046L3230,1029.8L3234.6,1033.6Z" fill="#ffab38"/>
 <text x="3255.2" y="1037.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">FLAK CANNON</text>
-<circle cx="3223.5" cy="1091.9" r="15.5" fill="#090e18" stroke="#ff5e5e" stroke-width="2.8"/>
-<path d="M3223.5,1080.1L3227.8,1088.5L3227.8,1097.8L3232.4,1102.1L3226.9,1100.3L3223.5,1103.1L3220,1100.3L3214.5,1102.1L3219.1,1097.8L3219.1,1088.5Z" fill="#ff5e5e"/>
-<circle cx="3223.5" cy="1090.4" r="2.2" fill="#ffffff"/>
-<text x="3255.2" y="1091.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">ROCKET LAUNCHER</text>
-<path d="M3223.5,1130.4L3239,1145.9L3223.5,1161.4L3208,1145.9Z" fill="#090e18" stroke="#f8fafc" stroke-width="3.7"/>
-<circle cx="3223.5" cy="1145.9" r="5" fill="#f8fafc"/>
-<text x="3255.2" y="1145.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">AUTOMAG</text>
+<path d="M3223.5,1076.4L3239,1091.9L3223.5,1107.4L3208,1091.9Z" fill="#090e18" stroke="#f8fafc" stroke-width="3.7"/>
+<circle cx="3223.5" cy="1091.9" r="5" fill="#f8fafc"/>
+<text x="3255.2" y="1091.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">AUTOMAG</text>
 <path d="M3604.2,593.2L3632.7,593.2L3630.5,608.7L3618.4,621.4L3606.3,608.7Z" fill="#fac446" stroke="#090e18" stroke-width="3.4"/>
 <text x="3650.1" y="605.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">ASSAULT VEST</text>
 <circle cx="3618.4" cy="659.9" r="19.2" fill="#ffd166" opacity="0.180"/>
@@ -500,17 +489,14 @@
 <path d="M3618.4,914.4L3633.9,929.9L3618.4,945.4L3602.9,929.9Z" fill="#090e18" stroke="#eca0e6" stroke-width="3.7"/>
 <circle cx="3618.4" cy="929.9" r="5" fill="#eca0e6"/>
 <text x="3650.1" y="929.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">FLASHLIGHT</text>
-<path d="M3618.4,968.4L3633.9,983.9L3618.4,999.4L3602.9,983.9Z" fill="#090e18" stroke="#eca0e6" stroke-width="3.7"/>
-<circle cx="3618.4" cy="983.9" r="5" fill="#eca0e6"/>
-<text x="3650.1" y="983.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">TRANSLATOR</text>
-<circle cx="3618.4" cy="1037.9" r="14.9" fill="#090e18" stroke="#6ce6ff" stroke-width="4"/>
-<circle cx="3618.4" cy="1037.9" r="6.8" fill="none" stroke="#6ce6ff" stroke-width="2.8"/>
-<text x="3650.1" y="1037.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">TELEPORTER</text>
-<path d="M3604.2,1079.8L3632.7,1079.8L3632.7,1104L3604.2,1104Z" fill="#28324a" stroke="#9bb8ff" stroke-width="3.4"/>
-<path d="M3612.8,1089.7L3618.4,1084.2L3624,1089.7 M3612.8,1094.7L3618.4,1100.3L3624,1094.7" fill="none" stroke="#ffffff" stroke-width="2.8"/>
-<text x="3650.1" y="1091.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">LIFT</text>
-<path d="M3635.5,1145.9L3609.9,1157.1L3615.6,1145.9L3609.9,1134.7Z" fill="#ef4840" stroke="#090e18" stroke-width="3.1" opacity="0.950"/>
-<text x="3650.1" y="1145.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">PLAYER START</text>
+<circle cx="3618.4" cy="983.9" r="14.9" fill="#090e18" stroke="#6ce6ff" stroke-width="4"/>
+<circle cx="3618.4" cy="983.9" r="6.8" fill="none" stroke="#6ce6ff" stroke-width="2.8"/>
+<text x="3650.1" y="983.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">TELEPORTER</text>
+<path d="M3604.2,1025.8L3632.7,1025.8L3632.7,1050L3604.2,1050Z" fill="#28324a" stroke="#9bb8ff" stroke-width="3.4"/>
+<path d="M3612.8,1035.7L3618.4,1030.2L3624,1035.7 M3612.8,1040.7L3618.4,1046.3L3624,1040.7" fill="none" stroke="#ffffff" stroke-width="2.8"/>
+<text x="3650.1" y="1037.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">LIFT</text>
+<path d="M3635.5,1091.9L3609.9,1103.1L3615.6,1091.9L3609.9,1080.7Z" fill="#ef4840" stroke="#090e18" stroke-width="3.1" opacity="0.950"/>
+<text x="3650.1" y="1091.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">PLAYER START</text>
 <text x="3206" y="1987" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="16.0" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="hanging" letter-spacing="5.12">FLOOR HEIGHT</text>
 <path d="M3206,2021L3221.7,2021L3221.7,2036L3206,2036Z" fill="#16485c"/>
 <path d="M3221.2,2021L3236.9,2021L3236.9,2036L3221.2,2036Z" fill="#184b5e"/>

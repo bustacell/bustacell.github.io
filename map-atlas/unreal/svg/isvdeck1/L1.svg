@@ -414,11 +414,11 @@
 <circle cx="3223.5" cy="763.9" r="15.5" fill="#090e18" stroke="#ff5e5e" stroke-width="2.8"/>
 <path d="M3223.5,752.1L3227.8,760.5L3227.8,769.8L3232.4,774.1L3226.9,772.3L3223.5,775.1L3220,772.3L3214.5,774.1L3219.1,769.8L3219.1,760.5Z" fill="#ff5e5e"/>
 <circle cx="3223.5" cy="762.4" r="2.2" fill="#ffffff"/>
-<text x="3255.2" y="763.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">ROCKET LAUNCHER</text>
+<text x="3255.2" y="763.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">EIGHTBALL LAUNCHER</text>
 <circle cx="3223.5" cy="817.9" r="15.5" fill="#090e18" stroke="#9ad8ff" stroke-width="2.5"/>
 <path d="M3235.5,817.9L3229.6,821.5L3229.5,828.4L3223.5,825L3217.4,828.4L3217.3,821.5L3211.4,817.9L3217.3,814.3L3217.4,807.4L3223.5,810.8L3229.5,807.4L3229.6,814.3Z" fill="#9ad8ff"/>
 <circle cx="3223.5" cy="817.9" r="3.7" fill="#090e18"/>
-<text x="3255.2" y="817.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">RIPPER</text>
+<text x="3255.2" y="817.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">RAZORJACK</text>
 <path d="M3223.5,856.4L3239,871.9L3223.5,887.4L3208,871.9Z" fill="#090e18" stroke="#f8fafc" stroke-width="3.7"/>
 <circle cx="3223.5" cy="871.9" r="5" fill="#f8fafc"/>
 <text x="3255.2" y="871.9" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="15.5" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.24">AUTOMAG</text>

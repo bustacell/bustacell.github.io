@@ -341,7 +341,7 @@
 <circle cx="2410" cy="1591.2" r="2.2" fill="#ffffff"/>
 <circle cx="1533.8" cy="1600.5" r="22.8" fill="#090e18" stroke="#78ffaa" stroke-width="3"/>
 <path d="M1539.7,1617.6L1518.8,1595.7L1532.8,1597.7L1542.5,1587.4Z" fill="#78ffaa"/>
-<path d="M1501.8,1653.5L1510.9,1632.9L1513.6,1642.7L1523.1,1646.2Z M1524,1677.6L1533,1657L1535.7,1666.7L1545.2,1670.2Z M1512.9,1665.5L1522,1644.9L1524.7,1654.7L1534.2,1658.2Z M1530.6,1588.8L1515.2,1572.3L1525.3,1573.7L1532.2,1566.4Z M1523.7,1605.9L1508.4,1589.4L1518.4,1590.8L1525.4,1583.5Z M1544.7,1597.7L1529.4,1581.2L1539.4,1582.6L1546.4,1575.3Z" fill="#ef4840" stroke="#090e18" stroke-width="2.5" opacity="0.950"/>
+<path d="M1501.8,1653.5L1510.9,1632.9L1513.6,1642.7L1523.1,1646.2Z M1524,1677.6L1533,1657L1535.7,1666.7L1545.2,1670.2Z M1512.9,1665.5L1522,1644.9L1524.7,1654.7L1534.2,1658.2Z" fill="#ef4840" stroke="#090e18" stroke-width="2.5" opacity="0.950"/>
 <path d="M3084.4,143L3084.4,2161" fill="none" stroke="#3c4a62" stroke-width="1.4"/>
 <text x="3206" y="163" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="20.0" font-weight="normal" fill="#8ca0be" text-anchor="start" dominant-baseline="hanging" letter-spacing="7.00">UNREAL MAP ATLAS</text>
 <text x="3206" y="217" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="72.0" font-weight="bold" fill="#e2eaf5" text-anchor="start" dominant-baseline="hanging">SKYBASE</text>
@@ -362,7 +362,7 @@
 <circle cx="3223.5" cy="676.5" r="15.5" fill="#090e18" stroke="#ff5e5e" stroke-width="2.8"/>
 <path d="M3223.5,664.7L3227.8,673.1L3227.8,682.4L3232.4,686.7L3226.9,684.9L3223.5,687.7L3220,684.9L3214.5,686.7L3219.1,682.4L3219.1,673.1Z" fill="#ff5e5e"/>
 <circle cx="3223.5" cy="675" r="2.2" fill="#ffffff"/>
-<text x="3255.2" y="676.5" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="18.0" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.44">ROCKET LAUNCHER</text>
+<text x="3255.2" y="676.5" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="18.0" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.44">EIGHTBALL LAUNCHER</text>
 <circle cx="3223.5" cy="726.5" r="16.1" fill="#090e18"/>
 <path d="M3219.1,713.8L3227.8,713.8L3227.8,739.2L3219.1,739.2Z M3210.7,722.2L3236.2,722.2L3236.2,730.8L3210.7,730.8Z" fill="#5cdc8c"/>
 <text x="3255.2" y="726.5" font-family="Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', sans-serif" font-size="18.0" font-weight="normal" fill="#d4deec" text-anchor="start" dominant-baseline="central" letter-spacing="1.44">HEALTH PACK (+20)</text>
