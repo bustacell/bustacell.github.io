@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T06:45:09.352Z",
+  "generatedAt": "2026-12-24T19:09:52.093Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -121,13 +121,13 @@
         "stargazers_count": 1,
         "forks_count": 1,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-24T01:01:27Z"
+        "pushed_at": "2026-12-24T19:09:14Z"
       },
-      "latestTag": "v1.12.1",
-      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.12.1/ut99-ai-toolkit-v1.12.1.zip",
-      "zipSize": 3458429,
-      "publishedAt": "2026-12-24T01:01:28Z",
-      "totalDownloads": 54,
+      "latestTag": "v1.13.0",
+      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.13.0/ut99-ai-toolkit-v1.13.0.zip",
+      "zipSize": 3618261,
+      "publishedAt": "2026-12-24T19:09:14Z",
+      "totalDownloads": 53,
       "releaseCount": 16,
       "taskSkillCount": 6,
       "hasStartSkill": true,
@@ -185,18 +185,18 @@
       ],
       "releases": [
         {
-          "tag_name": "v1.12.1",
-          "name": "UT99 AI Toolkit v1.12.1",
-          "published_at": "2026-12-24T01:01:28Z",
-          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.12.1",
+          "tag_name": "v1.13.0",
+          "name": "UT99 AI Toolkit v1.13.0",
+          "published_at": "2026-12-24T19:09:14Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.13.0",
           "prerelease": false,
-          "body": "- Map atlas: items, path points and floors that the mapper had deleted are no longer drawn.\n\n### Download\n\n`ut99-ai-toolkit-v1.12.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.12.0</summary>\n\n```\n docs/MAPATLAS.md             |  2 ++\n tests/test_mapatlas.py       | 36 ++++++++++++++++++++++++++++++++++++\n tools/blender/ut_map.py      |  2 ++\n tools/mapatlas/atlas_read.py |  2 ++\n 4 files changed, 42 insertions(+)\n```\n</details>\n",
+          "body": "### What's new\n\n- UT Studio: make films with the game's own models, maps and music without Blender, with lamp shadows, smoke, fire, beams, titles and sound.\n- Film checks: `tools\\flash_check.py` warns about dangerous flashes, `tools\\av_sync.py` measures whether hits sound when you see them.\n- Map atlas: items, path points and floors that the mapper had deleted are no longer drawn.\n- UT Studio reads real maps: walls, textures, lamps, lava, water and glass. Lifts, trees, items and the painted sky are not shown, and liquids lie still.\n- `tools\\fit_size.py` makes the best-looking copy of a film that fits a size limit.\n- `tools\\weapon_music.py` plays a tune with the game's own weapon sounds.\n- `tools\\blender\\ut_export.py` reads textures, sounds and songs from the game's packages without `ucc`.\n- `tools\\blender\\sharpen_skins.py` makes old skins sharper for 4K close-ups (optional download, not yet tried on Windows with the real network).\n- Guides and two example films: `docs\\CLOUD-FILMS.md`, `docs\\FINISH-A-FILM.md` and `docs\\examples\\ut-studio`.\n\n### Download\n\n`ut99-ai-toolkit-v1.13.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files chan",
           "assets": [
             {
-              "name": "ut99-ai-toolkit-v1.12.1.zip",
-              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.12.1/ut99-ai-toolkit-v1.12.1.zip",
-              "size": 3458429,
-              "download_count": 1
+              "name": "ut99-ai-toolkit-v1.13.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.13.0/ut99-ai-toolkit-v1.13.0.zip",
+              "size": 3618261,
+              "download_count": 0
             }
           ]
         },
