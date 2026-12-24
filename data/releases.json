@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T23:31:23.008Z",
+  "generatedAt": "2026-12-24T01:02:13.001Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -7,14 +7,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-21T01:39:02Z"
+        "pushed_at": "2026-12-24T01:01:37Z"
       },
-      "latestTag": "v1.1.0",
-      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.1.0/unreal-ai-toolkit-v1.1.0.zip",
-      "zipSize": 158990,
-      "publishedAt": "2026-12-21T01:39:02Z",
+      "latestTag": "v1.1.1",
+      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.1.1/unreal-ai-toolkit-v1.1.1.zip",
+      "zipSize": 159834,
+      "publishedAt": "2026-12-24T01:01:37Z",
       "totalDownloads": 12,
-      "releaseCount": 3,
+      "releaseCount": 4,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -49,6 +49,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.1.1",
+          "name": "Unreal AI Toolkit v1.1.1",
+          "published_at": "2026-12-24T01:01:37Z",
+          "html_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.1.1",
+          "prerelease": false,
+          "body": "- Map atlas: items, path points and floors that the mapper had deleted are no longer drawn.\n\n### Download\n\n`unreal-ai-toolkit-v1.1.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UnrealAI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal or Unreal Gold (OldUnreal patch 227 recommended).\n\n<details><summary>Files changed since v1.1.0</summary>\n\n```\n tests/test_atlas.py       | 37 +++++++++++++++++++++++++++++++++++++\n tools/atlas/atlas_read.py |  5 ++++-\n tools/atlas/ut_map.py     |  2 ++\n 3 files changed, 43 insertions(+), 1 deletion(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "unreal-ai-toolkit-v1.1.1.zip",
+              "browser_download_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.1.1/unreal-ai-toolkit-v1.1.1.zip",
+              "size": 159834,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.1.0",
           "name": "Unreal AI Toolkit v1.1.0",
@@ -105,14 +121,14 @@
         "stargazers_count": 1,
         "forks_count": 1,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-23T16:33:54Z"
+        "pushed_at": "2026-12-24T01:01:27Z"
       },
-      "latestTag": "v1.12.0",
-      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.12.0/ut99-ai-toolkit-v1.12.0.zip",
-      "zipSize": 3457536,
-      "publishedAt": "2026-12-23T16:33:55Z",
+      "latestTag": "v1.12.1",
+      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.12.1/ut99-ai-toolkit-v1.12.1.zip",
+      "zipSize": 3458429,
+      "publishedAt": "2026-12-24T01:01:28Z",
       "totalDownloads": 53,
-      "releaseCount": 15,
+      "releaseCount": 16,
       "taskSkillCount": 6,
       "hasStartSkill": true,
       "skillsSummary": "6 task skills + /start",
@@ -168,6 +184,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.12.1",
+          "name": "UT99 AI Toolkit v1.12.1",
+          "published_at": "2026-12-24T01:01:28Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.12.1",
+          "prerelease": false,
+          "body": "- Map atlas: items, path points and floors that the mapper had deleted are no longer drawn.\n\n### Download\n\n`ut99-ai-toolkit-v1.12.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.12.0</summary>\n\n```\n docs/MAPATLAS.md             |  2 ++\n tests/test_mapatlas.py       | 36 ++++++++++++++++++++++++++++++++++++\n tools/blender/ut_map.py      |  2 ++\n tools/mapatlas/atlas_read.py |  2 ++\n 4 files changed, 42 insertions(+)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.12.1.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.12.1/ut99-ai-toolkit-v1.12.1.zip",
+              "size": 3458429,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.12.0",
           "name": "UT99 AI Toolkit v1.12.0",
@@ -416,14 +448,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-22T18:03:43Z"
+        "pushed_at": "2026-12-24T01:01:32Z"
       },
-      "latestTag": "v1.3.2",
-      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.3.2/ut2003-ai-toolkit-v1.3.2.zip",
-      "zipSize": 183682,
-      "publishedAt": "2026-12-22T18:03:44Z",
+      "latestTag": "v1.3.3",
+      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.3.3/ut2003-ai-toolkit-v1.3.3.zip",
+      "zipSize": 185426,
+      "publishedAt": "2026-12-24T01:01:32Z",
       "totalDownloads": 14,
-      "releaseCount": 6,
+      "releaseCount": 7,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -458,6 +490,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.3.3",
+          "name": "UT2003 AI Toolkit v1.3.3",
+          "published_at": "2026-12-24T01:01:32Z",
+          "html_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.3.3",
+          "prerelease": false,
+          "body": "- Map atlas: hills on stretched or mirrored terrain count as floor again, so outdoor maps no longer have holes.\n- Map atlas: items, path points and floors that the mapper had deleted are no longer drawn, and author and music come from the real level info.\n- Map atlas: a rare geometry error no longer stops a map from being drawn.\n\n### Download\n\n`ut2003-ai-toolkit-v1.3.3.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2003AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2003 (patch 2225 recommended).\n\n<details><summary>Files changed since v1.3.2</summary>\n\n```\n tests/test_atlas_geometry.py | 78 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-\n tools/atlas/atlas_read.py    |  9 +++++---\n tools/atlas/levels.py        | 15 ++++++++++---\n tools/mapgen/kit_survey.py   | 21 +++++++++--------\n 4 files changed, 107 insertions(+), 16 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut2003-ai-toolkit-v1.3.3.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.3.3/ut2003-ai-toolkit-v1.3.3.zip",
+              "size": 185426,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.3.2",
           "name": "UT2003 AI Toolkit v1.3.2",
@@ -562,14 +610,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-22T18:03:41Z"
+        "pushed_at": "2026-12-24T01:01:31Z"
       },
-      "latestTag": "v1.4.2",
-      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.4.2/ut2004-ai-toolkit-v1.4.2.zip",
-      "zipSize": 188060,
-      "publishedAt": "2026-12-22T18:03:41Z",
+      "latestTag": "v1.4.3",
+      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.4.3/ut2004-ai-toolkit-v1.4.3.zip",
+      "zipSize": 189804,
+      "publishedAt": "2026-12-24T01:01:32Z",
       "totalDownloads": 18,
-      "releaseCount": 7,
+      "releaseCount": 8,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -604,6 +652,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.4.3",
+          "name": "UT2004 AI Toolkit v1.4.3",
+          "published_at": "2026-12-24T01:01:32Z",
+          "html_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.4.3",
+          "prerelease": false,
+          "body": "- Map atlas: hills on stretched or mirrored terrain count as floor again, so outdoor maps no longer have holes.\n- Map atlas: items, path points and floors that the mapper had deleted are no longer drawn, and author and music come from the real level info.\n- Map atlas: a rare geometry error no longer stops a map from being drawn.\n\n### Download\n\n`ut2004-ai-toolkit-v1.4.3.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2004AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2004 (the OldUnreal patch is recommended).\n\n<details><summary>Files changed since v1.4.2</summary>\n\n```\n tests/test_atlas_geometry.py | 78 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-\n tools/atlas/atlas_read.py    |  9 +++++---\n tools/atlas/levels.py        | 15 ++++++++++---\n tools/mapgen/kit_survey.py   | 21 +++++++++--------\n 4 files changed, 107 insertions(+), 16 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut2004-ai-toolkit-v1.4.3.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.4.3/ut2004-ai-toolkit-v1.4.3.zip",
+              "size": 189804,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.4.2",
           "name": "UT2004 AI Toolkit v1.4.2",
@@ -724,14 +788,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-23T00:18:43Z"
+        "pushed_at": "2026-12-24T01:01:34Z"
       },
-      "latestTag": "v1.2.0",
-      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.2.0/ut3-ai-toolkit-v1.2.0.zip",
-      "zipSize": 238839,
-      "publishedAt": "2026-12-23T00:18:43Z",
+      "latestTag": "v1.2.1",
+      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.2.1/ut3-ai-toolkit-v1.2.1.zip",
+      "zipSize": 238973,
+      "publishedAt": "2026-12-24T01:01:34Z",
       "totalDownloads": 10,
-      "releaseCount": 4,
+      "releaseCount": 5,
       "taskSkillCount": 4,
       "hasStartSkill": true,
       "skillsSummary": "4 task skills + /start",
@@ -773,6 +837,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.2.1",
+          "name": "UT3 AI Toolkit v1.2.1",
+          "published_at": "2026-12-24T01:01:34Z",
+          "html_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.2.1",
+          "prerelease": false,
+          "body": "- Map atlas: a rare geometry error no longer stops a map from being drawn.\n\n### Download\n\n`ut3-ai-toolkit-v1.2.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT3AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 3 (patch 2.1 recommended).\n\n<details><summary>Files changed since v1.2.0</summary>\n\n```\n tools/atlas/levels.py | 15 ++++++++++++---\n 1 file changed, 12 insertions(+), 3 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut3-ai-toolkit-v1.2.1.zip",
+              "browser_download_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.2.1/ut3-ai-toolkit-v1.2.1.zip",
+              "size": 238973,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.2.0",
           "name": "UT3 AI Toolkit v1.2.0",
