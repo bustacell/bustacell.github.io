@@ -861,4 +861,5 @@ h2 {
   .milestone-track { grid-template-columns: 1fr; }
   .facts-strip { grid-template-columns: 1fr; }
   .search-input { width: 100%; }
+  .seg-xs { flex-wrap: wrap; max-width: 100%; }
 }
