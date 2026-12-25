@@ -24,7 +24,7 @@
     const game = hash.match(/^#start-(unreal|ut99|ut2003|ut2004|ut3|ut4)$/)?.[1] ||
       new URLSearchParams(location.search || hash.split('?')[1]).get('game');
     const known = ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4'].includes(game);
-    const hubAnchors = ['#top', '#main', '#toolkits', '#compare', '#showcase', '#start'];
+    const hubAnchors = ['#top', '#main', '#toolkits', '#recipes', '#compare', '#showcase', '#start'];
     if (known) {
       const setup = hash.startsWith('#start');
       location.replace(game + '/' + location.search + (setup ? '#start' : (hash && !hubAnchors.includes(hash) ? hash : '')));
@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="../assets/css/tokens.css?v=5">
 <link rel="stylesheet" href="../assets/css/site.css?v=14">
 <link rel="stylesheet" href="../assets/css/portal-nav.css?v=8">
-<link rel="stylesheet" href="../assets/css/toolkits.css?v=10">
+<link rel="stylesheet" href="../assets/css/toolkits.css?v=11">
 <link rel="preload" as="image" href="../assets/img/hero.jpg">
 </head>
 <body data-portal-page="toolkit" data-portal-root="../">
@@ -59,6 +59,7 @@
   </div>
   <nav aria-label="Hub sections">
     <a href="#toolkits">All 6 Toolkits</a>
+    <a href="#recipes">Recipes</a>
     <a href="#compare">Compare</a>
     <a href="#showcase">Showcase</a>
     <a href="#start">Start here</a>
@@ -335,6 +336,82 @@
   <div class="strip-item reveal"><b id="hubTotalDls">—</b><span>Live GitHub ZIP DLs</span></div>
   <div class="strip-item reveal"><b>433</b><span>Maps &amp; Levels</span></div>
   <div class="strip-item reveal"><b id="hubTotalRels">MIT</b><span>Published Releases</span></div>
+</section>
+
+<!-- INTERACTIVE RECIPE PICKER -->
+<section class="section" id="recipes" aria-labelledby="recipes-title">
+  <header class="section-head reveal">
+    <p class="kicker">2-Click Workflow Finder</p>
+    <h2 id="recipes-title">What do you want to make?</h2>
+    <p class="sub">Pick a creative goal and your Unreal game to get the exact toolkit repo, prerequisites, and first prompt to paste into Claude Code or Codex.</p>
+  </header>
+
+  <div class="recipe-shell reveal" id="recipePicker">
+    <div class="recipe-goals" id="recipeGoals" role="tablist" aria-label="Choose what you want to make">
+      <button type="button" class="recipe-goal is-on" role="tab" aria-selected="true" data-goal="frag-movie">
+        <strong>Cut a 4K Frag Movie</strong>
+        <span>Scan .dem replays at 32× for beat-synced edits</span>
+      </button>
+      <button type="button" class="recipe-goal" role="tab" aria-selected="false" data-goal="bot-film">
+        <strong>Film a Bot Match (No Demos / No OBS)</strong>
+        <span>Director mutator captures 60 fps highlight reels</span>
+      </button>
+      <button type="button" class="recipe-goal" role="tab" aria-selected="false" data-goal="photo-map">
+        <strong>Turn a Photo Into a Playable Map</strong>
+        <span>Convert a floor plan, sketch, or photo into .ut2</span>
+      </button>
+      <button type="button" class="recipe-goal" role="tab" aria-selected="false" data-goal="code-map">
+        <strong>Build a Playable Arena From Code</strong>
+        <span>Generate lit DM/CTF maps (UT4 needs 0 GB install)</span>
+      </button>
+      <button type="button" class="recipe-goal" role="tab" aria-selected="false" data-goal="blender">
+        <strong>Render a Blender Cycles Short</strong>
+        <span>Extract local BSP, meshes &amp; tracks into Blender</span>
+      </button>
+      <button type="button" class="recipe-goal" role="tab" aria-selected="false" data-goal="mutator">
+        <strong>Create a Mutator / Mod</strong>
+        <span>Scaffold UnrealScript, compile .u &amp; verify runtime</span>
+      </button>
+      <button type="button" class="recipe-goal" role="tab" aria-selected="false" data-goal="map-atlas">
+        <strong>Extract Floor Plans &amp; Bot Paths</strong>
+        <span>Read binaries directly for SVG/PNG plans &amp; Map Doctor</span>
+      </button>
+    </div>
+
+    <article class="recipe-card" id="recipeCard" aria-live="polite">
+      <div class="recipe-card-top">
+        <div class="recipe-era-bar">
+          <span class="recipe-label">COMPATIBLE ERAS</span>
+          <div class="recipe-eras" id="recipeEras" role="group" aria-label="Choose compatible Unreal game"></div>
+        </div>
+        <div class="recipe-repo-row">
+          <span class="hub-era-pill" id="recipeEraPill">UT99 · UE1</span>
+          <span class="hub-ver-pill" id="recipeVerPill">MIT Release</span>
+          <code class="recipe-repo-name" id="recipeRepo">bustacell/ut99-ai-toolkit</code>
+        </div>
+      </div>
+
+      <div class="recipe-body">
+        <h3 id="recipeHeadline">Cut a beat-synced 4K UT99 frag movie</h3>
+        <p class="recipe-desc" id="recipeDesc"></p>
+
+        <div class="recipe-prompt-wrap">
+          <span class="recipe-label">FIRST PROMPT TO PASTE (AFTER <code>/start</code>)</span>
+          <div class="copy">
+            <code id="recipePromptCode"></code>
+            <button type="button" data-copy="recipePromptCode">Copy</button>
+          </div>
+        </div>
+
+        <div class="recipe-reqs">
+          <span class="recipe-label">WHAT YOU NEED</span>
+          <ul id="recipeReqList"></ul>
+        </div>
+      </div>
+
+      <div class="recipe-actions" id="recipeActions"></div>
+    </article>
+  </div>
 </section>
 
 <!-- CAPABILITY MATRIX (ALL 6 TOOLKITS) -->
@@ -691,7 +768,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/toolkits.js?v=7" defer></script>
+<script src="../assets/js/toolkits.js?v=8" defer></script>
 <script src="../assets/js/portal-nav.js?v=17" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>

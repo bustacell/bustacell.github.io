@@ -637,6 +637,9 @@ img, svg, canvas { max-width: 100%; display: block; }
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
   margin-top: 28px;
 }
+.community-split.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .comm-card {
   padding: 24px 26px; border-radius: 16px;
   border: 1px solid var(--rule-strong); background: rgba(12, 16, 26, 0.74);
@@ -703,7 +706,7 @@ img, svg, canvas { max-width: 100%; display: block; }
   .map-cards { grid-template-columns: 1fr; }
   .cinema-grid { grid-template-columns: 1fr; }
   .cinema-card.is-lead { grid-column: auto; }
-  .community-split { grid-template-columns: 1fr; }
+  .community-split, .community-split.is-three { grid-template-columns: 1fr; }
   .era-pager { grid-template-columns: 1fr; }
   .mod-btn { grid-template-columns: 26px minmax(0, 1fr); }
   .mod-cmd { grid-column: 2; justify-self: start; margin-top: 4px; }

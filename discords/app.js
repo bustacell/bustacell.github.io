@@ -1110,7 +1110,7 @@
 
     $$('.srv-card.is-targeted').forEach((c) => c.classList.remove('is-targeted'));
     el.classList.add('is-targeted');
-    el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+    el.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'center' });
     setTimeout(() => el.classList.remove('is-targeted'), 2600);
   }
 
@@ -1158,6 +1158,7 @@
       updateCategoryCounts();
       updateHeroStats();
       renderCards();
+      initMatcher();
       requestAnimationFrame(() => scrollToHashTarget(false));
 
       if (hadFreshCache) {
@@ -1170,6 +1171,217 @@
         $('#serverGrid').innerHTML = `<div class="loading-state">Failed to load server directory (${esc(err.message)}).</div>`;
       }
     }
+  }
+
+  /* ==================== 2-STEP SERVER MATCHER & PLAY IN 2026 ==================== */
+  const PLAY_2026 = {
+    unreal: {
+      title: 'How to Play Unreal (1998) Online in 2026',
+      steps: [
+        '<strong>Patch with OldUnreal v227:</strong> Installs modern D3D11/Vulkan/OpenGL renderers, widescreen HUD & Windows/Linux/macOS fixes on top of Unreal Gold.',
+        '<strong>Restore Live Server Browser:</strong> OldUnreal v227 ships ready for community master servers (<code>333networks</code>) for Co-op & classic DM.',
+        '<strong>Grab Custom Campaigns:</strong> Check <strong>UnrealSP.org</strong> for single-player & Return to Na Pali co-op map packs.',
+      ],
+      links: [
+        { label: 'OldUnreal.com ↗', href: 'https://www.oldunreal.com/', ext: true },
+        { label: 'Unreal ’98 Era Hub →', href: '../unreal/' },
+        { label: '103-Map Atlas →', href: '../map-atlas/unreal/' },
+      ],
+    },
+    ut99: {
+      title: 'How to Play UT99 Online in 2026',
+      steps: [
+        '<strong>Install OldUnreal Patch v469:</strong> Epic-authorized modern patch adding raw mouse input, Vulkan/D3D11, widescreen & security fixes.',
+        '<strong>Browse Live Servers Instantly:</strong> v469 points straight to the active OldUnreal & <code>333networks</code> master servers — no manual INI edits needed.',
+        '<strong>Jump Into Active Matches:</strong> Pick daily PUGs (<strong>PassionateGaming</strong> / <strong>PlayUnreal</strong>), <strong>UTBT</strong> speedruns, or <strong>FridayFragNights</strong>.',
+      ],
+      links: [
+        { label: 'OldUnreal v469 ↗', href: 'https://www.oldunreal.com/', ext: true },
+        { label: 'UT99 Era Hub →', href: '../ut99/' },
+        { label: '64-Map Atlas →', href: '../map-atlas/ut99/' },
+      ],
+    },
+    ut2003: {
+      title: 'How to Play UT2003 Online in 2026',
+      steps: [
+        '<strong>Update to Patch 2225:</strong> Ensure your local UT2003 install is on the final official patch before joining servers.',
+        '<strong>Point Master Server to 333networks:</strong> Update <code>[IpDrv.MasterServerLink]</code> in <code>UT2003.ini</code> via the <strong>333networks</strong> guide.',
+        '<strong>Coordinate Matches:</strong> Most active UE2 players organize games across <strong>Unreal Fight Club</strong> & the <strong>UT2004 / UE2</strong> hubs.',
+      ],
+      links: [
+        { label: '333networks Guide ↗', href: 'https://333networks.com/', ext: true },
+        { label: 'UT2003 Era Hub →', href: '../ut2003/' },
+        { label: '53-Map Atlas →', href: '../map-atlas/ut2003/' },
+      ],
+    },
+    ut2004: {
+      title: 'How to Play UT2004 Online in 2026',
+      steps: [
+        '<strong>Install OldUnreal UT2004 v3374:</strong> Modern 64-bit community patch with OS fixes, updated renderers, and live master server restoration.',
+        '<strong>Backup Master Server:</strong> You can also add <code>333networks</code> or OpenSpy for full server browser coverage.',
+        '<strong>Find Your Mode:</strong> <strong>Unreal Fight Club</strong> (NA TAM), <strong>The Usual Suspects</strong> (EU TAM/Freon), <strong>CEONSS</strong> (32p ONS), or <strong>Silly Hats Only</strong> (iCTF).',
+      ],
+      links: [
+        { label: 'OldUnreal v3374 ↗', href: 'https://www.oldunreal.com/', ext: true },
+        { label: 'UT2004 Era Hub →', href: '../ut2004/' },
+        { label: '119-Map Atlas →', href: '../map-atlas/ut2004/' },
+      ],
+    },
+    ut3: {
+      title: 'How to Play UT3 Online in 2026',
+      steps: [
+        '<strong>Run Patch 2.1 + Titan Pack:</strong> Included automatically in UT3 Black Edition (required by virtually all live servers).',
+        '<strong>Apply the OpenSpy Patch:</strong> Grab the 1-minute community OpenSpy / login fix pinned in <strong>The UT3 Hub</strong> to restore the server browser.',
+        '<strong>Join Warfare &amp; vCTF Nights:</strong> Active EU &amp; NA games are organized in <strong>The UT3 Hub</strong> and <strong>UT3 Ultimate EU Servers</strong>.',
+      ],
+      links: [
+        { label: 'UT3 Era Hub →', href: '../ut3/' },
+        { label: '62-Map Atlas →', href: '../map-atlas/ut3/' },
+      ],
+    },
+    ut4: {
+      title: 'How to Play UT4 Online in 2026',
+      steps: [
+        '<strong>Download via ut4ever.org:</strong> Community installer bundles the final Pre-Alpha build + <strong>UT4UU</strong> (Unofficial Update) cleanly.',
+        '<strong>Create a ut4ever Master Account:</strong> Replaces Epic’s retired backend so live Hubs, matchmaking & friends lists work again.',
+        '<strong>Queue Hubs &amp; Daily PUGs:</strong> Hop into <strong>Unreal Carnage</strong> public hubs or daily Elim/CTF/Blitz PUGs in <strong>UTPugs</strong> (NA) &amp; <strong>UnrealPUGs</strong> (EU).',
+      ],
+      links: [
+        { label: 'ut4ever.org ↗', href: 'https://www.ut4ever.org/', ext: true },
+        { label: 'UT4 Era Hub →', href: '../ut4/' },
+        { label: '32-Map Atlas →', href: '../map-atlas/ut4/' },
+      ],
+    },
+    spinoffs: {
+      title: 'How to Play XMP & Unreal Championship in 2026',
+      steps: [
+        '<strong>Unreal II: XMP (PC):</strong> Install the community master-server patch &amp; map packs pinned in <strong>XMP Community</strong>.',
+        '<strong>Unreal Championship 1 &amp; 2 (Xbox):</strong> Play online on original Xbox or Xemu via <strong>Insignia</strong> (Xbox Live replacement) or <strong>XLink Kai</strong>.',
+        '<strong>Scheduled Match Nights:</strong> Both scenes coordinate weekend lobbies directly in their dedicated Discord rooms.',
+      ],
+      links: [
+        { label: 'Six Eras Home →', href: '../' },
+        { label: 'Unreal Observatory ↗', href: 'https://unreal-observatory.github.io/', ext: true },
+      ],
+    },
+  };
+
+  function initMatcher() {
+    const eraBox = $('#matcherEraPills');
+    const goalBox = $('#matcherGoalPills');
+    const resBox = $('#matcherResults');
+    if (!eraBox || !goalBox || !resBox) return;
+
+    let matchEra = (state.era && state.era !== 'all' && PLAY_2026[state.era]) ? state.era : 'ut99';
+    let matchGoal = 'install';
+
+    function scoreServer(s, era, goal) {
+      if (s.franchiseWide) return -100;
+      const inEra = Array.isArray(s.eras) && s.eras.includes(era);
+      if (!inEra) return -100;
+      let sc = s.primaryEra === era ? 35 : 18;
+      const blob = `${s.name} ${s.summary} ${s.bestFor} ${(s.modes || []).join(' ')}`.toLowerCase();
+      if (goal === 'install') {
+        if (s.category === 'core') sc += 45;
+        if (/patch|install|master|openspy|ut4uu|oldunreal|333networks|setup/.test(blob)) sc += 32;
+      } else if (goal === 'pugs') {
+        if (s.category === 'competitive') sc += 50;
+        if (/pug|cup|ladder|tam|ictf|nwctf|elim|duel/.test(blob)) sc += 25;
+      } else if (goal === 'casual') {
+        if (s.category === 'casual') sc += 50;
+        if (s.category === 'regional') sc += 28;
+        if (/casual|beginner|frag night|public|vanilla|hub/.test(blob)) sc += 22;
+      } else if (goal === 'modding') {
+        if (/mapping|modding|unrealed|unrealscript|mutator|utcc|custom content|editor|engine dev/.test(blob)) sc += 62;
+        if (s.category === 'core') sc += 16;
+      } else if (goal === 'modes') {
+        if (s.category === 'modes') sc += 52;
+        if (/bunnytrack|speedrun|siege|assault|onslaught|monsterhunt|single player|co-op|xmp|championship/.test(blob)) sc += 28;
+      }
+      if (s.featured) sc += 8;
+      sc += Math.min(18, Math.log10((s.online || 1) + 1) * 5);
+      return sc;
+    }
+
+    function renderMatcher() {
+      $$('[data-match-era]', eraBox).forEach((b) => {
+        const on = b.dataset.matchEra === matchEra;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      $$('[data-match-goal]', goalBox).forEach((b) => {
+        const on = b.dataset.matchGoal === matchGoal;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+
+      const ranked = state.servers
+        .map((s) => ({ s, sc: scoreServer(s, matchEra, matchGoal) }))
+        .filter((x) => x.sc > 0)
+        .sort((a, b) => b.sc - a.sc)
+        .slice(0, 3);
+
+      resBox.innerHTML = ranked.map(({ s }) => {
+        const ico = s.icon
+          ? `<img class="m-pick-ico" src="${esc(s.icon)}" alt="" width="38" height="38" loading="lazy">`
+          : `<span class="m-pick-ico" aria-hidden="true"></span>`;
+        return `<div class="m-pick">
+          <div class="m-pick-main">
+            ${ico}
+            <div class="m-pick-text">
+              <div class="m-pick-top">
+                <strong>${esc(s.name)}</strong>
+                <span class="m-pick-online">${fmtNum(s.online)} online</span>
+              </div>
+              <p class="m-pick-why">${esc(s.bestFor || s.summary)}</p>
+            </div>
+          </div>
+          <div class="m-pick-actions">
+            <button type="button" class="btn btn-ghost btn-xs" data-match-jump="${esc(s.slug)}">Card ↓</button>
+            <a class="btn btn-blurple btn-xs" href="${esc(s.inviteUrl)}" target="_blank" rel="noopener">Join ↗</a>
+          </div>
+        </div>`;
+      }).join('') || `<p class="matcher-sub">No dedicated room matches yet — browse the full directory below.</p>`;
+
+      // Update Play in 2026 panel
+      const em = ERA_MAP[matchEra] || ERA_MAP.ut99;
+      const g = PLAY_2026[matchEra] || PLAY_2026.ut99;
+      const panel = $('#play2026Panel');
+      if (panel) {
+        panel.style.setProperty('--p26-col', em.accent);
+        panel.style.setProperty('--p26-rgb', em.rgb);
+        $('#p26Badge').textContent = `PLAY IN 2026 · ${em.short.toUpperCase()}`;
+        $('#p26Title').textContent = g.title;
+        $('#p26Steps').innerHTML = g.steps
+          .map((txt, i) => `<li><span class="p26-n">${i + 1}</span><span>${txt}</span></li>`)
+          .join('');
+        $('#p26Links').innerHTML = g.links
+          .map((l) => `<a class="btn btn-ghost btn-xs" href="${esc(l.href)}"${l.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a>`)
+          .join('');
+      }
+    }
+
+    eraBox.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-match-era]');
+      if (!b) return;
+      matchEra = b.dataset.matchEra;
+      renderMatcher();
+    });
+    goalBox.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-match-goal]');
+      if (!b) return;
+      matchGoal = b.dataset.matchGoal;
+      renderMatcher();
+    });
+    resBox.addEventListener('click', (e) => {
+      const j = e.target.closest('[data-match-jump]');
+      if (!j) return;
+      const slug = j.dataset.matchJump;
+      window.location.hash = slug;
+      scrollToHashTarget(true);
+    });
+
+    renderMatcher();
   }
 
   init();

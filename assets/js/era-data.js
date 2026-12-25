@@ -25,6 +25,7 @@ window.BUSTACELL_ERAS = [
     svgCount: 176,
     modesSummary: "39 Unreal SP · 20 Na Pali SP · 20 Classic DM · 24 Misc",
     obsBots: 50,
+    obsWeapons: 13,
     obsSounds: 48,
     heroMap: {
       id: "nyleve",
@@ -114,6 +115,7 @@ window.BUSTACELL_ERAS = [
     svgCount: 135,
     modesSummary: "27 DM · 20 CTF · 10 DOM · 7 AS (54 stock + 10 custom = 64 total)",
     obsBots: 67,
+    obsWeapons: 14,
     obsSounds: 27,
     heroMap: {
       id: "ctf-face",
@@ -260,6 +262,7 @@ window.BUSTACELL_ERAS = [
     svgCount: 80,
     modesSummary: "24 DM · 13 CTF · 9 Bombing Run · 7 Double Domination",
     obsBots: 49,
+    obsWeapons: 13,
     obsSounds: 35,
     heroMap: {
       id: "dm-asbestos",
@@ -349,6 +352,7 @@ window.BUSTACELL_ERAS = [
     svgCount: 162,
     modesSummary: "46 DM · 25 CTF · 13 ONS · 12 BR · 12 DOM · 11 AS",
     obsBots: 88,
+    obsWeapons: 18,
     obsSounds: 64,
     heroMap: {
       id: "ons-torlan",
@@ -438,6 +442,7 @@ window.BUSTACELL_ERAS = [
     svgCount: 85,
     modesSummary: "20 DM · 20 Warfare · 12 CTF · 10 Vehicle CTF",
     obsBots: 76,
+    obsWeapons: 12,
     obsSounds: 28,
     heroMap: {
       id: "dm-deck",
@@ -527,6 +532,7 @@ window.BUSTACELL_ERAS = [
     svgCount: 95,
     modesSummary: "18 DM · 10 CTF · 4 Flag Run (Detour NavMesh + UTPathNodes)",
     obsBots: 57,
+    obsWeapons: 13,
     obsSounds: 14,
     heroMap: {
       id: "dm-outpost23",

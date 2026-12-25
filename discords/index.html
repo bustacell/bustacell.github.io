@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <link rel="stylesheet" href="../assets/css/portal-nav.css?v=8">
   <!-- SEO_JSONLD_START -->
   <script type="application/ld+json">
@@ -895,6 +895,54 @@
               <span class="qs-go">Filter →</span>
             </span>
           </button>
+        </div>
+
+        <!-- 2-Step Server Matcher + How to Play Unreal in 2026 -->
+        <div class="matcher-shell" id="play-2026" aria-label="Server matcher and 2026 quick-start guide">
+          <div class="matcher-panel">
+            <div class="matcher-head">
+              <div>
+                <p class="kicker">2-CLICK SERVER MATCHER</p>
+                <h3>Where Should You Start?</h3>
+              </div>
+              <span class="matcher-sub">Pick your game and goal for instant top picks</span>
+            </div>
+
+            <div class="matcher-step">
+              <span class="matcher-step-label">1 · WHICH GAME?</span>
+              <div class="matcher-pills" id="matcherEraPills" role="group" aria-label="Choose an Unreal game">
+                <button type="button" class="m-pill" data-match-era="unreal" style="--mp-col:var(--era-unreal)">Unreal ’98</button>
+                <button type="button" class="m-pill is-on" data-match-era="ut99" aria-pressed="true" style="--mp-col:var(--era-ut99)">UT99</button>
+                <button type="button" class="m-pill" data-match-era="ut2003" style="--mp-col:var(--era-ut2003)">UT2003</button>
+                <button type="button" class="m-pill" data-match-era="ut2004" style="--mp-col:var(--era-ut2004)">UT2004</button>
+                <button type="button" class="m-pill" data-match-era="ut3" style="--mp-col:var(--era-ut3)">UT3</button>
+                <button type="button" class="m-pill" data-match-era="ut4" style="--mp-col:var(--era-ut4)">UT4</button>
+                <button type="button" class="m-pill" data-match-era="spinoffs" style="--mp-col:#ff6b9d">XMP / UC</button>
+              </div>
+            </div>
+
+            <div class="matcher-step">
+              <span class="matcher-step-label">2 · WHAT ARE YOU LOOKING FOR?</span>
+              <div class="matcher-pills" id="matcherGoalPills" role="group" aria-label="Choose what you want to do">
+                <button type="button" class="m-pill is-on" data-match-goal="install" aria-pressed="true">Install &amp; Patch</button>
+                <button type="button" class="m-pill" data-match-goal="pugs">PUGs &amp; Competitive</button>
+                <button type="button" class="m-pill" data-match-goal="casual">Casual &amp; Frag Nights</button>
+                <button type="button" class="m-pill" data-match-goal="modding">Mapping &amp; Modding</button>
+                <button type="button" class="m-pill" data-match-goal="modes">Modes &amp; Speedruns</button>
+              </div>
+            </div>
+
+            <div class="matcher-results" id="matcherResults" aria-live="polite"></div>
+          </div>
+
+          <aside class="play2026-panel" id="play2026Panel" aria-label="How to play this Unreal game in 2026">
+            <div class="play2026-head">
+              <span class="play2026-badge" id="p26Badge">PLAY IN 2026 · UT99</span>
+              <h3 id="p26Title">How to Play UT99 Online Today</h3>
+            </div>
+            <ol class="play2026-steps" id="p26Steps"></ol>
+            <div class="play2026-foot" id="p26Links"></div>
+          </aside>
         </div>
       </div>
     </section>
@@ -2081,7 +2129,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=5" defer></script>
   <script src="../assets/js/portal-nav.js?v=17" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>

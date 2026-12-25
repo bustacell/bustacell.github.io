@@ -166,11 +166,11 @@
     </nav>
 
     <div class="snav-foot">
-      <a class="snav-obs-card" href="${O("")}" target="_blank" rel="noopener" data-tooltip="Unreal Observatory · Bots &amp; Audio ↗" title="Unreal Observatory — 387 Bots &amp; 182 Soundtracks">
+      <a class="snav-obs-card" href="${O("")}" target="_blank" rel="noopener" data-tooltip="Unreal Observatory · Bots, Weapons &amp; Audio ↗" title="Unreal Observatory — 387 Bots, 83 Weapons &amp; 182 Soundtracks">
         <span class="snav-ico" style="color:#ff8c38">${ICONS.obs}</span>
         <span class="snav-obs-text">
           <strong>Unreal Observatory ↗</strong>
-          <span>387 Bots · 182 Tracks</span>
+          <span>387 Bots · 83 Guns · 182 Tracks</span>
         </span>
       </a>
       <div class="snav-foot-links">

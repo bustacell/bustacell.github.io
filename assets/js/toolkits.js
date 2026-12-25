@@ -107,7 +107,11 @@
   const REPOS = ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4'];
   const CACHE_KEY = 'utkits-hub-gh-v4';
 
+  let liveTelemetry = {};
+  let recipeReady = false;
+
   function applyTelemetry(data) {
+    liveTelemetry = data || {};
     let totalDls = 0;
     let totalRels = 0;
     for (const key of REPOS) {
@@ -154,6 +158,266 @@
     if (stripDls && totalDls > 0) stripDls.textContent = fmtNum(totalDls);
     const stripRels = $('#hubTotalRels');
     if (stripRels && totalRels > 0) stripRels.textContent = String(totalRels);
+    if (recipeReady) refreshRecipeCard();
+  }
+
+  /* ---- "What Do You Want to Make?" Interactive Recipe Picker ---- */
+  const ERA_META = {
+    unreal: { name: 'Unreal ’98', engine: 'UE1 (.unr)', color: '#7fe3c8', repo: 'bustacell/unreal-ai-toolkit' },
+    ut99:   { name: 'UT99',       engine: 'UE1 (.unr)', color: '#f4b740', repo: 'bustacell/ut99-ai-toolkit' },
+    ut2003: { name: 'UT2003',     engine: 'UE2 (.ut2)', color: '#b57dff', repo: 'bustacell/ut2003-ai-toolkit' },
+    ut2004: { name: 'UT2004',     engine: 'UE2 (.ut2)', color: '#38b6ff', repo: 'bustacell/ut2004-ai-toolkit' },
+    ut3:    { name: 'UT3',        engine: 'UE3 (.ut3)', color: '#ff7b29', repo: 'bustacell/ut3-ai-toolkit' },
+    ut4:    { name: 'UT4',        engine: 'UE4 (.pak)', color: '#2ee68a', repo: 'bustacell/ut4-ai-toolkit' },
+  };
+
+  const RECIPES = {
+    'frag-movie': {
+      eras: ['ut99'],
+      byEra: {
+        ut99: {
+          title: 'Cut a beat-synced 4K UT99 frag movie from .dem replays',
+          desc: 'Demo Director scans your local UT99 .dem files at 32× fast-forward, scores shock combos and mid-air frags, captures clean-HUD footage, and edits a beat-synced 4K movie.',
+          prompt: '/frag-movie Make a 2-minute beat-synced 4K highlight movie from my best demos',
+          reqs: ['<strong>UT99 + OldUnreal v469</strong> with your own <code>.dem</code> replay files', '<strong>Windows 10/11</strong> with OBS Studio &amp; FFmpeg', '<strong>Claude Code</strong> or OpenAI Codex'],
+          example: { label: 'Watch ONE TAKE (4K) ↗', href: 'https://www.youtube.com/watch?v=cGU7SHQWTK8' },
+        },
+      },
+    },
+    'bot-film': {
+      eras: ['ut99', 'ut2004', 'ut2003', 'ut3'],
+      byEra: {
+        ut99: {
+          title: 'Film a UT99 bot match automatically (no demos, no OBS)',
+          desc: 'Uses the DDFilm director mutator + ffmpeg gfxcapture to track live fights across takes and cut the sharpest combat clips into a 60 fps highlight reel.',
+          prompt: '/bot-film Let eight Godlike bots play DM-Deck16][ and cut the best 30 seconds',
+          reqs: ['<strong>UT99 + OldUnreal v469</strong> on Windows 10/11', '<strong>FFmpeg</strong> (installed automatically via <code>/start</code>)', '<strong>Claude Code</strong> or OpenAI Codex'],
+        },
+        ut2004: {
+          title: 'Direct a 60 fps ForgeCam Godlike bot reel in UT2004',
+          desc: 'Launches UT2004 with smooth ForgeCam camera flights, tracks Godlike bot kills, and automatically selects the best clips for a crisp 60 fps showcase.',
+          prompt: '/bot-film Let eight Godlike bots play my map and cut the best 30 seconds',
+          reqs: ['<strong>Unreal Tournament 2004</strong> (OldUnreal v3374 recommended)', '<strong>Windows 10/11</strong> + FFmpeg', '<strong>Claude Code</strong> or OpenAI Codex'],
+        },
+        ut2003: {
+          title: 'Capture a UT2003 ForgeCam bot highlight reel',
+          desc: 'Runs live bot takes on any stock or generated UT2003 arena, verifies take quality, and trims the best kills into a ready-to-share video.',
+          prompt: '/bot-film Let eight bots play DM-Asbestos and cut the best 30 seconds',
+          reqs: ['<strong>Unreal Tournament 2003</strong> install on Windows 10/11', '<strong>FFmpeg</strong> + Python', '<strong>Claude Code</strong> or OpenAI Codex'],
+        },
+        ut3: {
+          title: 'Film foot & vehicle bot combat in UT3 with game sound',
+          desc: 'Deploys the UT3 director mutator for infantry & Warfare vehicle cameras, capturing real-speed takes and game audio via ffmpeg.',
+          prompt: '/bot-film Film a Warfare bot match on WAR-Torlan and cut a 45-second highlight reel',
+          reqs: ['<strong>Unreal Tournament 3</strong> (Patch 2.1 / Black Edition)', '<strong>Windows 10/11</strong> + FFmpeg', '<strong>Claude Code</strong> or OpenAI Codex'],
+        },
+      },
+    },
+    'photo-map': {
+      eras: ['ut2004'],
+      byEra: {
+        ut2004: {
+          title: 'Turn a photo or floor sketch into a playable UT2004 map',
+          desc: 'Feed Claude Code a photo or sketch — the UT2004 AI Toolkit extracts layout proportions, places stock meshes, pickups & bot paths, and compiles a playable .ut2 automatically.',
+          prompt: '/map-gen Turn this photo into a playable UT2004 deathmatch arena with bot paths',
+          reqs: ['<strong>Unreal Tournament 2004</strong> with UnrealEd (closed during build)', '<strong>Any reference photo or sketch</strong> of a room, courtyard, or layout', '<strong>Claude Code</strong> or OpenAI Codex'],
+          example: { label: 'Watch Photo-to-Map Film ↗', href: 'https://youtu.be/80h37p4kuDc' },
+        },
+      },
+    },
+    'code-map': {
+      eras: ['ut4', 'ut99', 'ut2004', 'ut3', 'ut2003', 'unreal'],
+      byEra: {
+        ut4: {
+          title: 'Generate & walk a 3D UT4 arena — 0 GB game install needed',
+          desc: 'Describe a DM or CTF map in plain English and walk it immediately in the standalone OpenGL 3.3 trial — or build lit maps with baked lighting, bot paths & your logo in the UT4 Editor.',
+          prompt: '/map-gen Build a duel arena around a frozen waterfall with a hidden armor and let me walk it',
+          reqs: ['<strong>Windows 10/11 + OpenGL 3.3</strong> (no UT4 required for 3D trial!)', '<strong>Optional:</strong> UT4 Pre-Alpha Editor for baked lighting & playable bot CTF', '<strong>Claude Code</strong> or OpenAI Codex'],
+        },
+        ut99: {
+          title: 'Author & compile a playable UT99 BSP arena in Python',
+          desc: 'Writes parametric CSG brushes, lighting, pickups & ReachSpecs in Python, compiles headless via ucc build, and runs an automated bot playtest to verify captures.',
+          prompt: '/mapgen Build a compact symmetrical CTF arena with a central sniper spire and verify bots cap',
+          reqs: ['<strong>UT99 + OldUnreal v469</strong> (use a separate working copy/backup)', '<strong>Windows 10/11</strong> + Python', '<strong>Claude Code</strong> or OpenAI Codex'],
+          example: { label: 'Watch CTF-Lumen ↗', href: 'https://www.youtube.com/watch?v=xW-zzuxrJZA' },
+        },
+        ut2004: {
+          title: 'Generate DM & CTF UT2004 arenas with stock meshes & your logo',
+          desc: 'Combines Python CSG geometry, stock StaticMeshes, custom logo decals, and automated UnrealEd EXEC compilation into ready-to-play .ut2 maps.',
+          prompt: '/map-gen Build a symmetrical CTF arena with stock meshes, jump pads, and my logo',
+          reqs: ['<strong>Unreal Tournament 2004</strong> (keep UnrealEd closed during build)', '<strong>Windows 10/11</strong> + Python', '<strong>Claude Code</strong> or OpenAI Codex'],
+        },
+        ut3: {
+          title: 'Build playable DM & CTF .ut3 maps with headless UT3 Editor',
+          desc: 'Authors UE3 arena geometry, stock meshes & custom logos in Python, compiles headless, and validates layout & navigation automatically.',
+          prompt: '/map-gen Make a small deathmatch map with a central pit and the Shield Belt at the bottom',
+          reqs: ['<strong>UT3 Black Edition / Patch 2.1</strong> (maps save cleanly to Documents\\CustomMaps)', '<strong>Windows 10/11</strong> + Python', '<strong>Claude Code</strong> or OpenAI Codex'],
+        },
+        ut2003: {
+          title: 'Build two-level UT2003 arenas via Python CSG & UnrealEd EXEC',
+          desc: 'Generates parametric UE2 BSP brushes, stock meshes, pickups & bot paths and compiles headless via UnrealEd EXEC.',
+          prompt: '/map-gen Build a two-level industrial UT2003 deathmatch map with balanced pickups',
+          reqs: ['<strong>Unreal Tournament 2003</strong> install on Windows 10/11', 'Keep UnrealEd closed while compiling', '<strong>Claude Code</strong> or OpenAI Codex'],
+        },
+        unreal: {
+          title: 'Generate Nali temples & classic DM maps for Unreal (1998)',
+          desc: 'Uses t3d.py parametric CSG templates and map_check.py verification to compile playable Unreal Gold .unr levels with monsters and exits via UnrealEd 227.',
+          prompt: '/map-gen Build a Nali cliffside shrine with a water courtyard and two Skaarj guarding the exit',
+          reqs: ['<strong>Unreal Gold + OldUnreal Patch 227</strong>', 'Use a separate working copy when writing into <code>Maps\\</code>', '<strong>Claude Code</strong> or OpenAI Codex'],
+        },
+      },
+    },
+    blender: {
+      eras: ['ut99', 'unreal'],
+      byEra: {
+        ut99: {
+          title: 'Render Blender 5 Cycles shorts straight from local UT99 assets',
+          desc: 'Extracts BSP map geometry, LodMesh character rigs, textures & .umx soundtracks from your own UT99 install into staged Blender Cycles scenes.',
+          prompt: '/blender-studio Render DM-Deck16][ as a dramatic museum miniature with volumetric acid glow',
+          reqs: ['<strong>UT99</strong> local install (zero assets bundled in repo)', '<strong>Blender 5</strong> + Python on Windows 10/11', '<strong>Claude Code</strong> or OpenAI Codex'],
+          example: { label: 'Watch The Cleaner ↗', href: 'https://www.youtube.com/watch?v=pKKiVRNFYP4' },
+        },
+        unreal: {
+          title: 'Export Unreal (1998) maps to glTF for Blender Cycles',
+          desc: 'Uses unrealizer.py to export classic Na Pali temples and single-player architecture straight from local .unr files into Blender-ready glTF.',
+          prompt: '/map-atlas Export TheSunspire to glTF and render a preview frame for Blender',
+          reqs: ['<strong>Unreal Gold (Patch 227)</strong> local install', '<strong>Blender</strong> + Python', '<strong>Claude Code</strong> or OpenAI Codex'],
+        },
+      },
+    },
+    mutator: {
+      eras: ['ut99'],
+      byEra: {
+        ut99: {
+          title: 'Scaffold, compile & runtime-test a UT99 UnrealScript mutator',
+          desc: 'Generates clean .uc source + .int menu registration, compiles .u packages via ucc make, runs -FORCELOGFLUSH runtime checks, and packages a clean release ZIP.',
+          prompt: '/ut-mod Build a Low Gravity Plus mutator with configurable air control and package a release ZIP',
+          reqs: ['<strong>UT99 + OldUnreal v469</strong> (separate dev copy recommended)', '<strong>Windows 10/11</strong> + PowerShell', '<strong>Claude Code</strong> or OpenAI Codex'],
+          example: { label: 'Watch Toolkit Overview ↗', href: 'https://youtu.be/RVXOkfPsVSM' },
+        },
+      },
+    },
+    'map-atlas': {
+      eras: ['ut99', 'ut2004', 'unreal', 'ut3', 'ut2003', 'ut4'],
+      byEra: {
+        ut99: {
+          title: 'Extract UT99 floor plans, ReachSpecs & run Map Doctor',
+          desc: 'Parses local .unr files with zero UnrealEd required to output crisp multi-level SVG/PNG floor plans and diagnose missing or clashing packages.',
+          prompt: '/map-atlas Draw DM-Deck16][ with all pickups, bot paths, and run Map Doctor checks',
+          reqs: ['<strong>UT99</strong> local install (100% read-only)', '<strong>Python</strong> (installed by <code>/start</code>)', '<strong>Claude Code</strong> or OpenAI Codex'],
+          example: { label: 'Browse Live 64-Map Atlas →', href: '../map-atlas/ut99/', local: true },
+        },
+        ut2004: {
+          title: 'Map UT2004 arenas, StaticMeshes, terrain & Onslaught links',
+          desc: 'Reads local .ut2 binaries directly to produce multi-level blueprints with vehicles, PowerNode link graphs, and weapon pickups.',
+          prompt: '/map-atlas Draw ONS-Torlan and show every PowerNode link and vehicle spawn',
+          reqs: ['<strong>UT2004</strong> local install (100% read-only)', '<strong>Python</strong> + Claude Code or Codex'],
+          example: { label: 'Browse Live 119-Map Atlas →', href: '../map-atlas/ut2004/', local: true },
+        },
+        unreal: {
+          title: 'Draw Unreal (1998) campaign world maps & 1,408 monster spawns',
+          desc: 'Traces the full 39-level Unreal and 20-level Return to Na Pali exit chains plus individual level floor plans straight from .unr binaries.',
+          prompt: '/map-atlas Draw the whole Unreal campaign as one connected world map',
+          reqs: ['<strong>Unreal Gold</strong> local install (100% read-only)', '<strong>Python</strong> + Claude Code or Codex'],
+          example: { label: 'Browse Live 103-Map Atlas →', href: '../map-atlas/unreal/', local: true },
+        },
+        ut3: {
+          title: 'Decode UE3 LZO1X .ut3 maps, Warfare orbs & 389 vehicles',
+          desc: 'Pure-Python UE3 binary reader extracts collision hulls, Warfare Prime Node graphs, vehicle spawns, and bot paths.',
+          prompt: '/map-atlas Draw WAR-Torlan and explain which nodes connect the two cores',
+          reqs: ['<strong>UT3</strong> local install (100% read-only)', '<strong>Python</strong> + Claude Code or Codex'],
+          example: { label: 'Browse Live 62-Map Atlas →', href: '../map-atlas/ut3/', local: true },
+        },
+        ut2003: {
+          title: 'Extract UT2003 floor plans, G16 terrain & Bombing Run routes',
+          desc: 'Reads .ut2 v120/121 binaries for architectural floor plans, Bombing Run goals, Double Domination points, and bot navigation.',
+          prompt: '/map-atlas Draw BR-Anubis and highlight the shortest ball-carrier routes',
+          reqs: ['<strong>UT2003</strong> local install (100% read-only)', '<strong>Python</strong> + Claude Code or Codex'],
+          example: { label: 'Browse Live 53-Map Atlas →', href: '../map-atlas/ut2003/', local: true },
+        },
+        ut4: {
+          title: 'Inspect UT4 Detour NavMesh slabs, Flag Run & UTPathNodes',
+          desc: 'Extracts UE4 .pak arena floor plans, Detour v7 NavMesh layers, pickup timings, and Flag Run layouts.',
+          prompt: '/map-atlas Show me DM-Outpost23 and break down its high-value pickup routes',
+          reqs: ['<strong>UT4 Pre-Alpha</strong> local install (for custom extraction)', '<strong>Python</strong> + Claude Code or Codex'],
+          example: { label: 'Browse Live 32-Map Atlas →', href: '../map-atlas/ut4/', local: true },
+        },
+      },
+    },
+  };
+
+  let curGoal = 'frag-movie';
+  let curRecipeEra = 'ut99';
+
+  function refreshRecipeCard() {
+    const goalsWrap = $('#recipeGoals');
+    const card = $('#recipeCard');
+    if (!goalsWrap || !card) return;
+    const spec = RECIPES[curGoal];
+    if (!spec) return;
+    if (!spec.eras.includes(curRecipeEra)) curRecipeEra = spec.eras[0];
+    const r = spec.byEra[curRecipeEra];
+    const meta = ERA_META[curRecipeEra];
+    const tel = liveTelemetry[curRecipeEra] || {};
+
+    card.style.setProperty('--rc-accent', meta.color);
+    goalsWrap.style.setProperty('--rc-accent', meta.color);
+
+    $$('.recipe-goal', goalsWrap).forEach((b) => {
+      const on = b.dataset.goal === curGoal;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+
+    $('#recipeEras').innerHTML = spec.eras.map((id) => {
+      const em = ERA_META[id];
+      const on = id === curRecipeEra;
+      return `<button type="button" class="recipe-era-btn${on ? ' is-on' : ''}" data-recipe-era="${id}" aria-pressed="${on}" style="--eb-col:${em.color}"><i aria-hidden="true"></i>${em.name}</button>`;
+    }).join('');
+
+    $('#recipeEraPill').textContent = `${meta.name} · ${meta.engine}`;
+    $('#recipeVerPill').textContent = tel.tag || 'MIT Release';
+    $('#recipeRepo').textContent = meta.repo;
+    $('#recipeHeadline').textContent = r.title;
+    $('#recipeDesc').textContent = r.desc;
+    $('#recipePromptCode').textContent = r.prompt;
+    $('#recipeReqList').innerHTML = r.reqs.map((x) => `<li>${x}</li>`).join('');
+
+    const zipHref = tel.zipUrl || `https://github.com/${meta.repo}/releases/latest`;
+    const zipText = tel.tag ? `Download ${tel.tag} ZIP ↓` : `Download ${meta.name} ZIP ↓`;
+    const exBtn = r.example
+      ? `<a class="btn btn-ghost" href="${r.example.href}"${r.example.local ? '' : ' target="_blank" rel="noopener"'}>${r.example.label}</a>`
+      : '';
+    $('#recipeActions').innerHTML = `
+      <a class="btn btn-primary" href="${zipHref}">${zipText}</a>
+      <a class="btn btn-ghost" href="${curRecipeEra}/">Open ${meta.name} Toolkit →</a>
+      <button type="button" class="btn btn-ghost" data-recipe-start="${curRecipeEra}">3-Step Setup ↓</button>
+      ${exBtn}`;
+  }
+
+  const recipePicker = $('#recipePicker');
+  if (recipePicker) {
+    recipeReady = true;
+    recipePicker.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-goal]');
+      if (g) {
+        curGoal = g.dataset.goal;
+        refreshRecipeCard();
+        return;
+      }
+      const eraBtn = e.target.closest('[data-recipe-era]');
+      if (eraBtn) {
+        curRecipeEra = eraBtn.dataset.recipeEra;
+        refreshRecipeCard();
+        return;
+      }
+      const startBtn = e.target.closest('[data-recipe-start]');
+      if (startBtn) {
+        selectGame(startBtn.dataset.recipeStart);
+        $('#start')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+    refreshRecipeCard();
   }
 
   const MANIFEST_URL = `${document.body.dataset.portalRoot || '../'}data/releases.json`;

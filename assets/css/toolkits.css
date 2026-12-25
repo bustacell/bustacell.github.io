@@ -758,6 +758,175 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* ---------- RECIPE PICKER ---------- */
+.recipe-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr);
+  gap: 20px;
+  align-items: start;
+}
+.recipe-goals {
+  display: grid;
+  gap: 8px;
+}
+.recipe-goal {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(14, 19, 29, 0.72);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+.recipe-goal:hover {
+  border-color: rgba(255, 255, 255, .26);
+  background: rgba(20, 27, 42, 0.85);
+}
+.recipe-goal strong {
+  font: 700 15px/1.25 var(--display);
+  color: #eef3fc;
+}
+.recipe-goal span {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.recipe-goal.is-on {
+  border-color: color-mix(in srgb, var(--rc-accent, var(--gold)) 58%, rgba(255, 255, 255, .15));
+  background: color-mix(in srgb, var(--rc-accent, var(--gold)) 11%, rgba(12, 17, 28, 0.94));
+  box-shadow: 0 10px 26px -14px color-mix(in srgb, var(--rc-accent, var(--gold)) 55%, transparent);
+}
+.recipe-goal.is-on strong { color: #fff; }
+
+.recipe-card {
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--rc-accent, var(--gold)) 40%, var(--line));
+  background:
+    radial-gradient(ellipse 70% 55% at 92% 8%, color-mix(in srgb, var(--rc-accent, var(--gold)) 12%, transparent), transparent 68%),
+    linear-gradient(170deg, rgba(16, 22, 36, 0.94) 0%, rgba(9, 13, 22, 0.98) 100%);
+  padding: clamp(20px, 2.8vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.recipe-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.recipe-era-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.recipe-label {
+  display: block;
+  font: 600 10.5px/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.recipe-eras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.recipe-era-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: rgba(6, 10, 18, .75);
+  color: var(--muted);
+  font: 600 12px/1 var(--mono);
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.recipe-era-btn i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--eb-col, var(--gold));
+}
+.recipe-era-btn:hover { color: #fff; border-color: rgba(255, 255, 255, .3); }
+.recipe-era-btn.is-on {
+  color: #080c14;
+  background: var(--eb-col, var(--gold));
+  border-color: var(--eb-col, var(--gold));
+}
+.recipe-era-btn.is-on i { background: #080c14; }
+.recipe-repo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.recipe-repo-row .hub-era-pill { --card-accent: var(--rc-accent, var(--gold)); }
+.recipe-repo-name {
+  font: 500 12px/1 var(--mono);
+  color: var(--muted);
+}
+.recipe-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.recipe-body h3 {
+  margin: 0;
+  font: 700 clamp(22px, 2.4vw, 28px)/1.15 var(--display);
+  color: #fff;
+}
+.recipe-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: #c8d2e2;
+}
+.recipe-prompt-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.recipe-prompt-wrap .copy {
+  margin: 0;
+  align-items: center;
+}
+.recipe-prompt-wrap .copy code {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: visible;
+}
+.recipe-reqs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.recipe-reqs ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 5px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--muted);
+}
+.recipe-reqs li strong { color: #eef3fc; }
+.recipe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
 /* ---------- HUB QUICK-START PICKER ---------- */
 .picker-tabs {
   display: flex;
@@ -801,6 +970,7 @@
 }
 @media (max-width: 1080px) {
   .hub-flagship-grid { grid-template-columns: 1fr; }
+  .recipe-shell { grid-template-columns: 1fr; }
   .hub-sisters, .horizon-deck { grid-template-columns: 1fr; }
   .hub-sisters > .hub-card,
   .hub-sisters > .hub-card:nth-child(4),
