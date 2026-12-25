@@ -812,13 +812,13 @@
           if (fill) fill.style.width = `${Math.round((done / total) * 100)}%`;
         }
         if (cursor < total && !rateLimited) {
-          await new Promise((r) => setTimeout(r, 110));
+          await new Promise((r) => setTimeout(r, 350));
         }
       }
     }
 
-    // 3 polite parallel workers finish 36 invites in ~2.0s without tripping Discord rate limits
-    await Promise.all([worker(), worker(), worker()]);
+    // Single polite sequential worker avoids triggering Discord's anonymous 429 invite rate limit
+    await worker();
 
     state.liveRefreshing = false;
 
@@ -1082,7 +1082,7 @@
     // Hash deep links (#gibblets, #oldunreal, #ut4uu, etc.)
     window.addEventListener('hashchange', () => scrollToHashTarget(true));
 
-    // Periodic timestamp & background refresh
+    // Periodic relative timestamp update for manual live syncs (no background Discord API polling)
     setInterval(() => {
       if (state.liveUpdated && !state.liveRefreshing) {
         const pulseState = $('#statPulseState');
@@ -1090,19 +1090,8 @@
           const rel = fmtRelativeTime(state.liveSyncedAt);
           pulseState.textContent = rel ? `Live · ${rel}` : 'Live from Discord';
         }
-        if (!document.hidden && Date.now() - state.liveSyncedAt >= AUTO_REFRESH_INTERVAL_MS) {
-          refreshLivePulse({ auto: true });
-        }
       }
     }, 30000);
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && state.servers.length && !state.liveRefreshing) {
-        if (!state.liveSyncedAt || Date.now() - state.liveSyncedAt >= CACHE_TTL_MS) {
-          refreshLivePulse({ auto: true });
-        }
-      }
-    });
   }
 
   function scrollToHashTarget(smooth = false) {
@@ -1171,9 +1160,7 @@
       renderCards();
       requestAnimationFrame(() => scrollToHashTarget(false));
 
-      if (!hadFreshCache) {
-        setTimeout(() => refreshLivePulse({ auto: true }), 250);
-      } else {
+      if (hadFreshCache) {
         const label = $('#livePulseLabel');
         if (label) label.textContent = 'Live ✓';
       }

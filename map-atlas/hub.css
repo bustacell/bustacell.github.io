@@ -556,6 +556,10 @@ a.portal-badge:hover {
   border-color: var(--cyan);
   box-shadow: 0 0 0 3px rgba(82, 211, 255, 0.16);
 }
+.uni-search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
 .uni-search-ic {
   position: absolute;
   left: 16px; top: 50%;
