@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T19:15:47.321Z",
+  "generatedAt": "2026-12-25T06:59:15.321Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -127,7 +127,7 @@
       "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.13.0/ut99-ai-toolkit-v1.13.0.zip",
       "zipSize": 3618261,
       "publishedAt": "2026-12-24T19:09:14Z",
-      "totalDownloads": 53,
+      "totalDownloads": 55,
       "releaseCount": 16,
       "taskSkillCount": 6,
       "hasStartSkill": true,
@@ -196,7 +196,7 @@
               "name": "ut99-ai-toolkit-v1.13.0.zip",
               "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.13.0/ut99-ai-toolkit-v1.13.0.zip",
               "size": 3618261,
-              "download_count": 0
+              "download_count": 2
             }
           ]
         },
