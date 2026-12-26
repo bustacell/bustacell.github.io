@@ -185,7 +185,7 @@
       },
     },
     'bot-film': {
-      eras: ['ut99', 'ut2004', 'ut2003', 'ut3'],
+      eras: ['ut99', 'ut2004', 'ut2003', 'ut3', 'unreal'],
       byEra: {
         ut99: {
           title: 'Film a UT99 bot match automatically (no demos, no OBS)',
@@ -210,6 +210,23 @@
           desc: 'Deploys the UT3 director mutator for infantry & Warfare vehicle cameras, capturing real-speed takes and game audio via ffmpeg.',
           prompt: '/bot-film Film a Warfare bot match on WAR-Torlan and cut a 45-second highlight reel',
           reqs: ['<strong>Unreal Tournament 3</strong> (Patch 2.1 / Black Edition)', '<strong>Windows 10/11</strong> + FFmpeg', '<strong>Claude Code</strong> or OpenAI Codex'],
+        },
+        unreal: {
+          title: 'Film bots fighting through an Unreal (1998) campaign level',
+          desc: 'On a campaign level the bots go in as one armed team against its monsters; on Dm maps they fight each other. A director cuts between first person, chase and drone cameras, and the best moments become a 60 fps reel.',
+          prompt: '/bot-film Send five bots into SkyTown against the monsters and cut the best 45 seconds',
+          reqs: ['<strong>Unreal Gold + OldUnreal Patch 227</strong>', '<strong>Windows 10/11</strong> + FFmpeg 8 + Python', '<strong>Claude Code</strong> or OpenAI Codex'],
+        },
+      },
+    },
+    'port-map': {
+      eras: ['ut3'],
+      byEra: {
+        ut3: {
+          title: 'Rebuild a UT2003 map in Unreal Tournament 3',
+          desc: 'Reads the .ut2 from your own UT2003, rebuilds shapes, materials, terrain, water, sky, fog, light, lifts, items and bot paths, and lets the UT3 editor build a playable level.',
+          prompt: '/port-map Port DM-Antalus to UT3 and play it with bots',
+          reqs: ['<strong>Your own UT2003 and UT3</strong> (both are only read)', '<strong>Windows 10/11</strong> + Python', 'For your own machine: maps by Epic or other authors may not be shared'],
         },
       },
     },
@@ -366,7 +383,7 @@
     $$('.recipe-goal', goalsWrap).forEach((b) => {
       const on = b.dataset.goal === curGoal;
       b.classList.toggle('is-on', on);
-      b.setAttribute('aria-selected', String(on));
+      b.setAttribute('aria-pressed', String(on));
     });
 
     $('#recipeEras').innerHTML = spec.eras.map((id) => {

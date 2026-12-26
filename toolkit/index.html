@@ -347,32 +347,36 @@
   </header>
 
   <div class="recipe-shell reveal" id="recipePicker">
-    <div class="recipe-goals" id="recipeGoals" role="tablist" aria-label="Choose what you want to make">
-      <button type="button" class="recipe-goal is-on" role="tab" aria-selected="true" data-goal="frag-movie">
+    <div class="recipe-goals" id="recipeGoals" role="group" aria-label="Choose what you want to make">
+      <button type="button" class="recipe-goal is-on" aria-pressed="true" data-goal="frag-movie">
         <strong>Cut a 4K Frag Movie</strong>
         <span>Scan .dem replays at 32× for beat-synced edits</span>
       </button>
-      <button type="button" class="recipe-goal" role="tab" aria-selected="false" data-goal="bot-film">
+      <button type="button" class="recipe-goal" aria-pressed="false" data-goal="bot-film">
         <strong>Film a Bot Match (No Demos / No OBS)</strong>
         <span>Director mutator captures 60 fps highlight reels</span>
       </button>
-      <button type="button" class="recipe-goal" role="tab" aria-selected="false" data-goal="photo-map">
+      <button type="button" class="recipe-goal" aria-pressed="false" data-goal="photo-map">
         <strong>Turn a Photo Into a Playable Map</strong>
         <span>Convert a floor plan, sketch, or photo into .ut2</span>
       </button>
-      <button type="button" class="recipe-goal" role="tab" aria-selected="false" data-goal="code-map">
+      <button type="button" class="recipe-goal" aria-pressed="false" data-goal="code-map">
         <strong>Build a Playable Arena From Code</strong>
         <span>Generate lit DM/CTF maps (UT4 needs 0 GB install)</span>
       </button>
-      <button type="button" class="recipe-goal" role="tab" aria-selected="false" data-goal="blender">
+      <button type="button" class="recipe-goal" aria-pressed="false" data-goal="port-map">
+        <strong>Bring a UT2003 Map to UT3</strong>
+        <span>Rebuild shapes, materials, light &amp; bot paths</span>
+      </button>
+      <button type="button" class="recipe-goal" aria-pressed="false" data-goal="blender">
         <strong>Render a Blender Cycles Short</strong>
         <span>Extract local BSP, meshes &amp; tracks into Blender</span>
       </button>
-      <button type="button" class="recipe-goal" role="tab" aria-selected="false" data-goal="mutator">
+      <button type="button" class="recipe-goal" aria-pressed="false" data-goal="mutator">
         <strong>Create a Mutator / Mod</strong>
         <span>Scaffold UnrealScript, compile .u &amp; verify runtime</span>
       </button>
-      <button type="button" class="recipe-goal" role="tab" aria-selected="false" data-goal="map-atlas">
+      <button type="button" class="recipe-goal" aria-pressed="false" data-goal="map-atlas">
         <strong>Extract Floor Plans &amp; Bot Paths</strong>
         <span>Read binaries directly for SVG/PNG plans &amp; Map Doctor</span>
       </button>
@@ -768,8 +772,8 @@
   </div>
 </footer>
 
-<script src="../assets/js/toolkits.js?v=8" defer></script>
-<script src="../assets/js/portal-nav.js?v=17" defer></script>
+<script src="../assets/js/toolkits.js?v=9" defer></script>
+<script src="../assets/js/portal-nav.js?v=18" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

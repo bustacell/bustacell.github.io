@@ -7,7 +7,6 @@
   const CACHE_KEY = 'unreal_discords_live_v3';
   const VIEW_KEY = 'unreal_discords_view_v2';
   const CACHE_TTL_MS = 5 * 60 * 1000;
-  const AUTO_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 
   const ERAS = [
     {
@@ -749,7 +748,8 @@
 
   let hideBarTimer = null;
 
-  async function refreshLivePulse({ auto = false } = {}) {
+  // Runs only when the visitor presses "Refresh Live"; the page itself shows the snapshot from the GitHub Action.
+  async function refreshLivePulse() {
     if (state.liveRefreshing || !state.servers.length) return;
     state.liveRefreshing = true;
     clearTimeout(hideBarTimer);
@@ -764,7 +764,7 @@
     if (btn) btn.disabled = true;
     if (ico) ico.classList.add('spin');
     if (label) label.textContent = 'Syncing…';
-    if (!auto && bar) bar.hidden = false;
+    if (bar) bar.hidden = false;
     if (fill) fill.style.width = '4%';
     updateHeroStats();
 
@@ -841,7 +841,7 @@
     if (label) label.textContent = ok > 0 ? 'Live ✓' : 'Refresh Live';
     if (btn) btn.disabled = false;
 
-    if (!auto && bar) {
+    if (bar) {
       if (fill) fill.style.width = '100%';
       if (barText) {
         barText.textContent = rateLimited
@@ -1006,7 +1006,7 @@
 
     $('#btnResetFilters').addEventListener('click', resetFilters);
     $('#btnEmptyReset').addEventListener('click', resetFilters);
-    $('#btnLivePulse').addEventListener('click', () => refreshLivePulse({ auto: false }));
+    $('#btnLivePulse').addEventListener('click', () => refreshLivePulse());
 
     // Busiest hubs strip jump
     $('#activeStripItems')?.addEventListener('click', (e) => {
