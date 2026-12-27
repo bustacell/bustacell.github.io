@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T13:59:26.779Z",
+  "generatedAt": "2026-12-27T19:14:32.622Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -118,17 +118,17 @@
     "ut99": {
       "slug": "bustacell/ut99-ai-toolkit",
       "repo": {
-        "stargazers_count": 2,
+        "stargazers_count": 3,
         "forks_count": 1,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-24T19:09:14Z"
+        "pushed_at": "2026-12-27T19:13:43Z"
       },
-      "latestTag": "v1.13.0",
-      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.13.0/ut99-ai-toolkit-v1.13.0.zip",
-      "zipSize": 3618261,
-      "publishedAt": "2026-12-24T19:09:14Z",
+      "latestTag": "v1.14.0",
+      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.14.0/ut99-ai-toolkit-v1.14.0.zip",
+      "zipSize": 3679249,
+      "publishedAt": "2026-12-27T19:13:44Z",
       "totalDownloads": 59,
-      "releaseCount": 16,
+      "releaseCount": 17,
       "taskSkillCount": 6,
       "hasStartSkill": true,
       "skillsSummary": "6 task skills + /start",
@@ -184,6 +184,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.14.0",
+          "name": "UT99 AI Toolkit v1.14.0",
+          "published_at": "2026-12-27T19:13:44Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.14.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Staged scenes: place figures with weapons, plan the camera and stop the sky, all recorded in the real game with `tools\\mapgen\\stage.py`.\n- Your own shock combos face you again, and your own shock beams point where you aimed.\n- Filming bot matches now warns you when a take has no sound or stutters.\n- Guide and example scene: `docs\\STAGE.md` and `docs\\examples\\stage-face.json`. Not yet tried: opening a real door on cue.\n- Clips you rendered before this version keep the old shock combos until you render them again.\n\n### Download\n\n`ut99-ai-toolkit-v1.14.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.13.0</summary>\n\n```\n .claude/skills/bot-film/SKILL.md     |   5 +\n AGENTS.md                            |   1 +\n CLAUDE.md                            |   2 +-\n README.md                            |  10 ++\n docs/HANDOVER.md                     |  27 +++--\n docs/MAKINGOF.md                     |   3 +\n docs/STAGE.md                        |  79 ++++++++++++++\n docs/examples/stage-face.json        |  22 ++++\n tests/test_stage.py                  | 117 +++++++++++++++++++++\n tools/Build-DDStage.ps1      ",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.14.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.14.0/ut99-ai-toolkit-v1.14.0.zip",
+              "size": 3679249,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.13.0",
           "name": "UT99 AI Toolkit v1.13.0",
