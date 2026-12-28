@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T07:25:53.899Z",
+  "generatedAt": "2026-12-28T22:13:04.477Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -7,14 +7,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-24T01:01:37Z"
+        "pushed_at": "2026-12-28T22:12:22Z"
       },
-      "latestTag": "v1.1.1",
-      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.1.1/unreal-ai-toolkit-v1.1.1.zip",
-      "zipSize": 159834,
-      "publishedAt": "2026-12-24T01:01:37Z",
+      "latestTag": "v1.2.0",
+      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.2.0/unreal-ai-toolkit-v1.2.0.zip",
+      "zipSize": 226816,
+      "publishedAt": "2026-12-28T22:12:23Z",
       "totalDownloads": 13,
-      "releaseCount": 4,
+      "releaseCount": 5,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -49,6 +49,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.2.0",
+          "name": "Unreal AI Toolkit v1.2.0",
+          "published_at": "2026-12-28T22:12:23Z",
+          "html_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.2.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- X-ray: see a whole map from outside, with its own textures and light, as a still, a slow turn or along a camera move. It runs in Blender, without the game (guide: `docs\\XRAY.md`).\n- Find mistakes in a finished film: `tools\\film_gaps.py` lists silence, black and frozen pictures nobody planned.\n- Subtitles timed by the spoken voice, and a check that the voice says what the script says: `tools\\subtitles.py`.\n- Also new: checks for flashes that are too fast for people with photosensitive epilepsy (`tools\\flash_check.py`) and for sound that is out of sync (`tools\\av_sync.py`), and copies that fit a size limit (`tools\\fit_size.py`). Guide: `docs\\FINISH-A-FILM.md`.\n- X-ray limits: no decoration, weapons or players, and animated textures such as fire are one flat colour.\n- The subtitle tool needs the Python package `faster-whisper`.\n\n### Download\n\n`unreal-ai-toolkit-v1.2.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UnrealAI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal or Unreal Gold (OldUnreal patch 227 recommended).\n\n<details><summary>Files changed since v1.1.1</summary>\n\n```\n .claude/skills/bot-film/SKILL.md |   4 +\n CLAUDE.md                        |   2 +\n README.md                        |  10 +\n docs/FINISH-A-FILM.md            |",
+          "assets": [
+            {
+              "name": "unreal-ai-toolkit-v1.2.0.zip",
+              "browser_download_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.2.0/unreal-ai-toolkit-v1.2.0.zip",
+              "size": 226816,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.1.1",
           "name": "Unreal AI Toolkit v1.1.1",
@@ -121,14 +137,14 @@
         "stargazers_count": 3,
         "forks_count": 1,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-27T19:13:43Z"
+        "pushed_at": "2026-12-28T22:12:14Z"
       },
-      "latestTag": "v1.14.0",
-      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.14.0/ut99-ai-toolkit-v1.14.0.zip",
-      "zipSize": 3679249,
-      "publishedAt": "2026-12-27T19:13:44Z",
+      "latestTag": "v1.15.0",
+      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.15.0/ut99-ai-toolkit-v1.15.0.zip",
+      "zipSize": 3726989,
+      "publishedAt": "2026-12-28T22:12:14Z",
       "totalDownloads": 61,
-      "releaseCount": 17,
+      "releaseCount": 18,
       "taskSkillCount": 6,
       "hasStartSkill": true,
       "skillsSummary": "6 task skills + /start",
@@ -184,6 +200,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.15.0",
+          "name": "UT99 AI Toolkit v1.15.0",
+          "published_at": "2026-12-28T22:12:14Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.15.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- X-ray: see a whole map from outside, with its own textures and light, as a still, a slow turn or along a camera move. It runs in Blender, without the game (guide: `docs\\XRAY.md`).\n- Find mistakes in a finished film: `tools\\film_gaps.py` lists silence, black and frozen pictures nobody planned.\n- Subtitles timed by the spoken voice, and a check that the voice says what the script says: `tools\\subtitles.py`.\n- UT Studio: weapons have open barrels, and 4K renders no longer come out black.\n- X-ray limits: no decoration, weapons or players, and animated textures such as fire are one flat colour.\n- The subtitle tool needs the Python package `faster-whisper`.\n\n### Download\n\n`ut99-ai-toolkit-v1.15.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.14.0</summary>\n\n```\n .claude/skills/blender-studio/SKILL.md |   2 +\n CLAUDE.md                              |   4 +-\n README.md                              |   6 +-\n docs/BLENDER.md                        |   2 +-\n docs/CLOUD-FILMS.md                    |  14 +-\n docs/FINISH-A-FILM.md                  |  26 ++-\n docs/XRAY.md                           |  56 ++++",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.15.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.15.0/ut99-ai-toolkit-v1.15.0.zip",
+              "size": 3726989,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.14.0",
           "name": "UT99 AI Toolkit v1.14.0",
@@ -464,14 +496,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-24T01:01:32Z"
+        "pushed_at": "2026-12-28T22:12:05Z"
       },
-      "latestTag": "v1.3.3",
-      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.3.3/ut2003-ai-toolkit-v1.3.3.zip",
-      "zipSize": 185426,
-      "publishedAt": "2026-12-24T01:01:32Z",
+      "latestTag": "v1.4.0",
+      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.4.0/ut2003-ai-toolkit-v1.4.0.zip",
+      "zipSize": 224284,
+      "publishedAt": "2026-12-28T22:12:05Z",
       "totalDownloads": 15,
-      "releaseCount": 7,
+      "releaseCount": 8,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -506,6 +538,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.4.0",
+          "name": "UT2003 AI Toolkit v1.4.0",
+          "published_at": "2026-12-28T22:12:05Z",
+          "html_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.4.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Find mistakes in a finished film: `tools\\film_gaps.py` lists silence, black and frozen pictures nobody planned.\n- Subtitles timed by the spoken voice, and a check that the voice says what the script says: `tools\\subtitles.py`.\n- Also new: checks for flashes that are too fast for people with photosensitive epilepsy (`tools\\flash_check.py`) and for sound that is out of sync (`tools\\av_sync.py`), and copies that fit a size limit (`tools\\fit_size.py`). Guide: `docs\\FINISH-A-FILM.md`.\n- The subtitle tool needs the Python package `faster-whisper`.\n\n### Download\n\n`ut2003-ai-toolkit-v1.4.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2003AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2003 (patch 2225 recommended).\n\n<details><summary>Files changed since v1.3.3</summary>\n\n```\n .claude/skills/bot-film/SKILL.md |   4 +\n docs/FINISH-A-FILM.md            |  58 +++++++++++\n tests/test_av_sync.py            | 145 +++++++++++++++++++++++++++\n tests/test_film_gaps.py          |  80 +++++++++++++++\n tests/test_fit_size.py           | 104 ++++++++++++++++++++\n tests/test_flash_check.py        | 144 +++++++++++++++++++++++++++\n tests/test_subtitles.py          |  82 ++++++++++++++++\n tools/av_sync.py                 | 258 ++++++++++++++",
+          "assets": [
+            {
+              "name": "ut2003-ai-toolkit-v1.4.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.4.0/ut2003-ai-toolkit-v1.4.0.zip",
+              "size": 224284,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.3.3",
           "name": "UT2003 AI Toolkit v1.3.3",
@@ -626,14 +674,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-24T01:01:31Z"
+        "pushed_at": "2026-12-28T22:12:06Z"
       },
-      "latestTag": "v1.4.3",
-      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.4.3/ut2004-ai-toolkit-v1.4.3.zip",
-      "zipSize": 189804,
-      "publishedAt": "2026-12-24T01:01:32Z",
+      "latestTag": "v1.5.0",
+      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.5.0/ut2004-ai-toolkit-v1.5.0.zip",
+      "zipSize": 228659,
+      "publishedAt": "2026-12-28T22:12:07Z",
       "totalDownloads": 19,
-      "releaseCount": 8,
+      "releaseCount": 9,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -668,6 +716,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.5.0",
+          "name": "UT2004 AI Toolkit v1.5.0",
+          "published_at": "2026-12-28T22:12:07Z",
+          "html_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.5.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Find mistakes in a finished film: `tools\\film_gaps.py` lists silence, black and frozen pictures nobody planned.\n- Subtitles timed by the spoken voice, and a check that the voice says what the script says: `tools\\subtitles.py`.\n- Also new: checks for flashes that are too fast for people with photosensitive epilepsy (`tools\\flash_check.py`) and for sound that is out of sync (`tools\\av_sync.py`), and copies that fit a size limit (`tools\\fit_size.py`). Guide: `docs\\FINISH-A-FILM.md`.\n- The subtitle tool needs the Python package `faster-whisper`.\n\n### Download\n\n`ut2004-ai-toolkit-v1.5.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2004AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2004 (the OldUnreal patch is recommended).\n\n<details><summary>Files changed since v1.4.3</summary>\n\n```\n .claude/skills/bot-film/SKILL.md |   4 +\n docs/FINISH-A-FILM.md            |  58 +++++++++++\n tests/test_av_sync.py            | 145 +++++++++++++++++++++++++++\n tests/test_film_gaps.py          |  80 +++++++++++++++\n tests/test_fit_size.py           | 104 ++++++++++++++++++++\n tests/test_flash_check.py        | 144 +++++++++++++++++++++++++++\n tests/test_subtitles.py          |  82 ++++++++++++++++\n tools/av_sync.py                 | 258 ++",
+          "assets": [
+            {
+              "name": "ut2004-ai-toolkit-v1.5.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.5.0/ut2004-ai-toolkit-v1.5.0.zip",
+              "size": 228659,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.4.3",
           "name": "UT2004 AI Toolkit v1.4.3",
@@ -804,14 +868,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-24T01:01:34Z"
+        "pushed_at": "2026-12-28T22:12:06Z"
       },
-      "latestTag": "v1.2.1",
-      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.2.1/ut3-ai-toolkit-v1.2.1.zip",
-      "zipSize": 238973,
-      "publishedAt": "2026-12-24T01:01:34Z",
+      "latestTag": "v1.3.0",
+      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.3.0/ut3-ai-toolkit-v1.3.0.zip",
+      "zipSize": 277759,
+      "publishedAt": "2026-12-28T22:12:07Z",
       "totalDownloads": 11,
-      "releaseCount": 5,
+      "releaseCount": 6,
       "taskSkillCount": 4,
       "hasStartSkill": true,
       "skillsSummary": "4 task skills + /start",
@@ -853,6 +917,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.3.0",
+          "name": "UT3 AI Toolkit v1.3.0",
+          "published_at": "2026-12-28T22:12:07Z",
+          "html_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.3.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Find mistakes in a finished film: `tools\\film_gaps.py` lists silence, black and frozen pictures nobody planned.\n- Subtitles timed by the spoken voice, and a check that the voice says what the script says: `tools\\subtitles.py`.\n- Also new: checks for flashes that are too fast for people with photosensitive epilepsy (`tools\\flash_check.py`) and for sound that is out of sync (`tools\\av_sync.py`), and copies that fit a size limit (`tools\\fit_size.py`). Guide: `docs\\FINISH-A-FILM.md`.\n- The subtitle tool needs the Python package `faster-whisper`.\n\n### Download\n\n`ut3-ai-toolkit-v1.3.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT3AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 3 (patch 2.1 recommended).\n\n<details><summary>Files changed since v1.2.1</summary>\n\n```\n .claude/skills/bot-film/SKILL.md |   4 +\n docs/FINISH-A-FILM.md            |  58 +++++++++++\n tests/test_av_sync.py            | 145 +++++++++++++++++++++++++++\n tests/test_film_gaps.py          |  80 +++++++++++++++\n tests/test_fit_size.py           | 104 ++++++++++++++++++++\n tests/test_flash_check.py        | 144 +++++++++++++++++++++++++++\n tests/test_subtitles.py          |  82 ++++++++++++++++\n tools/av_sync.py                 | 258 ++++++++++++++++++++++++",
+          "assets": [
+            {
+              "name": "ut3-ai-toolkit-v1.3.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.3.0/ut3-ai-toolkit-v1.3.0.zip",
+              "size": 277759,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.2.1",
           "name": "UT3 AI Toolkit v1.2.1",
