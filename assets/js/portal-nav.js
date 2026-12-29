@@ -47,6 +47,7 @@
     home: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L10 3.5l7 6"/><path d="M5 8.5v7.5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8.5"/></svg>`,
     toolkit: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M6.5 8l2.5 2-2.5 2"/><path d="M11 12h3"/></svg>`,
     atlas: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.2L7.5 3.5l5 2 5-1.7v11l-5 1.7-5-2-5 1.7v-11z"/><path d="M7.5 3.5v11"/><path d="M12.5 5.5v11"/></svg>`,
+    downloads: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9"/><path d="M6.3 8.7L10 12.4l3.7-3.7"/><path d="M3.5 13v2.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>`,
     discords: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h7A2.5 2.5 0 0 1 16 5.5v6A2.5 2.5 0 0 1 13.5 14H8l-3.5 3v-3H6.5A2.5 2.5 0 0 1 4 11.5v-6z"/></svg>`,
     race: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3v14"/><path d="M4.5 4h10l-2.2 3.5L14.5 11h-10"/></svg>`,
     ghost: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3"/></svg>`,
@@ -138,6 +139,11 @@
           <span class="snav-ico">${ICONS.atlas}</span>
           <span class="snav-label">Map Atlas</span>
           <span class="snav-meta">433</span>
+        </a>
+        <a class="snav-link${CURRENT === "downloads" ? " is-active" : ""}" href="${M("downloads/")}" data-tooltip="Downloads · Maps &amp; Mods" style="--item-accent:#2ee68a"${CURRENT === "downloads" ? ' aria-current="page"' : ""}>
+          <span class="snav-ico">${ICONS.downloads}</span>
+          <span class="snav-label">Downloads</span>
+          <span class="snav-meta">Maps</span>
         </a>
       </div>
 

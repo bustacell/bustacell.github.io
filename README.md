@@ -8,6 +8,7 @@ Public web presence of the **Unreal AI Toolkits** family (6 open-source MIT repo
 - `/toolkit/` (alias `/toolkits/`) — AI toolkit hub with dedicated pages for all 6 live Unreal eras: `unreal/`, `ut99/`, `ut2003/`, `ut2004/`, `ut3/`, and `ut4/`. Legacy section links and the `/ut99-ai-toolkit/` alias still resolve to UT99.
 - `/map-atlas/` — **Unreal Map Atlas**: interactive 2D blueprints, 3D WebGL architectural views, campaign world maps, Warfare & Onslaught links, bot navigation meshes, and batch SVG/PNG exports for all 433 maps across all 6 live eras (103 Unreal 1998 + 64 UT99 + 53 UT2003 + 119 UT2004 + 62 UT3 + 32 UT4).
 - `/50-caps-one-race/` — **50 Caps, One Race**: interactive 3D telemetry replay and 150-capture archive across `CTF-w00tabulousFixed`, `CTF-Bolt_HE`, and `CTF-DukuCB3(nw)`.
+- `/downloads/` — **Downloads**: maps and mods made with the toolkits (own content only, never original game files). ZIPs in `downloads/files/`, sizes and SHA-256 in `data/downloads.json`; `scripts/check-site.mjs` compares both with the page.
 - `/discords/` — **UT99 Discord Directory**: 20 live-verified, permanent-invite Unreal Tournament (1999) Discord communities (OldUnreal, UT99.org, PassionateGaming, PlayUnreal, BunnyTrack, Siege, Assault, Gibblets, …) with category/region filters, search, and an optional live member/online pulse.
 
 ## Sister site — Unreal Observatory

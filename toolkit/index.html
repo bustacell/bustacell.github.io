@@ -24,7 +24,7 @@
     const game = hash.match(/^#start-(unreal|ut99|ut2003|ut2004|ut3|ut4)$/)?.[1] ||
       new URLSearchParams(location.search || hash.split('?')[1]).get('game');
     const known = ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4'].includes(game);
-    const hubAnchors = ['#top', '#main', '#toolkits', '#recipes', '#compare', '#showcase', '#start'];
+    const hubAnchors = ['#top', '#main', '#toolkits', '#recipes', '#gallery', '#compare', '#showcase', '#start'];
     if (known) {
       const setup = hash.startsWith('#start');
       location.replace(game + '/' + location.search + (setup ? '#start' : (hash && !hubAnchors.includes(hash) ? hash : '')));
@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="../assets/css/tokens.css?v=5">
 <link rel="stylesheet" href="../assets/css/site.css?v=14">
 <link rel="stylesheet" href="../assets/css/portal-nav.css?v=8">
-<link rel="stylesheet" href="../assets/css/toolkits.css?v=11">
+<link rel="stylesheet" href="../assets/css/toolkits.css?v=12">
 <link rel="preload" as="image" href="../assets/img/hero.jpg">
 </head>
 <body data-portal-page="toolkit" data-portal-root="../">
@@ -60,6 +60,7 @@
   <nav aria-label="Hub sections">
     <a href="#toolkits">All 6 Toolkits</a>
     <a href="#recipes">Recipes</a>
+    <a href="#gallery">Gallery</a>
     <a href="#compare">Compare</a>
     <a href="#showcase">Showcase</a>
     <a href="#start">Start here</a>
@@ -160,7 +161,7 @@
         </div>
         <div class="hub-card-body">
           <p>
-            Map all 103 Unreal Gold &amp; Return to Na Pali <code>.unr</code> files (v60–69), generate 39- &amp; 20-level <strong>campaign world maps</strong>, compile Python CSG temples via UnrealEd 227, and export glTF maps to Blender.
+            Map all 103 Unreal Gold &amp; Return to Na Pali <code>.unr</code> files (v60–69), generate 39- &amp; 20-level <strong>campaign world maps</strong>, compile Python CSG temples via UnrealEd 227, film bot matches, and export glTF maps to Blender.
           </p>
           <div class="hub-card-kpis">
             <div class="hub-ckpi"><b>103</b><span>Maps Atlas</span></div>
@@ -169,6 +170,7 @@
           </div>
           <div class="hub-cmds" data-skills-list="unreal" aria-label="Unreal slash commands">
             <span class="hub-cmd">/map-gen</span>
+            <span class="hub-cmd">/bot-film</span>
             <span class="hub-cmd">/map-atlas</span>
             <span class="hub-cmd">/start</span>
           </div>
@@ -418,15 +420,276 @@
   </div>
 </section>
 
-<!-- CAPABILITY MATRIX (ALL 6 TOOLKITS) -->
-<section class="section" id="compare" aria-labelledby="compare-title">
+<!-- PROMPT GALLERY -->
+<section class="section" id="gallery" aria-labelledby="gallery-title">
   <header class="section-head reveal">
-    <p class="kicker">Six-Era Architecture</p>
-    <h2 id="compare-title">Which toolkit fits what you want to build?</h2>
-    <p class="sub">Every Unreal generation uses its own binary formats and engine pipeline — kept in six clean repositories so every recipe stays crisp and reliable.</p>
+    <p class="kicker">Prompt gallery</p>
+    <h2 id="gallery-title">Ask for this, get this</h2>
+    <p class="sub">Everything below was made with the toolkits. Copy a prompt as your starting point: your result will look different, and you can keep changing it in the chat.</p>
   </header>
 
-  <div class="matrix-wrap reveal">
+  <div class="ask-bar reveal">
+    <div class="ask-filter" role="group" aria-label="Show in the gallery">
+      <button type="button" class="plan-btn" aria-pressed="true" data-ask="all">Everything</button>
+      <button type="button" class="plan-btn" aria-pressed="false" data-ask="map">Maps</button>
+      <button type="button" class="plan-btn" aria-pressed="false" data-ask="film">Films</button>
+      <button type="button" class="plan-btn" aria-pressed="false" data-ask="plan">Plans and views</button>
+      <button type="button" class="plan-btn" aria-pressed="false" data-ask="mod">Mods</button>
+    </div>
+    <button type="button" class="ask-pause" id="askPause" aria-pressed="false">Pause clips</button>
+  </div>
+
+  <div class="ask-grid" id="askGrid">
+    <article class="ask-card is-lead" data-kind="map" data-era="ut99">
+      <div class="ask-media video-frame"><img src="../downloads/img/lumen-atrium.webp" alt="Domed hall of the UT99 map Lumen with a shaft of light on a starburst sculpture" width="960" height="540" loading="lazy"></div>
+      <div class="ask-body">
+        <p class="ask-game">UT99</p>
+        <h3>Lumen, a CTF map in a domed hall</h3>
+        <div class="ask-prompt">
+          <code id="ask1">/mapgen Build a CTF map in a bright domed hall, with a shaft of light falling through the roof. InstaGib only, 8 to 12 players.</code>
+          <button type="button" data-copy="ask1" aria-label="Copy the prompt: Lumen, a CTF map in a domed hall">Copy</button>
+        </div>
+        <p class="ask-result">Rooms, light, bot paths and textures were all written as code. You can download the map and play it.</p>
+        <a class="ask-link" href="../downloads/#lumen">Download Lumen →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="film" data-era="ut99">
+      <div class="ask-media video-frame"><video class="ask-clip" muted loop playsinline preload="none" width="640" height="360" poster="../assets/media/gallery/bot-film-ut99.webp" aria-label="Bots fighting for the flag on Facing Worlds"><source src="../assets/media/gallery/bot-film-ut99.mp4" type="video/mp4"></video></div>
+      <div class="ask-body">
+        <p class="ask-game">UT99</p>
+        <h3>A bot match on Facing Worlds</h3>
+        <div class="ask-prompt">
+          <code id="ask2">/bot-film Film a bot match on CTF-Face and keep the best kills.</code>
+          <button type="button" data-copy="ask2" aria-label="Copy the prompt: A bot match on Facing Worlds">Copy</button>
+        </div>
+        <p class="ask-result">The game plays, a camera follows the bots, and the best moments become a reel.</p>
+        <a class="ask-link" href="ut99/">UT99 toolkit →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="map" data-era="ut2004">
+      <div class="ask-media video-frame"><video class="ask-clip" muted loop playsinline preload="none" width="640" height="360" poster="../assets/media/gallery/photo-ut2004.webp" aria-label="Bots fighting in a cellar map made from a photo"><source src="../assets/media/gallery/photo-ut2004.mp4" type="video/mp4"></video></div>
+      <div class="ask-body">
+        <p class="ask-game">UT2004</p>
+        <h3>A real cellar, now a deathmatch map</h3>
+        <div class="ask-prompt">
+          <code id="ask3">/map-gen Turn this photo into a deathmatch map.</code>
+          <button type="button" data-copy="ask3" aria-label="Copy the prompt: A real cellar, now a deathmatch map">Copy</button>
+        </div>
+        <p class="ask-result">Measured from one photo. The rooms the photo does not show were added for play.</p>
+        <a class="ask-link" href="../downloads/#photocellar">Download the map →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="film" data-era="ut3">
+      <div class="ask-media video-frame"><video class="ask-clip" muted loop playsinline preload="none" width="640" height="360" poster="../assets/media/gallery/bot-film-ut3.webp" aria-label="A UT3 bot carries the enemy flag across a bridge"><source src="../assets/media/gallery/bot-film-ut3.mp4" type="video/mp4"></video></div>
+      <div class="ask-body">
+        <p class="ask-game">UT3</p>
+        <h3>Flag run on Suspense</h3>
+        <div class="ask-prompt">
+          <code id="ask4">/bot-film Film a vehicle CTF match on VCTF-Suspense.</code>
+          <button type="button" data-copy="ask4" aria-label="Copy the prompt: Flag run on Suspense">Copy</button>
+        </div>
+        <p class="ask-result">The camera works for players on foot and in vehicles.</p>
+        <a class="ask-link" href="ut3/">UT3 toolkit →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="plan" data-era="ut99">
+      <div class="ask-media video-frame"><img src="../assets/media/gallery/plan-ut99.webp" alt="Floor plan of Facing Worlds" width="960" height="540" loading="lazy"></div>
+      <div class="ask-body">
+        <p class="ask-game">UT99</p>
+        <h3>Facing Worlds as a floor plan</h3>
+        <div class="ask-prompt">
+          <code id="ask5">/map-atlas Draw CTF-Face with all its floors, weapons and bot paths.</code>
+          <button type="button" data-copy="ask5" aria-label="Copy the prompt: Facing Worlds as a floor plan">Copy</button>
+        </div>
+        <p class="ask-result">Read straight from the map file. The game does not have to run.</p>
+        <a class="ask-link" href="../map-atlas/ut99/#map=ctf-face">Open in the Map Atlas →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="map" data-era="ut4">
+      <div class="ask-media video-frame"><video class="ask-clip" muted loop playsinline preload="none" width="640" height="360" poster="../assets/media/gallery/map-ut4.webp" aria-label="Walking through the generated UT4 arena DM-Parallax"><source src="../assets/media/gallery/map-ut4.mp4" type="video/mp4"></video></div>
+      <div class="ask-body">
+        <p class="ask-game">UT4</p>
+        <h3>A duel arena you can walk through</h3>
+        <div class="ask-prompt">
+          <code id="ask6">/map-gen Build a sci-fi duel map with a reactor over the middle, then let me walk through it.</code>
+          <button type="button" data-copy="ask6" aria-label="Copy the prompt: A duel arena you can walk through">Copy</button>
+        </div>
+        <p class="ask-result">This first walk runs in its own window, even without UT4 installed.</p>
+        <a class="ask-link" href="ut4/">UT4 toolkit →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="film" data-era="ut99">
+      <div class="ask-media video-frame"><a data-film="w7oxTWLyjRQ" href="https://youtu.be/w7oxTWLyjRQ" aria-label="Play the UT99 film HEAD SHOT"><img src="../assets/img/film-headshot.jpg" alt="" width="640" height="360" loading="lazy"><span class="play-pill" aria-hidden="true">▶</span></a></div>
+      <div class="ask-body">
+        <p class="ask-game">UT99</p>
+        <h3>A frag movie from old demos</h3>
+        <div class="ask-prompt">
+          <code id="ask7">/frag-movie Scan my demos and cut the best headshots to the music.</code>
+          <button type="button" data-copy="ask7" aria-label="Copy the prompt: A frag movie from old demos">Copy</button>
+        </div>
+        <p class="ask-result">Your recorded matches go in, one finished film comes out.</p>
+        <a class="ask-link" href="ut99/">UT99 toolkit →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="film" data-era="unreal">
+      <div class="ask-media video-frame"><video class="ask-clip" muted loop playsinline preload="none" width="640" height="360" poster="../assets/media/gallery/bot-film-unreal.webp" aria-label="A bot runs along the lava in the Unreal level Dig"><source src="../assets/media/gallery/bot-film-unreal.mp4" type="video/mp4"></video></div>
+      <div class="ask-body">
+        <p class="ask-game">Unreal</p>
+        <h3>Lava run in Rrajigar Mine</h3>
+        <div class="ask-prompt">
+          <code id="ask8">/bot-film Film bots in Dig and stay close to the lava.</code>
+          <button type="button" data-copy="ask8" aria-label="Copy the prompt: Lava run in Rrajigar Mine">Copy</button>
+        </div>
+        <p class="ask-result">Bot films work in the levels of the 1998 campaign, too.</p>
+        <a class="ask-link" href="unreal/">Unreal toolkit →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="map" data-era="ut3">
+      <div class="ask-media video-frame"><video class="ask-clip" muted loop playsinline preload="none" width="640" height="360" poster="../assets/media/gallery/port-ut3.webp" aria-label="UT3 bots fighting on the grass of DM-Antalus"><source src="../assets/media/gallery/port-ut3.mp4" type="video/mp4"></video></div>
+      <div class="ask-body">
+        <p class="ask-game">UT3</p>
+        <h3>DM-Antalus moves into UT3</h3>
+        <div class="ask-prompt">
+          <code id="ask9">/port-map Bring DM-Antalus from UT2003 into UT3.</code>
+          <button type="button" data-copy="ask9" aria-label="Copy the prompt: DM-Antalus moves into UT3">Copy</button>
+        </div>
+        <p class="ask-result">Terrain, trees, light and bot paths are rebuilt from your own copy of the game.</p>
+        <a class="ask-link" href="ut3/">UT3 toolkit →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="mod" data-era="ut99">
+      <div class="ask-media video-frame"><video class="ask-clip" muted loop playsinline preload="none" width="640" height="360" poster="../assets/media/gallery/mod-ut99.webp" aria-label="Two teams of bots play football in UT99"><source src="../assets/media/gallery/mod-ut99.mp4" type="video/mp4"></video></div>
+      <div class="ask-body">
+        <p class="ask-game">UT99</p>
+        <h3>Bots play football</h3>
+        <div class="ask-prompt">
+          <code id="ask10">/ut-mod Make a game type in which two teams of bots play football.</code>
+          <button type="button" data-copy="ask10" aria-label="Copy the prompt: Bots play football">Copy</button>
+        </div>
+        <p class="ask-result">Throw-ins, offside, a TV camera and shock rifles. The download has its own stadium.</p>
+        <a class="ask-link" href="../downloads/#utsoccer">Download UTSoccer →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="film" data-era="ut99">
+      <div class="ask-media video-frame"><a data-film="pKKiVRNFYP4" href="https://youtu.be/pKKiVRNFYP4" aria-label="Play the UT99 short The Cleaner"><img src="../assets/img/film-cleaner.jpg" alt="" width="640" height="360" loading="lazy"><span class="play-pill" aria-hidden="true">▶</span></a></div>
+      <div class="ask-body">
+        <p class="ask-game">UT99</p>
+        <h3>A short film in Blender</h3>
+        <div class="ask-prompt">
+          <code id="ask11">/blender-studio Make a silent short on Deck16 about the one who cleans up after the match.</code>
+          <button type="button" data-copy="ask11" aria-label="Copy the prompt: A short film in Blender">Copy</button>
+        </div>
+        <p class="ask-result">Maps and characters come from your own game and act in Blender.</p>
+        <a class="ask-link" href="ut99/">UT99 toolkit →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="plan" data-era="unreal">
+      <div class="ask-media video-frame"><img src="../assets/media/gallery/campaign-unreal.webp" alt="Part of the Unreal campaign drawn as connected floor plans" width="960" height="540" loading="lazy"></div>
+      <div class="ask-body">
+        <p class="ask-game">Unreal</p>
+        <h3>The whole Unreal campaign on one sheet</h3>
+        <div class="ask-prompt">
+          <code id="ask12">/map-atlas Draw all levels of the Unreal campaign and how they connect.</code>
+          <button type="button" data-copy="ask12" aria-label="Copy the prompt: The whole Unreal campaign on one sheet">Copy</button>
+        </div>
+        <p class="ask-result">Every level in playing order, with its monsters counted.</p>
+        <a class="ask-link" href="../map-atlas/unreal/#campaigns">Open the campaign map →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="map" data-era="ut2003">
+      <div class="ask-media video-frame"><video class="ask-clip" muted loop playsinline preload="none" width="640" height="360" poster="../assets/media/gallery/map-ut2003.webp" aria-label="Bots fighting in a generated industrial map for UT2003"><source src="../assets/media/gallery/map-ut2003.mp4" type="video/mp4"></video></div>
+      <div class="ask-body">
+        <p class="ask-game">UT2003</p>
+        <h3>A new industrial map in UT2003</h3>
+        <div class="ask-prompt">
+          <code id="ask13">/map-gen Make a dark industrial deathmatch map with three connected rooms.</code>
+          <button type="button" data-copy="ask13" aria-label="Copy the prompt: A new industrial map in UT2003">Copy</button>
+        </div>
+        <p class="ask-result">The generator picks a layout and builds it from the game's own parts.</p>
+        <a class="ask-link" href="ut2003/">UT2003 toolkit →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="film" data-era="ut99">
+      <div class="ask-media video-frame"><video class="ask-clip" muted loop playsinline preload="none" width="640" height="360" poster="../assets/media/gallery/flight-ut99.webp" aria-label="Camera flight along an orange corridor in DM-HyperBlast"><source src="../assets/media/gallery/flight-ut99.mp4" type="video/mp4"></video></div>
+      <div class="ask-body">
+        <p class="ask-game">UT99</p>
+        <h3>A quiet flight through HyperBlast</h3>
+        <div class="ask-prompt">
+          <code id="ask14">Fly a camera slowly through DM-HyperBlast. No players, no cuts.</code>
+          <button type="button" data-copy="ask14" aria-label="Copy the prompt: A quiet flight through HyperBlast">Copy</button>
+        </div>
+        <p class="ask-result">The route stays clear of the walls and turns gently.</p>
+        <a class="ask-link" href="ut99/">UT99 toolkit →</a>
+      </div>
+    </article>
+    <article class="ask-card" data-kind="plan" data-era="ut99">
+      <div class="ask-media video-frame"><img src="../assets/media/gallery/xray-ut99.webp" alt="The map Lumen seen from above with its roof taken off" width="960" height="540" loading="lazy"></div>
+      <div class="ask-body">
+        <p class="ask-game">UT99</p>
+        <h3>Look into a map from above</h3>
+        <div class="ask-prompt">
+          <code id="ask15">Show me CTF-DDLumen from above with the roof off, with its own textures and light.</code>
+          <button type="button" data-copy="ask15" aria-label="Copy the prompt: Look into a map from above">Copy</button>
+        </div>
+        <p class="ask-result">One picture of the whole map, made without starting the game.</p>
+        <a class="ask-link" href="ut99/">UT99 toolkit →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- FEATURE TABLE + ENGINE DETAILS (ALL 6 TOOLKITS) -->
+<section class="section" id="compare" aria-labelledby="compare-title">
+  <header class="section-head reveal">
+    <p class="kicker">Feature table</p>
+    <h2 id="compare-title">What can each toolkit do?</h2>
+    <p class="sub">All six share the same core. UT99 is the oldest and has the most on top. Pick your game to see what it has.</p>
+  </header>
+
+  <div class="ft-pick reveal" role="group" aria-label="Show one game in the table">
+    <button type="button" class="plan-btn ft-all" data-ft="all" aria-pressed="true">All games</button>
+    <button type="button" class="plan-btn" data-ft="unreal" aria-pressed="false">Unreal</button>
+    <button type="button" class="plan-btn" data-ft="ut99" aria-pressed="false">UT99</button>
+    <button type="button" class="plan-btn" data-ft="ut2003" aria-pressed="false">UT2003</button>
+    <button type="button" class="plan-btn" data-ft="ut2004" aria-pressed="false">UT2004</button>
+    <button type="button" class="plan-btn" data-ft="ut3" aria-pressed="false">UT3</button>
+    <button type="button" class="plan-btn" data-ft="ut4" aria-pressed="false">UT4</button>
+  </div>
+  <div class="ft-wrap reveal" id="featureTable" data-focus="all" tabindex="0" role="region" aria-label="Feature table">
+    <table class="ft">
+      <thead>
+        <tr><th scope="col"><span class="vh">Feature</span></th><th scope="col" data-g="unreal"><a href="unreal/">Unreal</a><span>9 of 18</span></th><th scope="col" data-g="ut99"><a href="ut99/">UT99</a><span>13 of 18</span></th><th scope="col" data-g="ut2003"><a href="ut2003/">UT2003</a><span>10 of 18</span></th><th scope="col" data-g="ut2004"><a href="ut2004/">UT2004</a><span>10 of 18</span></th><th scope="col" data-g="ut3"><a href="ut3/">UT3</a><span>8 of 18</span></th><th scope="col" data-g="ut4"><a href="ut4/">UT4</a><span>6 of 18</span></th></tr>
+      </thead>
+      <tbody>
+        <tr class="ft-group"><th scope="colgroup" colspan="7">Maps</th></tr>
+        <tr><th scope="row">Floor plans of the game's maps<small>Drawn from the map files; the number says how many are in the Map Atlas</small></th><td data-g="unreal" class="has"><b>103</b></td><td data-g="ut99" class="has"><b>64</b></td><td data-g="ut2003" class="has"><b>53</b></td><td data-g="ut2004" class="has"><b>119</b></td><td data-g="ut3" class="has"><b>62</b></td><td data-g="ut4" class="has"><b>32</b></td></tr>
+        <tr><th scope="row">New maps from a prompt<small>Playable, with light, items and bot paths</small></th><td data-g="unreal" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut99" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2003" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2004" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut3" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut4" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">A map from a photo<small>Rebuilds the room in your picture</small></th><td data-g="unreal"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut99"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut2003" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2004" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut3"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut4"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Random map layouts<small>Rooms and halls from the generator, in the game's own style</small></th><td data-g="unreal"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut99"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut2003" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2004" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut3"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut4"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Bring maps over from UT2003<small>Terrain, materials, light and bot paths</small></th><td data-g="unreal"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut99"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut2003"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut2004"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut3" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut4"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Walk a new map without the game<small>In a window of its own</small></th><td data-g="unreal"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut99"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut2003"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut2004"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut3"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut4" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Map check-up<small>Finds missing files and broken bot paths</small></th><td data-g="unreal"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut99" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2003"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut2004"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut3"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut4"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Campaign on one sheet<small>All levels and how they connect</small></th><td data-g="unreal" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut99"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut2003"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut2004"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut3"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut4"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td></tr>
+        <tr class="ft-group"><th scope="colgroup" colspan="7">Films</th></tr>
+        <tr><th scope="row">Film a bot match<small>Camera work and best kills, no demo needed</small></th><td data-g="unreal" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut99" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2003" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2004" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut3" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut4"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Checks for a finished film<small>Black frames, flicker, sound, subtitles</small></th><td data-g="unreal" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut99" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2003" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2004" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut3" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut4"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Camera flight through a map<small>Smooth, and clear of the walls</small></th><td data-g="unreal"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut99" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2003" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2004" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut3" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut4"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td></tr>
+        <tr><th scope="row">X-ray view of a map<small>The whole map from outside</small></th><td data-g="unreal" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut99" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2003"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut2004"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut3"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut4"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Frag movie from your demos<small>Scans, picks, films and cuts</small></th><td data-g="unreal"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut99" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2003"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut2004"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut3"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut4"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Blender shorts<small>Maps and characters as a film set</small></th><td data-g="unreal"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut99" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2003"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut2004"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut3"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut4"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td></tr>
+        <tr class="ft-group"><th scope="colgroup" colspan="7">More</th></tr>
+        <tr><th scope="row">Mods and mutators<small>Written, compiled, tested and packed</small></th><td data-g="unreal"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut99" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2003"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut2004"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut3"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut4"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Maps as 3D files<small>glTF, with the free extra tool Unrealizer</small></th><td data-g="unreal" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut99" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2003" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2004" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut3"><i class="ft-no" aria-hidden="true"></i><span class="vh">No</span></td><td data-g="ut4" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Guided first steps<small>/start checks your PC and sets things up</small></th><td data-g="unreal" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut99" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2003" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2004" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut3" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut4" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Claude Code and Codex<small>The same skills in both</small></th><td data-g="unreal" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut99" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2003" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut2004" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut3" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td><td data-g="ut4" class="has"><i class="ft-yes" aria-hidden="true"></i><span class="vh">Yes</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="ft-note" id="ftNote" aria-live="polite">State of the releases from 28 December 2026.</p>
+
+  <details class="ft-details">
+    <summary>Engines, file formats and what you need installed</summary>
+  <div class="matrix-wrap">
     <table class="matrix-table">
       <thead>
         <tr>
@@ -462,15 +725,15 @@
           <th scope="row">Map Generation</th>
           <td>Python CSG (<code>t3d.py</code>, <code>nali_shrine.py</code>) + <code>map_check.py</code> → UnrealEd 227</td>
           <td>Python CSG → headless <code>ucc build</code> + bot playtest</td>
-          <td>Python CSG (<code>t3d.py</code>, flag bases, stock meshes) → headless UnrealEd <code>EXEC</code></td>
+          <td>Python CSG (<code>t3d.py</code>, flag bases, stock meshes), <strong>Photo-to-Map</strong> → headless UnrealEd <code>EXEC</code></td>
           <td>DM &amp; <strong>CTF maps</strong>, stock meshes, your logo &amp; <strong>Photo-to-Map</strong> → UnrealEd <code>EXEC</code></td>
-          <td><strong>DM &amp; CTF maps</strong>, stock meshes &amp; your logo → headless UT3 Editor + checker</td>
+          <td><strong>DM &amp; CTF maps</strong>, stock meshes &amp; your logo, plus <strong>UT2003 map ports</strong> (<code>/port-map</code>) → UT3 Editor + checker</td>
           <td><strong>DM &amp; CTF</strong> brushes, <strong>baked light, bot paths</strong> &amp; logo in UT4 Editor + 3D trial</td>
         </tr>
         <tr>
           <th scope="row">Filming &amp; 3D</th>
-          <td><code>unrealizer.py</code> glTF map export to Blender (+ preview renders)</td>
-          <td><strong>Demo Director</strong> (OBS), <strong>Bot Film</strong> (<code>/bot-film</code> via <code>DDFilm</code> + <code>ffmpeg</code>) &amp; <strong>Blender 5 Studio</strong></td>
+          <td><strong>Bot Film</strong> (<code>/bot-film</code>), <strong>X-ray map renders</strong> &amp; glTF export via <code>unrealizer.py</code></td>
+          <td><strong>Demo Director</strong> (OBS), <strong>Bot Film</strong> (<code>/bot-film</code> via <code>DDFilm</code> + <code>ffmpeg</code>), <strong>Blender 5 Studio</strong>, <strong>UT Studio</strong> &amp; X-ray map renders</td>
           <td><strong>ForgeCam Bot Film</strong> (live take verification + kill-picked clips)</td>
           <td><strong>ForgeCam Bot Film</strong> (60 fps, smooth flights, Godlike bots, kill-picked clips)</td>
           <td><strong>Bot Film</strong> (<code>/bot-film</code> — foot &amp; vehicle director mutator + <code>ffmpeg</code> game-sound reels, plus camera flights)</td>
@@ -487,16 +750,17 @@
         </tr>
         <tr>
           <th scope="row">AI Agents</th>
-          <td data-matrix-skills="unreal">Claude Code (<code>/map-gen</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex (<code>$start</code>)</td>
+          <td data-matrix-skills="unreal">Claude Code (<code>/map-gen</code>, <code>/bot-film</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex (<code>$start</code>)</td>
           <td data-matrix-skills="ut99">Claude Code (<code>/frag-movie</code>, <code>/blender-studio</code>, <code>/mapgen</code>, <code>/ut-mod</code>, <code>/bot-film</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex</td>
           <td data-matrix-skills="ut2003">Claude Code (<code>/map-gen</code>, <code>/bot-film</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex</td>
           <td data-matrix-skills="ut2004">Claude Code (<code>/map-gen</code>, <code>/bot-film</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex</td>
-          <td data-matrix-skills="ut3">Claude Code (<code>/map-gen</code>, <code>/bot-film</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex (<code>$start</code>)</td>
+          <td data-matrix-skills="ut3">Claude Code (<code>/map-gen</code>, <code>/port-map</code>, <code>/bot-film</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex (<code>$start</code>)</td>
           <td data-matrix-skills="ut4">Claude Code (<code>/map-gen</code>, <code>/map-atlas</code>, <code>/start</code>) &amp; Codex (<code>$start</code>)</td>
         </tr>
       </tbody>
     </table>
   </div>
+  </details>
 </section>
 
 <!-- SHOWCASE FILMS ACROSS ERAS -->
@@ -765,6 +1029,7 @@
         <a href="ut3/">UT3</a>
         <a href="ut4/">UT4</a>
         <a href="../map-atlas/">Map Atlas (433) →</a>
+        <a href="../downloads/">Downloads →</a>
         <a href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">YouTube ↗</a>
       </div>
     </div>
@@ -772,8 +1037,8 @@
   </div>
 </footer>
 
-<script src="../assets/js/toolkits.js?v=9" defer></script>
-<script src="../assets/js/portal-nav.js?v=18" defer></script>
+<script src="../assets/js/toolkits.js?v=10" defer></script>
+<script src="../assets/js/portal-nav.js?v=19" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

@@ -1,0 +1,68 @@
+[
+  {
+    "file": "files/ut99-ctf-ddlumen-v1.0.zip",
+    "game": "ut99",
+    "bytes": 5684747,
+    "sha256": "5d09730cd7ab48dd23187016267d3ea64ca08853fe8d74c6f4beb2919e42d34e"
+  },
+  {
+    "file": "files/ut99-ctf-gnomon-v1.0.zip",
+    "game": "ut99",
+    "bytes": 258182,
+    "sha256": "741508ad10a021cd44259e7d8025a96140eb82a2081e8344e64944d7c45afc8b"
+  },
+  {
+    "file": "files/ut2004-ctf-gnomon-v1.0.zip",
+    "game": "ut2004",
+    "bytes": 2186720,
+    "sha256": "c498a5d85447019ff37a8b8a63bab7ba431557f0ecf50eb49154f04d9d614dc3"
+  },
+  {
+    "file": "files/ut3-ctf-gnomon-v1.0.zip",
+    "game": "ut3",
+    "bytes": 1865869,
+    "sha256": "076e01b72efd05846b8f45b4c3a65e36477b1d176824850dba21f2d3b2867d37"
+  },
+  {
+    "file": "files/ut2004-dm-photocellar-v1.0.zip",
+    "game": "ut2004",
+    "bytes": 466857,
+    "sha256": "bf32bc9d7bc3004ab4d36beaf0e83751302df7305bbc564b761719345821b8d7"
+  },
+  {
+    "file": "files/ut2003-dm-photocellar-v1.0.zip",
+    "game": "ut2003",
+    "bytes": 939202,
+    "sha256": "06d71eccce7a3b1a9cf443a8a6b1f41a8edf3d70c6c7691f1abc610045b86fed"
+  },
+  {
+    "file": "files/ut2003-dm-aifoundry-v1.0.zip",
+    "game": "ut2003",
+    "bytes": 55057,
+    "sha256": "448188861c35060f19a754515af4ce2bf6c0e4d4e333e2bd256ef3d740a9e56d"
+  },
+  {
+    "file": "files/ut2004-dm-aifoundry-v1.0.zip",
+    "game": "ut2004",
+    "bytes": 30789,
+    "sha256": "83011b776a36e6d83c2e2327238bf6c54f10aff49ef0425a15026a8819d3589b"
+  },
+  {
+    "file": "files/ut3-dm-aifoundry-v1.0.zip",
+    "game": "ut3",
+    "bytes": 279569,
+    "sha256": "27346853e7d0381d2aec5791dcfaf5977e4ccc2b95e42578deba5423731c6c31"
+  },
+  {
+    "file": "files/unreal-aishrine-v1.0.zip",
+    "game": "unreal",
+    "bytes": 27650,
+    "sha256": "5912fdd1b478f0943c4f8b1d970b9634a8affc05d9061cc32eeb788bc595a5d9"
+  },
+  {
+    "file": "files/ut99-utsoccer-v1.0.zip",
+    "game": "ut99",
+    "bytes": 2691997,
+    "sha256": "3bea0903c5f8d5fc6685998b575e22d64dfd32e4802bfa6f2db95605ddeb54de"
+  }
+]

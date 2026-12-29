@@ -78,6 +78,65 @@
     setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
   }));
 
+  /* ---- prompt gallery: filter, clips that only run while visible ---- */
+  const askCards = $$('.ask-card');
+  $$('[data-ask]').forEach((b) => b.addEventListener('click', () => {
+    $$('[data-ask]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    askCards.forEach((c) => { c.hidden = b.dataset.ask !== 'all' && c.dataset.kind !== b.dataset.ask; });
+  }));
+  const clips = $$('.ask-clip');
+  const pauseBtn = $('#askPause');
+  let paused = reduce;
+  const visible = new Set();
+  const syncClip = (v) => {
+    if (!paused && visible.has(v)) v.play().catch(() => {});
+    else v.pause();
+  };
+  if (clips.length && 'IntersectionObserver' in window) {
+    const watch = new IntersectionObserver((es) => es.forEach((e) => {
+      visible[e.isIntersecting ? 'add' : 'delete'](e.target);
+      syncClip(e.target);
+    }), { threshold: 0.35 });
+    clips.forEach((v) => watch.observe(v));
+  }
+  if (pauseBtn) {
+    const label = () => {
+      pauseBtn.textContent = paused ? 'Play clips' : 'Pause clips';
+    };
+    pauseBtn.removeAttribute('aria-pressed');
+    label();
+    pauseBtn.addEventListener('click', () => { paused = !paused; label(); clips.forEach(syncClip); });
+  }
+
+  /* ---- feature table: pick one game ---- */
+  const ft = $('#featureTable');
+  if (ft) {
+    const note = $('#ftNote');
+    const noteAll = note.textContent;
+    const small = window.matchMedia('(max-width: 720px)');
+    const pick = (game) => {
+      ft.dataset.focus = game;
+      $$('[data-ft]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ft === game)));
+      $$('[data-g]', ft).forEach((c) => c.classList.toggle('is-on', c.dataset.g === game));
+      if (game === 'all') { note.textContent = noteAll; return; }
+      const name = $(`thead [data-g="${game}"] a`, ft).textContent;
+      const only = $$('tbody tr', ft)
+        .filter((r) => $$('td.has', r).length === 1 && $(`td.has[data-g="${game}"]`, r))
+        .map((r) => $('th', r).firstChild.textContent);
+      const link = document.createElement('a');
+      link.href = game + '/';
+      link.textContent = `Open the ${name} toolkit →`;
+      note.replaceChildren(only.length ? `Only in ${name}: ${only.join(', ')}. ` : '', link);
+    };
+    $$('[data-ft]').forEach((b) => b.addEventListener('click', () => pick(b.dataset.ft)));
+    const fit = () => {
+      if (small.matches && ft.dataset.focus === 'all') pick('ut99');
+      else if (!small.matches) pick('all');
+    };
+    fit();
+    small.addEventListener('change', fit);
+  }
+
   /* ---- Quick-Start game picker ---- */
   const pickTabs = $$('[data-pick-game]');
   const pickPanels = $$('[data-pick-panel]');
@@ -207,8 +266,8 @@
         },
         ut3: {
           title: 'Film foot & vehicle bot combat in UT3 with game sound',
-          desc: 'Deploys the UT3 director mutator for infantry & Warfare vehicle cameras, capturing real-speed takes and game audio via ffmpeg.',
-          prompt: '/bot-film Film a Warfare bot match on WAR-Torlan and cut a 45-second highlight reel',
+          desc: 'Deploys the UT3 director mutator for cameras on foot and in vehicles, capturing real-speed takes and game audio via ffmpeg.',
+          prompt: '/bot-film Film a vehicle CTF match on VCTF-Suspense and cut a 45-second highlight reel',
           reqs: ['<strong>Unreal Tournament 3</strong> (Patch 2.1 / Black Edition)', '<strong>Windows 10/11</strong> + FFmpeg', '<strong>Claude Code</strong> or OpenAI Codex'],
         },
         unreal: {
@@ -231,8 +290,15 @@
       },
     },
     'photo-map': {
-      eras: ['ut2004'],
+      eras: ['ut2004', 'ut2003'],
       byEra: {
+        ut2003: {
+          title: 'Turn a photo or floor sketch into a playable UT2003 map',
+          desc: 'The toolkit works out the camera of your photo, rebuilds the room with the game\'s own parts, adds weapons and bot paths, and compiles a playable .ut2 map.',
+          prompt: '/map-gen Turn this photo into a playable UT2003 deathmatch map with bot paths',
+          reqs: ['<strong>Unreal Tournament 2003</strong> with UnrealEd (closed during build)', '<strong>Any reference photo or sketch</strong> of a room, courtyard, or layout', '<strong>Claude Code</strong> or OpenAI Codex'],
+          example: { label: 'Download DM-PhotoCellar ↓', href: '../downloads/#photocellar', local: true },
+        },
         ut2004: {
           title: 'Turn a photo or floor sketch into a playable UT2004 map',
           desc: 'Feed Claude Code a photo or sketch — the UT2004 AI Toolkit extracts layout proportions, places stock meshes, pickups & bot paths, and compiles a playable .ut2 automatically.',

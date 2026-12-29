@@ -25,6 +25,7 @@
     eras: 'All 6 Era Hubs',
     toolkit: 'All AI Toolkits',
     atlas: 'All Map Atlases',
+    downloads: 'Downloads',
     discords: 'Unreal Discords',
     race: '50 Caps, One Race',
     ghost: 'Ghost Coordinates',
@@ -70,6 +71,7 @@
     { name: 'UT2004 Map Atlas',      path: '/map-atlas/ut2004/', url: '../map-atlas/ut2004/', expectTracked: true },
     { name: 'UT3 Map Atlas',         path: '/map-atlas/ut3/',    url: '../map-atlas/ut3/',    expectTracked: true },
     { name: 'UT4 Map Atlas',         path: '/map-atlas/ut4/',    url: '../map-atlas/ut4/',    expectTracked: true },
+    { name: 'Downloads',             path: '/downloads/',        url: '../downloads/',        expectTracked: true },
     { name: 'Unreal Discords',       path: '/discords/',         url: '../discords/',         expectTracked: true },
     { name: '50 Caps, One Race',     path: '/50-caps-one-race/', url: '../50-caps-one-race/', expectTracked: true },
     { name: 'Ghost Coordinates',     path: '/ghost-coordinates/',url: '../ghost-coordinates/',expectTracked: true },
@@ -129,6 +131,7 @@
     if (p === '/map-atlas' || p.startsWith('/map-atlas/')) return 'atlas';
     if (p === '/50-caps-one-race' || p.startsWith('/50-caps-one-race/')) return 'race';
     if (p === '/ghost-coordinates' || p.startsWith('/ghost-coordinates/')) return 'ghost';
+    if (p === '/downloads' || p.startsWith('/downloads/')) return 'downloads';
     if (p === '/discords' || p.startsWith('/discords/')) return 'discords';
     if (p === '/youtube' || p.startsWith('/youtube/')) return 'youtube';
     if (p === '/insights' || p.startsWith('/insights/')) return 'insights';
@@ -283,7 +286,7 @@
       });
     };
 
-    const keys = ['main', 'eras', 'toolkit', 'atlas', 'race', 'ghost', 'discords', 'youtube', 'insights', 'bots', 'sounds', 'other', 'total', 'mainSite', 'sisterSite'];
+    const keys = ['main', 'eras', 'toolkit', 'atlas', 'race', 'ghost', 'downloads', 'discords', 'youtube', 'insights', 'bots', 'sounds', 'other', 'total', 'mainSite', 'sisterSite'];
     const buckets = {};
     keys.forEach((k) => { buckets[k] = mkBucket(k); });
     buckets.subs = {};
@@ -423,6 +426,7 @@
       { key: 'eras',     label: '6 Era Hubs (/<era>/)',      count: b.eras.count,     cls: 'fill-green' },
       { key: 'toolkit',  label: 'AI Toolkits (/toolkit/*)',  count: b.toolkit.count,  cls: '' },
       { key: 'atlas',    label: 'Map Atlas (/map-atlas/*)',  count: b.atlas.count,    cls: 'fill-cyan' },
+      { key: 'downloads',label: 'Downloads (/downloads/)',   count: b.downloads.count,cls: 'fill-green' },
       { key: 'discords', label: 'Unreal Discords (/discords/)',count: b.discords.count, cls: 'fill-cyan' },
       { key: 'race',     label: '50 Caps, One Race',         count: b.race.count,     cls: '' },
       { key: 'ghost',    label: 'Ghost Coordinates',         count: b.ghost.count,    cls: '' },
@@ -695,6 +699,7 @@
       { scope: 'main',        kicker: '/',                  title: 'Gateway Home',      count: b.main.count },
       { scope: 'toolkit:hub', kicker: '/toolkit/',          title: 'AI Toolkits Hub',   count: b.subs['toolkit:hub']?.count || 0 },
       { scope: 'atlas:hub',   kicker: '/map-atlas/',        title: '433-Map Atlas Hub', count: b.subs['atlas:hub']?.count || 0 },
+      { scope: 'downloads',   kicker: '/downloads/',        title: 'Downloads',         count: b.downloads.count },
       { scope: 'discords',    kicker: '/discords/',         title: 'Unreal Discords',   count: b.discords.count },
       { scope: 'race',        kicker: '/50-caps-one-race/', title: '50 Caps, One Race', count: b.race.count },
       { scope: 'ghost',       kicker: '/ghost-coordinates/',title: 'Ghost Coordinates', count: b.ghost.count },

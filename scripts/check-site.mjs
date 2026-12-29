@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -37,6 +38,9 @@ const MIME = {
   '.mp3': 'audio/mpeg',
   '.m4a': 'audio/mp4',
   '.gz': 'application/octet-stream',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.zip': 'application/zip',
 };
 
 const ROUTES = [
@@ -63,6 +67,7 @@ const ROUTES = [
   'map-atlas/ut4/',
   '50-caps-one-race/',
   'discords/',
+  'downloads/',
   'insights/',
   'youtube/',
 ];
@@ -542,6 +547,59 @@ async function main() {
     }
     console.log('[Toolkit Matrix] Verified UT99 and UT3 skills in comparison table');
 
+    // Feature table: counts in the head match the ticks; picking a game marks one column; phones show one game only
+    const tableRes = await evalJs(`(() => {
+      const t = document.querySelector('.ft');
+      const rows = [...t.querySelectorAll('tbody tr:not(.ft-group)')];
+      const bad = [...t.querySelectorAll('thead th[data-g]')].filter((h) => {
+        const n = rows.filter((r) => r.querySelector('td.has[data-g="' + h.dataset.g + '"]')).length;
+        return h.querySelector('span').textContent !== n + ' of ' + rows.length;
+      }).map((h) => h.dataset.g);
+      document.querySelector('[data-ft="ut3"]').click();
+      const on = [...t.querySelectorAll('tbody td.is-on')];
+      return { bad, picked: on.length === rows.length && on.every((c) => c.dataset.g === 'ut3'), note: document.getElementById('ftNote').textContent };
+    })()`);
+    if (tableRes.bad.length || !tableRes.picked || !tableRes.note.includes('Only in UT3')) failures.push(`[Feature Table] ${JSON.stringify(tableRes)}`);
+    // Prompt gallery: every medium exists, the filter leaves only its kind, every prompt can be copied
+    const galleryRes = await evalJs(`(async () => {
+      const cards = [...document.querySelectorAll('.ask-card')];
+      const files = [...document.querySelectorAll('#gallery source, #gallery img, #gallery video[poster]')].map((e) => e.src || e.poster).filter(Boolean);
+      const missing = [];
+      for (const f of files) if (!(await fetch(f, { method: 'HEAD' })).ok) missing.push(f);
+      document.querySelector('[data-ask="film"]').click();
+      const films = cards.filter((c) => c.offsetHeight > 0);
+      const filtered = films.length > 0 && films.every((c) => c.dataset.kind === 'film');
+      document.querySelector('[data-ask="all"]').click();
+      return { cards: cards.length, files: files.length, missing, filtered, copy: cards.every((c) => document.getElementById(c.querySelector('[data-copy]').dataset.copy)?.textContent.trim()) };
+    })()`);
+    if (galleryRes.cards < 12 || galleryRes.missing.length || !galleryRes.filtered || !galleryRes.copy) failures.push(`[Prompt Gallery] ${JSON.stringify(galleryRes)}`);
+    console.log(`[Prompt Gallery] ${galleryRes.cards} cards, ${galleryRes.files} media files, filter and copy targets OK`);
+
+    // Downloads: files, sizes, checksums, page text and data/downloads.json agree
+    const dl = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/downloads.json'), 'utf8'));
+    await send('Page.navigate', { url: `${baseUrl}/downloads/` });
+    await new Promise((r) => setTimeout(r, 450));
+    const dlRes = await evalJs(`(() => {
+      const links = [...new Set([...document.querySelectorAll('a[href^="files/"]')].map((a) => a.getAttribute('href').slice(6)))];
+      const sums = [...document.querySelectorAll('.dl-sum li')].map((l) => [l.querySelector('span').textContent, l.querySelector('code').textContent]);
+      const filtered = ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4'].every((g) => {
+        document.querySelector('[data-game="' + g + '"]').click();
+        return [...document.querySelectorAll('.dl-card')].every((c) => (c.offsetHeight > 0) === c.dataset.games.split(' ').includes(g));
+      });
+      return { links, sums, filtered, active: document.querySelector('.snav-link[aria-current="page"]')?.textContent || '' };
+    })()`);
+    for (const d of dl) {
+      const name = d.file.split('/').pop();
+      const fp = path.join(ROOT, 'downloads/files', name);
+      const buf = fs.existsSync(fp) ? fs.readFileSync(fp) : Buffer.alloc(0);
+      const sha = createHash('sha256').update(buf).digest('hex');
+      if (buf.length !== d.bytes || sha !== d.sha256) failures.push(`[Downloads] ${name}: file does not match data/downloads.json`);
+      if (!dlRes.links.includes(name)) failures.push(`[Downloads] ${name}: no link on the page`);
+      if (!dlRes.sums.some(([n, s]) => n === name && s === sha)) failures.push(`[Downloads] ${name}: checksum on the page is missing or wrong`);
+    }
+    if (dlRes.links.length !== dl.length || !dlRes.filtered || !dlRes.active.includes('Downloads')) failures.push(`[Downloads] page: ${JSON.stringify(dlRes)}`);
+    console.log(`[Downloads] ${dl.length} files match their size, checksum and page`);
+
     // 4a-3b. Verify all 6 'Inspect in 3D CAD' deep links actually open 3D View and auto-scroll to #observatory
     for (const [era, href] of inspect3dLinks) {
       pageErrors.length = 0;
@@ -581,6 +639,11 @@ async function main() {
       }
     }
     console.log('[Atlas Transparent PNG] Verified all 5 transparent PNG controls across all 6 eras');
+
+    // 4a-5. /insights/ lists its pages by hand: every route here must be in its audit list
+    const insSource = fs.readFileSync(path.join(ROOT, 'insights/app.js'), 'utf8');
+    const notInInsights = ROUTES.filter((r) => !insSource.includes(`path: '/${r}'`));
+    if (notInInsights.length) failures.push(`[Insights] pages missing in the audit list: ${notInInsights.join(', ')}`);
 
     // 4b. Overhauled /insights/ 5-view workspace & 6-Era Matrix verification
     ghApiHits.length = 0;
