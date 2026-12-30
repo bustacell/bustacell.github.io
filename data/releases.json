@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T20:29:08.198Z",
+  "generatedAt": "2026-12-30T00:00:26.080Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -7,14 +7,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-28T22:12:22Z"
+        "pushed_at": "2026-12-29T23:59:30Z"
       },
-      "latestTag": "v1.2.0",
-      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.2.0/unreal-ai-toolkit-v1.2.0.zip",
-      "zipSize": 226816,
-      "publishedAt": "2026-12-28T22:12:23Z",
+      "latestTag": "v1.2.1",
+      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.2.1/unreal-ai-toolkit-v1.2.1.zip",
+      "zipSize": 227166,
+      "publishedAt": "2026-12-29T23:59:30Z",
       "totalDownloads": 14,
-      "releaseCount": 5,
+      "releaseCount": 6,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -49,6 +49,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.2.1",
+          "name": "Unreal AI Toolkit v1.2.1",
+          "published_at": "2026-12-29T23:59:30Z",
+          "html_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.2.1",
+          "prerelease": false,
+          "body": "### What's new\n\n- Fixed: a bot film with sound could be rejected because the end of its sound was missing.\n- Fixed: the sync check (`tools\\av_sync.py`) could stop with an error on some films.\n- Two new tips for longer films in `docs\\FINISH-A-FILM.md`.\n\n### Download\n\n`unreal-ai-toolkit-v1.2.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UnrealAI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal or Unreal Gold (OldUnreal patch 227 recommended).\n\n<details><summary>Files changed since v1.2.0</summary>\n\n```\n docs/FINISH-A-FILM.md          | 4 ++++\n tests/test_av_sync.py          | 6 ++++++\n tools/av_sync.py               | 2 +-\n tools/mapgen/Complete-Take.ps1 | 4 +++-\n 4 files changed, 14 insertions(+), 2 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "unreal-ai-toolkit-v1.2.1.zip",
+              "browser_download_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.2.1/unreal-ai-toolkit-v1.2.1.zip",
+              "size": 227166,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.2.0",
           "name": "Unreal AI Toolkit v1.2.0",
@@ -137,14 +153,14 @@
         "stargazers_count": 4,
         "forks_count": 1,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-28T22:12:14Z"
+        "pushed_at": "2026-12-29T23:59:22Z"
       },
-      "latestTag": "v1.15.0",
-      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.15.0/ut99-ai-toolkit-v1.15.0.zip",
-      "zipSize": 3726989,
-      "publishedAt": "2026-12-28T22:12:14Z",
+      "latestTag": "v1.16.0",
+      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.16.0/ut99-ai-toolkit-v1.16.0.zip",
+      "zipSize": 3740688,
+      "publishedAt": "2026-12-29T23:59:22Z",
       "totalDownloads": 65,
-      "releaseCount": 18,
+      "releaseCount": 19,
       "taskSkillCount": 6,
       "hasStartSkill": true,
       "skillsSummary": "6 task skills + /start",
@@ -200,6 +216,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.16.0",
+          "name": "UT99 AI Toolkit v1.16.0",
+          "published_at": "2026-12-29T23:59:22Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.16.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Bot films and staged scenes record the game's own sound even when your speakers are muted, and no other program gets into the recording.\n- Is your UT's announcer modded? Record with the original one: `-Announcer` uses your own copy of the old file for one take and leaves your UT alone.\n- Find cut-off voices: `tools\\sound_match.py` lists which game sounds play when in a recording and marks voices whose end is missing.\n- `tools\\take_smooth.py` finds stutters and short freezes in a recording.\n- Fixed: a recording could lose the end of its sound, and the sync check could stop with an error.\n- New guide: `docs\\GAME-SOUND.md`. Recording this way needs the OldUnreal 469 patch; `sound_match.py` needs the Python package `scipy`.\n\n### Download\n\n`ut99-ai-toolkit-v1.16.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.15.0</summary>\n\n```\n .claude/skills/bot-film/SKILL.md |  18 ++++---\n CLAUDE.md                        |   3 +-\n README.md                        |   2 +-\n docs/FINISH-A-FILM.md            |   4 ++\n docs/GAME-SOUND.md               |  64 ++++++++++++++++++++++\n docs/HEADSHOT.md                 ",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.16.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.16.0/ut99-ai-toolkit-v1.16.0.zip",
+              "size": 3740688,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.15.0",
           "name": "UT99 AI Toolkit v1.15.0",
@@ -496,14 +528,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-28T22:12:05Z"
+        "pushed_at": "2026-12-29T23:59:23Z"
       },
-      "latestTag": "v1.4.0",
-      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.4.0/ut2003-ai-toolkit-v1.4.0.zip",
-      "zipSize": 224284,
-      "publishedAt": "2026-12-28T22:12:05Z",
+      "latestTag": "v1.4.1",
+      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.4.1/ut2003-ai-toolkit-v1.4.1.zip",
+      "zipSize": 224634,
+      "publishedAt": "2026-12-29T23:59:23Z",
       "totalDownloads": 16,
-      "releaseCount": 8,
+      "releaseCount": 9,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -538,6 +570,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.4.1",
+          "name": "UT2003 AI Toolkit v1.4.1",
+          "published_at": "2026-12-29T23:59:23Z",
+          "html_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.4.1",
+          "prerelease": false,
+          "body": "### What's new\n\n- Fixed: a bot film with sound could be rejected because the end of its sound was missing.\n- Fixed: the sync check (`tools\\av_sync.py`) could stop with an error on some films.\n- Two new tips for longer films in `docs\\FINISH-A-FILM.md`.\n\n### Download\n\n`ut2003-ai-toolkit-v1.4.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2003AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2003 (patch 2225 recommended).\n\n<details><summary>Files changed since v1.4.0</summary>\n\n```\n docs/FINISH-A-FILM.md          | 4 ++++\n tests/test_av_sync.py          | 6 ++++++\n tools/av_sync.py               | 2 +-\n tools/mapgen/Complete-Take.ps1 | 4 +++-\n 4 files changed, 14 insertions(+), 2 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut2003-ai-toolkit-v1.4.1.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.4.1/ut2003-ai-toolkit-v1.4.1.zip",
+              "size": 224634,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.4.0",
           "name": "UT2003 AI Toolkit v1.4.0",
@@ -674,14 +722,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-28T22:12:06Z"
+        "pushed_at": "2026-12-29T23:59:25Z"
       },
-      "latestTag": "v1.5.0",
-      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.5.0/ut2004-ai-toolkit-v1.5.0.zip",
-      "zipSize": 228659,
-      "publishedAt": "2026-12-28T22:12:07Z",
+      "latestTag": "v1.5.1",
+      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.5.1/ut2004-ai-toolkit-v1.5.1.zip",
+      "zipSize": 229009,
+      "publishedAt": "2026-12-29T23:59:26Z",
       "totalDownloads": 20,
-      "releaseCount": 9,
+      "releaseCount": 10,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -716,6 +764,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.5.1",
+          "name": "UT2004 AI Toolkit v1.5.1",
+          "published_at": "2026-12-29T23:59:26Z",
+          "html_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.5.1",
+          "prerelease": false,
+          "body": "### What's new\n\n- Fixed: a bot film with sound could be rejected because the end of its sound was missing.\n- Fixed: the sync check (`tools\\av_sync.py`) could stop with an error on some films.\n- Two new tips for longer films in `docs\\FINISH-A-FILM.md`.\n\n### Download\n\n`ut2004-ai-toolkit-v1.5.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2004AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2004 (the OldUnreal patch is recommended).\n\n<details><summary>Files changed since v1.5.0</summary>\n\n```\n docs/FINISH-A-FILM.md          | 4 ++++\n tests/test_av_sync.py          | 6 ++++++\n tools/av_sync.py               | 2 +-\n tools/mapgen/Complete-Take.ps1 | 4 +++-\n 4 files changed, 14 insertions(+), 2 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut2004-ai-toolkit-v1.5.1.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.5.1/ut2004-ai-toolkit-v1.5.1.zip",
+              "size": 229009,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.5.0",
           "name": "UT2004 AI Toolkit v1.5.0",
@@ -868,14 +932,14 @@
         "stargazers_count": 0,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-28T22:12:06Z"
+        "pushed_at": "2026-12-29T23:59:29Z"
       },
-      "latestTag": "v1.3.0",
-      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.3.0/ut3-ai-toolkit-v1.3.0.zip",
-      "zipSize": 277759,
-      "publishedAt": "2026-12-28T22:12:07Z",
+      "latestTag": "v1.3.1",
+      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.3.1/ut3-ai-toolkit-v1.3.1.zip",
+      "zipSize": 278109,
+      "publishedAt": "2026-12-29T23:59:29Z",
       "totalDownloads": 12,
-      "releaseCount": 6,
+      "releaseCount": 7,
       "taskSkillCount": 4,
       "hasStartSkill": true,
       "skillsSummary": "4 task skills + /start",
@@ -917,6 +981,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.3.1",
+          "name": "UT3 AI Toolkit v1.3.1",
+          "published_at": "2026-12-29T23:59:29Z",
+          "html_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.3.1",
+          "prerelease": false,
+          "body": "### What's new\n\n- Fixed: a bot film with sound could be rejected because the end of its sound was missing.\n- Fixed: the sync check (`tools\\av_sync.py`) could stop with an error on some films.\n- Two new tips for longer films in `docs\\FINISH-A-FILM.md`.\n\n### Download\n\n`ut3-ai-toolkit-v1.3.1.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT3AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 3 (patch 2.1 recommended).\n\n<details><summary>Files changed since v1.3.0</summary>\n\n```\n docs/FINISH-A-FILM.md          | 4 ++++\n tests/test_av_sync.py          | 6 ++++++\n tools/av_sync.py               | 2 +-\n tools/mapgen/Complete-Take.ps1 | 4 +++-\n 4 files changed, 14 insertions(+), 2 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut3-ai-toolkit-v1.3.1.zip",
+              "browser_download_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.3.1/ut3-ai-toolkit-v1.3.1.zip",
+              "size": 278109,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.3.0",
           "name": "UT3 AI Toolkit v1.3.0",
