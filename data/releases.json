@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-30T07:19:00.669Z",
+  "generatedAt": "2026-12-30T17:16:56.007Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
       "repo": {
-        "stargazers_count": 0,
+        "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
         "pushed_at": "2026-12-29T23:59:30Z"
@@ -13,7 +13,7 @@
       "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.2.1/unreal-ai-toolkit-v1.2.1.zip",
       "zipSize": 227166,
       "publishedAt": "2026-12-29T23:59:30Z",
-      "totalDownloads": 15,
+      "totalDownloads": 16,
       "releaseCount": 6,
       "taskSkillCount": 3,
       "hasStartSkill": true,
@@ -61,7 +61,7 @@
               "name": "unreal-ai-toolkit-v1.2.1.zip",
               "browser_download_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.2.1/unreal-ai-toolkit-v1.2.1.zip",
               "size": 227166,
-              "download_count": 1
+              "download_count": 2
             }
           ]
         },
@@ -150,17 +150,17 @@
     "ut99": {
       "slug": "bustacell/ut99-ai-toolkit",
       "repo": {
-        "stargazers_count": 4,
+        "stargazers_count": 5,
         "forks_count": 1,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-29T23:59:22Z"
+        "pushed_at": "2026-12-30T17:16:17Z"
       },
-      "latestTag": "v1.16.0",
-      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.16.0/ut99-ai-toolkit-v1.16.0.zip",
-      "zipSize": 3740688,
-      "publishedAt": "2026-12-29T23:59:22Z",
+      "latestTag": "v1.17.0",
+      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.17.0/ut99-ai-toolkit-v1.17.0.zip",
+      "zipSize": 3771582,
+      "publishedAt": "2026-12-30T17:16:17Z",
       "totalDownloads": 66,
-      "releaseCount": 19,
+      "releaseCount": 20,
       "taskSkillCount": 6,
       "hasStartSkill": true,
       "skillsSummary": "6 task skills + /start",
@@ -216,6 +216,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.17.0",
+          "name": "UT99 AI Toolkit v1.17.0",
+          "published_at": "2026-12-30T17:16:17Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.17.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Films from demos can use the original announcer: `Render-Clip.ps1 -MuteSounds` records a demo without the server's own announcer, so you can lay the original calls on the kills (guide: `docs\\GAME-SOUND.md`).\n- Recording a moment far into a crowded demo no longer runs past it, even when the game stutters.\n- Camera flights in 3D: name the places to pass and `tools\\mapgen\\cam_route3d.py` plans a route up and down through the map and checks it against the walls.\n- X-ray pictures can show blueprint outlines that draw themselves, glowing paths, crosses and rings (example: `docs\\XRAY.md`).\n- Selectable subtitles inside the finished film: `youtube_delivery.py --caption eng=film.srt` embeds them and checks text and timing.\n- `tools\\blender\\check_portable.py` finds missing files and absolute paths before you hand a Blender project over.\n- Fixed: `flythrough.py` stopped with an error on maps whose flight ends in a tight place.\n- Good to know: the new 3D routes are checked by numbers but not flown in the game yet, and doors, lifts and decorations are not part of the wall check.\n\n### Download\n\n`ut99-ai-toolkit-v1.17.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldU",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.17.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.17.0/ut99-ai-toolkit-v1.17.0.zip",
+              "size": 3771582,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.16.0",
           "name": "UT99 AI Toolkit v1.16.0",
@@ -525,7 +541,7 @@
     "ut2003": {
       "slug": "bustacell/ut2003-ai-toolkit",
       "repo": {
-        "stargazers_count": 0,
+        "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
         "pushed_at": "2026-12-29T23:59:23Z"
@@ -719,7 +735,7 @@
     "ut2004": {
       "slug": "bustacell/ut2004-ai-toolkit",
       "repo": {
-        "stargazers_count": 0,
+        "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
         "pushed_at": "2026-12-29T23:59:25Z"
@@ -929,7 +945,7 @@
     "ut3": {
       "slug": "bustacell/ut3-ai-toolkit",
       "repo": {
-        "stargazers_count": 0,
+        "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
         "pushed_at": "2026-12-29T23:59:29Z"
@@ -1098,7 +1114,7 @@
     "ut4": {
       "slug": "bustacell/ut4-ai-toolkit",
       "repo": {
-        "stargazers_count": 0,
+        "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
         "pushed_at": "2026-12-20T23:36:16Z"
