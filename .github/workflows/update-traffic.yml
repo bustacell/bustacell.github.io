@@ -1,0 +1,44 @@
+name: Update Toolkit Traffic Cache
+
+on:
+  schedule:
+    # Daily; GitHub only keeps 14 days of traffic history
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-traffic-cache
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch toolkit traffic (clones and views)
+        env:
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+        run: node scripts/update-traffic.mjs
+
+      - name: Commit updated data/traffic.json
+        run: |
+          if git diff --quiet -- data/traffic.json && [ -z "$(git ls-files --others --exclude-standard data/traffic.json)" ]; then
+            echo "No changes to data/traffic.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/traffic.json
+          git commit -m "Traffic: cache snapshot ($(date -u +%Y-%m-%d))"
+          git pull --rebase origin master
+          git push

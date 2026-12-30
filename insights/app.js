@@ -1055,8 +1055,53 @@
     }
   }
 
+  async function loadTraffic() {
+    try {
+      const res = await fetch('../data/traffic.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      state.traffic = await res.json();
+      renderTraffic();
+    } catch {
+      // traffic cache optional
+    }
+  }
+
+  function renderTraffic() {
+    const t = state.traffic?.repos;
+    if (!t) return;
+    const keys = state.ghRepoTab === 'all' ? ERA_IDS : [state.ghRepoTab];
+    const cutoff = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
+    let total = 0, uniq = 0, last14 = 0, from = '';
+    const rows = [];
+    for (const k of keys) {
+      const days = t[k]?.clones || [];
+      const c = days.reduce((s, d) => s + d.c, 0);
+      total += c;
+      uniq += days.reduce((s, d) => s + d.u, 0);
+      last14 += days.filter((d) => d.t >= cutoff).reduce((s, d) => s + d.c, 0);
+      if (days[0] && (!from || days[0].t < from)) from = days[0].t;
+      rows.push({ key: k, count: c, uniques: days.reduce((s, d) => s + d.u, 0) });
+    }
+    $('#ghClones').textContent = fmtNum(total);
+    $('#ghClonesUniq').textContent = fmtNum(uniq);
+    $('#ghClones14').textContent = fmtNum(last14);
+    $('#ghClonesFrom').textContent = from || '—';
+    rows.sort((a, z) => z.count - a.count);
+    const max = Math.max(1, ...rows.map((r) => r.count));
+    $('#ghCloneList').innerHTML = rows
+      .map(
+        (r) => `<div class="bar-row">
+          <div class="bar-fill fill-green" style="width:${((r.count / max) * 100).toFixed(1)}%"></div>
+          <div class="bar-label"><span class="name"><strong>${esc(r.key.toUpperCase())}</strong> · git clones</span></div>
+          <div class="bar-val">${fmtNum(r.count)} <small>${fmtNum(r.uniques)} uniq/day</small></div>
+        </div>`
+      )
+      .join('');
+  }
+
   function renderGithub() {
     if (!state.github) return;
+    renderTraffic();
     const keys = state.ghRepoTab === 'all' ? ERA_IDS : [state.ghRepoTab];
     const items = keys.map((k) => state.github[k]).filter(Boolean);
     const stars = items.reduce((s, x) => s + (x.repo?.stargazers_count || 0), 0);
@@ -1413,6 +1458,7 @@
   wireEvents();
   renderWorldMap([]);
   loadGithub(false);
+  loadTraffic();
   loadYoutube();
   runSiteAudit();
   syncAll(false);
