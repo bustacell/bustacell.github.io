@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-29T22:17:41Z",
+  "verifiedAt": "2026-12-30T06:54:01Z",
   "serverCount": 37,
   "servers": [
     {
@@ -9,8 +9,8 @@
       "inviteCode": "thURucxzs6",
       "inviteUrl": "https://discord.gg/thURucxzs6",
       "permanent": true,
-      "members": 8267,
-      "online": 2598,
+      "members": 8268,
+      "online": 1719,
       "icon": "img/icons/oldunreal.png",
       "primaryEra": "multi",
       "eras": [
@@ -42,7 +42,7 @@
       "inviteUrl": "https://discord.gg/2DaCWkK",
       "permanent": true,
       "members": 3425,
-      "online": 799,
+      "online": 538,
       "icon": "img/icons/ut4uu.png",
       "primaryEra": "ut4",
       "eras": [
@@ -71,7 +71,7 @@
       "inviteUrl": "https://discord.gg/6CP2UjZ",
       "permanent": true,
       "members": 3053,
-      "online": 828,
+      "online": 516,
       "icon": "img/icons/ut99-org.png",
       "primaryEra": "ut99",
       "eras": [
@@ -100,8 +100,8 @@
       "inviteCode": "BbPPCBx",
       "inviteUrl": "https://discord.gg/BbPPCBx",
       "permanent": true,
-      "members": 2758,
-      "online": 524,
+      "members": 2757,
+      "online": 294,
       "icon": "img/icons/utpugs.png",
       "primaryEra": "ut4",
       "eras": [
@@ -131,7 +131,7 @@
       "inviteUrl": "https://discord.gg/4QCDyBuS4n",
       "permanent": true,
       "members": 2857,
-      "online": 533,
+      "online": 246,
       "icon": "img/icons/unrealpugs.png",
       "primaryEra": "ut4",
       "eras": [
@@ -161,8 +161,8 @@
       "inviteCode": "TEr5dv4cjB",
       "inviteUrl": "https://discord.gg/TEr5dv4cjB",
       "permanent": true,
-      "members": 2160,
-      "online": 575,
+      "members": 2158,
+      "online": 257,
       "icon": "img/icons/passionategaming.png",
       "primaryEra": "ut99",
       "eras": [
@@ -193,7 +193,7 @@
       "inviteUrl": "https://discord.gg/gZR2RYZTff",
       "permanent": true,
       "members": 1435,
-      "online": 361,
+      "online": 254,
       "icon": "img/icons/ut2004-fight-club.png",
       "primaryEra": "ut2004",
       "eras": [
@@ -225,7 +225,7 @@
       "inviteUrl": "https://discord.gg/XJmzHfd",
       "permanent": true,
       "members": 1660,
-      "online": 389,
+      "online": 203,
       "icon": "img/icons/playunreal.png",
       "primaryEra": "ut99",
       "eras": [
@@ -255,7 +255,7 @@
       "inviteUrl": "https://discord.gg/SAk4HmYxC8",
       "permanent": true,
       "members": 1164,
-      "online": 203,
+      "online": 137,
       "icon": "img/icons/ut3-hub.png",
       "primaryEra": "ut3",
       "eras": [
@@ -286,7 +286,7 @@
       "inviteUrl": "https://discord.gg/5AG6Zj96PG",
       "permanent": true,
       "members": 1082,
-      "online": 198,
+      "online": 150,
       "icon": "img/icons/gibblets.png",
       "primaryEra": "ut99",
       "eras": [
@@ -315,8 +315,8 @@
       "inviteCode": "u379KVU3Kw",
       "inviteUrl": "https://discord.gg/u379KVU3Kw",
       "permanent": true,
-      "members": 1017,
-      "online": 228,
+      "members": 1018,
+      "online": 105,
       "icon": "img/icons/tus-ut2004.png",
       "primaryEra": "ut2004",
       "eras": [
@@ -345,7 +345,7 @@
       "inviteUrl": "https://discord.gg/P6XaYSvden",
       "permanent": true,
       "members": 768,
-      "online": 192,
+      "online": 118,
       "icon": "img/icons/333networks.png",
       "primaryEra": "multi",
       "eras": [
@@ -379,7 +379,7 @@
       "inviteUrl": "https://discord.gg/mje6YkJ",
       "permanent": true,
       "members": 909,
-      "online": 161,
+      "online": 122,
       "icon": "img/icons/unreal-carnage.png",
       "primaryEra": "ut4",
       "eras": [
@@ -409,7 +409,7 @@
       "inviteUrl": "https://discord.gg/qG9SA2xkwn",
       "permanent": true,
       "members": 775,
-      "online": 158,
+      "online": 102,
       "icon": "img/icons/ut2004-community.png",
       "primaryEra": "ut2004",
       "eras": [
@@ -439,7 +439,7 @@
       "inviteUrl": "https://discord.gg/mb9VrbPJwJ",
       "permanent": true,
       "members": 561,
-      "online": 130,
+      "online": 78,
       "icon": "img/icons/ut2004-central.png",
       "primaryEra": "ut2004",
       "eras": [
@@ -468,8 +468,8 @@
       "inviteCode": "unrealtournament",
       "inviteUrl": "https://discord.gg/unrealtournament",
       "permanent": true,
-      "members": 84257,
-      "online": 2828,
+      "members": 84255,
+      "online": 1878,
       "icon": "img/icons/unrealtournament-official.png",
       "primaryEra": "multi",
       "eras": [
@@ -504,7 +504,7 @@
       "inviteUrl": "https://discord.gg/utbt",
       "permanent": true,
       "members": 758,
-      "online": 214,
+      "online": 107,
       "icon": "img/icons/utbt.png",
       "primaryEra": "ut99",
       "eras": [
@@ -533,7 +533,7 @@
       "inviteUrl": "https://discord.gg/ym2NXGdtEM",
       "permanent": true,
       "members": 771,
-      "online": 200,
+      "online": 117,
       "icon": "img/icons/friday-frag-nights.png",
       "primaryEra": "ut99",
       "eras": [
@@ -562,8 +562,8 @@
       "inviteCode": "unreal-arena",
       "inviteUrl": "https://discord.gg/unreal-arena",
       "permanent": true,
-      "members": 539,
-      "online": 121,
+      "members": 538,
+      "online": 79,
       "icon": "img/icons/unreal-arena.png",
       "primaryEra": "ut99",
       "eras": [
@@ -593,7 +593,7 @@
       "inviteUrl": "https://discord.gg/QbQkR2k",
       "permanent": true,
       "members": 924,
-      "online": 130,
+      "online": 77,
       "icon": "img/icons/unrealkillers.png",
       "primaryEra": "ut99",
       "eras": [
@@ -622,7 +622,7 @@
       "inviteUrl": "https://discord.gg/HthtxF43kC",
       "permanent": true,
       "members": 437,
-      "online": 111,
+      "online": 83,
       "icon": "img/icons/frag-factory.png",
       "primaryEra": "ut99",
       "eras": [
@@ -652,7 +652,7 @@
       "inviteUrl": "https://discord.gg/EbWt7F3tfk",
       "permanent": true,
       "members": 428,
-      "online": 114,
+      "online": 80,
       "icon": "img/icons/silly-hats-only.png",
       "primaryEra": "ut2004",
       "eras": [
@@ -681,7 +681,7 @@
       "inviteUrl": "https://discord.gg/6ufW8CjUKj",
       "permanent": true,
       "members": 481,
-      "online": 104,
+      "online": 71,
       "icon": "img/icons/unrealsp.png",
       "primaryEra": "unreal",
       "eras": [
@@ -711,8 +711,8 @@
       "inviteCode": "4p9vq9A",
       "inviteUrl": "https://discord.gg/4p9vq9A",
       "permanent": true,
-      "members": 415,
-      "online": 90,
+      "members": 414,
+      "online": 63,
       "icon": "img/icons/na-pugs.png",
       "primaryEra": "ut99",
       "eras": [
@@ -741,7 +741,7 @@
       "inviteUrl": "https://discord.gg/q3NMZHptp2",
       "permanent": true,
       "members": 360,
-      "online": 112,
+      "online": 60,
       "icon": "img/icons/unreal-heaven.png",
       "primaryEra": "ut99",
       "eras": [
@@ -770,8 +770,8 @@
       "inviteCode": "xXFWgTamuB",
       "inviteUrl": "https://discord.gg/xXFWgTamuB",
       "permanent": true,
-      "members": 444,
-      "online": 104,
+      "members": 445,
+      "online": 62,
       "icon": "img/icons/utassault.png",
       "primaryEra": "ut99",
       "eras": [
@@ -799,7 +799,7 @@
       "inviteUrl": "https://discord.gg/zjPktFy",
       "permanent": true,
       "members": 342,
-      "online": 70,
+      "online": 49,
       "icon": "img/icons/friends-with-benefits.png",
       "primaryEra": "ut99",
       "eras": [
@@ -826,8 +826,8 @@
       "inviteCode": "abby4YVFqg",
       "inviteUrl": "https://discord.gg/abby4YVFqg",
       "permanent": true,
-      "members": 447,
-      "online": 77,
+      "members": 446,
+      "online": 54,
       "icon": "img/icons/utcc.png",
       "primaryEra": "ut4",
       "eras": [
@@ -856,7 +856,7 @@
       "inviteUrl": "https://discord.gg/UqdYTMqVFR",
       "permanent": true,
       "members": 303,
-      "online": 60,
+      "online": 28,
       "icon": "img/icons/ut3-ultimate.png",
       "primaryEra": "ut3",
       "eras": [
@@ -886,7 +886,7 @@
       "inviteUrl": "https://discord.gg/ACppaYk",
       "permanent": true,
       "members": 279,
-      "online": 48,
+      "online": 27,
       "icon": "img/icons/bunnytrack-net.png",
       "primaryEra": "ut99",
       "eras": [
@@ -942,8 +942,8 @@
       "inviteCode": "KHxTqkc4mE",
       "inviteUrl": "https://discord.gg/KHxTqkc4mE",
       "permanent": true,
-      "members": 232,
-      "online": 49,
+      "members": 231,
+      "online": 31,
       "icon": "img/icons/ut99-meeting-place.png",
       "primaryEra": "ut99",
       "eras": [
@@ -971,7 +971,7 @@
       "inviteUrl": "https://discord.gg/t7kuzCbnNq",
       "permanent": true,
       "members": 158,
-      "online": 30,
+      "online": 27,
       "icon": "img/icons/unreal-championship.png",
       "primaryEra": "spinoffs",
       "eras": [
@@ -1000,7 +1000,7 @@
       "inviteUrl": "https://discord.gg/X4V8THM",
       "permanent": true,
       "members": 274,
-      "online": 43,
+      "online": 25,
       "icon": "img/icons/ceonss.png",
       "primaryEra": "ut2004",
       "eras": [
@@ -1029,7 +1029,7 @@
       "inviteUrl": "https://discord.gg/rSB54mJuse",
       "permanent": true,
       "members": 39,
-      "online": 10,
+      "online": 5,
       "icon": "img/icons/ufd-deutschland.png",
       "primaryEra": "unreal",
       "eras": [
@@ -1058,7 +1058,7 @@
       "inviteUrl": "https://discord.gg/2ZZwYhwpVE",
       "permanent": true,
       "members": 31,
-      "online": 5,
+      "online": 3,
       "icon": "img/icons/team-fbi.png",
       "primaryEra": "ut99",
       "eras": [
@@ -1086,7 +1086,7 @@
       "inviteUrl": "https://discord.gg/HBRvnUkz85",
       "permanent": true,
       "members": 6,
-      "online": 1,
+      "online": 0,
       "icon": "img/icons/liandri-central-core.png",
       "primaryEra": "ut99",
       "eras": [
