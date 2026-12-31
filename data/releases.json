@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:32:24.771Z",
+  "generatedAt": "2026-12-31T16:57:46.375Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -7,14 +7,14 @@
         "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-31T13:31:21Z"
+        "pushed_at": "2026-12-31T16:56:48Z"
       },
-      "latestTag": "v1.3.0",
-      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.3.0/unreal-ai-toolkit-v1.3.0.zip",
-      "zipSize": 243142,
-      "publishedAt": "2026-12-31T13:31:22Z",
+      "latestTag": "v1.4.0",
+      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.4.0/unreal-ai-toolkit-v1.4.0.zip",
+      "zipSize": 269724,
+      "publishedAt": "2026-12-31T16:56:49Z",
       "totalDownloads": 16,
-      "releaseCount": 7,
+      "releaseCount": 8,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -49,6 +49,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.4.0",
+          "name": "Unreal AI Toolkit v1.4.0",
+          "published_at": "2026-12-31T16:56:49Z",
+          "html_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.4.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Film two versions of a map with exactly the same camera move: the new `DDFrame` camera for Unreal 227 takes one picture per step, with a staged runner, extra lights and sightline checks in the game (guide: `docs\\FRAME-TAKES.md`).\n- Search a folder of old maps: `tools\\xray\\xray_screen.py` draws a floor plan of every map, marks the player starts and sniper rifles, and spots identical files.\n- Can you hit that spot from up there? `tools\\xray\\xray_sightline.py` checks two lines of sight against the walls of a map and can turn the result into a 3D film scene (guide: `docs\\SIGHTLINES.md`).\n- Finish a film in 4K without touching the sound: `tools\\remaster.py` swaps in the new picture and keeps audio, chapters and subtitles.\n- Good to know: lifts, doors and players are not part of the sightline check, so confirm important spots in the game.\n\n### Download\n\n`unreal-ai-toolkit-v1.4.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UnrealAI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal or Unreal Gold (OldUnreal patch 227 recommended).\n\n<details><summary>Files changed since v1.3.0</summary>\n\n```\n README.md                              |   3 +\n docs/FRAME-TAKES.md                    |  65 +++++++\n docs/SIGHTLINES.md                     |  83 +++++",
+          "assets": [
+            {
+              "name": "unreal-ai-toolkit-v1.4.0.zip",
+              "browser_download_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.4.0/unreal-ai-toolkit-v1.4.0.zip",
+              "size": 269724,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.3.0",
           "name": "Unreal AI Toolkit v1.3.0",
@@ -169,14 +185,14 @@
         "stargazers_count": 5,
         "forks_count": 1,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-31T13:31:24Z"
+        "pushed_at": "2026-12-31T16:56:42Z"
       },
-      "latestTag": "v1.18.0",
-      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.18.0/ut99-ai-toolkit-v1.18.0.zip",
-      "zipSize": 3787835,
-      "publishedAt": "2026-12-31T13:31:25Z",
-      "totalDownloads": 67,
-      "releaseCount": 21,
+      "latestTag": "v1.19.0",
+      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.19.0/ut99-ai-toolkit-v1.19.0.zip",
+      "zipSize": 3806272,
+      "publishedAt": "2026-12-31T16:56:42Z",
+      "totalDownloads": 69,
+      "releaseCount": 22,
       "taskSkillCount": 6,
       "hasStartSkill": true,
       "skillsSummary": "6 task skills + /start",
@@ -233,6 +249,22 @@
       ],
       "releases": [
         {
+          "tag_name": "v1.19.0",
+          "name": "UT99 AI Toolkit v1.19.0",
+          "published_at": "2026-12-31T16:56:42Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.19.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Search a folder of old maps: `tools\\xray\\xray_screen.py` draws a floor plan of every map, marks the player starts and sniper rifles, and spots identical files.\n- Can you hit that spot from up there? `tools\\xray\\xray_sightline.py` checks two lines of sight against the walls of a map and can turn the result into a 3D film scene (guide: `docs\\SIGHTLINES.md`).\n- Finish a film in 4K without touching the sound: `tools\\remaster.py` swaps in the new picture and keeps audio, chapters and subtitles.\n- Good to know: lifts, doors and players are not part of the sightline check, so confirm important spots in the game.\n\n### Download\n\n`ut99-ai-toolkit-v1.19.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.18.0</summary>\n\n```\n README.md                    |   1 +\n docs/SIGHTLINES.md           |  83 +++++++++++\n docs/XRAY.md                 |   3 +\n tests/test_sightlines.py     | 137 ++++++++++++++++++\n tools/remaster.py            | 147 +++++++++++++++++++\n tools/xray/xray_screen.py    | 161 +++++++++++++++++++++\n tools/xray/xray_sightline.py | 494 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.19.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.19.0/ut99-ai-toolkit-v1.19.0.zip",
+              "size": 3806272,
+              "download_count": 0
+            }
+          ]
+        },
+        {
           "tag_name": "v1.18.0",
           "name": "UT99 AI Toolkit v1.18.0",
           "published_at": "2026-12-31T13:31:25Z",
@@ -244,7 +276,7 @@
               "name": "ut99-ai-toolkit-v1.18.0.zip",
               "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.18.0/ut99-ai-toolkit-v1.18.0.zip",
               "size": 3787835,
-              "download_count": 0
+              "download_count": 2
             }
           ]
         },
@@ -582,7 +614,7 @@
       "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.4.2/ut2003-ai-toolkit-v1.4.2.zip",
       "zipSize": 225068,
       "publishedAt": "2026-12-31T13:31:38Z",
-      "totalDownloads": 17,
+      "totalDownloads": 18,
       "releaseCount": 10,
       "taskSkillCount": 3,
       "hasStartSkill": true,
@@ -630,7 +662,7 @@
               "name": "ut2003-ai-toolkit-v1.4.2.zip",
               "browser_download_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.4.2/ut2003-ai-toolkit-v1.4.2.zip",
               "size": 225068,
-              "download_count": 0
+              "download_count": 1
             }
           ]
         },
@@ -792,7 +824,7 @@
       "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.5.2/ut2004-ai-toolkit-v1.5.2.zip",
       "zipSize": 229443,
       "publishedAt": "2026-12-31T13:31:48Z",
-      "totalDownloads": 21,
+      "totalDownloads": 22,
       "releaseCount": 11,
       "taskSkillCount": 3,
       "hasStartSkill": true,
@@ -840,7 +872,7 @@
               "name": "ut2004-ai-toolkit-v1.5.2.zip",
               "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.5.2/ut2004-ai-toolkit-v1.5.2.zip",
               "size": 229443,
-              "download_count": 0
+              "download_count": 1
             }
           ]
         },
@@ -1018,7 +1050,7 @@
       "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.3.2/ut3-ai-toolkit-v1.3.2.zip",
       "zipSize": 278543,
       "publishedAt": "2026-12-31T13:31:33Z",
-      "totalDownloads": 13,
+      "totalDownloads": 14,
       "releaseCount": 8,
       "taskSkillCount": 4,
       "hasStartSkill": true,
@@ -1073,7 +1105,7 @@
               "name": "ut3-ai-toolkit-v1.3.2.zip",
               "browser_download_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.3.2/ut3-ai-toolkit-v1.3.2.zip",
               "size": 278543,
-              "download_count": 0
+              "download_count": 1
             }
           ]
         },
