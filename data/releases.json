@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T07:24:03.736Z",
+  "generatedAt": "2026-12-31T13:32:24.771Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -7,14 +7,14 @@
         "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-29T23:59:30Z"
+        "pushed_at": "2026-12-31T13:31:21Z"
       },
-      "latestTag": "v1.2.1",
-      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.2.1/unreal-ai-toolkit-v1.2.1.zip",
-      "zipSize": 227166,
-      "publishedAt": "2026-12-29T23:59:30Z",
+      "latestTag": "v1.3.0",
+      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.3.0/unreal-ai-toolkit-v1.3.0.zip",
+      "zipSize": 243142,
+      "publishedAt": "2026-12-31T13:31:22Z",
       "totalDownloads": 16,
-      "releaseCount": 6,
+      "releaseCount": 7,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -49,6 +49,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.3.0",
+          "name": "Unreal AI Toolkit v1.3.0",
+          "published_at": "2026-12-31T13:31:22Z",
+          "html_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.3.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- X-ray: blueprint outlines and glowing paths\n- Find out where an old screenshot of a map was taken\n\n### Download\n\n`unreal-ai-toolkit-v1.3.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UnrealAI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal or Unreal Gold (OldUnreal patch 227 recommended).\n\n<details><summary>Files changed since v1.2.1</summary>\n\n```\n README.md                 |   2 +\n docs/FINISH-A-FILM.md     |  13 ++-\n docs/XRAY.md              |  65 +++++++++++\n tests/test_xray.py        |  32 ++++++\n tests/test_xray_spot.py   | 136 +++++++++++++++++++++++\n tools/xray/xray_marks.py  | 100 +++++++++++++++++\n tools/xray/xray_render.py |   9 +-\n tools/xray/xray_spot.py   | 393 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n 8 files changed, 747 insertions(+), 3 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "unreal-ai-toolkit-v1.3.0.zip",
+              "browser_download_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.3.0/unreal-ai-toolkit-v1.3.0.zip",
+              "size": 243142,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.2.1",
           "name": "Unreal AI Toolkit v1.2.1",
@@ -153,14 +169,14 @@
         "stargazers_count": 5,
         "forks_count": 1,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-30T17:16:17Z"
+        "pushed_at": "2026-12-31T13:31:24Z"
       },
-      "latestTag": "v1.17.0",
-      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.17.0/ut99-ai-toolkit-v1.17.0.zip",
-      "zipSize": 3771582,
-      "publishedAt": "2026-12-30T17:16:17Z",
+      "latestTag": "v1.18.0",
+      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.18.0/ut99-ai-toolkit-v1.18.0.zip",
+      "zipSize": 3787835,
+      "publishedAt": "2026-12-31T13:31:25Z",
       "totalDownloads": 67,
-      "releaseCount": 20,
+      "releaseCount": 21,
       "taskSkillCount": 6,
       "hasStartSkill": true,
       "skillsSummary": "6 task skills + /start",
@@ -216,6 +232,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.18.0",
+          "name": "UT99 AI Toolkit v1.18.0",
+          "published_at": "2026-12-31T13:31:25Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.18.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Film the view of an old screenshot again, and write in the game's own menu letters\n\n### Download\n\n`ut99-ai-toolkit-v1.18.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.17.0</summary>\n\n```\n .claude/skills/mapgen/SKILL.md |   1 +\n README.md                      |   2 +\n docs/BLENDER.md                |   1 +\n docs/FINISH-A-FILM.md          |  13 +-\n docs/GAME-SOUND.md             |   5 +\n docs/STAGE.md                  |   8 +-\n docs/XRAY.md                   |  30 +++++\n tests/test_stage.py            |   3 +\n tests/test_ut_font.py          |  67 +++++++++++\n tests/test_xray_spot.py        | 136 +++++++++++++++++++++\n tools/blender/ut_font.py       | 113 ++++++++++++++++++\n tools/mapgen/stage.py          |   8 +-\n tools/xray/xray_spot.py        | 393 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n 13 files changed, 775 insertions(+), 5 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.18.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.18.0/ut99-ai-toolkit-v1.18.0.zip",
+              "size": 3787835,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.17.0",
           "name": "UT99 AI Toolkit v1.17.0",
@@ -544,14 +576,14 @@
         "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-29T23:59:23Z"
+        "pushed_at": "2026-12-31T13:31:37Z"
       },
-      "latestTag": "v1.4.1",
-      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.4.1/ut2003-ai-toolkit-v1.4.1.zip",
-      "zipSize": 224634,
-      "publishedAt": "2026-12-29T23:59:23Z",
+      "latestTag": "v1.4.2",
+      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.4.2/ut2003-ai-toolkit-v1.4.2.zip",
+      "zipSize": 225068,
+      "publishedAt": "2026-12-31T13:31:38Z",
       "totalDownloads": 17,
-      "releaseCount": 9,
+      "releaseCount": 10,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -586,6 +618,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.4.2",
+          "name": "UT2003 AI Toolkit v1.4.2",
+          "published_at": "2026-12-31T13:31:38Z",
+          "html_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.4.2",
+          "prerelease": false,
+          "body": "### What's new\n\n- Film guide: count the pictures of every piece before joining them\n\n### Download\n\n`ut2003-ai-toolkit-v1.4.2.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2003AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2003 (patch 2225 recommended).\n\n<details><summary>Files changed since v1.4.1</summary>\n\n```\n docs/FINISH-A-FILM.md | 13 ++++++++++++-\n 1 file changed, 12 insertions(+), 1 deletion(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut2003-ai-toolkit-v1.4.2.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.4.2/ut2003-ai-toolkit-v1.4.2.zip",
+              "size": 225068,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.4.1",
           "name": "UT2003 AI Toolkit v1.4.1",
@@ -738,14 +786,14 @@
         "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-29T23:59:25Z"
+        "pushed_at": "2026-12-31T13:31:47Z"
       },
-      "latestTag": "v1.5.1",
-      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.5.1/ut2004-ai-toolkit-v1.5.1.zip",
-      "zipSize": 229009,
-      "publishedAt": "2026-12-29T23:59:26Z",
+      "latestTag": "v1.5.2",
+      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.5.2/ut2004-ai-toolkit-v1.5.2.zip",
+      "zipSize": 229443,
+      "publishedAt": "2026-12-31T13:31:48Z",
       "totalDownloads": 21,
-      "releaseCount": 10,
+      "releaseCount": 11,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -780,6 +828,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.5.2",
+          "name": "UT2004 AI Toolkit v1.5.2",
+          "published_at": "2026-12-31T13:31:48Z",
+          "html_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.5.2",
+          "prerelease": false,
+          "body": "### What's new\n\n- Film guide: count the pictures of every piece before joining them\n\n### Download\n\n`ut2004-ai-toolkit-v1.5.2.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2004AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2004 (the OldUnreal patch is recommended).\n\n<details><summary>Files changed since v1.5.1</summary>\n\n```\n docs/FINISH-A-FILM.md | 13 ++++++++++++-\n 1 file changed, 12 insertions(+), 1 deletion(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut2004-ai-toolkit-v1.5.2.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.5.2/ut2004-ai-toolkit-v1.5.2.zip",
+              "size": 229443,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.5.1",
           "name": "UT2004 AI Toolkit v1.5.1",
@@ -948,14 +1012,14 @@
         "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-29T23:59:29Z"
+        "pushed_at": "2026-12-31T13:31:32Z"
       },
-      "latestTag": "v1.3.1",
-      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.3.1/ut3-ai-toolkit-v1.3.1.zip",
-      "zipSize": 278109,
-      "publishedAt": "2026-12-29T23:59:29Z",
+      "latestTag": "v1.3.2",
+      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.3.2/ut3-ai-toolkit-v1.3.2.zip",
+      "zipSize": 278543,
+      "publishedAt": "2026-12-31T13:31:33Z",
       "totalDownloads": 13,
-      "releaseCount": 7,
+      "releaseCount": 8,
       "taskSkillCount": 4,
       "hasStartSkill": true,
       "skillsSummary": "4 task skills + /start",
@@ -997,6 +1061,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.3.2",
+          "name": "UT3 AI Toolkit v1.3.2",
+          "published_at": "2026-12-31T13:31:33Z",
+          "html_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.3.2",
+          "prerelease": false,
+          "body": "### What's new\n\n- Film guide: count the pictures of every piece before joining them\n\n### Download\n\n`ut3-ai-toolkit-v1.3.2.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT3AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 3 (patch 2.1 recommended).\n\n<details><summary>Files changed since v1.3.1</summary>\n\n```\n docs/FINISH-A-FILM.md | 13 ++++++++++++-\n 1 file changed, 12 insertions(+), 1 deletion(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut3-ai-toolkit-v1.3.2.zip",
+              "browser_download_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.3.2/ut3-ai-toolkit-v1.3.2.zip",
+              "size": 278543,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.3.1",
           "name": "UT3 AI Toolkit v1.3.1",
