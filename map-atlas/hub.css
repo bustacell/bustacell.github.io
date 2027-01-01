@@ -1,6 +1,8 @@
 /* Map Atlas Hub — 6-Era Entry Point (Unreal · UT99 · UT2003 · UT2004 · UT3 · UT4) */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; color-scheme: dark; }
+html { color-scheme: dark; }
+/* Set by hub.js after loading: a smooth jump to #search would race the previews growing above it */
+html.is-ready { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bg);
@@ -578,13 +580,84 @@ a.portal-badge:hover {
   color: var(--text);
   cursor: pointer;
 }
-.uni-results {
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#search, #remakes { scroll-margin-top: 64px; }
+.uni-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.uni-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.uni-filter select {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 14px;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.uni-filter select:hover { border-color: var(--cyan); }
+.uni-filter select.is-set { border-color: var(--gold); }
+.uni-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
   margin-top: 16px;
+}
+.uni-status { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.uni-status a { color: var(--cyan-2); text-decoration: underline; text-underline-offset: 2px; }
+.uni-lab { padding: 6px 0; font-size: 14px; font-weight: 600; color: var(--gold-2); }
+.uni-lab:hover { text-decoration: underline; text-underline-offset: 3px; }
+.uni-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--red) 55%, transparent);
+  background: color-mix(in srgb, var(--red) 10%, var(--surface));
+  font-size: 14px;
+}
+.uni-error[hidden], .uni-more[hidden], #uniReset[hidden] { display: none; }
+.uni-more { margin-top: 16px; }
+.uni-results:empty { display: none; }
+.uni-results {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
+.uni-results > li { min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 68px; }
 .uni-card {
+  height: 100%;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -621,6 +694,24 @@ a.portal-badge:hover {
 .uni-sub { font-family: var(--mono); font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* CLASSIC REMAKES COMPARISON */
+.lab-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: 18px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(244, 183, 64, 0.13), rgba(46, 230, 138, 0.08)), var(--surface);
+  border: 1px solid rgba(244, 183, 64, 0.36);
+  transition: border-color 0.18s ease;
+}
+.lab-callout:hover { border-color: var(--gold); }
+.lab-callout-text { flex: 1 1 260px; font-size: 14px; color: var(--muted); }
+.lab-callout-text strong { display: block; font-family: var(--display); font-size: 19px; color: var(--text); }
+.remake-compare { padding: 4px 0; font-size: 13px; font-weight: 600; color: var(--gold-2); white-space: nowrap; }
+.remake-compare:hover { text-decoration: underline; text-underline-offset: 3px; }
 .remake-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -651,6 +742,8 @@ a.portal-badge:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
   padding: 12px 16px;
   background: rgba(6, 10, 18, 0.9);
   border-bottom: 1px solid var(--line);
@@ -735,4 +828,8 @@ a.portal-badge:hover {
   .section-head { flex-direction: column; align-items: flex-start; gap: 10px; }
   .remake-pair { grid-template-columns: 1fr; }
   .remake-half:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 480px) {
+  .uni-filter { flex: 1 1 100%; justify-content: space-between; }
+  .uni-filter select { flex: 0 1 230px; min-width: 0; min-height: 44px; }
 }

@@ -643,6 +643,36 @@ async function main() {
     }
     console.log(`[3D CAD Deep Links] Verified all ${inspect3dLinks.length}/6 hubs open 3D View & scroll to viewer`);
 
+    // Share a filtered search, expand all hits and restore both the filters and result count via Back.
+    await send('Page.navigate', { url: baseUrl + '/map-atlas/?q=Redeemer&game=ut99&mode=CTF#search' });
+    await new Promise(resolve => setTimeout(resolve, 420));
+    const searchCheck = await evalJs(`(async () => {
+      const byId = id => document.getElementById(id);
+      const results = () => document.querySelectorAll('#uniResults .uni-card');
+      const until = async predicate => {
+        const deadline = performance.now() + 10000;
+        while (!predicate() && performance.now() < deadline) await new Promise(resolve => setTimeout(resolve, 50));
+        return !!predicate();
+      };
+      if (!await until(() => results().length)) return { error: 'No initial results' };
+      const filtered = () => byId('uniGame').value === 'ut99' && byId('uniMode').value === 'CTF'
+        && byId('uniSearch').value === 'Redeemer' && results().length > 0
+        && [...results()].every(a => a.href.includes('/ut99/#map=ctf-'));
+      const shared = filtered();
+      byId('uniReset').click();
+      byId('uniMore').click();
+      const all = results().length === 101 && new URL(location.href).searchParams.get('all') === '1';
+      history.back();
+      const limited = await until(() => results().length === 12);
+      history.back();
+      const restored = await until(filtered);
+      history.forward();
+      const forward = await until(() => results().length === 12 && !byId('uniGame').value && !byId('uniMode').value);
+      return { shared, all, limited, restored, forward };
+    })()`);
+    console.log('[Atlas search]', searchCheck);
+    if (!Object.values(searchCheck).every(v => v === true)) failures.push('[Atlas search] ' + JSON.stringify(searchCheck));
+
     // 4a-4. Verify transparent PNG export controls exist across all 6 Map Atlases
     for (const era of ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4']) {
       await send('Page.navigate', { url: `${baseUrl}/map-atlas/${era}/` });

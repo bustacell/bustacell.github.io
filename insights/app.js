@@ -51,6 +51,10 @@
 
   const AUDIT_TARGETS = [
     { name: 'Gateway Home',          path: '/',                  url: '../',                  expectTracked: true },
+    { name: 'Unreal Discoveries',    path: '/discover/',         url: '../discover/',         expectTracked: true },
+    { name: 'What’s new',            path: '/whats-new/',        url: '../whats-new/',        expectTracked: true },
+    { name: 'Comparison Lab',        path: '/map-atlas/compare/',url: '../map-atlas/compare/',expectTracked: true },
+    { name: 'CTF-Gnomon',            path: '/gnomon/',           url: '../gnomon/',           expectTracked: true },
     { name: 'Unreal Era Hub',        path: '/unreal/',           url: '../unreal/',           expectTracked: true },
     { name: 'UT99 Era Hub',          path: '/ut99/',             url: '../ut99/',             expectTracked: true },
     { name: 'UT2003 Era Hub',        path: '/ut2003/',           url: '../ut2003/',           expectTracked: true },

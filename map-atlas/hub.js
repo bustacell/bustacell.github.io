@@ -111,385 +111,423 @@
     requestAnimationFrame(tick);
   }
 
-  async function init() {
-    resizeHero();
-    window.addEventListener("resize", resizeHero);
-    new IntersectionObserver((e) => (heroVisible = e[0].isIntersecting), { threshold: 0.02 }).observe($(".hero"));
+  const GAMES = {
+    unreal: { era: "Unreal", scan: "UNREAL", col: "#7fe3c8", badge: "eu1", card: "is-unreal", kpi: "U1", third: "Monsters", long: "Unreal (1998)", thumbs: ["nyleve", "thesunspire", "dmdeck16"] },
+    ut99: { era: "UT99", scan: "UT99", col: "#f4b740", badge: "e99", card: "", kpi: "99", third: "Things", long: "UT99", thumbs: ["ctf-face", "dm-deck16-2", "dm-morpheus"] },
+    ut2003: { era: "UT2003", scan: "UT2003", col: "#b57dff", badge: "e03", card: "is-ut2k3", kpi: "03", third: "Things", long: "UT2003", thumbs: ["dm-asbestos", "ctf-face3", "br-anubis"] },
+    ut2004: { era: "UT2004", scan: "UT2004", col: "#38b6ff", badge: "e04", card: "is-ut2k4", kpi: "04", third: "Vehicles", long: "UT2004", thumbs: ["ons-torlan", "dm-rankin", "ctf-faceclassic"] },
+    ut3: { era: "UT3", scan: "UT3", col: "#ff7b29", badge: "e3", card: "is-ut3", kpi: "3", third: "Vehicles", long: "UT3", thumbs: ["dm-deck", "war-torlan", "ctf-coret"] },
+    ut4: { era: "UT4", scan: "UT4", col: "#2ee68a", badge: "e4", card: "is-ut4", kpi: "4", third: "Things", long: "UT4", thumbs: ["dm-outpost23", "ctf-face", "dm-chill"] },
+  };
+  const KEYS = Object.keys(GAMES);
 
-    const [catU1, cat99, cat03, cat04, cat3, cat4] = await Promise.all([
-      fetch("unreal/data/catalog.json").then((r) => r.json()),
-      fetch("ut99/data/catalog.json").then((r) => r.json()),
-      fetch("ut2003/data/catalog.json").then((r) => r.json()),
-      fetch("ut2004/data/catalog.json").then((r) => r.json()),
-      fetch("ut3/data/catalog.json").then((r) => r.json()),
-      fetch("ut4/data/catalog.json").then((r) => r.json()),
-    ]);
+  // Scanner order and Classics: "game:map id"
+  const SCAN_ORDER = [
+    "ut3:dm-deck",
+    "unreal:nyleve",
+    "ut99:ctf-face",
+    "ut2003:dm-asbestos",
+    "ut2004:ons-torlan",
+    "ut4:dm-outpost23",
+    "ut3:war-torlan",
+    "unreal:thesunspire",
+    "ut99:dm-deck16-2",
+    "ut2003:br-anubis",
+    "ut2004:dm-rankin",
+    "ut3:ctf-coret",
+    "ut4:ctf-face",
+    "unreal:dmdeck16",
+    "ut2003:ctf-face3",
+    "ut99:dm-morpheus",
+    "ut2004:as-convoy",
+    "ut3:vctf-suspense",
+    "ut4:fr-fort",
+  ];
 
-    const byU1 = new Map(catU1.maps.map((m) => [m.id, m]));
-    const by99 = new Map(cat99.maps.map((m) => [m.id, m]));
-    const by03 = new Map(cat03.maps.map((m) => [m.id, m]));
-    const by04 = new Map(cat04.maps.map((m) => [m.id, m]));
-    const by3 = new Map(cat3.maps.map((m) => [m.id, m]));
-    const by4 = new Map(cat4.maps.map((m) => [m.id, m]));
+  const MULTI_ERA = [
+    {
+      label: "Facing Worlds · Five Generations",
+      tag: "UE1 (1999) → UE2 (2002) → UE2 (2004) → UE3 (2007) → UE4",
+      cls: "is-penta",
+      items: [
+        "ut99:ctf-face",
+        "ut2003:ctf-face3",
+        "ut2004:ctf-faceclassic",
+        "ut3:ctf-facingworlds",
+        "ut4:ctf-face",
+      ],
+    },
+    {
+      label: "Deck 16 · Five Generations (1998 → UT99 → UT2004 → UT3 → UT4)",
+      tag: "UE1 (1998) → UE1 (1999) → UE2 (2004) → UE3 (2007) → UE4",
+      cls: "is-penta",
+      items: [
+        "unreal:dmdeck16",
+        "ut99:dm-deck16-2",
+        "ut2004:dm-deck17",
+        "ut3:dm-deck",
+        "ut4:dm-decktest",
+      ],
+    },
+    {
+      label: "Curse · Four Generations (1998 → Curse][ → Curse3 → Curse4)",
+      tag: "UE1 (1998) → UE1 (1999) → UE2 (2002) → UE2 (2004)",
+      cls: "is-quad",
+      items: [
+        "unreal:dmcurse",
+        "ut99:dm-curse-2",
+        "ut2003:dm-curse3",
+        "ut2004:dm-curse4",
+      ],
+    },
+    {
+      label: "Morbias · Three Generations (1998 → Morbias][ → UT3)",
+      tag: "UE1 (1998) → UE1 (1999) → UE3 (2007)",
+      cls: "is-trio",
+      items: [
+        "unreal:dmmorbias",
+        "ut99:dm-morbias-2",
+        "ut3:dm-morbias",
+      ],
+    },
+  ];
 
-    // Populate scanner cycling all 6 eras: Unreal (Mint), UT99 (Gold), UT2003 (Violet), UT2004 (Blue), UT3 (Ember) & UT4 (Emerald)
-    const scanOrder = [
-      [by3.get("dm-deck"), "UT3", "#ff7b29"],
-      [byU1.get("nyleve"), "UNREAL", "#7fe3c8"],
-      [by99.get("ctf-face"), "UT99", "#f4b740"],
-      [by03.get("dm-asbestos"), "UT2003", "#b57dff"],
-      [by04.get("ons-torlan"), "UT2004", "#38b6ff"],
-      [by4.get("dm-outpost23"), "UT4", "#2ee68a"],
-      [by3.get("war-torlan"), "UT3", "#ff7b29"],
-      [byU1.get("thesunspire"), "UNREAL", "#7fe3c8"],
-      [by99.get("dm-deck16-2"), "UT99", "#f4b740"],
-      [by03.get("br-anubis"), "UT2003", "#b57dff"],
-      [by04.get("dm-rankin"), "UT2004", "#38b6ff"],
-      [by3.get("ctf-coret"), "UT3", "#ff7b29"],
-      [by4.get("ctf-face"), "UT4", "#2ee68a"],
-      [byU1.get("dmdeck16"), "UNREAL", "#7fe3c8"],
-      [by03.get("ctf-face3"), "UT2003", "#b57dff"],
-      [by99.get("dm-morpheus"), "UT99", "#f4b740"],
-      [by04.get("as-convoy"), "UT2004", "#38b6ff"],
-      [by3.get("vctf-suspense"), "UT3", "#ff7b29"],
-      [by4.get("fr-fort"), "UT4", "#2ee68a"],
-    ];
-    for (const [map, era, col] of scanOrder) {
-      if (map) scannerMaps.push({ map, era, col });
-    }
+  const PAIRS = [
+    { label: "Torlan", tag: "UE2 Onslaught (2004) → UE3 Warfare (2007)", items: [
+      "ut2004:ons-torlan",
+      "ut3:war-torlan",
+    ]},
+    { label: "Coret Facility", tag: "UE1 (1999) → UE3 (2007)", items: [
+      "ut99:ctf-coret",
+      "ut3:ctf-coret",
+    ]},
+    { label: "Turbine", tag: "UE1 (1999) → UE3 (2007)", items: [
+      "ut99:dm-turbine",
+      "ut3:dm-turbine",
+    ]},
+    { label: "Lava Giant", tag: "UE1 (1999) → UE2 (2002)", items: [
+      "ut99:ctf-lavagiant",
+      "ut2003:ctf-de-lavagiant2",
+    ]},
+    { label: "Pistola Battle Grounds", tag: "UE2 (2004) → UE4", items: [
+      "ut2004:ctf-bp2-pistola",
+      "ut4:ctf-pistola",
+    ]},
+    { label: "Morpheus", tag: "UE1 (1999) → UE2 (2004)", items: [
+      "ut99:dm-morpheus",
+      "ut2004:dm-morpheus3",
+    ]},
+  ];
 
-    // Combined KPIs across all 6 live eras
-    const cats = [catU1, cat99, cat03, cat04, cat3, cat4];
-    $("#combMaps").textContent = fmtInt(cats.reduce((a, c) => a + (c.totals.maps || 0), 0));
-    $("#combSvgs").textContent = fmtInt(cats.reduce((a, c) => a + (c.totals.svgs || 0), 0));
-    $("#combThings").textContent = fmtInt(cats.reduce((a, c) => a + (c.totals.things || 0), 0));
-    $("#combLinks").textContent = fmtInt(cats.reduce((a, c) => a + (c.totals.navLinks || 0), 0));
+  // ---------- Catalogs: each game loads on its own, one broken file never takes the page down
+  const catalogs = {};
+  const mapsById = {};
 
-    // Unreal (1998) Portal KPIs & preview thumbs
-    $("#kpiU1Maps").textContent = fmtInt(catU1.totals.maps);
-    $("#kpiU1Svgs").textContent = fmtInt(catU1.totals.svgs);
-    $("#kpiU1Monsters").textContent = fmtInt(catU1.totals.monsters);
-    $("#kpiU1Links").textContent = fmtInt(catU1.totals.navLinks);
-    $("#thumbsU1").innerHTML = ["nyleve", "thesunspire", "dmdeck16"]
-      .map((id) => byU1.get(id))
-      .filter(Boolean)
-      .map(
-        (m) => `
-        <a class="pthumb" href="unreal/#map=${m.id}" title="Inspect ${esc(m.name)} in Unreal (1998) Map Atlas">
-          ${buildThumbSvg(m, "#7fe3c8")}
-          <span>${esc(m.name)}</span>
-        </a>`
-      )
-      .join("");
+  async function loadGame(key) {
+    const r = await fetch(`${key}/data/catalog.json`, { signal: AbortSignal.timeout?.(30000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const cat = await r.json();
+    if (!Array.isArray(cat?.maps)) throw new Error("no map list");
+    catalogs[key] = cat;
+    mapsById[key] = new Map(cat.maps.map((m) => [m.id, m]));
+  }
 
-    // UT99 Portal KPIs & preview thumbs
-    $("#kpi99Maps").textContent = fmtInt(cat99.totals.maps);
-    $("#kpi99Svgs").textContent = fmtInt(cat99.totals.svgs);
-    $("#kpi99Things").textContent = fmtInt(cat99.totals.things);
-    $("#kpi99Links").textContent = fmtInt(cat99.totals.navLinks);
-    $("#thumbs99").innerHTML = ["ctf-face", "dm-deck16-2", "dm-morpheus"]
-      .map((id) => by99.get(id))
-      .filter(Boolean)
-      .map(
-        (m) => `
-        <a class="pthumb" href="ut99/#map=${m.id}" title="Inspect ${esc(m.name)} in UT99 Map Atlas">
-          ${buildThumbSvg(m, "#f4b740")}
-          <span>${esc(m.name)}</span>
-        </a>`
-      )
-      .join("");
+  const lookup = (ref) => {
+    const [key, id] = ref.split(":");
+    const m = mapsById[key]?.get(id);
+    return m && { m, key, ref, g: GAMES[key], href: `${key}/#map=${id}` };
+  };
 
-    // UT2003 Portal KPIs & preview thumbs
-    $("#kpi03Maps").textContent = fmtInt(cat03.totals.maps);
-    $("#kpi03Svgs").textContent = fmtInt(cat03.totals.svgs);
-    $("#kpi03Things").textContent = fmtInt(cat03.totals.things);
-    $("#kpi03Links").textContent = fmtInt(cat03.totals.navLinks);
-    $("#thumbs03").innerHTML = ["dm-asbestos", "ctf-face3", "br-anubis"]
-      .map((id) => by03.get(id))
-      .filter(Boolean)
-      .map(
-        (m) => `
-        <a class="pthumb" href="ut2003/#map=${m.id}" title="Inspect ${esc(m.name)} in UT2003 Map Atlas">
-          ${buildThumbSvg(m, "#b57dff")}
-          <span>${esc(m.name)}</span>
-        </a>`
-      )
-      .join("");
-
-    // UT2004 Portal KPIs & preview thumbs
-    $("#kpi04Maps").textContent = fmtInt(cat04.totals.maps);
-    $("#kpi04Svgs").textContent = fmtInt(cat04.totals.svgs);
-    $("#kpi04Vehicles").textContent = fmtInt(cat04.totals.vehicles);
-    $("#kpi04Links").textContent = fmtInt(cat04.totals.navLinks);
-    $("#thumbs04").innerHTML = ["ons-torlan", "dm-rankin", "ctf-faceclassic"]
-      .map((id) => by04.get(id))
-      .filter(Boolean)
-      .map(
-        (m) => `
-        <a class="pthumb" href="ut2004/#map=${m.id}" title="Inspect ${esc(m.name)} in UT2004 Map Atlas">
-          ${buildThumbSvg(m, "#38b6ff")}
-          <span>${esc(m.name)}</span>
-        </a>`
-      )
-      .join("");
-
-    // UT3 Portal KPIs & preview thumbs
-    $("#kpi3Maps").textContent = fmtInt(cat3.totals.maps);
-    $("#kpi3Svgs").textContent = fmtInt(cat3.totals.svgs);
-    $("#kpi3Vehicles").textContent = fmtInt(cat3.totals.vehicles);
-    $("#kpi3Links").textContent = fmtInt(cat3.totals.navLinks);
-    $("#thumbs3").innerHTML = ["dm-deck", "war-torlan", "ctf-coret"]
-      .map((id) => by3.get(id))
-      .filter(Boolean)
-      .map(
-        (m) => `
-        <a class="pthumb" href="ut3/#map=${m.id}" title="Inspect ${esc(m.name)} in UT3 Map Atlas">
-          ${buildThumbSvg(m, "#ff7b29")}
-          <span>${esc(m.name)}</span>
-        </a>`
-      )
-      .join("");
-
-    // UT4 Portal KPIs & preview thumbs
-    $("#kpi4Maps").textContent = fmtInt(cat4.totals.maps);
-    $("#kpi4Svgs").textContent = fmtInt(cat4.totals.svgs);
-    $("#kpi4Things").textContent = fmtInt(cat4.totals.things);
-    $("#kpi4Links").textContent = fmtInt(cat4.totals.navLinks);
-    $("#thumbs4").innerHTML = ["dm-outpost23", "ctf-face", "dm-chill"]
-      .map((id) => by4.get(id))
-      .filter(Boolean)
-      .map(
-        (m) => `
-        <a class="pthumb" href="ut4/#map=${m.id}" title="Inspect ${esc(m.name)} in UT4 Map Atlas">
-          ${buildThumbSvg(m, "#2ee68a")}
-          <span>${esc(m.name)}</span>
-        </a>`
-      )
-      .join("");
-
-    // Classic Remakes — 5-Era Facing Worlds & Deck 16, 4-Era Curse, 3-Era Morbias + Cross-Era Pairs
-    const renderHalf = (m, era, href, col, badgeCls) => `
-      <a class="remake-half" href="${href}">
-        <div class="remake-svg">${buildThumbSvg(m, col)}</div>
-        <div class="remake-name-row">
-          <span class="remake-map">${esc(m.name)}</span>
-          <span class="uni-era ${badgeCls}">${era}</span>
-        </div>
-        <div class="remake-metrics">
-          <span>${fmtInt(m.areaM2)} m²</span>
-          <span>ΔZ ${uuToM(m.dims[2], era)} m</span>
-          <span>${m.levels}L</span>
-        </div>
-      </a>`;
-
-    const multiEra = [
-      {
-        label: "Facing Worlds · Five Generations",
-        tag: "UE1 (1999) → UE2 (2002) → UE2 (2004) → UE3 (2007) → UE4",
-        cls: "is-penta",
-        items: [
-          { m: by99.get("ctf-face"), era: "UT99", href: "ut99/#map=ctf-face", col: "#f4b740", cls: "e99" },
-          { m: by03.get("ctf-face3"), era: "UT2003", href: "ut2003/#map=ctf-face3", col: "#b57dff", cls: "e03" },
-          { m: by04.get("ctf-faceclassic"), era: "UT2004", href: "ut2004/#map=ctf-faceclassic", col: "#38b6ff", cls: "e04" },
-          { m: by3.get("ctf-facingworlds"), era: "UT3", href: "ut3/#map=ctf-facingworlds", col: "#ff7b29", cls: "e3" },
-          { m: by4.get("ctf-face"), era: "UT4", href: "ut4/#map=ctf-face", col: "#2ee68a", cls: "e4" },
-        ],
-      },
-      {
-        label: "Deck 16 · Five Generations (1998 → UT99 → UT2004 → UT3 → UT4)",
-        tag: "UE1 (1998) → UE1 (1999) → UE2 (2004) → UE3 (2007) → UE4",
-        cls: "is-penta",
-        items: [
-          { m: byU1.get("dmdeck16"), era: "Unreal", href: "unreal/#map=dmdeck16", col: "#7fe3c8", cls: "eu1" },
-          { m: by99.get("dm-deck16-2"), era: "UT99", href: "ut99/#map=dm-deck16-2", col: "#f4b740", cls: "e99" },
-          { m: by04.get("dm-deck17"), era: "UT2004", href: "ut2004/#map=dm-deck17", col: "#38b6ff", cls: "e04" },
-          { m: by3.get("dm-deck"), era: "UT3", href: "ut3/#map=dm-deck", col: "#ff7b29", cls: "e3" },
-          { m: by4.get("dm-decktest"), era: "UT4", href: "ut4/#map=dm-decktest", col: "#2ee68a", cls: "e4" },
-        ],
-      },
-      {
-        label: "Curse · Four Generations (1998 → Curse][ → Curse3 → Curse4)",
-        tag: "UE1 (1998) → UE1 (1999) → UE2 (2002) → UE2 (2004)",
-        cls: "is-quad",
-        items: [
-          { m: byU1.get("dmcurse"), era: "Unreal", href: "unreal/#map=dmcurse", col: "#7fe3c8", cls: "eu1" },
-          { m: by99.get("dm-curse-2"), era: "UT99", href: "ut99/#map=dm-curse-2", col: "#f4b740", cls: "e99" },
-          { m: by03.get("dm-curse3"), era: "UT2003", href: "ut2003/#map=dm-curse3", col: "#b57dff", cls: "e03" },
-          { m: by04.get("dm-curse4"), era: "UT2004", href: "ut2004/#map=dm-curse4", col: "#38b6ff", cls: "e04" },
-        ],
-      },
-      {
-        label: "Morbias · Three Generations (1998 → Morbias][ → UT3)",
-        tag: "UE1 (1998) → UE1 (1999) → UE3 (2007)",
-        cls: "is-trio",
-        items: [
-          { m: byU1.get("dmmorbias"), era: "Unreal", href: "unreal/#map=dmmorbias", col: "#7fe3c8", cls: "eu1" },
-          { m: by99.get("dm-morbias-2"), era: "UT99", href: "ut99/#map=dm-morbias-2", col: "#f4b740", cls: "e99" },
-          { m: by3.get("dm-morbias"), era: "UT3", href: "ut3/#map=dm-morbias", col: "#ff7b29", cls: "e3" },
-        ],
-      },
-    ];
-
-    const pairs = [
-      { label: "Torlan", tag: "UE2 Onslaught (2004) → UE3 Warfare (2007)", items: [
-        { m: by04.get("ons-torlan"), era: "UT2004", href: "ut2004/#map=ons-torlan", col: "#38b6ff", cls: "e04" },
-        { m: by3.get("war-torlan"), era: "UT3", href: "ut3/#map=war-torlan", col: "#ff7b29", cls: "e3" },
-      ]},
-      { label: "Coret Facility", tag: "UE1 (1999) → UE3 (2007)", items: [
-        { m: by99.get("ctf-coret"), era: "UT99", href: "ut99/#map=ctf-coret", col: "#f4b740", cls: "e99" },
-        { m: by3.get("ctf-coret"), era: "UT3", href: "ut3/#map=ctf-coret", col: "#ff7b29", cls: "e3" },
-      ]},
-      { label: "Turbine", tag: "UE1 (1999) → UE3 (2007)", items: [
-        { m: by99.get("dm-turbine"), era: "UT99", href: "ut99/#map=dm-turbine", col: "#f4b740", cls: "e99" },
-        { m: by3.get("dm-turbine"), era: "UT3", href: "ut3/#map=dm-turbine", col: "#ff7b29", cls: "e3" },
-      ]},
-      { label: "Lava Giant", tag: "UE1 (1999) → UE2 (2002)", items: [
-        { m: by99.get("ctf-lavagiant"), era: "UT99", href: "ut99/#map=ctf-lavagiant", col: "#f4b740", cls: "e99" },
-        { m: by03.get("ctf-de-lavagiant2"), era: "UT2003", href: "ut2003/#map=ctf-de-lavagiant2", col: "#b57dff", cls: "e03" },
-      ]},
-      { label: "Pistola Battle Grounds", tag: "UE2 (2004) → UE4", items: [
-        { m: by04.get("ctf-bp2-pistola"), era: "UT2004", href: "ut2004/#map=ctf-bp2-pistola", col: "#38b6ff", cls: "e04" },
-        { m: by4.get("ctf-pistola"), era: "UT4", href: "ut4/#map=ctf-pistola", col: "#2ee68a", cls: "e4" },
-      ]},
-      { label: "Morpheus", tag: "UE1 (1999) → UE2 (2004)", items: [
-        { m: by99.get("dm-morpheus"), era: "UT99", href: "ut99/#map=dm-morpheus", col: "#f4b740", cls: "e99" },
-        { m: by04.get("dm-morpheus3"), era: "UT2004", href: "ut2004/#map=dm-morpheus3", col: "#38b6ff", cls: "e04" },
-      ]},
-    ];
-
-    const multiHtml = multiEra
-      .filter((t) => t.items.every((x) => x.m))
-      .map(
-        (t) => `
-          <article class="remake-card is-trilogy">
-            <div class="remake-head">
-              <span class="remake-title">${esc(t.label)}</span>
-              <span class="remake-delta">${esc(t.tag)}</span>
-            </div>
-            <div class="remake-pair ${t.cls}">
-              ${t.items.map((x) => renderHalf(x.m, x.era, x.href, x.col, x.cls)).join("")}
-            </div>
-          </article>`
-      )
-      .join("");
-
-    const pairHtml = pairs
-      .filter((p) => p.items.every((x) => x.m))
-      .map(
-        (p) => `
-          <article class="remake-card">
-            <div class="remake-head">
-              <span class="remake-title">${esc(p.label)}</span>
-              <span class="remake-delta">${esc(p.tag)}</span>
-            </div>
-            <div class="remake-pair">
-              ${p.items.map((x) => renderHalf(x.m, x.era, x.href, x.col, x.cls)).join("")}
-            </div>
-          </article>`
-      )
-      .join("");
-
-    $("#remakeGrid").innerHTML = multiHtml + pairHtml;
-
-    // Unified Cross-Era Search across all 433 maps
-    const allMaps = [
-      ...catU1.maps.map((m) => ({
-        ...m,
-        era: "Unreal",
-        eraCls: "eu1",
-        cardCls: "is-unreal",
-        strokeCol: "#7fe3c8",
-        href: `unreal/#map=${m.id}`,
-        hay: `unreal 1998 gold na pali rtnp campaign ${m.campaign?.name || ""} ${m.name} ${m.title} ${m.author} ${m.mode} ${m.song || ""} ${(m.weaponList || []).join(" ")} ${Object.keys(m.monsterFamilies || {}).join(" ")}`.toLowerCase(),
-      })),
-      ...cat99.maps.map((m) => ({
-        ...m,
-        era: "UT99",
-        eraCls: "e99",
-        cardCls: "",
-        strokeCol: "#f4b740",
-        href: `ut99/#map=${m.id}`,
-        hay: `ut99 1999 ${m.name} ${m.title} ${m.author} ${m.mode} ${m.song || ""} ${(m.weaponList || []).join(" ")}`.toLowerCase(),
-      })),
-      ...cat03.maps.map((m) => ({
-        ...m,
-        era: "UT2003",
-        eraCls: "e03",
-        cardCls: "is-ut2k3",
-        strokeCol: "#b57dff",
-        href: `ut2003/#map=${m.id}`,
-        hay: `ut2003 2002 2003 bombing run double domination ${m.name} ${m.title} ${m.author} ${m.mode} ${m.edition || ""} ${m.song || ""} ${(m.weaponList || []).join(" ")}`.toLowerCase(),
-      })),
-      ...cat04.maps.map((m) => ({
-        ...m,
-        era: "UT2004",
-        eraCls: "e04",
-        cardCls: "is-ut2k4",
-        strokeCol: "#38b6ff",
-        href: `ut2004/#map=${m.id}`,
-        hay: `ut2004 2004 ${m.name} ${m.title} ${m.author} ${m.mode} ${m.edition || ""} ${m.song || ""} ${(m.weaponList || []).join(" ")} ${(m.vehicleList || []).join(" ")}`.toLowerCase(),
-      })),
-      ...cat3.maps.map((m) => ({
-        ...m,
-        era: "UT3",
-        eraCls: "e3",
-        cardCls: "is-ut3",
-        strokeCol: "#ff7b29",
-        href: `ut3/#map=${m.id}`,
-        hay: `ut3 ue3 2007 titan black warfare vctf necris axon ${m.name} ${m.title} ${m.mode} ${m.song || ""} ${(m.weaponList || []).join(" ")} ${(m.vehicleList || []).join(" ")} ${(m.powerupList || []).join(" ")}`.toLowerCase(),
-      })),
-      ...cat4.maps.map((m) => ({
-        ...m,
-        era: "UT4",
-        eraCls: "e4",
-        cardCls: "is-ut4",
-        strokeCol: "#2ee68a",
-        href: `ut4/#map=${m.id}`,
-        hay: `ut4 ue4 pre-alpha flag run blitz ${m.name} ${m.title} ${m.author} ${m.mode} ${m.edition || ""} ${(m.weaponList || []).join(" ")}`.toLowerCase(),
-      })),
-    ];
-
-    const inp = $("#uniSearch");
-    const clr = $("#uniClear");
-    const resBox = $("#uniResults");
-
-    function runSearch() {
-      const q = inp.value.trim().toLowerCase();
-      clr.hidden = !q;
-      if (!q) {
-        resBox.innerHTML = "";
-        return;
-      }
-      const hits = allMaps.filter((m) => m.hay.includes(q)).slice(0, 12);
-      if (!hits.length) {
-        resBox.innerHTML = `<div style="grid-column:1/-1;padding:18px;color:var(--muted);font-family:var(--mono);font-size:12px;">No Unreal, UT99, UT2003, UT2004, UT3, or UT4 maps match "${esc(inp.value)}".</div>`;
-        return;
-      }
-      resBox.innerHTML = hits
+  function renderPortals() {
+    for (const key of KEYS) {
+      const cat = catalogs[key];
+      if (!cat) continue;
+      const g = GAMES[key];
+      $(`#kpi${g.kpi}Maps`).textContent = fmtInt(cat.totals.maps);
+      $(`#kpi${g.kpi}Svgs`).textContent = fmtInt(cat.totals.svgs);
+      $(`#kpi${g.kpi}${g.third}`).textContent = fmtInt(cat.totals[g.third.toLowerCase()]);
+      $(`#kpi${g.kpi}Links`).textContent = fmtInt(cat.totals.navLinks);
+      $(`#thumbs${g.kpi}`).innerHTML = g.thumbs
+        .map((id) => lookup(`${key}:${id}`))
+        .filter(Boolean)
         .map(
-          (m) => `
-          <a class="uni-card ${m.cardCls}" href="${m.href}">
-            <div class="uni-svg">${buildThumbSvg(m, m.strokeCol)}</div>
-            <div class="uni-info">
-              <div class="uni-top">
-                <span class="uni-era ${m.eraCls}">${m.era}</span>
-                <span class="uni-name">${esc(m.name)}</span>
-              </div>
-              <div class="uni-sub">${esc(m.title)} · ${fmtInt(m.areaM2)} m² · ${m.mode}</div>
-            </div>
-          </a>`
+          (x) => `
+        <a class="pthumb" href="${x.href}" title="Inspect ${esc(x.m.name)} in ${g.long} Map Atlas">
+          ${buildThumbSvg(x.m, g.col)}
+          <span>${esc(x.m.name)}</span>
+        </a>`
         )
         .join("");
     }
 
-    inp.addEventListener("input", runSearch);
-    clr.addEventListener("click", () => {
-      inp.value = "";
-      runSearch();
-      inp.focus();
-    });
+    // Totals over all six games: only when all six are there, a partial sum would be wrong
+    if (KEYS.every((k) => catalogs[k])) {
+      const sum = (f) => fmtInt(KEYS.reduce((a, k) => a + (catalogs[k].totals[f] || 0), 0));
+      $("#combMaps").textContent = sum("maps");
+      $("#combSvgs").textContent = sum("svgs");
+      $("#combThings").textContent = sum("things");
+      $("#combLinks").textContent = sum("navLinks");
+    }
 
+    scannerMaps.length = 0;
+    for (const x of SCAN_ORDER.map(lookup)) {
+      if (x?.m.thumb?.paths) scannerMaps.push({ map: x.m, era: x.g.scan, col: x.g.col });
+    }
+  }
+
+  function renderClassics() {
+    const half = ({ m, g, href }) => `
+      <a class="remake-half" href="${href}">
+        <div class="remake-svg">${buildThumbSvg(m, g.col)}</div>
+        <div class="remake-name-row">
+          <span class="remake-map">${esc(m.name)}</span>
+          <span class="uni-era ${g.badge}">${g.era}</span>
+        </div>
+        <div class="remake-metrics">
+          <span>${fmtInt(m.areaM2)} m²</span>
+          <span>ΔZ ${uuToM(m.dims[2], g.era)} m</span>
+          <span>${m.levels}L</span>
+        </div>
+      </a>`;
+    const card = (t, cardCls) => {
+      const items = t.items.map(lookup);
+      if (!items.every(Boolean)) return "";
+      const a = items[0];
+      const b = items[items.length - 1];
+      return `
+          <article class="remake-card ${cardCls}">
+            <div class="remake-head">
+              <span class="remake-title">${esc(t.label)}</span>
+              <span class="remake-delta">${esc(t.tag)}</span>
+              <a class="remake-compare" href="compare/?a=${a.ref}&amp;b=${b.ref}" aria-label="Compare ${esc(a.m.name)} (${a.g.era}) with ${esc(b.m.name)} (${b.g.era})">Compare ${a.g.era} and ${b.g.era} →</a>
+            </div>
+            <div class="remake-pair ${t.cls || ""}">
+              ${items.map(half).join("")}
+            </div>
+          </article>`;
+    };
+    $("#remakeGrid").innerHTML =
+      MULTI_ERA.map((t) => card(t, "is-trilogy")).join("") + PAIRS.map((t) => card(t, "")).join("");
+  }
+
+  // ---------- Search
+  const PAGE = 12;
+  const form = $("#uniForm");
+  const inp = $("#uniSearch");
+  const gameSel = $("#uniGame");
+  const modeSel = $("#uniMode");
+  const clr = $("#uniClear");
+  const reset = $("#uniReset");
+  const resBox = $("#uniResults");
+  const more = $("#uniMore");
+  const statusEl = $("#uniStatus");
+  const optionLabels = new Map([...gameSel.options, ...modeSel.options].map((o) => [o, o.textContent]));
+  let index = null;
+  let loading = true;
+  let showAll = false;
+  let commitTimer = 0;
+  let liveTimer = 0;
+
+  const plural = (n) => `${fmtInt(n)} ${n === 1 ? "map" : "maps"}`;
+
+  function setStatus(text) {
+    statusEl.textContent = text;
+    // Screen readers hear the result once typing pauses, not on every key
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(() => ($("#uniLive").textContent = text), 600);
+  }
+
+  function updateOptions(sel, counts) {
+    for (const o of sel.options) {
+      if (!o.value) continue;
+      const n = counts[o.value] || 0;
+      o.textContent = `${optionLabels.get(o)} (${n})`;
+      o.disabled = !n && !o.selected;
+    }
+  }
+
+  const resultCard = ({ map: m, game }) => {
+    const g = GAMES[game];
+    return `
+          <li><a class="uni-card ${g.card}" href="${game}/#map=${esc(m.id)}">
+            <div class="uni-svg">${buildThumbSvg(m, g.col)}</div>
+            <div class="uni-info">
+              <div class="uni-top">
+                <span class="uni-era ${g.badge}">${g.era}</span>
+                <span class="uni-name">${esc(m.name)}</span>
+              </div>
+              <div class="uni-sub">${esc(m.title)} · ${fmtInt(m.areaM2)} m² · ${esc(m.mode)}</div>
+            </div>
+          </a></li>`;
+  };
+
+  function runSearch() {
+    const f = { q: inp.value, game: gameSel.value, mode: modeSel.value };
+    clr.hidden = !inp.value;
+    reset.hidden = !(f.game || f.mode);
+    gameSel.classList.toggle("is-set", !!f.game);
+    modeSel.classList.toggle("is-set", !!f.mode);
+    resBox.setAttribute("aria-busy", String(loading));
+    if (loading || !index) {
+      if (loading) setStatus("Loading the map catalogs…");
+      resBox.innerHTML = "";
+      more.hidden = true;
+      return;
+    }
+    const r = AtlasSearch.search(index, f);
+    updateOptions(gameSel, r.games);
+    updateOptions(modeSel, r.modes);
+    const total = r.hits.length;
+    const shown = showAll ? r.hits : r.hits.slice(0, PAGE);
+    resBox.innerHTML = shown.map(resultCard).join("");
+    more.hidden = total <= PAGE;
+    more.textContent = showAll ? "Show fewer" : `Show all ${plural(total)}`;
+    if (!r.active) setStatus(`${plural(index.entries.length)} ready. Type a name, or pick a game or mode.`);
+    else if (!total) setStatus(`No maps match${f.q.trim() ? ` “${f.q.trim()}”` : ""}${f.game || f.mode ? " with these filters" : ""}.`);
+    else if (shown.length < total) setStatus(`${plural(total)} found, showing the first ${shown.length}.`);
+    else setStatus(`${plural(total)} found.`);
+  }
+
+  // ---------- URL state: ?q=&game=&mode=&all=1
+  function stateUrl() {
+    const u = new URL(location.href);
+    const set = (k, v) => (v ? u.searchParams.set(k, v) : u.searchParams.delete(k));
+    set("q", inp.value.trim());
+    set("game", gameSel.value);
+    set("mode", modeSel.value);
+    set("all", showAll ? "1" : "");
+    return u;
+  }
+
+  function readUrl() {
+    const p = new URLSearchParams(location.search);
+    const pick = (sel, v) => {
+      const o = [...sel.options].find((x) => x.value.toLowerCase() === (v || "").toLowerCase());
+      if (o) o.disabled = false;
+      sel.value = o ? o.value : "";
+    };
+    inp.value = (p.get("q") || "").slice(0, 200);
+    pick(gameSel, p.get("game"));
+    pick(modeSel, p.get("mode"));
+    showAll = p.get("all") === "1";
+  }
+
+  let committed = location.search;
+  function commit() {
+    clearTimeout(commitTimer);
+    commitTimer = 0;
+    const u = stateUrl();
+    // Compare normalised, so a hand-typed ?q=a%20b is not pushed a second time as ?q=a+b
+    if (String(u.searchParams) === String(new URLSearchParams(location.search))) return;
+    u.hash = "search";
+    history.pushState(null, "", u);
+    committed = location.search;
+  }
+
+  inp.addEventListener("input", () => {
+    showAll = false;
+    runSearch();
+    clearTimeout(commitTimer);
+    commitTimer = setTimeout(commit, 700);
+  });
+  const flush = () => commitTimer && commit();
+  inp.addEventListener("change", flush);
+  resBox.addEventListener("click", flush, true); // so that Back returns to this search
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    commit();
+  });
+  for (const sel of [gameSel, modeSel]) {
+    sel.addEventListener("change", () => {
+      showAll = false;
+      runSearch();
+      commit();
+    });
+  }
+  clr.addEventListener("click", () => {
+    inp.value = "";
+    showAll = false;
+    runSearch();
+    commit();
+    inp.focus();
+  });
+  reset.addEventListener("click", () => {
+    gameSel.value = modeSel.value = "";
+    showAll = false;
+    runSearch();
+    commit();
+    inp.focus();
+  });
+  more.addEventListener("click", () => {
+    showAll = !showAll;
+    runSearch();
+    commit();
+    if (showAll) resBox.children[PAGE]?.querySelector("a").focus({ preventScroll: true });
+    else form.scrollIntoView({ block: "nearest" });
+  });
+  window.addEventListener("popstate", () => {
+    if (location.search === committed) return; // only the #hash changed
+    clearTimeout(commitTimer);
+    commitTimer = 0;
+    committed = location.search;
+    readUrl();
+    runSearch();
+  });
+
+  // ---------- Boot
+  let userMoved = false;
+  for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+    window.addEventListener(ev, () => (userMoved = true), { once: true, passive: true });
+  }
+
+  async function load() {
+    loading = true;
+    $("#uniError").hidden = true;
+    runSearch();
+    const missing = KEYS.filter((k) => !catalogs[k]);
+    const results = await Promise.allSettled(missing.map(loadGame));
+    const failed = missing.filter((k, i) => results[i].status === "rejected");
+    results.forEach((r, i) => r.reason && console.warn(`Map catalog ${missing[i]}:`, r.reason));
+    loading = false;
+
+    const searchable = !!globalThis.AtlasSearch;
+    index = searchable && failed.length < KEYS.length ? AtlasSearch.createIndex(catalogs) : null;
+    runSearch();
+    if (!index) setStatus("");
+    if (failed.length || !searchable) {
+      $("#uniErrorText").textContent = !searchable
+        ? "The search could not be loaded. Please reload the page."
+        : failed.length === KEYS.length
+          ? "The map catalogs could not be loaded. Check your connection."
+          : `Could not load ${failed.map((k) => GAMES[k].era).join(", ")}. Maps from there are missing in the results.`;
+      $("#uniRetry").hidden = !searchable;
+      $("#uniError").hidden = false;
+    }
+    renderPortals();
+    renderClassics();
+  }
+
+  $("#uniRetry").addEventListener("click", async () => {
+    inp.focus();
+    await load();
+  });
+
+  async function init() {
+    resizeHero();
+    window.addEventListener("resize", resizeHero);
+    new IntersectionObserver((e) => (heroVisible = e[0].isIntersecting), { threshold: 0.02 }).observe($(".hero"));
     requestAnimationFrame(tick);
+
+    // Keep what was typed before this script ran, unless the URL carries a search
+    if (/[?&](?:q|game|mode|all)=/.test(location.search) || !inp.value) readUrl();
+    await load();
+
+    // The previews above the search have grown by now: bring a shared search link back into view
+    const nav = performance.getEntriesByType("navigation")[0]?.type;
+    const target = { "#search": "#search", "#remakes": "#remakes" }[location.hash]
+      || (!location.hash && stateUrl().search.match(/[?&](?:q|game|mode)=/) ? "#search" : "");
+    if (target && !userMoved && nav !== "reload") $(target).scrollIntoView({ behavior: "instant" });
+    requestAnimationFrame(() => document.documentElement.classList.add("is-ready"));
   }
 
   init().catch((err) => console.error("Hub boot error:", err));
