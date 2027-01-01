@@ -153,6 +153,21 @@ img, svg, canvas { max-width: 100%; display: block; }
 }
 .mesh-readout b { color: var(--era); font-weight: 600; margin-left: 4px; }
 
+/* Pause 3D / Light 3D (built by createBustacellStage) */
+.stage3d-ctl { display: flex; align-items: center; gap: 6px; min-height: 32px; pointer-events: auto; }
+.stage3d-btn {
+  min-height: 32px; padding: 0 12px; border-radius: 8px;
+  border: 1px solid var(--rule-strong); background: rgba(8, 12, 20, 0.78);
+  color: var(--ink); font: 500 12px/1 var(--sans); white-space: nowrap; cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+.stage3d-btn[hidden] { display: none; }
+.stage3d-btn:hover { border-color: var(--era); }
+.stage3d-btn[aria-pressed="true"] { border-color: var(--era); color: var(--era); }
+.stage3d-note { font-size: 12px; color: var(--ink-2); }
+.stage3d-note:empty { display: none; }
+.hero-stage.is-3d-off { cursor: default; }
+
 .hero-grid {
   position: relative; z-index: 4;
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 340px); gap: 40px; align-items: end;
@@ -254,6 +269,7 @@ img, svg, canvas { max-width: 100%; display: block; }
   color: var(--era); border-color: rgba(var(--era-rgb), 0.55);
   background: rgba(var(--era-rgb), 0.14);
 }
+.rail-btn:disabled, .rail-slider:disabled { opacity: 0.45; cursor: not-allowed; }
 .dock-slider-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
 .dock-slider-val { font-family: var(--mono); font-size: 10.5px; color: var(--era); }
 .rail-slider { width: 100%; accent-color: var(--era); cursor: pointer; margin: 0; }
@@ -289,6 +305,30 @@ img, svg, canvas { max-width: 100%; display: block; }
 .section-lead {
   margin: 10px 0 0; max-width: 60ch;
   font-size: 15.5px; color: var(--ink-2);
+}
+
+/* ==================== PLAYABLE CREATIONS ==================== */
+#play { scroll-margin-top: 48px; }
+#play { padding-block: clamp(48px, 5.5vw, 76px); }
+.play-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.play-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.play-grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+.play-card { display: flex; flex-direction: column; }
+.play-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: var(--void-2); }
+.play-body { display: flex; flex-direction: column; flex: 1; padding-top: 16px; }
+.play-body h3, .play-alt h3 { margin: 0 0 4px; font-family: var(--syne); font-size: 22px; line-height: 1.2; color: #fff; }
+.play-body p, .play-alt p { margin: 0 0 16px; max-width: 60ch; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.play-body .play-meta { margin-bottom: 8px; font-size: 13px; color: var(--ink-dim); }
+.play-body code, .play-alt code { font-family: var(--mono); font-size: 0.92em; color: var(--ink); }
+.play-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: auto; }
+.play-acts > a:not([class]) { padding: 8px 0; font-size: 14px; color: var(--ink); text-decoration: underline; text-decoration-color: rgba(var(--era-rgb), 0.6); text-underline-offset: 4px; }
+.play-acts > a:not([class]):hover { color: var(--era); }
+.play-size { font-weight: 500; opacity: 0.78; }
+.play-alt { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px 56px; }
+.play-alt > div { display: flex; flex-direction: column; }
+@media (min-width: 781px) {
+  .play-grid[data-count="1"] .play-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .play-grid[data-count="1"] .play-body { padding-top: 0; }
 }
 
 /* ==================== ACT II: DEDICATED AI TOOLKIT SHOWCASE ==================== */
@@ -704,6 +744,8 @@ img, svg, canvas { max-width: 100%; display: block; }
   .era-hero { padding: 84px 0 36px; min-height: auto; }
   .plate-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .map-cards { grid-template-columns: 1fr; }
+  .play-grid, .play-grid[data-count="2"], .play-alt { grid-template-columns: minmax(0, 1fr); }
+  .stage3d-btn { min-height: 40px; }
   .cinema-grid { grid-template-columns: 1fr; }
   .cinema-card.is-lead { grid-column: auto; }
   .community-split, .community-split.is-three { grid-template-columns: 1fr; }

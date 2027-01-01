@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../assets/css/portal-nav.css?v=8">
-<link rel="stylesheet" href="../assets/css/era-hub.css?v=7">
+<link rel="stylesheet" href="../assets/css/era-hub.css?v=8">
 <style>:root{--era:#2ee68a;--era-rgb:46, 230, 138;--era-ink:#031a0e;}</style>
 </head>
 <body data-portal-page="era-ut4" data-portal-root="../" data-era-id="ut4">
@@ -46,6 +46,7 @@
     </div>
 
     <nav class="header-nav" aria-label="Page sections">
+      <a class="nav-pill" href="#play">Play</a>
       <a class="nav-pill" href="#toolkit">AI Toolkit</a>
       <a class="nav-pill" href="#atlas">Blueprints</a>
       <a class="nav-pill" href="#catalog">Maps (32)</a>
@@ -69,19 +70,20 @@
     <div class="shell hero-top-meta">
       <div class="catalog-stamp">
         <span class="pulse-pip" aria-hidden="true"></span>
-        <span>ERA 06 OF 06 // UE4 · UE4 · LIVE .PAK 3D</span>
+        <span>ERA 06 OF 06 // PRE-ALPHA · UE4 · LIVE .PAK 3D</span>
       </div>
-      <div class="mesh-readout" aria-live="polite">
+      <div class="mesh-readout">
         <span>ARENA <b id="telArena">DM-OUTPOST23</b></span>
         <span>YAW <b id="telYaw">035°</b></span>
         <span>PITCH <b id="telPitch">+25°</b></span>
         <span>SLICE <b id="telSlice">100%</b></span>
       </div>
+      <div class="stage3d-ctl" id="stage3dControls" role="group" aria-label="3D view"></div>
     </div>
 
     <div class="shell hero-grid">
       <div class="hero-editorial">
-        <p class="hero-kicker">06 · UE4 · UE4 (.pak)</p>
+        <p class="hero-kicker">06 · Pre-Alpha · UE4 (.pak)</p>
         <h1 class="hero-display" id="era-hero-title">
           UT4
           <em>Unreal Tournament 4 (Pre-Alpha).</em>
@@ -138,6 +140,36 @@
         </div>
         <div class="dock-hint">Drag background to orbit · Full 3D CAD in <a href="../map-atlas/ut4/" style="color:var(--era);text-decoration:underline;">Map Atlas</a></div>
       </aside>
+    </div>
+  </section>
+
+  <!-- PLAYABLE CREATIONS (no ready-made UT4 file yet) -->
+  <section class="section-band is-alt" id="play" aria-labelledby="play-heading">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="play-heading">Walk an arena <em>without the game.</em></h2>
+          <p class="section-lead">There is no ready-made UT4 map to download yet. What you can do today needs no UT4 at all.</p>
+        </div>
+      </div>
+      <div class="play-alt">
+        <div>
+          <h3>DM-Parallax</h3>
+          <p>This arena comes with the UT4 toolkit. Open the toolkit in Claude Code or Codex and type <code>/start</code>: it sets up what is missing and lets you walk through the arena in first person. It is a walk-through, not a match: no bots and no weapons.</p>
+          <div class="play-acts">
+            <a class="btn-era" data-era-zip href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">Download the UT4 toolkit <span class="play-size" data-era-ver>v1.3.1</span></a>
+            <a href="../toolkit/ut4/">Details</a>
+          </div>
+        </div>
+        <div>
+          <h3>Want a finished map to play?</h3>
+          <p>CTF-Gnomon, a walk-in sundial, is ready for UT99, UT2004 and UT3.</p>
+          <div class="play-acts">
+            <a class="btn-outline" href="../downloads/#gnomon">Choose your game</a>
+            <a href="../gnomon/">How it was made</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -347,9 +379,9 @@
 </footer>
 
 <script src="../map-atlas/map3d.js?v=3" defer></script>
-<script src="../assets/js/era-data.js?v=3" defer></script>
+<script src="../assets/js/era-data.js?v=4" defer></script>
 <script src="../assets/js/portal-nav.js?v=19" defer></script>
-<script src="../assets/js/era-hub.js?v=5" defer></script>
+<script src="../assets/js/era-hub.js?v=6" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

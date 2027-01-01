@@ -235,18 +235,15 @@
     }
   }
 
-  let viewer3d = null;
+  let stage = null;
   let active3dId = ERA.heroMap.id;
   let active3dDetail = null;
+  let activeStyle = ERA.heroMap.style;
   let showPaths = ERA.heroMap.paths;
   let slicePct = 100;
-  let dragging = false;
-  let dragX = 0;
-  let dragY = 0;
 
   function sync3dUi() {
-    if (!viewer3d) return;
-    $$("[data-hero-style]").forEach((b) => b.classList.toggle("is-on", Number(b.dataset.heroStyle) === viewer3d.style));
+    $$("[data-hero-style]").forEach((b) => b.classList.toggle("is-on", Number(b.dataset.heroStyle) === activeStyle));
     const pBtn = $("#btnHeroPaths");
     if (pBtn) pBtn.classList.toggle("is-on", showPaths);
   }
@@ -258,20 +255,26 @@
     if (stageMapSub) stageMapSub.textContent = meta.sub;
     if (telArena) telArena.textContent = meta.label.toUpperCase();
     $$("[data-hero-map]").forEach((b) => b.classList.toggle("is-on", b.dataset.heroMap === meta.id));
-    if (!viewer3d) return;
+    if (!stage?.available) return;
+    stage.setNote("");
 
     const detail = await fetchMapDetail(meta.id);
     if (active3dId !== meta.id) return;
-    const ok = await viewer3d.loadMap(meta.id, `../map-atlas/${ERA.id}/data/m3d/${meta.id}.m3d.gz`, detail);
-    if (!ok || active3dId !== meta.id) return;
+    const ok = await stage.load(meta.id, `../map-atlas/${ERA.id}/data/m3d/${meta.id}.m3d.gz`, detail, {
+      style: ERA.heroMap.style,
+      showRoofs: false,
+      pitch: ERA.heroMap.pitch,
+      yaw: ERA.heroMap.yaw,
+      dist: ERA.heroMap.dist,
+      target: window.innerWidth > 1020 ? [-0.14, 0.02, 0] : [0, 0.04, 0],
+    });
+    if (active3dId !== meta.id) return;
+    if (!ok) {
+      stage.setNote(`${meta.label} did not load`);
+      return;
+    }
     active3dDetail = detail;
-    viewer3d.style = ERA.heroMap.style;
-    viewer3d.showRoofs = false;
-    viewer3d.autoOrbit = !reduceMotion;
-    viewer3d.pitch = ERA.heroMap.pitch;
-    viewer3d.yaw = ERA.heroMap.yaw;
-    viewer3d.dist = ERA.heroMap.dist;
-    viewer3d.target = window.innerWidth > 1020 ? [-0.14, 0.02, 0] : [0, 0.04, 0];
+    activeStyle = ERA.heroMap.style;
     slicePct = 100;
     if (sliceSlider) sliceSlider.value = "100";
     if (sliceReadout) sliceReadout.textContent = "FULL";
@@ -279,69 +282,54 @@
     sync3dUi();
   }
 
-  if (heroGlCanvas && window.UTMap3DViewer) {
-    viewer3d = new window.UTMap3DViewer(heroGlCanvas);
-    load3dArena(ERA.heroMap.id);
-
-    if (heroCanvasLayer) {
-      heroCanvasLayer.addEventListener("pointerdown", (e) => {
-        dragging = true;
-        dragX = e.clientX;
-        dragY = e.clientY;
-        heroCanvasLayer.setPointerCapture(e.pointerId);
-      });
-      heroCanvasLayer.addEventListener("pointermove", (e) => {
-        if (!dragging || !viewer3d) return;
-        viewer3d.orbit(e.clientX - dragX, e.clientY - dragY);
-        dragX = e.clientX;
-        dragY = e.clientY;
-      });
-      const stopDrag = () => { dragging = false; };
-      heroCanvasLayer.addEventListener("pointerup", stopDrag);
-      heroCanvasLayer.addEventListener("pointercancel", stopDrag);
-    }
-
-    $$("[data-hero-map]").forEach((b) => b.addEventListener("click", () => load3dArena(b.dataset.heroMap)));
-    $$("[data-hero-style]").forEach((b) =>
-      b.addEventListener("click", () => {
-        if (!viewer3d) return;
-        viewer3d.style = Number(b.dataset.heroStyle);
-        sync3dUi();
-      })
-    );
-    $("#btnHeroPaths")?.addEventListener("click", () => {
-      showPaths = !showPaths;
-      sync3dUi();
-    });
-    sliceSlider?.addEventListener("input", () => {
-      slicePct = Number(sliceSlider.value) || 100;
-      if (sliceReadout) sliceReadout.textContent = slicePct >= 99 ? "FULL" : `${slicePct}%`;
-      if (telSlice) telSlice.textContent = `${slicePct}%`;
-    });
-
-    let lastT = performance.now();
-    (function tick(now) {
-      requestAnimationFrame(tick);
-      if (document.hidden) { lastT = now; return; }
-      const dt = Math.min(0.05, (now - lastT) / 1000);
-      lastT = now;
-      const rect = heroCanvasLayer.getBoundingClientRect();
-      if (rect.bottom > 0 && rect.width > 0 && rect.height > 0) {
-        viewer3d.stepCamera(dt, dragging);
+  // Render loop, drag, pause and light mode live in createBustacellStage() (era-data.js)
+  if (heroGlCanvas && heroCanvasLayer && window.createBustacellStage) {
+    stage = window.createBustacellStage({
+      canvas: heroGlCanvas,
+      stageEl: heroCanvasLayer,
+      controlsEl: $("#stage3dControls"),
+      frameOptions: () => {
         let clipMaxZ = null;
         if (slicePct < 99 && active3dDetail?.bounds?.length >= 6) {
           const zMin = active3dDetail.bounds[2];
           const zMax = active3dDetail.bounds[5];
           clipMaxZ = zMin + (slicePct / 100) * (zMax - zMin);
         }
-        viewer3d.render(rect.width, rect.height, now * 0.001, { showPaths, clipMaxZ });
-        if (telYaw) telYaw.textContent = String(((Math.round((viewer3d.yaw * 180) / Math.PI) % 360) + 360) % 360).padStart(3, "0") + "°";
+        return { showPaths, clipMaxZ };
+      },
+      onRender: (viewer) => {
+        if (telYaw) telYaw.textContent = String(((Math.round((viewer.yaw * 180) / Math.PI) % 360) + 360) % 360).padStart(3, "0") + "°";
         if (telPitch) {
-          const p = Math.round((viewer3d.pitch * 180) / Math.PI);
+          const p = Math.round((viewer.pitch * 180) / Math.PI);
           telPitch.textContent = (p < 0 ? "-" : "+") + String(Math.abs(p)).padStart(2, "0") + "°";
         }
-      }
-    })(performance.now());
+      },
+      onUnavailable: () => {
+        $$("[data-hero-map], [data-hero-style], #btnHeroPaths, #heroSliceSlider").forEach((el) => { el.disabled = true; });
+      },
+    });
+    load3dArena(ERA.heroMap.id);
+
+    $$("[data-hero-map]").forEach((b) => b.addEventListener("click", () => load3dArena(b.dataset.heroMap)));
+    $$("[data-hero-style]").forEach((b) =>
+      b.addEventListener("click", () => {
+        activeStyle = Number(b.dataset.heroStyle);
+        stage.viewer.style = activeStyle;
+        sync3dUi();
+        stage.invalidate();
+      })
+    );
+    $("#btnHeroPaths")?.addEventListener("click", () => {
+      showPaths = !showPaths;
+      sync3dUi();
+      stage.invalidate();
+    });
+    sliceSlider?.addEventListener("input", () => {
+      slicePct = Number(sliceSlider.value) || 100;
+      if (sliceReadout) sliceReadout.textContent = slicePct >= 99 ? "FULL" : `${slicePct}%`;
+      if (telSlice) telSlice.textContent = `${slicePct}%`;
+      stage.invalidate();
+    });
   }
 
   // ==================== 3. TOOLKIT MODULE SWITCHBOARD ====================

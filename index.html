@@ -37,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css?v=5">
 <link rel="stylesheet" href="assets/css/portal-nav.css?v=8">
-<link rel="stylesheet" href="assets/css/home.css?v=11">
+<link rel="stylesheet" href="assets/css/home.css?v=12">
 </head>
 <body data-portal-page="home" data-portal-root="">
 <a class="skip" href="#eras">Skip to eras</a>
@@ -49,7 +49,7 @@
   <div class="gateway-vignette"></div>
 </div>
 
-<!-- Zero-Scroll Gateway Viewport Shell -->
+<!-- Gateway shell: fills the viewport, scrolls only when the content needs it -->
 <div class="gateway-shell">
 
   <!-- Minimal Top Bar -->
@@ -69,6 +69,7 @@
       <span id="gwLiveArena">UT99 · CTF-Face</span>
       <span class="gw-live-hint">· Drag to orbit</span>
     </div>
+    <div class="stage3d-ctl" id="stage3dControls" role="group" aria-label="3D background"></div>
   </header>
 
   <!-- Centered 6-Era Gateway -->
@@ -76,8 +77,17 @@
     <div class="gw-intro">
       <p class="gw-kicker">SIX GENERATIONS OF UNREAL · UE1 → UE4</p>
       <h1 class="gw-title metal-title is-inline"><img src="assets/img/titles/six-eras.webp" alt="Six Eras of Unreal," width="2452" height="168"> <img src="assets/img/titles/rebuilt.webp" alt="rebuilt." width="1005" height="168"></h1>
-      <p class="gw-sub">Open-source AI Toolkits and the 433-map interactive 2D/3D Atlas. Select a generation to enter its hub.</p>
+      <p class="gw-sub">Explore 433 Unreal maps in 3D, create your own arenas and films with AI, or download new maps and mods. From Unreal 1998 to UT4.</p>
     </div>
+
+    <nav class="gw-goals" aria-label="What do you want to do?">
+      <a class="gw-goal" href="map-atlas/"><b>Explore</b><span>433 maps in 3D</span></a>
+      <a class="gw-goal" href="toolkit/"><b>Create</b><span>Arenas and films</span></a>
+      <a class="gw-goal" href="downloads/"><b>Play</b><span>Maps and mods</span></a>
+      <a class="gw-goal" href="discover/"><b>Discover</b><span>All six games</span></a>
+      <a class="gw-surprise" href="discover/?random=1">Surprise me</a>
+      <a class="gw-new" href="whats-new/">What's new</a>
+    </nav>
 
     <div class="gw-grid" id="eraGatewayGrid" aria-label="Choose an Unreal era">
       <a class="gw-card" href="unreal/" data-gw-era="unreal" style="--ec:#7fe3c8;--ec-rgb:127,227,200">
@@ -89,7 +99,7 @@
           <h2>Unreal</h2>
           <span class="gwc-arrow" aria-hidden="true">→</span>
         </div>
-        <p class="gwc-desc">Unreal Gold &amp; Return to Na Pali campaign world maps, 1,408 creatures &amp; Python CSG temples.</p>
+        <p class="gwc-desc">Follow both campaigns in 3D, see where every monster waits, and build your own level.</p>
         <div class="gwc-foot">
           <span><b>103</b> Maps</span>
           <span class="gwc-dot" aria-hidden="true">·</span>
@@ -106,7 +116,7 @@
           <h2>UT99</h2>
           <span class="gwc-arrow" aria-hidden="true">→</span>
         </div>
-        <p class="gwc-desc">Complete AI suite (<span data-era-skills="ut99">6 task skills + /start</span>): Demo Director, Blender Studio, MapGen, Mods, Bot Film &amp; Atlas.</p>
+        <p class="gwc-desc">Turn your old demos into 4K frag movies, film bot matches, and build your own maps and mods.</p>
         <div class="gwc-foot">
           <span><b>64</b> Maps</span>
           <span class="gwc-dot" aria-hidden="true">·</span>
@@ -123,7 +133,7 @@
           <h2>UT2003</h2>
           <span class="gwc-arrow" aria-hidden="true">→</span>
         </div>
-        <p class="gwc-desc">StaticMesh &amp; G16 terrain blueprints, Bombing Run goals, Python CSG &amp; ForgeCam reels.</p>
+        <p class="gwc-desc">Look inside every arena and Bombing Run map in 3D, film bot matches, and build your own maps.</p>
         <div class="gwc-foot">
           <span><b>53</b> Maps</span>
           <span class="gwc-dot" aria-hidden="true">·</span>
@@ -140,7 +150,7 @@
           <h2>UT2004</h2>
           <span class="gwc-arrow" aria-hidden="true">→</span>
         </div>
-        <p class="gwc-desc">Photo-to-Map creation, 60 fps ForgeCam Godlike bot reels, Onslaught PowerNodes &amp; vehicles.</p>
+        <p class="gwc-desc">Turn a photo into a playable map, film Godlike bots, and see how Onslaught nodes connect.</p>
         <div class="gwc-foot">
           <span><b>119</b> Maps</span>
           <span class="gwc-dot" aria-hidden="true">·</span>
@@ -157,7 +167,7 @@
           <h2>UT3</h2>
           <span class="gwc-arrow" aria-hidden="true">→</span>
         </div>
-        <p class="gwc-desc">Pure-Python LZO1X reader, Warfare Prime Node graphs, custom-logo UE3 MapGen &amp; Bot Film.</p>
+        <p class="gwc-desc">Build DM and CTF maps with your own logo, bring UT2003 maps into UT3, and film bot matches.</p>
         <div class="gwc-foot">
           <span><b>62</b> Maps</span>
           <span class="gwc-dot" aria-hidden="true">·</span>
@@ -174,7 +184,7 @@
           <h2>UT4</h2>
           <span class="gwc-arrow" aria-hidden="true">→</span>
         </div>
-        <p class="gwc-desc">Zero-install OpenGL 3D trial, UT4 Editor builds &amp; Detour NavMesh + UTPathNode atlas.</p>
+        <p class="gwc-desc">Describe an arena and walk through it in 3D, even without the game. Explore all 32 official maps.</p>
         <div class="gwc-foot">
           <span><b>32</b> Maps</span>
           <span class="gwc-dot" aria-hidden="true">·</span>
@@ -194,6 +204,7 @@
     </nav>
 
     <nav class="gw-links" aria-label="Community and sister site">
+      <a href="discover/#stats">Ecosystem statistics</a>
       <a href="discords/">Unreal Discords (37)</a>
       <a href="50-caps-one-race/">50 Caps, One Race</a>
       <a href="ghost-coordinates/">Ghost Coordinates</a>
@@ -206,9 +217,9 @@
 </div>
 
 <script src="map-atlas/map3d.js?v=3" defer></script>
-<script src="assets/js/era-data.js?v=3" defer></script>
+<script src="assets/js/era-data.js?v=4" defer></script>
 <script src="assets/js/portal-nav.js?v=19" defer></script>
-<script src="assets/js/home.js?v=15" defer></script>
+<script src="assets/js/home.js?v=16" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

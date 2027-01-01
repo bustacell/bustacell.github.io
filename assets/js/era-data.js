@@ -516,7 +516,7 @@ window.BUSTACELL_ERAS = [
     name: "UT4",
     fullName: "Unreal Tournament 4 (Pre-Alpha)",
     shortLabel: "UT4",
-    year: "UE4",
+    year: "Pre-Alpha",
     engine: "UE4",
     format: ".pak",
     unit: "cm",
@@ -603,3 +603,174 @@ window.BUSTACELL_ERAS = [
 ];
 
 window.BUSTACELL_ERA_MAP = Object.fromEntries(window.BUSTACELL_ERAS.map((e) => [e.id, e]));
+
+/* Shared live 3D stage for the homepage and the six hubs.
+ * Owns the render loop, drag-to-orbit, and the two visitor controls:
+ *   Pause 3D  stops all motion; a frame is drawn only when something changes.
+ *   Light 3D  lower resolution and about 24 fps, for weak GPUs and batteries.
+ * Both choices are remembered. Reduced motion always starts paused.
+ */
+window.createBustacellStage = ({ canvas, stageEl, controlsEl, frameOptions, onRender, onUnavailable }) => {
+  const PAUSE_KEY = "bustacell-3d-paused";
+  const LIGHT_KEY = "bustacell-3d-light";
+  const LIGHT_SCALE = 0.7;
+  const LIGHT_FRAME_MS = 1000 / 24;
+  const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+  const write = (key, on) => { try { localStorage.setItem(key, on ? "1" : "0"); } catch { /* storage blocked */ } };
+
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const savedLight = read(LIGHT_KEY);
+  let light = savedLight === null
+    ? Boolean(navigator.connection?.saveData || navigator.deviceMemory <= 2)
+    : savedLight === "1";
+  let paused = motionQuery.matches || read(PAUSE_KEY) === "1";
+
+  let viewer = null;
+  let available = false;
+  let onScreen = true;
+  let dragging = false;
+  let dragX = 0;
+  let dragY = 0;
+  let dirty = false;
+  let raf = 0;
+  let lastT = 0;
+  let clock = 0;
+
+  const pauseBtn = document.createElement("button");
+  const lightBtn = document.createElement("button");
+  const note = document.createElement("span");
+  pauseBtn.type = lightBtn.type = "button";
+  pauseBtn.className = lightBtn.className = "stage3d-btn";
+  pauseBtn.dataset.stage3d = "pause";
+  lightBtn.dataset.stage3d = "light";
+  lightBtn.textContent = "Light 3D";
+  lightBtn.title = "Lower resolution and frame rate. Saves battery and helps slow computers.";
+  note.className = "stage3d-note";
+  note.setAttribute("role", "status");
+  controlsEl?.append(pauseBtn, lightBtn, note);
+
+  function syncControls() {
+    pauseBtn.textContent = paused ? "Play 3D" : "Pause 3D";
+    lightBtn.setAttribute("aria-pressed", String(light));
+  }
+
+  function schedule() {
+    if (!raf && available && onScreen && !document.hidden) raf = requestAnimationFrame(tick);
+  }
+
+  function invalidate() {
+    dirty = true;
+    schedule();
+  }
+
+  function tick(now) {
+    raf = 0;
+    if (!available || !onScreen || document.hidden || !viewer.mesh) {
+      lastT = 0;
+      return;
+    }
+    if (light && !dirty && lastT && now - lastT < LIGHT_FRAME_MS - 2) {
+      schedule();
+      return;
+    }
+    const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0;
+    lastT = now;
+    const rect = stageEl.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      viewer.autoOrbit = !paused;
+      if (!paused) clock += dt;
+      viewer.stepCamera(dt, dragging);
+      // render() multiplies by the device pixel ratio (capped at 2), so divide it out in light mode
+      const scale = light ? LIGHT_SCALE / Math.min(window.devicePixelRatio || 1, 2) : 1;
+      viewer.render(rect.width * scale, rect.height * scale, clock, frameOptions?.() || {});
+      dirty = false;
+      onRender?.(viewer);
+    }
+    if (paused) lastT = 0;
+    else schedule();
+  }
+
+  function setPaused(value) {
+    paused = value;
+    syncControls();
+    invalidate();
+  }
+
+  function fail(message) {
+    available = false;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    pauseBtn.hidden = true;
+    lightBtn.hidden = true;
+    note.textContent = message;
+    stageEl.classList.add("is-3d-off");
+    onUnavailable?.();
+  }
+
+  pauseBtn.addEventListener("click", () => {
+    setPaused(!paused);
+    write(PAUSE_KEY, paused);
+  });
+  lightBtn.addEventListener("click", () => {
+    light = !light;
+    write(LIGHT_KEY, light);
+    syncControls();
+    invalidate();
+  });
+  motionQuery.addEventListener("change", (e) => setPaused(e.matches || read(PAUSE_KEY) === "1"));
+  syncControls();
+
+  try {
+    viewer = new window.UTMap3DViewer(canvas);
+    available = viewer.supported;
+  } catch (err) {
+    console.error("3D stage failed to start:", err);
+  }
+
+  if (!available) {
+    fail("3D view not available in this browser");
+  } else {
+    canvas.addEventListener("webglcontextlost", () => fail("3D view stopped. Reload the page to restart it."));
+    document.addEventListener("visibilitychange", schedule);
+    new ResizeObserver(invalidate).observe(stageEl);
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      schedule();
+    }).observe(stageEl);
+
+    stageEl.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      dragX = e.clientX;
+      dragY = e.clientY;
+      stageEl.setPointerCapture(e.pointerId);
+    });
+    stageEl.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      viewer.orbit(e.clientX - dragX, e.clientY - dragY);
+      dragX = e.clientX;
+      dragY = e.clientY;
+      invalidate();
+    });
+    const stopDrag = () => { dragging = false; };
+    stageEl.addEventListener("pointerup", stopDrag);
+    stageEl.addEventListener("pointercancel", stopDrag);
+  }
+
+  return {
+    get available() { return available; },
+    viewer,
+    invalidate,
+    // Loads a map and applies the camera and style in `view`. False when it failed or a newer load replaced it.
+    async load(mapId, url, detail, view) {
+      if (!available) return false;
+      const ok = await viewer.loadMap(mapId, url, detail);
+      if (!ok) return false;
+      Object.assign(viewer, view);
+      invalidate();
+      return true;
+    },
+    setNote(message) {
+      if (available) note.textContent = message;
+    },
+  };
+};

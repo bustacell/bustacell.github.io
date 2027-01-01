@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../assets/css/portal-nav.css?v=8">
-<link rel="stylesheet" href="../assets/css/era-hub.css?v=7">
+<link rel="stylesheet" href="../assets/css/era-hub.css?v=8">
 <style>:root{--era:#7fe3c8;--era-rgb:127, 227, 200;--era-ink:#041a14;}</style>
 </head>
 <body data-portal-page="era-unreal" data-portal-root="../" data-era-id="unreal">
@@ -46,6 +46,7 @@
     </div>
 
     <nav class="header-nav" aria-label="Page sections">
+      <a class="nav-pill" href="#play">Play</a>
       <a class="nav-pill" href="#toolkit">AI Toolkit</a>
       <a class="nav-pill" href="#atlas">Blueprints</a>
       <a class="nav-pill" href="#catalog">Maps (103)</a>
@@ -71,12 +72,13 @@
         <span class="pulse-pip" aria-hidden="true"></span>
         <span>ERA 01 OF 06 // 1998 · UE1 · LIVE .UNR 3D</span>
       </div>
-      <div class="mesh-readout" aria-live="polite">
+      <div class="mesh-readout">
         <span>ARENA <b id="telArena">NYLEVE</b></span>
         <span>YAW <b id="telYaw">035°</b></span>
         <span>PITCH <b id="telPitch">+25°</b></span>
         <span>SLICE <b id="telSlice">100%</b></span>
       </div>
+      <div class="stage3d-ctl" id="stage3dControls" role="group" aria-label="3D view"></div>
     </div>
 
     <div class="shell hero-grid">
@@ -138,6 +140,33 @@
         </div>
         <div class="dock-hint">Drag background to orbit · Full 3D CAD in <a href="../map-atlas/unreal/" style="color:var(--era);text-decoration:underline;">Map Atlas</a></div>
       </aside>
+    </div>
+  </section>
+
+  <!-- PLAYABLE CREATIONS -->
+  <section class="section-band is-alt" id="play" aria-labelledby="play-heading">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="play-heading">A new level <em>for Unreal.</em></h2>
+          <p class="section-lead">Made with the AI toolkit, free to play. You need your own copy of the game.</p>
+        </div>
+        <a class="btn-outline" href="../downloads/#install">How to install</a>
+      </div>
+      <div class="play-grid" data-count="1">
+        <article class="play-card">
+          <img src="../downloads/img/plan-aishrine.webp" alt="Floor plan of AIShrine with its monsters and the exit" width="960" height="540" loading="lazy">
+          <div class="play-body">
+            <h3>AIShrine</h3>
+            <p class="play-meta">Single player · Unreal Gold with patch 227</p>
+            <p>A short level: one hall, two balconies, a few monsters, and an exit that takes you to NyLeve. Start it from the console with <code>open AIShrine</code>.</p>
+            <div class="play-acts">
+              <a class="btn-era" href="../downloads/files/unreal-aishrine-v1.0.zip" download data-goatcounter-click="download-unreal-aishrine-v1.0" aria-label="Download AIShrine for Unreal, 28 KB">Download <span class="play-size">28 KB</span></a>
+              <a href="../downloads/#aishrine">Details</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -315,7 +344,7 @@
       <nav class="era-pager" aria-label="Previous and next Unreal era">
         <a class="pager-card" href="../ut4/" style="--pg-col:#2ee68a">
           <div>
-            <span>← PREVIOUS ERA · UE4</span>
+            <span>← PREVIOUS ERA · PRE-ALPHA</span>
             <strong>06 · Unreal Tournament 4 (Pre-Alpha)</strong>
           </div>
           <span>32 Maps</span>
@@ -347,9 +376,9 @@
 </footer>
 
 <script src="../map-atlas/map3d.js?v=3" defer></script>
-<script src="../assets/js/era-data.js?v=3" defer></script>
+<script src="../assets/js/era-data.js?v=4" defer></script>
 <script src="../assets/js/portal-nav.js?v=19" defer></script>
-<script src="../assets/js/era-hub.js?v=5" defer></script>
+<script src="../assets/js/era-hub.js?v=6" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

@@ -1,4 +1,4 @@
-/* bustacell.github.io — Zero-Scroll Six-Era Gateway Engine
+/* bustacell.github.io — Six-Era Gateway Engine
  * Ambient interactive 3D Unreal arena backdrop that smoothly morphs as you hover/focus each era,
  * plus cached release version tags (zero api.github.com calls).
  */
@@ -9,7 +9,6 @@
   const ERA_MAP = window.BUSTACELL_ERA_MAP || {};
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* =========================================================================
    * 1. POPULATE LATEST RELEASE VERSIONS FROM CACHED data/releases.json
@@ -29,16 +28,13 @@
         if (!latest) continue;
         const el = $(`[data-era-ver="${era.id}"]`);
         if (el) el.textContent = latest.tag_name;
-        const skillEl = $(`[data-era-skills="${era.id}"]`);
-        if (skillEl && entry.skillsSummary) {
-          skillEl.textContent = entry.skillsSummary;
-        }
       }
     })
     .catch(() => {});
 
   /* =========================================================================
    * 2. AMBIENT LIVE WEBGL 3D ARENA BACKDROP (MORPHS ON ERA HOVER/FOCUS)
+   *    Render loop, drag, pause and light mode live in createBustacellStage() (era-data.js).
    * ========================================================================= */
   const heroGlCanvas = $("#heroGlCanvas");
   const stageEl = $("#heroCanvasLayer");
@@ -60,13 +56,10 @@
     }
   }
 
-  let viewer3d = null;
+  let stage = null;
   let activeEraId = "ut99";
   let loadSeq = 0;
   let swapTimer = null;
-  let dragging = false;
-  let dragX = 0;
-  let dragY = 0;
 
   function setActiveVisual(eraId) {
     const era = ERA_MAP[eraId];
@@ -81,34 +74,29 @@
 
   async function loadEraArena(eraId) {
     const era = ERA_MAP[eraId];
-    if (!era || !viewer3d) return;
+    if (!era || !stage?.available) return;
     const seq = ++loadSeq;
     activeEraId = eraId;
     setActiveVisual(eraId);
 
     const hm = era.heroMap;
-    if (stageEl) stageEl.classList.add("is-swapping");
+    stage.setNote("");
+    stageEl.classList.add("is-swapping");
 
     const detail = await fetchMapDetail(era.id, hm.id);
     if (seq !== loadSeq) return;
 
-    const ok = await viewer3d.loadMap(
-      hm.id,
-      `map-atlas/${era.id}/data/m3d/${hm.id}.m3d.gz`,
-      detail
-    );
+    const ok = await stage.load(hm.id, `map-atlas/${era.id}/data/m3d/${hm.id}.m3d.gz`, detail, {
+      style: hm.style ?? 1,
+      showRoofs: false,
+      pitch: hm.pitch ?? 0.38,
+      yaw: hm.yaw ?? 0.58,
+      dist: (hm.dist ?? 1.6) * 0.92,
+      target: [0, 0.04, 0],
+    });
     if (seq !== loadSeq) return;
-
-    if (ok) {
-      viewer3d.style = hm.style ?? 1;
-      viewer3d.showRoofs = false;
-      viewer3d.autoOrbit = !reduceMotion;
-      viewer3d.pitch = hm.pitch ?? 0.38;
-      viewer3d.yaw = hm.yaw ?? 0.58;
-      viewer3d.dist = (hm.dist ?? 1.6) * 0.92;
-      viewer3d.target = [0, 0.04, 0];
-    }
-    if (stageEl) stageEl.classList.remove("is-swapping");
+    if (!ok) stage.setNote(`${hm.name} did not load`);
+    stageEl.classList.remove("is-swapping");
   }
 
   function scheduleEraMorph(eraId) {
@@ -129,50 +117,14 @@
     card.addEventListener("focus", () => scheduleEraMorph(eraId));
   });
 
-  if (heroGlCanvas && window.UTMap3DViewer) {
-    try {
-      viewer3d = new window.UTMap3DViewer(heroGlCanvas);
-      loadEraArena("ut99");
-
-      if (stageEl) {
-        stageEl.addEventListener("pointerdown", (e) => {
-          dragging = true;
-          dragX = e.clientX;
-          dragY = e.clientY;
-          stageEl.setPointerCapture(e.pointerId);
-        });
-        stageEl.addEventListener("pointermove", (e) => {
-          if (!dragging || !viewer3d) return;
-          viewer3d.orbit(e.clientX - dragX, e.clientY - dragY);
-          dragX = e.clientX;
-          dragY = e.clientY;
-        });
-        const stopDrag = () => {
-          dragging = false;
-        };
-        stageEl.addEventListener("pointerup", stopDrag);
-        stageEl.addEventListener("pointercancel", stopDrag);
-      }
-
-      let lastT = performance.now();
-      (function tick(now) {
-        requestAnimationFrame(tick);
-        if (document.hidden) {
-          lastT = now;
-          return;
-        }
-        const dt = Math.min(0.05, (now - lastT) / 1000);
-        lastT = now;
-        if (viewer3d && stageEl) {
-          const rect = stageEl.getBoundingClientRect();
-          if (rect.width > 0 && rect.height > 0) {
-            viewer3d.stepCamera(dt, dragging);
-            viewer3d.render(rect.width, rect.height, now * 0.001, { showPaths: false });
-          }
-        }
-      })(performance.now());
-    } catch {
-      // WebGL fallback: ambient CSS glow still works cleanly
-    }
+  if (heroGlCanvas && stageEl && window.createBustacellStage) {
+    stage = window.createBustacellStage({
+      canvas: heroGlCanvas,
+      stageEl,
+      controlsEl: $("#stage3dControls"),
+      // Without WebGL the CSS glow stays; only the "drag to orbit" hint goes
+      onUnavailable: () => $(".gw-live-hint")?.remove(),
+    });
+    loadEraArena("ut99");
   }
 })();

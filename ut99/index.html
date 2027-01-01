@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../assets/css/portal-nav.css?v=8">
-<link rel="stylesheet" href="../assets/css/era-hub.css?v=7">
+<link rel="stylesheet" href="../assets/css/era-hub.css?v=8">
 <style>:root{--era:#f4b740;--era-rgb:244, 183, 64;--era-ink:#160e00;}</style>
 </head>
 <body data-portal-page="era-ut99" data-portal-root="../" data-era-id="ut99">
@@ -46,6 +46,7 @@
     </div>
 
     <nav class="header-nav" aria-label="Page sections">
+      <a class="nav-pill" href="#play">Play</a>
       <a class="nav-pill" href="#toolkit">AI Toolkit</a>
       <a class="nav-pill" href="#atlas">Blueprints</a>
       <a class="nav-pill" href="#catalog">Maps (64)</a>
@@ -71,12 +72,13 @@
         <span class="pulse-pip" aria-hidden="true"></span>
         <span>ERA 02 OF 06 // 1999 · UE1 · LIVE .UNR 3D</span>
       </div>
-      <div class="mesh-readout" aria-live="polite">
+      <div class="mesh-readout">
         <span>ARENA <b id="telArena">CTF-FACE</b></span>
         <span>YAW <b id="telYaw">035°</b></span>
         <span>PITCH <b id="telPitch">+25°</b></span>
         <span>SLICE <b id="telSlice">100%</b></span>
       </div>
+      <div class="stage3d-ctl" id="stage3dControls" role="group" aria-label="3D view"></div>
     </div>
 
     <div class="shell hero-grid">
@@ -138,6 +140,58 @@
         </div>
         <div class="dock-hint">Drag background to orbit · Full 3D CAD in <a href="../map-atlas/ut99/" style="color:var(--era);text-decoration:underline;">Map Atlas</a></div>
       </aside>
+    </div>
+  </section>
+
+  <!-- PLAYABLE CREATIONS -->
+  <section class="section-band is-alt" id="play" aria-labelledby="play-heading">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="play-heading">New maps and a mod <em>for UT99.</em></h2>
+          <p class="section-lead">Made with the AI toolkit, free to play. You need your own copy of the game.</p>
+        </div>
+        <a class="btn-outline" href="../downloads/#install">How to install</a>
+      </div>
+      <div class="play-grid" data-count="3">
+        <article class="play-card">
+          <img src="../downloads/img/lumen-atrium-balcony.webp" alt="The atrium of Lumen seen from the balcony" width="960" height="540" loading="lazy">
+          <div class="play-body">
+            <h3>Lumen</h3>
+            <p class="play-meta">Capture the Flag · 8 to 12 players · bots</p>
+            <p>An indoor CTF map lit through a glass dome. Made for InstaGib and ComboGib: no weapons lie in the map, so switch the InstaGib mutator on first.</p>
+            <div class="play-acts">
+              <a class="btn-era" href="../downloads/files/ut99-ctf-ddlumen-v1.0.zip" download data-goatcounter-click="download-ut99-ctf-ddlumen-v1.0" aria-label="Download Lumen for UT99, 5.7 MB">Download <span class="play-size">5.7 MB</span></a>
+              <a href="../downloads/#lumen">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="play-card">
+          <img src="../downloads/img/gnomon-ut99.webp" alt="CTF-Gnomon in UT99 seen from above with the roof off" width="960" height="540" loading="lazy">
+          <div class="play-body">
+            <h3>CTF-Gnomon</h3>
+            <p class="play-meta">Capture the Flag · 16 start points · bots</p>
+            <p>A walk-in sundial. The marble blade in the middle blocks the view between the flags, and the twelve hour stones are your cover.</p>
+            <div class="play-acts">
+              <a class="btn-era" href="../downloads/files/ut99-ctf-gnomon-v1.0.zip" download data-goatcounter-click="download-ut99-ctf-gnomon-v1.0" aria-label="Download CTF-Gnomon for UT99, 258 KB">Download <span class="play-size">258 KB</span></a>
+              <a href="../downloads/#gnomon">Details</a>
+              <a href="../gnomon/">How it was made</a>
+            </div>
+          </div>
+        </article>
+        <article class="play-card">
+          <img src="../downloads/img/pitch.webp" alt="The football stadium SOC-PitchArena seen from above" width="960" height="540" loading="lazy">
+          <div class="play-body">
+            <h3>UTSoccer</h3>
+            <p class="play-meta">Game type with one map · 22 bots · patch 469</p>
+            <p>Eleven against eleven, all bots, shock rifles included. Offside, penalties and goal replays. You watch the match.</p>
+            <div class="play-acts">
+              <a class="btn-era" href="../downloads/files/ut99-utsoccer-v1.0.zip" download data-goatcounter-click="download-ut99-utsoccer-v1.0" aria-label="Download UTSoccer for UT99, 2.7 MB">Download <span class="play-size">2.7 MB</span></a>
+              <a href="../downloads/#utsoccer">Details</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -479,9 +533,9 @@
 </footer>
 
 <script src="../map-atlas/map3d.js?v=3" defer></script>
-<script src="../assets/js/era-data.js?v=3" defer></script>
+<script src="../assets/js/era-data.js?v=4" defer></script>
 <script src="../assets/js/portal-nav.js?v=19" defer></script>
-<script src="../assets/js/era-hub.js?v=5" defer></script>
+<script src="../assets/js/era-hub.js?v=6" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

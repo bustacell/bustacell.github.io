@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../assets/css/portal-nav.css?v=8">
-<link rel="stylesheet" href="../assets/css/era-hub.css?v=7">
+<link rel="stylesheet" href="../assets/css/era-hub.css?v=8">
 <style>:root{--era:#ff7b29;--era-rgb:255, 123, 41;--era-ink:#210b00;}</style>
 </head>
 <body data-portal-page="era-ut3" data-portal-root="../" data-era-id="ut3">
@@ -46,6 +46,7 @@
     </div>
 
     <nav class="header-nav" aria-label="Page sections">
+      <a class="nav-pill" href="#play">Play</a>
       <a class="nav-pill" href="#toolkit">AI Toolkit</a>
       <a class="nav-pill" href="#atlas">Blueprints</a>
       <a class="nav-pill" href="#catalog">Maps (62)</a>
@@ -71,12 +72,13 @@
         <span class="pulse-pip" aria-hidden="true"></span>
         <span>ERA 05 OF 06 // 2007 · UE3 · LIVE .UT3 3D</span>
       </div>
-      <div class="mesh-readout" aria-live="polite">
+      <div class="mesh-readout">
         <span>ARENA <b id="telArena">DM-DECK</b></span>
         <span>YAW <b id="telYaw">035°</b></span>
         <span>PITCH <b id="telPitch">+25°</b></span>
         <span>SLICE <b id="telSlice">100%</b></span>
       </div>
+      <div class="stage3d-ctl" id="stage3dControls" role="group" aria-label="3D view"></div>
     </div>
 
     <div class="shell hero-grid">
@@ -138,6 +140,46 @@
         </div>
         <div class="dock-hint">Drag background to orbit · Full 3D CAD in <a href="../map-atlas/ut3/" style="color:var(--era);text-decoration:underline;">Map Atlas</a></div>
       </aside>
+    </div>
+  </section>
+
+  <!-- PLAYABLE CREATIONS -->
+  <section class="section-band is-alt" id="play" aria-labelledby="play-heading">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="play-heading">New maps <em>for UT3.</em></h2>
+          <p class="section-lead">Made with the AI toolkit, free to play. You need your own copy of the game.</p>
+        </div>
+        <a class="btn-outline" href="../downloads/#install">How to install</a>
+      </div>
+      <div class="play-grid" data-count="2">
+        <article class="play-card">
+          <img src="../downloads/img/gnomon-ut3.webp" alt="CTF-Gnomon in UT3: the same hall in dark stone" width="960" height="540" loading="lazy">
+          <div class="play-body">
+            <h3>CTF-Gnomon</h3>
+            <p class="play-meta">Capture the Flag · 16 start points · bots</p>
+            <p>A walk-in sundial. The marble blade in the middle blocks the view between the flags, and the twelve hour stones are your cover.</p>
+            <div class="play-acts">
+              <a class="btn-era" href="../downloads/files/ut3-ctf-gnomon-v1.0.zip" download data-goatcounter-click="download-ut3-ctf-gnomon-v1.0" aria-label="Download CTF-Gnomon for UT3, 1.9 MB">Download <span class="play-size">1.9 MB</span></a>
+              <a href="../downloads/#gnomon">Details</a>
+              <a href="../gnomon/">How it was made</a>
+            </div>
+          </div>
+        </article>
+        <article class="play-card">
+          <img src="../downloads/img/plan-aifoundry.webp" alt="Floor plan of DM-AIFoundry with its bot paths" width="960" height="540" loading="lazy">
+          <div class="play-body">
+            <h3>DM-AIFoundry</h3>
+            <p class="play-meta">Deathmatch · 8 start points · bots</p>
+            <p>A small arena with a raised centre, four pillars and two balconies. A good map to change with your own first prompt.</p>
+            <div class="play-acts">
+              <a class="btn-era" href="../downloads/files/ut3-dm-aifoundry-v1.0.zip" download data-goatcounter-click="download-ut3-dm-aifoundry-v1.0" aria-label="Download DM-AIFoundry for UT3, 280 KB">Download <span class="play-size">280 KB</span></a>
+              <a href="../downloads/#aifoundry">Details</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -322,7 +364,7 @@
         </a>
         <a class="pager-card" href="../ut4/" style="--pg-col:#2ee68a">
           <div>
-            <span>NEXT ERA · UE4 →</span>
+            <span>NEXT ERA · PRE-ALPHA →</span>
             <strong>06 · Unreal Tournament 4 (Pre-Alpha)</strong>
           </div>
           <span>32 Maps</span>
@@ -347,9 +389,9 @@
 </footer>
 
 <script src="../map-atlas/map3d.js?v=3" defer></script>
-<script src="../assets/js/era-data.js?v=3" defer></script>
+<script src="../assets/js/era-data.js?v=4" defer></script>
 <script src="../assets/js/portal-nav.js?v=19" defer></script>
-<script src="../assets/js/era-hub.js?v=5" defer></script>
+<script src="../assets/js/era-hub.js?v=6" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>
