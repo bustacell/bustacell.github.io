@@ -19,7 +19,17 @@
   const ERA_IDS = ERAS.map((e) => e.id);
   const GH_REPOS = Object.fromEntries(ERAS.map((e) => [e.id, e.repo]));
 
+  // The comparison lab is also part of the aggregate Atlas scope.
+  const FEATURES = [
+    { key: 'discover', name: 'Unreal Discoveries', path: '/discover/' },
+    { key: 'news', name: 'What’s new', path: '/whats-new/' },
+    { key: 'atlas:compare', name: 'Comparison Lab', path: '/map-atlas/compare/' },
+    { key: 'gnomon', name: 'CTF-Gnomon', path: '/gnomon/' },
+    { key: 'assault', name: 'Assault backstage', path: '/assault/' },
+  ];
+  const featureForPath = (p) => FEATURES.find(f => p === f.path.slice(0, -1) || p.startsWith(f.path));
   const SCOPE_LABELS = {
+    ...Object.fromEntries(FEATURES.map(f => [f.key, f.name])),
     all: 'All Tracked Properties',
     main: 'Gateway Home (/)',
     eras: 'All 6 Era Hubs',
@@ -51,10 +61,7 @@
 
   const AUDIT_TARGETS = [
     { name: 'Gateway Home',          path: '/',                  url: '../',                  expectTracked: true },
-    { name: 'Unreal Discoveries',    path: '/discover/',         url: '../discover/',         expectTracked: true },
-    { name: 'What’s new',            path: '/whats-new/',        url: '../whats-new/',        expectTracked: true },
-    { name: 'Comparison Lab',        path: '/map-atlas/compare/',url: '../map-atlas/compare/',expectTracked: true },
-    { name: 'CTF-Gnomon',            path: '/gnomon/',           url: '../gnomon/',           expectTracked: true },
+    ...FEATURES.map(({ name, path }) => ({ name, path, url: '..' + path, expectTracked: true })),
     { name: 'Unreal Era Hub',        path: '/unreal/',           url: '../unreal/',           expectTracked: true },
     { name: 'UT99 Era Hub',          path: '/ut99/',             url: '../ut99/',             expectTracked: true },
     { name: 'UT2003 Era Hub',        path: '/ut2003/',           url: '../ut2003/',           expectTracked: true },
@@ -133,6 +140,8 @@
     }
     if (p === '/toolkit' || p.startsWith('/toolkit/') || p === '/toolkits' || p.startsWith('/toolkits/') || p === '/ut99-ai-toolkit' || p.startsWith('/ut99-ai-toolkit/') || p === '/start' || p.startsWith('/start/')) return 'toolkit';
     if (p === '/map-atlas' || p.startsWith('/map-atlas/')) return 'atlas';
+    const feature = featureForPath(p);
+    if (feature) return feature.key;
     if (p === '/50-caps-one-race' || p.startsWith('/50-caps-one-race/')) return 'race';
     if (p === '/ghost-coordinates' || p.startsWith('/ghost-coordinates/')) return 'ghost';
     if (p === '/downloads' || p.startsWith('/downloads/')) return 'downloads';
@@ -146,6 +155,7 @@
 
   function classifySubPath(rawPath) {
     const p = normalizePath(rawPath);
+    if (featureForPath(p)?.key === 'atlas:compare') return 'atlas:compare';
     for (const id of ERA_IDS) {
       if (p === '/' + id || p.startsWith('/' + id + '/')) return `eras:${id}`;
       if (p === '/toolkit/' + id || p.startsWith('/toolkit/' + id + '/')) return `toolkit:${id}`;
@@ -292,6 +302,7 @@
 
     const keys = ['main', 'eras', 'toolkit', 'atlas', 'race', 'ghost', 'downloads', 'discords', 'youtube', 'insights', 'bots', 'sounds', 'other', 'total', 'mainSite', 'sisterSite'];
     const buckets = {};
+    for (const { key } of FEATURES) if (!key.includes(':')) keys.push(key);
     keys.forEach((k) => { buckets[k] = mkBucket(k); });
     buckets.subs = {};
     buckets.eraRollups = {};
@@ -302,7 +313,7 @@
         buckets.subs[`${prefix}:${id}`] = mkBucket(`${prefix}:${id}`);
       }
     }
-    for (const hub of ['toolkit:hub', 'atlas:hub', 'bots:hub', 'sounds:hub']) {
+    for (const hub of ['toolkit:hub', 'atlas:hub', 'atlas:compare', 'bots:hub', 'sounds:hub']) {
       buckets.subs[hub] = mkBucket(hub);
     }
 
@@ -434,6 +445,9 @@
       { key: 'discords', label: 'Unreal Discords (/discords/)',count: b.discords.count, cls: 'fill-cyan' },
       { key: 'race',     label: '50 Caps, One Race',         count: b.race.count,     cls: '' },
       { key: 'ghost',    label: 'Ghost Coordinates',         count: b.ghost.count,    cls: '' },
+      ...FEATURES.filter(f => !f.key.includes(':')).map(({ key, name }) => ({
+        key, label: name, count: b[key].count, cls: 'fill-cyan',
+      })),
       { key: 'bots',     label: 'Sister · Bot Observatory',  count: b.bots.count,     cls: 'fill-obs' },
       { key: 'sounds',   label: 'Sister · Audio Observatory',count: b.sounds.count,   cls: 'fill-obs' },
     ].sort((a, z) => z.count - a.count);
@@ -703,6 +717,9 @@
       { scope: 'main',        kicker: '/',                  title: 'Gateway Home',      count: b.main.count },
       { scope: 'toolkit:hub', kicker: '/toolkit/',          title: 'AI Toolkits Hub',   count: b.subs['toolkit:hub']?.count || 0 },
       { scope: 'atlas:hub',   kicker: '/map-atlas/',        title: '433-Map Atlas Hub', count: b.subs['atlas:hub']?.count || 0 },
+      ...FEATURES.map(({ key, path, name }) => ({
+        scope: key, kicker: path, title: name, count: getScopeBucket(key).count,
+      })),
       { scope: 'downloads',   kicker: '/downloads/',        title: 'Downloads',         count: b.downloads.count },
       { scope: 'discords',    kicker: '/discords/',         title: 'Unreal Discords',   count: b.discords.count },
       { scope: 'race',        kicker: '/50-caps-one-race/', title: '50 Caps, One Race', count: b.race.count },
@@ -1210,7 +1227,7 @@
     listEl.innerHTML = results
       .map(
         (r) => `<div class="audit-row">
-          <div><strong>${esc(r.name)}</strong> <code>${esc(r.path)}</code></div>
+          <div><a href="${esc(r.url)}"><strong>${esc(r.name)}</strong></a> <code>${esc(r.path)}</code></div>
           <span class="audit-status ${r.ok ? 'ok' : 'warn'}">${r.ok ? 'OK · GC' + (r.expectNoIndex ? ' + NOINDEX' : '') : 'CHECK (' + r.status + ')'}</span>
         </div>`
       )
@@ -1370,6 +1387,9 @@
     $$('#viewNav .ins-nav-btn').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
     $$('[data-jump-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.jumpView)));
 
+    for (const { key, name, path } of FEATURES) {
+      $('#featureScopes').append(new Option(`${name} (${path})`, key));
+    }
     $('#scopeSelect').addEventListener('change', (e) => setScope(e.target.value));
     $('#btnClearScope').addEventListener('click', () => setScope('all'));
 
@@ -1444,6 +1464,7 @@
           mainSite: state.buckets.mainSite.count,
           sisterSite: state.buckets.sisterSite.count,
           byEra: Object.fromEntries(ERA_IDS.map((id) => [id, state.buckets.eraRollups[id].count])),
+          byFeature: Object.fromEntries(FEATURES.map(f => [f.path, getScopeBucket(f.key).count])),
         } : null,
         scopedStats: state.scopedStats,
         github: state.github,

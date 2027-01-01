@@ -52,7 +52,7 @@ const publicRoutes = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) =
   return pathname.slice(1);
 });
 const ROUTES = [...publicRoutes, 'insights/', 'youtube/'];
-const destinations = ['discover/', 'whats-new/', 'map-atlas/compare/', 'gnomon/'];
+const destinations = ['discover/', 'whats-new/', 'map-atlas/compare/', 'gnomon/', 'assault/'];
 
 const REDIRECT_STUBS = [
   ['bots/index.html', 'https://unreal-observatory.github.io/bots/'],
@@ -177,7 +177,7 @@ async function main() {
   const port = server.address().port;
   const baseUrl = `http://127.0.0.1:${port}`;
   const debugPort = 9240 + Math.floor(Math.random() * 500);
-  const userDataDir = path.join(os.tmpdir(), `bustacell-smoke-${Date.now()}`);
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bustacell-smoke-'));
 
   const chrome = spawn(findChrome(), [
     '--headless=new',
@@ -714,7 +714,23 @@ async function main() {
     // 4b. Overhauled /insights/ 5-view workspace & 6-Era Matrix verification
     ghApiHits.length = 0;
     pageErrors.length = 0;
+    // Test unpublished pages with independent visit counts, without talking to live analytics.
+    const fixture = await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+      if (location.pathname !== '/insights/') return;
+      const original = window.fetch;
+      const paths = [...${JSON.stringify(destinations)}, 'map-atlas/ut99/'];
+      const hits = paths.map((path, i) => ({
+        path: '/' + path + (i % 2 ? 'index.html' : '?from=local#test'),
+        path_id: i + 1, count: i + 1, stats: [{day: '2027-01-01', daily: i + 1}]
+      }));
+      window.fetch = (input, ...args) => {
+        const url = new URL(input, location.href);
+        if (url.hostname !== 'bustacell.goatcounter.com') return original(input, ...args);
+        return Promise.resolve(Response.json(url.pathname.endsWith('/hits') ? {hits} : {stats: []}));
+      };
+    })()` });
     await navigate(`${baseUrl}/insights/`);
+    await send('Page.removeScriptToEvaluateOnNewDocument', fixture);
     await new Promise((r) => setTimeout(r, 650));
     const insViews = [];
     for (const v of ['overview', 'eras', 'audience', 'growth', 'audit']) {
@@ -724,11 +740,41 @@ async function main() {
       insViews.push([v, active]);
       if (!active) failures.push(`/insights/ view switch failed for ${v}`);
     }
-    const insCheck = await evalJs(`({
+    const insCheck = await evalJs(`(async () => {
+      const deadline = performance.now() + 12000;
+      while ((!document.querySelector('#auditList .audit-row') || !document.querySelector('[data-other-scope]')) && performance.now() < deadline) {
+        await new Promise(resolve => setTimeout(resolve, 50));
+      }
+      const count = key => {
+        const select = document.getElementById('scopeSelect');
+        select.value = key;
+        select.dispatchEvent(new Event('change'));
+        return Number(document.getElementById('kpiTotalValue').textContent);
+      };
+      const counts = {};
+      for (const option of document.querySelectorAll('#featureScopes option')) {
+        const path = document.querySelector('[data-other-scope="' + option.value + '"] span')?.textContent;
+        if (path) counts[path.slice(1)] = count(option.value);
+      }
+      return {
+      counts, atlas: count('atlas'), total: count('all'),
+      audited: [...document.querySelectorAll('#auditList a')].map(a => a.pathname.slice(1)),
+      features: [...document.querySelectorAll('#featureScopes option')].map(o => {
+        const card = document.querySelector('[data-other-scope="' + o.value + '"]');
+        return card?.querySelector('span')?.textContent.slice(1);
+      }),
       title: document.getElementById('viewHeading')?.textContent,
       auditBadge: document.getElementById('auditSummaryBadge')?.textContent,
       dlVal: document.getElementById('kpiDownloadsValue')?.textContent,
-    })`);
+      };
+    })()`);
+    if (insCheck.auditBadge !== ROUTES.length + '/' + ROUTES.length + ' PASS'
+        || ROUTES.some(route => !insCheck.audited.includes(route))
+        || destinations.some((route, i) => !insCheck.features.includes(route) || insCheck.counts[route] !== i + 1)
+        || insCheck.atlas !== destinations.indexOf('map-atlas/compare/') + 1 + destinations.length + 1
+        || insCheck.total !== (destinations.length + 1) * (destinations.length + 2) / 2) {
+      failures.push('[Insights coverage] ' + JSON.stringify(insCheck));
+    }
     console.log('[Insights Workspace]', JSON.stringify({ views: insViews.length, ...insCheck }));
     if (pageErrors.length) failures.push(`/insights/ JS errors: ${pageErrors.join('; ')}`);
     if (ghApiHits.length) failures.push(`/insights/ hit api.github.com on initial load: ${ghApiHits.join(', ')}`);
@@ -763,7 +809,12 @@ async function main() {
     ws.close();
     chrome.kill();
     server.close();
-    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch {}
+    // On Windows Chrome's child processes release the profile files asynchronously.
+    try {
+      fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 });
+    } catch (error) {
+      console.warn('Chrome left a test profile at', userDataDir, error.code);
+    }
   }
 
   if (failures.length) {
