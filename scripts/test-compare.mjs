@@ -194,6 +194,52 @@ try {
   for (const [type, dx] of [['mousePressed', 0], ['mouseMoved', 50], ['mouseReleased', 50]]) await send('Input.dispatchMouseEvent', { type, x: box[0] + dx, y: box[1], button: 'left', buttons: 1, clickCount: 1 });
   ok((await state()).yaw !== k.yaw, 'dragging rotates');
 
+  const hashJump = await js(`(async () => {
+    const table = document.querySelector('#measBox table');
+    const yaw = document.getElementById('rYaw');
+    yaw.value = 77;
+    yaw.dispatchEvent(new Event('input', { bubbles: true }));
+    document.querySelector('a[href="#measures"]').click();
+    await new Promise(resolve => setTimeout(resolve, 400));
+    return COMPARE_LAB.state().yaw === 77 && table === document.querySelector('#measBox table');
+  })()`);
+  ok(hashJump, 'section jumps preserve the pending camera state and measurements');
+
+  const unavailable = await js(`(async () => {
+    const original = window.fetch;
+    window.fetch = (url, opts) => String(url).endsWith('/maps/dm-deck.json')
+      ? Promise.resolve(new Response('', {status: 500})) : original(url, opts);
+    history.pushState(null, '', '?a=ut99:ctf-face&b=ut3:dm-deck');
+    dispatchEvent(new PopStateEvent('popstate'));
+    await new Promise(resolve => setTimeout(resolve, 200));
+    window.fetch = original;
+    return !document.querySelector('#measBox[aria-busy=true], #measBox table, #profileBox *, #itemBox *')
+      && document.querySelector('#measBox').textContent.includes('unavailable');
+  })()`);
+  ok(unavailable, 'failed loading clears stale results and busy state');
+  ok(await open('?a=ut2004:as-glacier&b=ut99:ctf-face', 'ut2004:as-glacier', 'ut99:ctf-face') &&
+    await js(`document.querySelector('#measBox').textContent.includes('60 of 327')`), 'large map spawn samples disclosed');
+  const consistent = await js(`(async () => {
+    const original = window.fetch;
+    window.fetch = (url, opts) => String(url).includes('ut4/data/m3d/')
+      ? Promise.resolve(new Response('', {status: 500})) : original(url, opts);
+    history.pushState(null, '', '?a=ut2004:as-glacier&b=ut4:ctf-face&mode=overlay');
+    dispatchEvent(new PopStateEvent('popstate'));
+    const until = performance.now() + 10000;
+    while (!COMPARE_LAB.sides.b?.meshFailed && performance.now() < until)
+      await new Promise(resolve => setTimeout(resolve, 50));
+    window.fetch = original;
+    const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await frame();
+    const view = document.getElementById('view');
+    const fallback = view.toDataURL();
+    const plan = document.querySelector('input[name=view]:not([value="3d"])');
+    plan.click();
+    await frame();
+    return !!COMPARE_LAB.sides.b?.meshFailed && fallback === view.toDataURL();
+  })()`);
+  ok(consistent, 'if one overlay mesh fails both layers and grid match the floor plan');
+
   }
 
   if (runs('picker')) {

@@ -19,7 +19,7 @@
   const wanted = { a: 0, b: 0 };
   let st = C.parseState(location.search);
   let quarter = 0, frames = null;
-  let drawQueued = false, urlTimer = 0;
+  let drawQueued = false, urlTimer = 0, pairFailed = false;
 
   // ---------- status ----------
   const say = (msg, bad = false) => { const el = $("#status"); el.textContent = msg; el.classList.toggle("is-bad", bad); };
@@ -72,6 +72,7 @@
   }
 
   function syncNote() {
+    if (pairFailed) return note("The map data did not load.");
     if (!sides.a || !sides.b) return note("Loading maps…");
     if (st.view !== "3d") return note("");
     if (!stage.gl) return note("3D needs WebGL 2. Showing the floor plan.");
@@ -126,11 +127,13 @@
 
   // ---------- link ----------
   const linkNow = () => `${location.origin}${location.pathname}${C.stateToQuery(st)}`;
+  let lastSearch = location.search;
   function syncUrl(push = false) {
     clearTimeout(urlTimer);
     const write = () => {
       const url = `${location.pathname}${C.stateToQuery(st)}${location.hash}`;
       if (push) history.pushState(null, "", url); else history.replaceState(null, "", url);
+      lastSearch = location.search;
     };
     if (push) write(); else urlTimer = setTimeout(write, 300);
   }
@@ -358,6 +361,7 @@
   let pairTurn = 0;
   async function loadPair() {
     const turn = ++pairTurn;
+    pairFailed = false;
     for (const k of ["a", "b"]) {
       if (sides[k]?.ref !== st[k]) sides[k] = null;
       pickers[k].showName();
@@ -372,7 +376,18 @@
       await Promise.all(["a", "b"].map((k) => (sides[k] ? true : loadSide(k))));
     } catch (e) {
       if (turn !== pairTurn) return;
-      console.error(e);
+      console.warn("Comparison data:", e);
+      pairFailed = true;
+      for (const k of ["a", "b"]) ++wanted[k];
+      // Discard both pending loads so a late mesh cannot clear the error note.
+      sides.a = sides.b = null;
+      $("#measBox").removeAttribute("aria-busy");
+      $("#measBox").textContent = "Measurements unavailable. Choose the maps again to retry.";
+      $("#profileBox").replaceChildren();
+      $("#itemBox").replaceChildren();
+      document.title = "Map Comparison Lab";
+      canvas.setAttribute("aria-label", "Map data unavailable");
+      queueDraw();
       note("The map data did not load.");
       say("The map data did not load. Check the connection and pick the map again.", true);
       return;
@@ -441,6 +456,9 @@
     const { a, b } = sides;
     const rows = measureRows(a, b);
     const why = [a, b].filter((s) => !s.walk.hasPaths).map((s) => `${s.cat.name} has no bot paths, so nothing can be measured on foot.`);
+    for (const s of [a, b]) if (s.walk.spawnSample < s.walk.spawnCount) {
+      why.push(`${s.cat.name} (${s.eraInfo.label}) uses a sample of ${s.walk.spawnSample} of ${s.walk.spawnCount} spawns for distances. Pickup counts include all spawn points.`);
+    }
     for (const s of [a, b]) if (s.walk.hasPaths && s.walk.base && s.walk.base.walkM == null) why.push(`In ${s.cat.name} (${s.eraInfo.label}) the stored bot paths do not join the two bases on foot, so there is no route.`);
     $("#measBox").innerHTML = `<table class="meas"><thead><tr><td></td>${headCell("a")}${headCell("b")}<th scope="col">B against A</th></tr></thead><tbody>${rows
       .map((r) => r.group
@@ -558,6 +576,7 @@
     return c;
   }
   async function exportImage() {
+    if (pairFailed) return say("Choose the maps again before exporting.", true);
     if (!sides.a?.frame || !sides.b?.frame) return say("The maps are still loading.", true);
     const btn = $("#btnExport");
     btn.setAttribute("aria-busy", "true");
@@ -610,6 +629,9 @@
     checkRefs();
     buildShowcase();
     addEventListener("popstate", () => {
+      if (location.search === lastSearch) return;
+      clearTimeout(urlTimer);
+      lastSearch = location.search;
       st = C.parseState(location.search);
       checkRefs();
       setMaps({}, { push: false, keepView: true });

@@ -257,6 +257,8 @@
     const step = Math.max(1, allSpawns.length / MAX_SPAWNS);
     const spawns = [];
     for (let i = 0; i < allSpawns.length && spawns.length < MAX_SPAWNS; i += step) spawns.push(allSpawns[Math.floor(i)]);
+    res.spawnSample = spawns.length;
+    res.spawnCount = allSpawns.length;
     const weapons = det.things.filter((t) => t.c === "weapon");
     const sp = spawns.map((t) => snap(g, at(t), upm));
     const wp = weapons.map((t) => snap(g, at(t), upm)).filter((x) => x.length);

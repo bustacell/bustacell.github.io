@@ -182,6 +182,8 @@
           <dd>Lowest to highest walkable floor. “Middle 80% of the floor” leaves out the lowest and highest tenth of the area, so one sniper spot or one pit does not decide the number.</dd>
           <dt>Walking distance</dt>
           <dd>An estimate: the shortest route along the bot paths in the map file, added up as straight lines between path points. Teleporters, jump pads and other links stored shorter than the gap they cross are left out. Links count in both directions because UT99 and UT4 data has no direction, so a route can include a drop that only works one way. Each route starts at the nearest path point, at most 10 m away; if that one is cut off, any point within 6 m is tried. Real players cut corners, dodge and jump.</dd>
+          <dt>Spawn distances</dt>
+          <dd>For maps with more than 60 spawn points, distances use 60 evenly spaced entries from the map’s spawn list. The pickup table still counts every spawn.</dd>
           <dt>Running time</dt>
           <dd>That distance at the atlas run speed: 400 units per second in Unreal and UT99, 440 in UT2003, UT2004 and UT3, 940 in UT4. No dodging, no translocator, no vehicles.</dd>
           <dt>No value</dt>

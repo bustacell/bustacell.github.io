@@ -304,12 +304,11 @@
     const glr = createGl();
     const layer = document.createElement("canvas");
 
-    function layerFor(side, s, W, H, dpr, st, range, overlay) {
+    function layerFor(side, s, W, H, dpr, st, range, overlay, use3d) {
       layer.width = Math.round(W * dpr); layer.height = Math.round(H * dpr);
       const c = layer.getContext("2d");
       const cut = cutOf(s, st);
       const scaleZ = overlay ? Math.max(1, s.hs.zmax - s.hs.zmin) : range * s.upm;
-      const use3d = st.view === "3d" && glr && glr.has(side);
       const proj = use3d ? makeCamera(st, W, H, st.ty) : makePlan(st, W, H);
       if (use3d) {
         const img = glr.draw(side, layer.width, layer.height, proj, s, cut, [s.hs.zmin, scaleZ], !overlay);
@@ -366,6 +365,8 @@
         g.addColorStop(0, "#101a2b"); g.addColorStop(1, "#070b14");
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
         const list = [...who].filter((k) => sides[k]);
+        // Both layers and their grid must use one projection, even while a mesh loads.
+        const pane3d = st.view === "3d" && glr && list.every(k => glr.has(k));
         const mids = list.map((k) => ((sides[k].hs.zmin + sides[k].hs.zmax) / 2 - sides[k].frame.c[2]) * sides[k].frame.k);
         const pst = { ...st, ty: mids.length ? mids.reduce((p, q) => p + q, 0) / mids.length : 0 };
         let step = null;
@@ -373,11 +374,11 @@
           const t = st.op / 100, alpha = !overlay ? 1 : k === "a" ? Math.min(1, 2 * (1 - t)) : t;
           const s = sides[k];
           if (!i) {
-            const proj = st.view === "3d" && glr ? makeCamera(pst, w, h, pst.ty) : makePlan(pst, w, h);
+            const proj = pane3d ? makeCamera(pst, w, h, pst.ty) : makePlan(pst, w, h);
             step = drawGrid(ctx, s, proj, pst, u);
           }
           if (alpha <= 0) return;
-          const r = layerFor(k, s, w, h, dpr, pst, range, overlay);
+          const r = layerFor(k, s, w, h, dpr, pst, range, overlay, pane3d);
           ctx.globalAlpha = alpha;
           ctx.drawImage(r.layer, 0, 0, w, h);
           ctx.globalAlpha = 1;
