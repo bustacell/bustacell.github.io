@@ -97,6 +97,10 @@ try {
   await new Promise((r) => ws.addEventListener('open', r));
   let seq = 0;
   const pending = new Map(), errors = [];
+  ws.addEventListener('close', () => {
+    for (const { rej } of pending.values()) rej(new Error('Chrome closed during comparison test'));
+    pending.clear();
+  });
   ws.addEventListener('message', (ev) => {
     const m = JSON.parse(ev.data);
     if (m.id) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); }
@@ -171,12 +175,13 @@ try {
   await js(`document.getElementById('btnReset').click()`);
   ok((await state()).hi === 100 && (await state()).zoom === 1, 'reset');
 
-  // copy link
-  await send('Browser.grantPermissions', { permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'], origin: new URL(base).origin }).catch(() => {});
-  await send('Page.bringToFront');
+  // Capture the clipboard payload without touching the host clipboard.
+  await js(`Object.defineProperty(navigator, 'clipboard', { value: {
+    writeText: async text => { window.copiedUrl = text; }
+  }}); true`);
   await js(`document.getElementById('btnShare').click()`); await sleep(200);
   ok(/Link copied/.test(await js(`document.getElementById('status').textContent`)), 'copy link', await js(`document.getElementById('status').textContent`));
-  ok((await js('navigator.clipboard.readText()').catch((e) => e.message)) === (await js('COMPARE_LAB.link()')), 'clipboard holds the link');
+  ok((await js('window.copiedUrl')) === (await js('COMPARE_LAB.link()')), 'clipboard receives the link');
 
   // keyboard on the stage
   await js(`document.getElementById('view').focus()`);
