@@ -18,7 +18,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
@@ -138,6 +138,8 @@ function checkCatalogSvgs() {
 
 async function main() {
   const failures = [];
+  execFileSync(process.execPath, ['discover/check-discover.mjs'], { cwd: ROOT, stdio: 'inherit' });
+  execFileSync(process.execPath, ['scripts/build-news.mjs', '--check'], { cwd: ROOT, stdio: 'inherit' });
   for (const route of ['', ...destinations]) {
     if (!publicRoutes.includes(route)) failures.push('Missing sitemap route /' + route);
   }

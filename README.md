@@ -31,4 +31,8 @@ Run `node scripts/check-site.mjs` with Node 22+ and Chrome installed. Set `CHROM
 
 Run `node scripts/build-news.mjs` after updating the curated feed or release cache. Commit the generated feed alongside its inputs so visitors can read it without a build step.
 
+Run `node scripts/test-search.mjs`, `node scripts/test-compare.mjs`, `node scripts/test-view-tools.mjs` and `node scripts/test-news.mjs` for the detailed interaction and data checks. The main smoke suite also checks the Discoveries counts and feed freshness. Its Insights checks use synthetic visits to validate page totals before launch.
+
+Keep the public page list and Insights audit in sync. Add new destinations to `sitemap.xml` and the `FEATURES` list in `insights/app.js` to make separate traffic filters, matrix cards, audit links and JSON export counts available. The comparison filter is a subset of Atlas traffic.
+
 The previous site (2013) is kept in the branch `archive-2013`.
