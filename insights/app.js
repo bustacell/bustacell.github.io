@@ -1208,8 +1208,17 @@
         const html = res.ok ? await res.text() : '';
         const hasGc = html.includes('bustacell.goatcounter.com/count');
         const hasNoIdx = /noindex/i.test(html);
-        const ok = res.ok && (!t.expectTracked || hasGc) && (!t.expectNoIndex || hasNoIdx);
-        results.push({ ...t, ok, status: res.status, hasGc, hasNoIdx });
+        let feedOk = null;
+        if (t.path === '/whats-new/') {
+          // RSS readers don't run page analytics. Check the feed separately from route counts.
+          try {
+            const feed = await fetch(t.url + 'feed.xml', { cache: 'no-cache' });
+            const xml = new DOMParser().parseFromString(await feed.text(), 'application/xml');
+            feedOk = feed.ok && !xml.querySelector('parsererror') && !!xml.querySelector('rss > channel > item > link');
+          } catch { feedOk = false; }
+        }
+        const ok = res.ok && (!t.expectTracked || hasGc) && (!t.expectNoIndex || hasNoIdx) && feedOk !== false;
+        results.push({ ...t, ok, status: res.status, hasGc, hasNoIdx, feedOk });
       } catch {
         results.push({ ...t, ok: false, status: 0, hasGc: false, hasNoIdx: false });
       }
@@ -1228,7 +1237,7 @@
       .map(
         (r) => `<div class="audit-row">
           <div><a href="${esc(r.url)}"><strong>${esc(r.name)}</strong></a> <code>${esc(r.path)}</code></div>
-          <span class="audit-status ${r.ok ? 'ok' : 'warn'}">${r.ok ? 'OK · GC' + (r.expectNoIndex ? ' + NOINDEX' : '') : 'CHECK (' + r.status + ')'}</span>
+          <span class="audit-status ${r.ok ? 'ok' : 'warn'}">${r.ok ? 'OK · GC' + (r.expectNoIndex ? ' + NOINDEX' : '') + (r.feedOk ? ' + RSS' : '') : r.feedOk === false ? 'CHECK RSS' : 'CHECK (' + r.status + ')'}</span>
         </div>`
       )
       .join('');

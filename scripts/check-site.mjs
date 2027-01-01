@@ -760,6 +760,7 @@ async function main() {
       }
       return {
       counts, atlas: count('atlas'), total: count('all'),
+      rss: document.querySelector('#auditList').textContent.includes('+ RSS'),
       audited: [...document.querySelectorAll('#auditList a')].map(a => a.pathname.slice(1)),
       features: [...document.querySelectorAll('#featureScopes option')].map(o => {
         const card = document.querySelector('[data-other-scope="' + o.value + '"]');
@@ -770,7 +771,7 @@ async function main() {
       dlVal: document.getElementById('kpiDownloadsValue')?.textContent,
       };
     })()`);
-    if (insCheck.auditBadge !== ROUTES.length + '/' + ROUTES.length + ' PASS'
+    if (!insCheck.rss || insCheck.auditBadge !== ROUTES.length + '/' + ROUTES.length + ' PASS'
         || ROUTES.some(route => !insCheck.audited.includes(route))
         || destinations.some((route, i) => !insCheck.features.includes(route) || insCheck.counts[route] !== i + 1)
         || insCheck.atlas !== destinations.indexOf('map-atlas/compare/') + 1 + destinations.length + 1
