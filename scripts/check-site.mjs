@@ -5,10 +5,10 @@
  * an embedded local HTTP server.
  *
  * Checks:
- *  1. Mobile overflow & header bounds at 320px, 375px, 390px across all routes
+ *  1. Mobile overflow & header bounds at 320px and 375px across all sitemap routes
  *  2. Zero uncaught JS exceptions on initial load
- *  3. Warp Console (Ctrl+K) focus, typing, 50 Caps availability, and Escape focus restore
- *  4. Home assertions: #bots, #audio, #btnTopAudio, #race removed; #community & sister-site link present; 50 Caps in footer & Warp Console
+ *  3. Unified sidebar reachability, drawer focus management and Escape
+ *  4. Home gateway, compact desktop scrolling and links to the main destinations
  *  5. Discord fragment deep-links (#gibblets) scroll to card after async JSON render
  *  6. Cached data/releases.json loads on /, /toolkit/, /toolkit/ut99/ without hitting api.github.com
  *  7. Map Atlas SVG catalog presence & LF-normalized byte sizes
@@ -43,34 +43,16 @@ const MIME = {
   '.zip': 'application/zip',
 };
 
-const ROUTES = [
-  '',
-  'unreal/',
-  'ut99/',
-  'ut2003/',
-  'ut2004/',
-  'ut3/',
-  'ut4/',
-  'toolkit/',
-  'toolkit/unreal/',
-  'toolkit/ut99/',
-  'toolkit/ut2003/',
-  'toolkit/ut2004/',
-  'toolkit/ut3/',
-  'toolkit/ut4/',
-  'map-atlas/',
-  'map-atlas/unreal/',
-  'map-atlas/ut99/',
-  'map-atlas/ut2003/',
-  'map-atlas/ut2004/',
-  'map-atlas/ut3/',
-  'map-atlas/ut4/',
-  '50-caps-one-race/',
-  'discords/',
-  'downloads/',
-  'insights/',
-  'youtube/',
-];
+const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+const publicRoutes = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => {
+  const { origin, pathname } = new URL(url);
+  if (origin !== 'https://bustacell.github.io' || !pathname.endsWith('/')) {
+    throw new Error('Unexpected public route: ' + url);
+  }
+  return pathname.slice(1);
+});
+const ROUTES = [...publicRoutes, 'insights/', 'youtube/'];
+const destinations = ['discover/', 'whats-new/', 'map-atlas/compare/', 'gnomon/'];
 
 const REDIRECT_STUBS = [
   ['bots/index.html', 'https://unreal-observatory.github.io/bots/'],
@@ -156,6 +138,13 @@ function checkCatalogSvgs() {
 
 async function main() {
   const failures = [];
+  for (const route of ['', ...destinations]) {
+    if (!publicRoutes.includes(route)) failures.push('Missing sitemap route /' + route);
+  }
+  if (new Set(ROUTES).size !== ROUTES.length) failures.push('Duplicate or unlisted route in sitemap');
+  for (const route of ROUTES) {
+    if (!fs.existsSync(path.join(ROOT, route, 'index.html'))) failures.push('Missing page /' + route);
+  }
 
   // 1. Static SVG catalog check
   const svgRes = checkCatalogSvgs();
@@ -243,7 +232,7 @@ async function main() {
 
   const evalJs = async (expression) => {
     const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
-    if (r.exceptionDetails) throw new Error(r.exceptionDetails.text);
+    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
     return r.result.value;
   };
 
@@ -255,7 +244,7 @@ async function main() {
   });
 
   try {
-    // 3. Mobile viewport check across ALL routes at 375px and 320px (plus representative 390px)
+    // 3. Every public page and both unlisted dashboards at narrow phone widths.
     for (const width of [375, 320]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 812, deviceScaleFactor: 2, mobile: true });
       let okCount = 0;
@@ -277,8 +266,18 @@ async function main() {
               if (rect.width > 0 && rect.right > vw + 1) hdrOver.push([el.className || el.id, Math.round(rect.right)]);
             }
           }
-          return { vw, sw, bsw, hdrOver };
+          const local = [...document.querySelectorAll('a[href],link[rel=stylesheet],script[src],img[src]')]
+            .map(el => new URL(el.href || el.src, location.href))
+            .filter(url => url.origin === location.origin)
+            .map(url => decodeURIComponent(url.pathname));
+          return { vw, sw, bsw, hdrOver, local: [...new Set(local)] };
         })()`);
+        if (width === 375) {
+          for (const url of res.local) {
+            const file = path.join(ROOT, url, url.endsWith('/') ? 'index.html' : '');
+            if (!fs.existsSync(file)) failures.push(`[Local link] /${route} → ${url}`);
+          }
+        }
         if (res.sw > res.vw + 1 || res.bsw > res.vw + 1 || res.hdrOver.length) {
           failures.push(`[Mobile ${width}px] /${route} overflow: sw=${res.sw}, bsw=${res.bsw}, hdr=${JSON.stringify(res.hdrOver)}`);
         } else {
@@ -319,9 +318,30 @@ async function main() {
     if (!homeCheck.hasSidebar) failures.push('Home missing unified #siteSidebar');
     if (ghApiHits.length) failures.push(`Home hit api.github.com despite cache: ${ghApiHits.join(', ')}`);
 
-    // 4a-2. Unified Collapsible Sidebar test + a11y link-name check on Home, /ut99/, and /map-atlas/ut99/
+    // Verify that a tall two-column gateway and the collapsed rail both scroll on short desktops.
+    await send('Emulation.setDeviceMetricsOverride', { width: 960, height: 680, deviceScaleFactor: 1, mobile: false });
+    const compact = await evalJs(`(async () => {
+      const last = document.querySelector('.gw-footer a:last-child');
+      const rail = document.querySelector('.snav-body');
+      const links = [...rail.querySelectorAll('.snav-link')];
+      last.scrollIntoView({ block: 'end', behavior: 'instant' });
+      rail.scrollTop = rail.scrollHeight;
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      const visible = node => {
+        const r = node.getBoundingClientRect();
+        return r.height > 0 && r.bottom <= innerHeight + 1 && r.top >= 0 &&
+          node.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      };
+      return { footer: visible(last), rail: visible(links.at(-1)), links: links.map(a => a.pathname) };
+    })()`);
+    if (!compact.footer || !compact.rail || !['/discover/', '/whats-new/', '/map-atlas/compare/'].every(u => compact.links.includes(u))) {
+      failures.push('[Compact gateway] ' + JSON.stringify(compact));
+    }
+    await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+
+    // 4a-2. Unified sidebar and accessible link names, including nested destinations.
     await send('Accessibility.enable');
-    for (const route of ['', 'ut99/', 'map-atlas/ut99/']) {
+    for (const route of ['', 'ut99/', 'map-atlas/ut99/', ...destinations]) {
       await send('Page.navigate', { url: `${baseUrl}/${route}` });
       await new Promise((r) => setTimeout(r, 420));
       const beforeW = await evalJs(`Math.round(document.getElementById('siteSidebar')?.getBoundingClientRect().width || 0)`);

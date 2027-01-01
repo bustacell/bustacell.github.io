@@ -24,7 +24,7 @@
     { id: "ut2003", code: "03", name: "UT2003", year: "2002", maps: 53,  accent: "#b57dff" },
     { id: "ut2004", code: "04", name: "UT2004", year: "2004", maps: 119, accent: "#38b6ff" },
     { id: "ut3",    code: "U3", name: "UT3",    year: "2007", maps: 62,  accent: "#ff7b29" },
-    { id: "ut4",    code: "U4", name: "UT4",    year: "UE4",  maps: 32,  accent: "#2ee68a" },
+    { id: "ut4",    code: "U4", name: "UT4",    year: "Pre-Alpha", maps: 32, accent: "#2ee68a" },
   ];
 
   // Detect active era from CURRENT (e.g. "era-ut99", "toolkit-ut99", "map-atlas-ut99")
@@ -42,6 +42,9 @@
   })();
 
   const ICONS = {
+    discover: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m14 6-2.5 5.5L6 14l2.5-5.5z"/></svg>`,
+    news: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v4h4M3 9a7.3 7.3 0 1 1 1 5M10 6v4l3 2"/></svg>`,
+    compare: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 1v18M7 4H2v12h5m6-12h5v12h-5"/></svg>`,
     panel: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="2.5"/><path d="M7.5 3v14"/><path d="M11 8l2 2-2 2"/></svg>`,
     menu: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg>`,
     home: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L10 3.5l7 6"/><path d="M5 8.5v7.5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8.5"/></svg>`,
@@ -100,13 +103,22 @@
     `;
   };
 
+  const sectionLink = (page, path, label, icon, accent) => {
+    const active = CURRENT === page || (SITE === "main" && location.pathname === "/" + path);
+    return `<a class="snav-link${active ? " is-active" : ""}" href="${M(path)}"
+        data-tooltip="${label}" style="--item-accent:${accent}"${active ? ' aria-current="page"' : ""}>
+      <span class="snav-ico">${ICONS[icon]}</span>
+      <span class="snav-label">${label}</span>
+    </a>`;
+  };
+
   aside.innerHTML = `
     <div class="snav-top">
       <a class="snav-brand" href="${M("")}" title="bustacell home">
         <img src="${M("assets/img/logo-96.png")}" alt="" width="26" height="26">
         <span class="snav-brand-text">
           <span class="snav-brand-name">BUSTACELL</span>
-          <span class="snav-brand-sub" aria-hidden="true">UNREAL · 1998—2026</span>
+          <span class="snav-brand-sub" aria-hidden="true">SIX ERAS OF UNREAL</span>
         </span>
       </a>
       <button type="button" class="snav-toggle" id="snavToggleBtn" aria-expanded="false" aria-controls="siteSidebar" aria-label="Expand navigation sidebar" title="Toggle sidebar">
@@ -121,6 +133,8 @@
           <span class="snav-label">Home</span>
           <span class="snav-meta">6 Eras</span>
         </a>
+        ${sectionLink("discover", "discover/", "Discoveries", "discover", "#7fe3c8")}
+        ${sectionLink("whats-new", "whats-new/", "What's new", "news", "#f4b740")}
       </div>
 
       <div class="snav-group">
@@ -140,6 +154,7 @@
           <span class="snav-label">Map Atlas</span>
           <span class="snav-meta">433</span>
         </a>
+        ${sectionLink("compare", "map-atlas/compare/", "Compare maps", "compare", "#38b6ff")}
         <a class="snav-link${CURRENT === "downloads" ? " is-active" : ""}" href="${M("downloads/")}" data-tooltip="Downloads · Maps &amp; Mods" style="--item-accent:#2ee68a"${CURRENT === "downloads" ? ' aria-current="page"' : ""}>
           <span class="snav-ico">${ICONS.downloads}</span>
           <span class="snav-label">Downloads</span>

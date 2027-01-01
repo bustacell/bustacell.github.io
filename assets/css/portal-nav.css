@@ -289,6 +289,8 @@
 /* ==================== SCROLLABLE BODY ==================== */
 .snav-body {
   flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
   overflow-y: auto;
   overflow-x: hidden;
   padding: 12px 9px 14px;
@@ -347,7 +349,7 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  flex: 1;
+  flex: 1 0 auto;
   min-width: 0;
   height: 38px;
   padding: 0 9px;
@@ -558,15 +560,13 @@
 
 /* ==================== DESKTOP COLLAPSED TOOLTIPS ==================== */
 @media (min-width: 960px) {
-  .snav:not(.is-expanded) .snav-body {
-    overflow: visible;
-  }
+  /* Fixed positioning lets labels escape the scrollable rail on short screens.
+     The flex link supplies the vertical position, even after scrolling. */
   .snav:not(.is-expanded) .snav-link::after {
     content: attr(data-tooltip);
-    position: absolute;
-    left: calc(100% + 12px);
-    top: 50%;
-    transform: translateY(-50%) translateX(-4px);
+    position: fixed;
+    left: calc(var(--snav-rail) + 4px);
+    transform: translateX(-4px);
     padding: 5px 10px;
     border-radius: 7px;
     background: #0d1320;
@@ -585,7 +585,7 @@
   .snav:not(.is-expanded) .snav-link:hover::after,
   .snav:not(.is-expanded) .snav-link:focus-visible::after {
     opacity: 1;
-    transform: translateY(-50%) translateX(0);
+    transform: translateX(0);
   }
 }
 

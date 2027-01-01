@@ -4,12 +4,17 @@ Public web presence of the **Unreal AI Toolkits** family (6 open-source MIT repo
 
 ## Sites
 
-- `/` — **bustacell Portal** (`index.html`, `assets/css/home.css`, `assets/js/home.js`): live WebGL 3D `.m3d.gz` UT99 arena hero, 6-era AI Toolkit switchboard, interactive Map Atlas blueprint plate, verified UT99 Discord directory, and `~` / `⌘K` Warp Console. Legacy deep anchors (`/#modules`, `/#releases`, `/#start`, …) forward cleanly to `/toolkit/`.
+- `/` — **bustacell Portal** offers six game hubs and direct paths to explore maps, create, play and discover. The WebGL backdrop previews each era. Legacy deep anchors (`/#modules`, `/#releases`, `/#start`, …) forward to `/toolkit/`.
+- `/discover/` — **Unreal Discoveries** collects investigations, film projects and site statistics. `/discover/?random=1` opens a surprise destination.
+- `/whats-new/` — **What's new** combines curated stories with cached releases. The RSS feed lives at `/whats-new/feed.xml`.
+- `/map-atlas/compare/` — **Compare maps** accepts two era and map IDs, for example `?a=ut99:ctf-face&b=ut4:ctf-face`.
+- `/gnomon/` — **CTF-Gnomon** follows one arena design across engines and links to the playable builds.
+- `/ghost-coordinates/` — **Ghost Coordinates** investigates the connection between CityIntro and CTF-Dreary.
 - `/toolkit/` (alias `/toolkits/`) — AI toolkit hub with dedicated pages for all 6 live Unreal eras: `unreal/`, `ut99/`, `ut2003/`, `ut2004/`, `ut3/`, and `ut4/`. Legacy section links and the `/ut99-ai-toolkit/` alias still resolve to UT99.
 - `/map-atlas/` — **Unreal Map Atlas**: interactive 2D blueprints, 3D WebGL architectural views, campaign world maps, Warfare & Onslaught links, bot navigation meshes, and batch SVG/PNG exports for all 433 maps across all 6 live eras (103 Unreal 1998 + 64 UT99 + 53 UT2003 + 119 UT2004 + 62 UT3 + 32 UT4).
 - `/50-caps-one-race/` — **50 Caps, One Race**: interactive 3D telemetry replay and 150-capture archive across `CTF-w00tabulousFixed`, `CTF-Bolt_HE`, and `CTF-DukuCB3(nw)`.
 - `/downloads/` — **Downloads**: maps and mods made with the toolkits (own content only, never original game files). ZIPs in `downloads/files/`, sizes and SHA-256 in `data/downloads.json`; `scripts/check-site.mjs` compares both with the page.
-- `/discords/` — **UT99 Discord Directory**: 20 live-verified, permanent-invite Unreal Tournament (1999) Discord communities (OldUnreal, UT99.org, PassionateGaming, PlayUnreal, BunnyTrack, Siege, Assault, Gibblets, …) with category/region filters, search, and an optional live member/online pulse.
+- `/discords/` — **Unreal Discords** lists communities across the six eras with game and region filters, search and live invite checks.
 
 ## Sister site — Unreal Observatory
 
@@ -17,6 +22,12 @@ The **Bot Observatory** (`/bots/`, 387 animated WebGL characters & Na Pali monst
 
 ## Shared styling & navigation
 
-Static site, no build step, served by GitHub Pages from `master`. Shared palette, typography (`Chakra Petch`, `Inter`, `JetBrains Mono`), and accessibility primitives live in `assets/css/tokens.css`. Universal site-aware Portal Switcher Drawer and `⌘K` / `~` Warp Palette live in `assets/css/portal-nav.css` and `assets/js/portal-nav.js`.
+GitHub Pages serves static files from `master`. The shared palette, typography and accessibility primitives live in `assets/css/tokens.css`. The desktop sidebar and mobile drawer use `assets/css/portal-nav.css` and `assets/js/portal-nav.js`. Set `data-portal-root` on each page's body to the relative path back to the site root.
+
+## Local checks
+
+Run `node scripts/check-site.mjs` with Node 22+ and Chrome installed. Set `CHROME_PATH` if Chrome is outside the standard locations. The suite reads public routes from `sitemap.xml` and checks narrow layouts, internal links, navigation, downloads, maps and toolkit interactions. Keep private dashboards out of the sitemap.
+
+Run `node scripts/build-news.mjs` after updating the curated feed or release cache. Commit the generated feed alongside its inputs so visitors can read it without a build step.
 
 The previous site (2013) is kept in the branch `archive-2013`.
