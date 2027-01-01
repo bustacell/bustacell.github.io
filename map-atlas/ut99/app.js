@@ -166,7 +166,20 @@
   const canvasWrap = $("#canvasWrap");
   const map3d = window.UTMap3DViewer && webgl3dCanvas ? new window.UTMap3DViewer(webgl3dCanvas) : null;
 
-  async function ensure3DWorldLoaded(detail) {
+  let viewTools = null; // share, favorites, compare and report (../view-tools.js)
+
+  // One load per map at a time: a second one would reset a restored camera
+  let world3dJob = null;
+  function ensure3DWorldLoaded(detail) {
+    if (!world3dJob || world3dJob.id !== detail?.id) {
+      const job = { id: detail?.id };
+      job.done = load3DWorld(detail).finally(() => { if (world3dJob === job) world3dJob = null; });
+      world3dJob = job;
+    }
+    return world3dJob.done;
+  }
+
+  async function load3DWorld(detail) {
     if (!map3d || !map3d.supported || !detail) return;
     if (map3d.mapId === detail.id) return;
     $("#stageLoading").hidden = false;
@@ -304,6 +317,7 @@
     syncLocationHash(id, state.view);
 
     syncSelectionsUI();
+    viewTools?.mapChanged();
     if (scrollToObs) {
       $("#observatory")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     }
@@ -317,6 +331,7 @@
         detail = await res.json();
         state.detailCache.set(id, detail);
       }
+      if (state.activeId !== id) return; // another map was chosen meanwhile
       state.detail = detail;
       buildNavGraph(detail);
       spawnBots(detail);
@@ -3189,20 +3204,37 @@
     renderLedger();
     renderRecordsAndAuthors();
 
-    // Respect URL hash (#map=dm-deck16-2&view=3dworld, #map=dm-deck16-2, or #dm-deck16-2)
+    viewTools = window.UTViewTools?.mount({
+      era: "ut99", state, map3d, canvasWrap,
+      get2DTransform, computeShortestPath, setViewMode, ensure3DWorldLoaded, applySvgTransform,
+      syncHash: () => syncLocationHash(state.activeId),
+      refresh(detail) {
+        renderLevelStack(detail);
+        updateLevelStatusText(detail);
+        renderManifest(detail);
+        updateSvgViewer(detail);
+        updateRouteHud();
+      },
+    }) || null;
+
+    // Respect URL hash (#map=dm-deck16-2&view=3dworld, #map=dm-deck16-2, #dm-deck16-2, or a full shared view)
     const { mapId: hashMapId, view: hashView, hasDeepLink } = parseLocationHash();
+    const restoreView = viewTools?.readHash();
     if (hashView) setViewMode(hashView);
     const startId = hashMapId || "ctf-face";
     await loadMapDetail(startId, hasDeepLink);
+    await restoreView?.();
 
-    window.addEventListener("hashchange", () => {
+    window.addEventListener("hashchange", async () => {
       const parsed = parseLocationHash();
+      const restoreView = viewTools?.readHash();
       if (parsed.view && parsed.view !== state.view) setViewMode(parsed.view);
       if (parsed.mapId && parsed.mapId !== state.activeId) {
-        loadMapDetail(parsed.mapId, true);
+        await loadMapDetail(parsed.mapId, true);
       } else if (parsed.hasDeepLink) {
         $("#observatory")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
+      await restoreView?.();
     });
 
     requestAnimationFrame(tick);

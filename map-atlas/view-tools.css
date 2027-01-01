@@ -1,0 +1,138 @@
+/* Map Atlas: toolbar and dialogs of view-tools.js, shared by all six viewers */
+.view-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(6, 9, 16, 0.94);
+  border-bottom: 1px solid var(--line);
+}
+.vt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: 600 12px/1.2 var(--body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.vt-btn:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.28); }
+.vt-btn svg { flex: none; }
+.vt-btn b { font: 600 11px/1 var(--mono); color: var(--muted); }
+.vt-btn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold-2); }
+.vt-btn[aria-pressed="true"] svg { fill: currentColor; }
+.vt-main { border-color: var(--gold); background: var(--gold); color: #090b10; }
+.vt-main:hover { background: var(--gold-2); border-color: var(--gold-2); }
+.vt-main.is-done { background: var(--green); border-color: var(--green); }
+.vt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.vt-dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(680px, calc(100dvh - 32px));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text);
+  font: 400 14px/1.5 var(--body);
+}
+.vt-dialog::backdrop { background: rgba(3, 5, 10, 0.78); }
+.vt-dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.vt-dialog h2 { margin: 0; font: 700 21px/1.2 var(--display); }
+.vt-dialog h2:focus { outline: none; }
+.vt-dialog h3 { margin: 0 0 6px; font: 600 15px/1.3 var(--display); color: var(--muted); }
+.vt-dialog p { margin: 0; }
+.vt-close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.vt-close:hover { border-color: var(--text); }
+.vt-dialog-body { display: grid; gap: 18px; padding: 18px; }
+.vt-dialog-body > *, .vt-favs li > a { min-width: 0; }
+.vt-note { color: var(--dim); font-size: 13px; }
+.vt-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14px/1.4 var(--mono);
+}
+.vt-favs { list-style: none; margin: 0; padding: 0; }
+.vt-favs li { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); }
+.vt-favs a { flex: 1; padding: 9px 0; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+.vt-favs a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.vt-favs a[aria-current] strong { color: var(--gold-2); }
+.vt-favs a span { margin-left: 10px; color: var(--muted); }
+.vt-favs button {
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font: 600 12px/1.2 var(--body);
+  cursor: pointer;
+}
+.vt-favs button:hover { color: var(--text); border-color: var(--text); }
+.vt-choices { display: grid; gap: 10px; }
+.vt-choices a {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+.vt-choices a:hover { border-color: var(--gold); }
+.vt-choices span { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 620px) {
+  .view-tools { gap: 6px; padding: 10px; }
+  .vt-btn { padding: 6px 9px; gap: 5px; }
+}
+@media (pointer: coarse) {
+  .vt-btn, .vt-favs button { min-height: 44px; }
+  .vt-close { width: 44px; height: 44px; }
+  .vt-input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vt-btn { transition: none; }
+}
