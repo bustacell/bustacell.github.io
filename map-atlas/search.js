@@ -167,7 +167,7 @@
   // Unfinished words: "warf" already finds Warfare, "ut2" finds UT2003 and UT2004.
   function unfinished(phrases, w) {
     const keys = new Set();
-    if (w.length < 3 || /^\d/.test(w)) return keys;
+    if (w.length < 3 || /^\d/.test(w) || FILLER.has(w)) return keys;
     for (const [p, ks] of phrases) {
       if (p.split(" ").some((x) => x.length > w.length && x.startsWith(w))) ks.forEach((k) => keys.add(k));
       else if (p.includes(" ") && p.split(" ").includes(w) && !GAME_PHRASES.has(p)) ks.forEach((k) => keys.add(k));
@@ -189,7 +189,8 @@
     if (w.length < 2 || /^\d+$/.test(w)) return 0;
     if (startsAny(e.edition, w)) return 8;
     if (startsAny(e.items, w)) return 10;
-    if (soft.modes.has(e.mode) || soft.games.has(e.game)) return 9;
+    const originalDom = e.game === "ut99" && e.mode === "DOM" && "double".startsWith(w);
+    if ((!originalDom && soft.modes.has(e.mode)) || soft.games.has(e.game)) return 9;
     if (startsAny(e.rest, w)) return 6;
     return 0;
   }

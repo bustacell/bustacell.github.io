@@ -505,6 +505,8 @@
     refreshRecipeCard();
   }
 
+  // The Gnomon case study only uses the copy, navigation and reveal controls.
+  if (document.body.dataset.portalPage === 'gnomon') return;
   const MANIFEST_URL = `${document.body.dataset.portalRoot || '../'}data/releases.json`;
   let cached = null;
   try { cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null'); } catch { /* ignore */ }

@@ -51,6 +51,8 @@ test('every mode name and code equals its filter', () => {
 test('Double Domination excludes the original UT99 mode', () => {
   same('double domination', truth(m => m.mode === 'DOM' && ['ut2003', 'ut2004'].includes(m.g)));
   same('ut99 double domination', []);
+  assert.ok(!ids('double').some(id => id.startsWith('ut99:dom-')));
+  assert.ok(ids('the').length < byMode('CTF').length);
 });
 test('game names', () => {
   for (const g of S.GAMES) same(g.label, truth((m) => m.g === g.key));
