@@ -76,6 +76,10 @@ await new Promise((r) => ws.addEventListener('open', r));
 let seq = 0;
 const pending = new Map();
 const errors = [];
+ws.addEventListener('close', () => {
+  for (const { rej } of pending.values()) rej(new Error('Chrome closed during viewer tests'));
+  pending.clear();
+});
 ws.addEventListener('message', (ev) => {
   const m = JSON.parse(ev.data);
   if (m.id) {
@@ -474,8 +478,12 @@ async function testFavorites() {
   await t.reload();
   check('favorites survive reload', (await t.js(`document.querySelector('#favoritesCount').textContent`)) === '6');
 
-  // Deep link, list, keyboard
-  await t.goto(`${base}/map-atlas/ut99/#favorites`);
+  // Follow the public entry point, including its relative path and fragment.
+  await t.send('Page.navigate', { url: `${base}/map-atlas/#search` });
+  const savedMaps = '#search a[href$="#favorites"]';
+  await t.until(`document.querySelector('${savedMaps}') !== null`, 'Saved maps link on the Atlas hub');
+  await t.click(savedMaps);
+  await t.ready();
   const state = await t.js(`({ open: document.querySelector('#favoritesDialog').open, hash: location.hash,
     items: [...document.querySelectorAll('.vt-favs a')].map((a) => a.getAttribute('href')), heads: document.querySelectorAll('.vt-favs').length,
     label: document.querySelector('#' + document.querySelector('#favoritesDialog').getAttribute('aria-labelledby')).textContent })`);
