@@ -835,6 +835,12 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+.step-controls .marker-select {
+  min-width: 0;
+  text-overflow: ellipsis;
 }
 .step-btn, .marker-select {
   padding: 6px 11px;

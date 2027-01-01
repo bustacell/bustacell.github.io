@@ -205,6 +205,7 @@ async function main() {
 
   let seq = 0;
   const pending = new Map();
+  const readyDocuments = new Set();
   const pageErrors = [];
   const ghApiHits = [];
 
@@ -215,6 +216,8 @@ async function main() {
       pending.delete(msg.id);
       if (msg.error) rej(new Error(msg.error.message));
       else res(msg.result);
+    } else if (msg.method === 'Page.lifecycleEvent' && msg.params.name === 'DOMContentLoaded') {
+      readyDocuments.add(msg.params.loaderId);
     } else if (msg.method === 'Runtime.exceptionThrown') {
       pageErrors.push(msg.params.exceptionDetails.text || 'Uncaught exception');
     } else if (msg.method === 'Network.requestWillBeSent') {
@@ -237,6 +240,18 @@ async function main() {
   };
 
   await send('Page.enable');
+  await send('Page.setLifecycleEventsEnabled', { enabled: true });
+  // Page.navigate resolves at the start of navigation. Under load evaluating
+  // against the previous document can report missing controls or lose the context.
+  async function navigate(url) {
+    const { loaderId, errorText } = await send('Page.navigate', { url });
+    if (errorText) throw new Error(`${url}: ${errorText}`);
+    const deadline = Date.now() + 20000;
+    while (loaderId && !readyDocuments.has(loaderId)) {
+      if (Date.now() >= deadline) throw new Error('Document never became ready: ' + url);
+      await new Promise(resolve => setTimeout(resolve, 25));
+    }
+  }
   await send('Runtime.enable');
   await send('Network.enable');
   await send('Network.setBlockedURLs', {
@@ -244,13 +259,44 @@ async function main() {
   });
 
   try {
+    // Exercise history on a fresh tab, before the mobile sweep fills Chrome's history limit.
+    // Share a filtered search, expand all hits and restore both the filters and result count via Back.
+    await navigate(baseUrl + '/map-atlas/?q=Redeemer&game=ut99&mode=CTF#search');
+    await new Promise(resolve => setTimeout(resolve, 420));
+    const searchCheck = await evalJs(`(async () => {
+      const byId = id => document.getElementById(id);
+      const results = () => document.querySelectorAll('#uniResults .uni-card');
+      const until = async predicate => {
+        const deadline = performance.now() + 10000;
+        while (!predicate() && performance.now() < deadline) await new Promise(resolve => setTimeout(resolve, 50));
+        return !!predicate();
+      };
+      if (!await until(() => results().length)) return { error: 'No initial results' };
+      const filtered = () => byId('uniGame').value === 'ut99' && byId('uniMode').value === 'CTF'
+        && byId('uniSearch').value === 'Redeemer' && results().length > 0
+        && [...results()].every(a => a.href.includes('/ut99/#map=ctf-'));
+      const shared = filtered();
+      byId('uniReset').click();
+      byId('uniMore').click();
+      const all = results().length === 101 && new URL(location.href).searchParams.get('all') === '1';
+      history.back();
+      const limited = await until(() => results().length === 12);
+      history.back();
+      const restored = await until(filtered);
+      history.forward();
+      const forward = await until(() => results().length === 12 && !byId('uniGame').value && !byId('uniMode').value);
+      return { shared, all, limited, restored, forward };
+    })()`);
+    console.log('[Atlas search]', searchCheck);
+    if (!Object.values(searchCheck).every(v => v === true)) failures.push('[Atlas search] ' + JSON.stringify(searchCheck));
+
     // 3. Every public page and both unlisted dashboards at narrow phone widths.
     for (const width of [375, 320]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 812, deviceScaleFactor: 2, mobile: true });
       let okCount = 0;
       for (const route of ROUTES) {
         pageErrors.length = 0;
-        await send('Page.navigate', { url: `${baseUrl}/${route}` });
+        await navigate(`${baseUrl}/${route}`);
         await new Promise((r) => setTimeout(r, 380));
         const res = await evalJs(`(() => {
           const vw = document.documentElement.clientWidth;
@@ -295,7 +341,7 @@ async function main() {
 
     // 4a. Zero-scroll / Gateway checks
     ghApiHits.length = 0;
-    await send('Page.navigate', { url: `${baseUrl}/` });
+    await navigate(`${baseUrl}/`);
     await new Promise((r) => setTimeout(r, 600));
     const homeCheck = await evalJs(`(() => {
       const zeroScroll = document.documentElement.scrollHeight <= window.innerHeight + 2;
@@ -342,7 +388,7 @@ async function main() {
     // 4a-2. Unified sidebar and accessible link names, including nested destinations.
     await send('Accessibility.enable');
     for (const route of ['', 'ut99/', 'map-atlas/ut99/', ...destinations]) {
-      await send('Page.navigate', { url: `${baseUrl}/${route}` });
+      await navigate(`${baseUrl}/${route}`);
       await new Promise((r) => setTimeout(r, 420));
       const beforeW = await evalJs(`Math.round(document.getElementById('siteSidebar')?.getBoundingClientRect().width || 0)`);
       const axTree = await send('Accessibility.getFullAXTree');
@@ -373,7 +419,7 @@ async function main() {
     }
 
     // 4a-2b. Homepage badge standardization & rapid hover/focus preview-switch regression test
-    await send('Page.navigate', { url: `${baseUrl}/` });
+    await navigate(`${baseUrl}/`);
     await new Promise((r) => setTimeout(r, 500));
     const homeSwitchRes = await evalJs(`(async () => {
       const badges = [...document.querySelectorAll('.gw-card .gwc-tag')].map((el) => el.textContent.trim());
@@ -400,7 +446,7 @@ async function main() {
 
     // 4a-2c. Mobile drawer focus trap & background inertness check (375px)
     await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
-    await send('Page.navigate', { url: `${baseUrl}/ut99/` });
+    await navigate(`${baseUrl}/ut99/`);
     await new Promise((r) => setTimeout(r, 450));
     const drawerTrapRes = await evalJs(`(() => {
       const aside = document.getElementById('siteSidebar');
@@ -431,7 +477,7 @@ async function main() {
     const inspect3dLinks = [];
     for (const era of ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4']) {
       pageErrors.length = 0;
-      await send('Page.navigate', { url: `${baseUrl}/${era}/` });
+      await navigate(`${baseUrl}/${era}/`);
       await new Promise((r) => setTimeout(r, 480));
       const eraRes = await evalJs(`({
         hasToolkit: Boolean(document.getElementById('toolkit')),
@@ -553,7 +599,7 @@ async function main() {
     console.log('[Era Hubs] Verified all 6 era hubs, all 21 module buttons, slow blueprint switch race, Show more, and BR-Anubis soundtrack');
 
     // 4a-3c. Verify toolkit comparison matrix skills & UT3 FAQ consistency
-    await send('Page.navigate', { url: `${baseUrl}/toolkit/` });
+    await navigate(`${baseUrl}/toolkit/`);
     await new Promise((r) => setTimeout(r, 450));
     const matrixCheck = await evalJs(`({
       ut99Agents: document.querySelector('[data-matrix-skills="ut99"]')?.textContent || '',
@@ -597,7 +643,7 @@ async function main() {
 
     // Downloads: files, sizes, checksums, page text and data/downloads.json agree
     const dl = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/downloads.json'), 'utf8'));
-    await send('Page.navigate', { url: `${baseUrl}/downloads/` });
+    await navigate(`${baseUrl}/downloads/`);
     await new Promise((r) => setTimeout(r, 450));
     const dlRes = await evalJs(`(() => {
       const links = [...new Set([...document.querySelectorAll('a[href^="files/"]')].map((a) => a.getAttribute('href').slice(6)))];
@@ -623,7 +669,7 @@ async function main() {
     // 4a-3b. Verify all 6 'Inspect in 3D CAD' deep links actually open 3D View and auto-scroll to #observatory
     for (const [era, href] of inspect3dLinks) {
       pageErrors.length = 0;
-      await send('Page.navigate', { url: href });
+      await navigate(href);
       await new Promise((r) => setTimeout(r, 900));
       const deepRes = await evalJs(`(() => {
         const obs = document.getElementById('observatory');
@@ -643,39 +689,9 @@ async function main() {
     }
     console.log(`[3D CAD Deep Links] Verified all ${inspect3dLinks.length}/6 hubs open 3D View & scroll to viewer`);
 
-    // Share a filtered search, expand all hits and restore both the filters and result count via Back.
-    await send('Page.navigate', { url: baseUrl + '/map-atlas/?q=Redeemer&game=ut99&mode=CTF#search' });
-    await new Promise(resolve => setTimeout(resolve, 420));
-    const searchCheck = await evalJs(`(async () => {
-      const byId = id => document.getElementById(id);
-      const results = () => document.querySelectorAll('#uniResults .uni-card');
-      const until = async predicate => {
-        const deadline = performance.now() + 10000;
-        while (!predicate() && performance.now() < deadline) await new Promise(resolve => setTimeout(resolve, 50));
-        return !!predicate();
-      };
-      if (!await until(() => results().length)) return { error: 'No initial results' };
-      const filtered = () => byId('uniGame').value === 'ut99' && byId('uniMode').value === 'CTF'
-        && byId('uniSearch').value === 'Redeemer' && results().length > 0
-        && [...results()].every(a => a.href.includes('/ut99/#map=ctf-'));
-      const shared = filtered();
-      byId('uniReset').click();
-      byId('uniMore').click();
-      const all = results().length === 101 && new URL(location.href).searchParams.get('all') === '1';
-      history.back();
-      const limited = await until(() => results().length === 12);
-      history.back();
-      const restored = await until(filtered);
-      history.forward();
-      const forward = await until(() => results().length === 12 && !byId('uniGame').value && !byId('uniMode').value);
-      return { shared, all, limited, restored, forward };
-    })()`);
-    console.log('[Atlas search]', searchCheck);
-    if (!Object.values(searchCheck).every(v => v === true)) failures.push('[Atlas search] ' + JSON.stringify(searchCheck));
-
     // 4a-4. Verify transparent PNG export controls exist across all 6 Map Atlases
     for (const era of ['unreal', 'ut99', 'ut2003', 'ut2004', 'ut3', 'ut4']) {
-      await send('Page.navigate', { url: `${baseUrl}/map-atlas/${era}/` });
+      await navigate(`${baseUrl}/map-atlas/${era}/`);
       await new Promise((r) => setTimeout(r, 420));
       const atlasCheck = await evalJs(`(() => ({
         floatTrans: Boolean(document.getElementById('btnSnapshotPngTrans')),
@@ -698,7 +714,7 @@ async function main() {
     // 4b. Overhauled /insights/ 5-view workspace & 6-Era Matrix verification
     ghApiHits.length = 0;
     pageErrors.length = 0;
-    await send('Page.navigate', { url: `${baseUrl}/insights/` });
+    await navigate(`${baseUrl}/insights/`);
     await new Promise((r) => setTimeout(r, 650));
     const insViews = [];
     for (const v of ['overview', 'eras', 'audience', 'growth', 'audit']) {
@@ -718,7 +734,7 @@ async function main() {
     if (ghApiHits.length) failures.push(`/insights/ hit api.github.com on initial load: ${ghApiHits.join(', ')}`);
 
     // 4c. Discord deep link scroll test
-    await send('Page.navigate', { url: `${baseUrl}/discords/#gibblets` });
+    await navigate(`${baseUrl}/discords/#gibblets`);
     await new Promise((r) => setTimeout(r, 700));
     const discRes = await evalJs(`(() => {
       const el = document.getElementById('gibblets');
@@ -738,7 +754,7 @@ async function main() {
     // 4d. Toolkit hub & UT99 page cached releases check (0 api.github.com calls)
     for (const route of ['toolkit/', 'toolkit/ut99/']) {
       ghApiHits.length = 0;
-      await send('Page.navigate', { url: `${baseUrl}/${route}` });
+      await navigate(`${baseUrl}/${route}`);
       await new Promise((r) => setTimeout(r, 500));
       if (ghApiHits.length) failures.push(`/${route} hit api.github.com despite cache: ${ghApiHits.join(', ')}`);
     }
