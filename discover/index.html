@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unreal Discoveries · Investigations, Films &amp; Engine Archaeology</title>
+<meta name="description" content="What is a flag map doing under the UT99 intro? Who wins when 50 flag runs start together? Investigations, films and engine archaeology from six Unreal games.">
+<meta name="theme-color" content="#f4b740">
+<link rel="canonical" href="https://bustacell.github.io/discover/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unreal Discoveries · Investigations, films and engine archaeology">
+<meta property="og:description" content="Hidden markers, lost routes and maps that changed for twenty years. Pick a question about Unreal and follow it.">
+<meta property="og:image" content="https://bustacell.github.io/ghost-coordinates/img/og-ghost-coordinates.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ghost Coordinates, an investigation into the 1999 Unreal Tournament intro">
+<meta property="og:url" content="https://bustacell.github.io/discover/">
+<meta name="twitter:image" content="https://bustacell.github.io/ghost-coordinates/img/og-ghost-coordinates.jpg?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<script>
+// ?random=1 leaves this page at once, so do not flash it first. discover.js lifts this if nothing can be picked.
+if (new URLSearchParams(location.search).get("random") === "1") document.documentElement.classList.add("is-picking");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=5">
+<link rel="stylesheet" href="../assets/css/site.css?v=14">
+<link rel="stylesheet" href="../assets/css/portal-nav.css?v=8">
+<link rel="stylesheet" href="discover.css?v=1">
+</head>
+<body data-portal-page="discover" data-portal-root="../">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-left">
+    <a class="brand" href="../">
+      <img class="brand-mark" src="../assets/img/logo-96.png" alt="" width="32" height="32">
+      <span>Unreal <b>Discoveries</b></span>
+    </a>
+    <button type="button" class="snav-mobile-btn" data-pnav-open aria-label="Open navigation menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg></button>
+  </div>
+  <nav aria-label="On this page">
+    <a href="#investigations">Investigations</a>
+    <a href="#archaeology">Archaeology</a>
+    <a href="#films">Films</a>
+    <a href="#stats">Statistics</a>
+  </nav>
+  <div class="nav-right">
+    <a class="btn btn-ghost btn-sm" href="../whats-new/">What's new</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="dc-hero" aria-labelledby="dc-title">
+  <div class="dc-intro">
+    <h1 id="dc-title" class="metal-title"><img src="img/title-discoveries.webp" alt="Unreal Discoveries" width="1329" height="168"></h1>
+    <p>Old games keep secrets. Pick a question and follow it into the maps, the match recordings and the files behind them.</p>
+    <div class="dc-actions">
+      <a class="btn btn-primary" href="?random=1" data-surprise>Surprise me</a>
+      <p class="dc-hint" data-surprise-status role="status">A map, an investigation, a film, a download or a comparison.</p>
+    </div>
+  </div>
+
+  <article class="dc-lead" id="ghost-coordinates" data-kind="investigation">
+    <img src="../ghost-coordinates/img/still-need-ammo.jpg" alt="The Liandri tower under a purple sky in the intro of Unreal Tournament" width="1280" height="720" fetchpriority="high">
+    <div class="dc-lead-text">
+      <p class="dc-game">UT99</p>
+      <h2><a href="../ghost-coordinates/">What is a flag map doing under the intro city?</a></h2>
+      <p>Far below the skyline of the 1999 opening sit 52 invisible bot markers. Slide them across and they land on an early CTF-Dreary.</p>
+      <p class="dc-links"><a href="../ghost-coordinates/#observatory" aria-label="Try the shift yourself, Ghost Coordinates">Try the shift yourself →</a> <a href="https://youtu.be/yfBCu6PGMVk" target="_blank" rel="noopener" aria-label="Watch the Ghost Coordinates film on YouTube (opens in a new tab)">Watch the film ↗</a></p>
+    </div>
+  </article>
+</section>
+
+<!--
+  ADDING A CARD
+  Copy one <article class="dc-card"> into the right grid. Needed: a unique id, data-kind
+  (investigation | film | comparison | download | map), a local 16:9 picture, a question as the link in <h3>.
+  The link in <h3> joins "Surprise me" by itself. Add data-no-surprise to keep a card out of it.
+  Films must be PUBLIC on YouTube (not unlisted). More surprise targets without a card: #surprisePool at the end.
+  Then run: node discover/check-discover.mjs
+-->
+<section class="section" id="investigations" aria-labelledby="inv-title">
+  <header class="section-head"><h2 id="inv-title">Follow the evidence</h2></header>
+  <div class="dc-grid is-wide">
+    <article class="dc-card" id="fifty-caps" data-kind="investigation">
+      <img src="../50-caps-one-race/img/hero-w00t.jpg" alt="Dozens of glowing flag routes crossing a dark UT99 arena" width="1920" height="1080" loading="lazy">
+      <p class="dc-game">UT99</p>
+      <h3><a href="../50-caps-one-race/">Who wins when 50 flag runs start together?</a></h3>
+      <p>Real captures from three maps, lined up at the moment the flag is taken. Turn the arena, pick a runner and see where the seconds go.</p>
+    </article>
+    <article class="dc-card" id="facing-worlds" data-kind="comparison">
+      <img src="../assets/media/gallery/bot-film-ut99.webp" alt="A player on the asteroid of Facing Worlds with the Earth behind a tower" width="640" height="360" loading="lazy">
+      <p class="dc-game">UT99 to UT4</p>
+      <h3><a href="../map-atlas/compare/">How much of Facing Worlds survived five games?</a></h3>
+      <p>Two towers and a long walk between them. Put the versions side by side and look for what moved.</p>
+    </article>
+    <article class="dc-card" id="gnomon" data-kind="investigation">
+      <img src="../downloads/img/gnomon-ut2004.webp" alt="A green marble blade on a round dais in a stone hall" width="960" height="540" loading="lazy">
+      <p class="dc-game">UT99, UT2004, UT3, UT4</p>
+      <h3><a href="../gnomon/">Can one floor plan work in different Unreal engines?</a></h3>
+      <p>CTF-Gnomon is a sundial you can walk into. The case study follows the same plan from engine to engine.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="archaeology" aria-labelledby="arch-title">
+  <header class="section-head">
+    <h2 id="arch-title">Dig into the engine</h2>
+    <p class="sub">What the game files still know, read without opening an editor.</p>
+  </header>
+  <div class="dc-rows">
+    <article class="dc-card is-row" id="campaign-map" data-kind="investigation">
+      <img src="../assets/media/gallery/campaign-unreal.webp" alt="Floor plans of the Unreal campaign levels, joined by lines in playing order" width="960" height="540" loading="lazy">
+      <div>
+        <p class="dc-game">Unreal</p>
+        <h3><a href="../map-atlas/unreal/#campaigns">What does the whole journey across Na Pali look like?</a></h3>
+        <p>Every level exit names the next level. Follow them from the crashed prison ship and 39 separate files become one world map.</p>
+      </div>
+    </article>
+    <article class="dc-card is-row" id="cooked-ut3" data-kind="investigation">
+      <img src="../assets/media/gallery/bot-film-ut3.webp" alt="A UT3 bot carries the red flag over a bridge" width="640" height="360" loading="lazy">
+      <div>
+        <p class="dc-game">UT3</p>
+        <h3><a href="../map-atlas/ut3/#toolkit">How do you read a UT3 map without its editor?</a></h3>
+        <p>UT3 ships its maps compressed and cooked. Unpack them and floors, vehicles and bot paths come back out.</p>
+      </div>
+    </article>
+    <article class="dc-card is-row" id="antalus-port" data-kind="investigation">
+      <img src="../assets/media/gallery/port-ut3.webp" alt="A UT3 player in the green valley of DM-Antalus" width="640" height="360" loading="lazy">
+      <div>
+        <p class="dc-game">UT2003, UT3</p>
+        <h3><a href="../toolkit/ut3/#modules">Can a 2002 valley grow back in UT3?</a></h3>
+        <p>DM-Antalus crossed over with its terrain, trees, light and bot paths, rebuilt from a copy of the original game.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="films" aria-labelledby="films-title">
+  <header class="section-head">
+    <h2 id="films-title">Behind the scenes</h2>
+    <p class="sub">Short films about the game and how they were made. They open on YouTube.</p>
+  </header>
+  <div class="dc-grid">
+    <article class="dc-card is-film" id="lumen-film" data-kind="film">
+      <img src="../assets/img/film-lumen.jpg" alt="The map Lumen with its roof open and light falling into the hall" width="960" height="540" loading="lazy">
+      <h3><a href="https://www.youtube.com/watch?v=xW-zzuxrJZA" target="_blank" rel="noopener">Can an AI build a UT99 map you want to play? <span class="dc-ext" aria-hidden="true">↗</span><span class="dc-vh"> (YouTube, opens in a new tab)</span></a></h3>
+      <p>From the first prompt to a domed CTF arena.</p>
+      <p class="dc-links"><a href="../downloads/#lumen">Play the map →</a></p>
+    </article>
+    <article class="dc-card is-film" id="miniatures-film" data-kind="film">
+      <img src="../assets/img/film-miniatures.jpg" alt="LavaGiant as a lit museum model" width="960" height="540" loading="lazy">
+      <h3><a href="https://www.youtube.com/watch?v=BqP4sO4hHD0" target="_blank" rel="noopener">What if UT99 maps stood in a museum? <span class="dc-ext" aria-hidden="true">↗</span><span class="dc-vh"> (YouTube, opens in a new tab)</span></a></h3>
+      <p>The classic arenas as models on a table.</p>
+    </article>
+    <article class="dc-card is-film" id="making-of-film" data-kind="film">
+      <img src="../assets/img/film-makingof.jpg" alt="Someone asleep in bed while a computer edits a film" width="960" height="540" loading="lazy">
+      <h3><a href="https://www.youtube.com/watch?v=E7gZROo5vC8" target="_blank" rel="noopener">Can a frag movie cut itself overnight? <span class="dc-ext" aria-hidden="true">↗</span><span class="dc-vh"> (YouTube, opens in a new tab)</span></a></h3>
+      <p>One command, old demos, and a film by morning.</p>
+      <p class="dc-links"><a href="../toolkit/ut99/">See the toolkit →</a></p>
+    </article>
+    <article class="dc-card is-film" id="cleaner-film" data-kind="film">
+      <img src="../assets/img/film-cleaner.jpg" alt="A figure in armour brushing a large scorch mark off a wall" width="960" height="540" loading="lazy">
+      <h3><a href="https://www.youtube.com/watch?v=pKKiVRNFYP4" target="_blank" rel="noopener">Who cleans up after a Shock Combo? <span class="dc-ext" aria-hidden="true">↗</span><span class="dc-vh"> (YouTube, opens in a new tab)</span></a></h3>
+      <p>A silent short about the night shift on Deck16.</p>
+    </article>
+    <article class="dc-card is-film" id="holograms-film" data-kind="film">
+      <img src="../assets/img/film-ghost-arenas.jpg" alt="A glowing ball and its path over a wireframe arena" width="960" height="540" loading="lazy">
+      <h3><a href="https://www.youtube.com/watch?v=VeCLbVU9kgs" target="_blank" rel="noopener">What is still hidden in an old demo file? <span class="dc-ext" aria-hidden="true">↗</span><span class="dc-vh"> (YouTube, opens in a new tab)</span></a></h3>
+      <p>Ten maps and their best moments, rebuilt as holograms.</p>
+    </article>
+    <article class="dc-card is-film" id="frozen-film" data-kind="film">
+      <img src="../assets/img/film-slomo0.jpg" alt="A camera path circling a player frozen in the air" width="960" height="540" loading="lazy">
+      <h3><a href="https://www.youtube.com/watch?v=CD8UzX_4SW4" target="_blank" rel="noopener">What does a frag look like when time stops? <span class="dc-ext" aria-hidden="true">↗</span><span class="dc-vh"> (YouTube, opens in a new tab)</span></a></h3>
+      <p>The game is paused. The camera keeps moving.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="stats" aria-labelledby="stats-title">
+  <header class="section-head">
+    <h2 id="stats-title">The whole collection in numbers</h2>
+  </header>
+  <dl class="dc-stats">
+    <div><dt>Maps in the atlas</dt><dd data-stat="maps">433</dd><dd class="dc-note">From six games, including one level made with the toolkits</dd></div>
+    <div><dt>Blueprints to download</dt><dd data-stat="svgs">736</dd><dd class="dc-note">SVG floor plans, several for maps with many floors</dd></div>
+    <div><dt>Navigation links</dt><dd data-stat="navLinks">703,378</dd><dd class="dc-note">Connections bots can use, stored in the map files</dd></div>
+    <div><dt>Public films</dt><dd data-stat="films">16</dd><dd class="dc-note">YouTube films featured on this site, without the news feed or the rest of the channel</dd></div>
+    <div><dt>Playable creations</dt><dd data-stat="creations">6</dd><dd class="dc-note">Five maps and a football mod, in <span data-stat="zips">11</span> downloads for five games</dd></div>
+  </dl>
+  <div class="dc-table-wrap" role="region" aria-label="Map atlas by game" tabindex="0">
+    <table class="dc-table">
+      <thead><tr><th scope="col">Game</th><th scope="col">Maps</th><th scope="col">Blueprints</th><th scope="col">Navigation links</th></tr></thead>
+      <tbody>
+        <tr data-era="unreal" style="--c:#7fe3c8;--w:103"><th scope="row"><a href="../map-atlas/unreal/">Unreal</a></th><td data-v="maps">103</td><td data-v="svgs">178</td><td data-v="navLinks">59,467</td></tr>
+        <tr data-era="ut99" style="--c:#f4b740;--w:64"><th scope="row"><a href="../map-atlas/ut99/">UT99</a></th><td data-v="maps">64</td><td data-v="svgs">137</td><td data-v="navLinks">26,036</td></tr>
+        <tr data-era="ut2003" style="--c:#b57dff;--w:53"><th scope="row"><a href="../map-atlas/ut2003/">UT2003</a></th><td data-v="maps">53</td><td data-v="svgs">81</td><td data-v="navLinks">75,754</td></tr>
+        <tr data-era="ut2004" style="--c:#38b6ff;--w:119"><th scope="row"><a href="../map-atlas/ut2004/">UT2004</a></th><td data-v="maps">119</td><td data-v="svgs">160</td><td data-v="navLinks">218,772</td></tr>
+        <tr data-era="ut3" style="--c:#ff7b29;--w:62"><th scope="row"><a href="../map-atlas/ut3/">UT3</a></th><td data-v="maps">62</td><td data-v="svgs">85</td><td data-v="navLinks">148,910</td></tr>
+        <tr data-era="ut4" style="--c:#2ee68a;--w:32"><th scope="row"><a href="../map-atlas/ut4/">UT4</a></th><td data-v="maps">32</td><td data-v="svgs">95</td><td data-v="navLinks">174,439</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="dc-source">Counted from the map atlas catalogues and the download list. Each engine stores navigation in its own way, so compare link counts within a game rather than between games. Film count checked on 2 January 2027.</p>
+</section>
+
+<section class="section dc-end" aria-label="Keep exploring">
+  <a class="btn btn-primary" href="?random=1" data-surprise>Surprise me</a>
+  <a class="btn btn-ghost" href="../whats-new/">What's new</a>
+  <a class="btn btn-ghost" href="../map-atlas/">Browse all maps</a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <p class="foot-brand"><img src="../assets/img/logo-96.png" alt="" width="26" height="26" class="foot-logo">Unreal <b>Discoveries</b></p>
+      <div class="foot-links">
+        <a href="../">← bustacell Portal</a>
+        <a href="../map-atlas/">Map Atlas</a>
+        <a href="../toolkit/">AI Toolkits</a>
+        <a href="../downloads/">Downloads</a>
+        <a href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </div>
+    <p class="fine">Made by <a href="https://github.com/bustacell">bustacell</a> · Unreal and Unreal Tournament are trademarks of Epic Games, Inc. This is a fan project, not affiliated with or endorsed by Epic Games.</p>
+  </div>
+</footer>
+
+<!-- Extra "Surprise me" targets that have no card above. Paths are relative to this page. Maps come from the atlas catalogues. -->
+<script type="application/json" id="surprisePool">
+{
+  "comparison": [
+    "../map-atlas/compare/?a=unreal:dmdeck16&b=ut4:dm-decktest",
+    "../map-atlas/compare/?a=unreal:dmcurse&b=ut2004:dm-curse4",
+    "../map-atlas/compare/?a=unreal:dmmorbias&b=ut3:dm-morbias",
+    "../map-atlas/compare/?a=ut2004:ons-torlan&b=ut3:war-torlan",
+    "../map-atlas/compare/?a=ut99:ctf-coret&b=ut3:ctf-coret",
+    "../map-atlas/compare/?a=ut99:dm-turbine&b=ut3:dm-turbine",
+    "../map-atlas/compare/?a=ut99:ctf-lavagiant&b=ut2003:ctf-de-lavagiant2",
+    "../map-atlas/compare/?a=ut2004:ctf-bp2-pistola&b=ut4:ctf-pistola",
+    "../map-atlas/compare/?a=ut99:dm-morpheus&b=ut2004:dm-morpheus3",
+    "../map-atlas/#remakes",
+    "../toolkit/#compare"
+  ],
+  "download": [
+    "../downloads/#lumen",
+    "../downloads/#gnomon",
+    "../downloads/#photocellar",
+    "../downloads/#utsoccer",
+    "../downloads/#aifoundry",
+    "../downloads/#aishrine"
+  ],
+  "film": [
+    "https://www.youtube.com/watch?v=yfBCu6PGMVk",
+    "https://www.youtube.com/watch?v=TXgNVBIFwrQ",
+    "https://www.youtube.com/watch?v=q_0QLPgdxqE",
+    "https://www.youtube.com/watch?v=cGU7SHQWTK8",
+    "https://www.youtube.com/watch?v=w7oxTWLyjRQ",
+    "https://www.youtube.com/watch?v=g2xWddakbQE",
+    "https://www.youtube.com/watch?v=dzfXXVy_eas",
+    "https://www.youtube.com/watch?v=EpPYrVocMkk",
+    "https://www.youtube.com/watch?v=RVXOkfPsVSM",
+    "https://www.youtube.com/watch?v=pVoRZnE0t-c"
+  ]
+}
+</script>
+<script src="discover.js?v=1" defer onerror="document.documentElement.classList.remove('is-picking')"></script>
+<script src="../assets/js/portal-nav.js?v=19" defer></script>
+<script data-goatcounter="https://bustacell.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
