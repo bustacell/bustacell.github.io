@@ -1,0 +1,41 @@
+/* Claude Code / Codex selector (assets/js/agent-picker.js). Colours and fonts come from tokens.css. */
+html[data-agent="claude"] [data-agent-only="codex"],
+html[data-agent="codex"] [data-agent-only="claude"] { display: none !important; }
+
+.agent-pick { display: inline-flex; align-items: center; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.agent-pick legend { float: left; padding: 0; font: 500 13px/1 var(--body); color: var(--muted); white-space: nowrap; }
+.agent-pick-row { display: inline-flex; padding: 3px; border-radius: 11px; border: 1px solid var(--line-2); background: #090e17; }
+.agent-pick label { position: relative; display: block; cursor: pointer; }
+.agent-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.agent-pick label > span {
+  display: flex; align-items: center; gap: 9px;
+  min-height: 26px; padding: 0 11px; border-radius: 8px;
+  font: 600 12.5px/1 var(--body); color: var(--muted); white-space: nowrap;
+  transition: background .16s ease, color .16s ease;
+}
+.agent-pick label:hover > span { color: #fff; }
+.agent-pick input:checked + span { background: #273145; color: #fff; }
+.agent-pick input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.agent-pick code { padding: 0; border: 0; background: none; font: 500 12.5px/1 var(--mono); color: inherit; opacity: .75; }
+
+.agent-pick.is-full legend { font-size: 15px; color: #dbe2ee; }
+.agent-pick.is-full label > span { min-height: 40px; padding: 0 16px; font-size: 14.5px; }
+.agent-slot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 24px; }
+.era-bar [data-agent-slot] { flex: none; }
+.hero .agent-slot-row { margin: 22px 0 0; }
+.hero .agent-slot-row:not(:last-child) { margin-bottom: 24px; }
+
+.agent-live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the hub repeats the selector next to its prompts, but only where the bar cannot show it */
+@media (min-width: 1181px) { .agent-slot-row.is-small-only { display: none; } }
+/* the bar has no room for it on small screens; the larger selectors in the page stay */
+@media (max-width: 1180px) { .era-bar [data-agent-slot] { display: none; } }
+@media (min-width: 1181px) and (max-width: 1560px) { .era-bar [data-agent-slot] + .era-bar-meta { display: none; } .era-bar .agent-pick legend { display: none; } }
+@media (max-width: 480px) {
+  .agent-pick.is-full { display: flex; flex-wrap: wrap; }
+  .agent-pick.is-full legend { float: none; width: 100%; margin-bottom: 9px; }
+  .agent-pick.is-full label > span { padding: 0 12px; font-size: 14px; }
+}
+@media (forced-colors: active) { .agent-pick input:checked + span { outline: 2px solid Highlight; } }
+@media (prefers-reduced-motion: reduce) { .agent-pick label > span { transition: none; } }

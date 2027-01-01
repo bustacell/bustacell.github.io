@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gnomon · One CTF Map in UT99, UT2004 and UT3</title>
+<meta name="description" content="CTF-Gnomon is one Capture the Flag map built from one plan for UT99, UT2004 and UT3. Compare the same view in all three games, see the bot paths, copy the prompt and download the maps.">
+<meta name="theme-color" content="#f4b740">
+<link rel="canonical" href="https://bustacell.github.io/gnomon/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gnomon · One map, three Unreal Tournaments">
+<meta property="og:description" content="CTF-Gnomon is one Capture the Flag map built from one plan for UT99, UT2004 and UT3. Compare the same view in all three games, see the bot paths, copy the prompt and download the maps.">
+<meta property="og:image" content="https://bustacell.github.io/gnomon/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The hall of Gnomon, one third each in UT99, UT2004 and UT3">
+<meta property="og:url" content="https://bustacell.github.io/gnomon/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bustacell.github.io/gnomon/img/og.jpg">
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=5">
+<link rel="stylesheet" href="../assets/css/site.css?v=14">
+<link rel="stylesheet" href="../assets/css/portal-nav.css?v=8">
+<link rel="stylesheet" href="../assets/css/toolkits.css?v=13">
+<link rel="stylesheet" href="../downloads/downloads.css?v=1">
+<link rel="stylesheet" href="../assets/css/agent-picker.css?v=1">
+<link rel="stylesheet" href="gnomon.css?v=1">
+<script src="../assets/js/agent-picker.js?v=1"></script>
+</head>
+<body data-portal-page="gnomon" data-portal-root="../">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-left">
+    <a class="brand" href="../">
+      <img class="brand-mark" src="../assets/img/logo-96.png" alt="" width="32" height="32">
+      <span>Unreal <b>Gnomon</b></span>
+    </a>
+    <button type="button" class="snav-mobile-btn" data-pnav-open aria-label="Open navigation menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg></button>
+  </div>
+  <nav aria-label="On this page">
+    <a href="#idea">The idea</a>
+    <a href="#compare">Compare</a>
+    <a href="#bots">Bot paths</a>
+    <a href="#prompt">Prompt</a>
+  </nav>
+  <div class="nav-right">
+    <a class="btn btn-primary btn-sm" href="#download">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="gn-hero" aria-labelledby="gn-title">
+  <div class="gn-strips" role="img" aria-label="The same view of the hall, one third each in UT99, UT2004 and UT3">
+    <img src="img/hall-ut99.webp" alt="" width="1280" height="720">
+    <img src="img/hall-ut2004.webp" alt="" width="1280" height="720">
+    <img src="img/hall-ut3.webp" alt="" width="1280" height="720">
+    <span data-era="ut99">UT99</span><span data-era="ut2004">UT2004</span><span data-era="ut3">UT3</span>
+  </div>
+  <div class="gn-hero-inner">
+    <h1 id="gn-title" class="metal-title"><img src="img/title.webp" alt="Gnomon" width="1045" height="168"></h1>
+    <p>One Capture the Flag map across four engines. Compare and download the UT99, UT2004 and UT3 builds here, or watch the film to see UT4 too.</p>
+    <div class="gn-hero-cta">
+      <a class="btn btn-primary" href="#compare">Compare the versions</a>
+      <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=r3xqtPfo3dA" target="_blank" rel="noopener">Watch the film (4:43) ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="idea" aria-labelledby="idea-title">
+  <header class="section-head reveal">
+    <h2 id="idea-title">A map inside a sundial</h2>
+    <p class="sub">The gnomon is the part of a sundial that throws the shadow. Here it is a wall of marble in the middle of the hall, and the fight goes around it.</p>
+  </header>
+  <div class="gn-idea">
+    <figure class="gn-plan">
+      <svg id="ideaPlan" viewBox="-2240 -1280 4480 2560" role="img" aria-label="Floor plan of Gnomon: red base on the left, blue base on the right, the dial with its blade and twelve hour stones in the middle">
+        <g id="gn-base">
+          <g class="p-floor"><rect x="-2176" y="-1216" width="4352" height="2432"/></g>
+          <g class="p-base is-blue"><rect x="1472" y="-1216" width="704" height="2432"/></g>
+          <g class="p-base is-red"><rect x="-2176" y="-1216" width="704" height="2432"/></g>
+          <g class="p-lines"><line x1="531" y1="142" x2="966" y2="259"/><line x1="389" y1="389" x2="707" y2="707"/><line x1="142" y1="531" x2="259" y2="966"/><line x1="-142" y1="531" x2="-259" y2="966"/><line x1="-389" y1="389" x2="-707" y2="707"/><line x1="-531" y1="142" x2="-966" y2="259"/><line x1="-531" y1="-142" x2="-966" y2="-259"/><line x1="-389" y1="-389" x2="-707" y2="-707"/><line x1="-142" y1="-531" x2="-259" y2="-966"/><line x1="142" y1="-531" x2="259" y2="-966"/><line x1="389" y1="-389" x2="707" y2="-707"/><line x1="531" y1="-142" x2="966" y2="-259"/></g>
+          <g class="p-wall"><rect x="1408" y="-1216" width="64" height="256"/><rect x="1408" y="-640" width="64" height="704"/><rect x="1408" y="640" width="64" height="192"/><rect x="-1472" y="960" width="64" height="256"/><rect x="-1472" y="-64" width="64" height="704"/><rect x="-1472" y="-832" width="64" height="192"/><rect x="-2176" y="-1216" width="4352" height="2432" class="p-outer"/></g>
+          <g data-part="gallery"><g class="is-blue"><rect x="-256" y="832" width="2432" height="384"/><rect x="-768" y="928" width="512" height="288" class="p-ramp"/><line x1="-695" y1="928" x2="-695" y2="1216"/><line x1="-622" y1="928" x2="-622" y2="1216"/><line x1="-549" y1="928" x2="-549" y2="1216"/><line x1="-475" y1="928" x2="-475" y2="1216"/><line x1="-402" y1="928" x2="-402" y2="1216"/><line x1="-329" y1="928" x2="-329" y2="1216"/><rect x="1984" y="320" width="192" height="512" class="p-ramp"/><line x1="1984" y1="393" x2="2176" y2="393"/><line x1="1984" y1="466" x2="2176" y2="466"/><line x1="1984" y1="539" x2="2176" y2="539"/><line x1="1984" y1="613" x2="2176" y2="613"/><line x1="1984" y1="686" x2="2176" y2="686"/><line x1="1984" y1="759" x2="2176" y2="759"/></g><g class="is-red"><rect x="-2176" y="-1216" width="2432" height="384"/><rect x="256" y="-1216" width="512" height="288" class="p-ramp"/><line x1="695" y1="-928" x2="695" y2="-1216"/><line x1="622" y1="-928" x2="622" y2="-1216"/><line x1="549" y1="-928" x2="549" y2="-1216"/><line x1="475" y1="-928" x2="475" y2="-1216"/><line x1="402" y1="-928" x2="402" y2="-1216"/><line x1="329" y1="-928" x2="329" y2="-1216"/><rect x="-2176" y="-832" width="192" height="512" class="p-ramp"/><line x1="-1984" y1="-393" x2="-2176" y2="-393"/><line x1="-1984" y1="-466" x2="-2176" y2="-466"/><line x1="-1984" y1="-539" x2="-2176" y2="-539"/><line x1="-1984" y1="-613" x2="-2176" y2="-613"/><line x1="-1984" y1="-686" x2="-2176" y2="-686"/><line x1="-1984" y1="-759" x2="-2176" y2="-759"/></g></g>
+          <g data-part="gate"><g class="is-blue"><rect x="1396" y="64" width="88" height="576"/></g><g class="is-red"><rect x="-1484" y="-640" width="88" height="576"/></g></g>
+          <g data-part="side"><g class="is-blue"><rect x="1396" y="-960" width="88" height="320"/></g><g class="is-red"><rect x="-1484" y="640" width="88" height="320"/></g></g>
+          <g class="p-dais"><polygon points="512,212 212,512 -212,512 -512,212 -512,-212 -212,-512 212,-512 512,-212"/><polygon points="480,199 199,480 -199,480 -480,199 -480,-199 -199,-480 199,-480 480,-199"/><polygon points="448,186 186,448 -186,448 -448,186 -448,-186 -186,-448 186,-448 448,-186"/><polygon points="416,172 172,416 -172,416 -416,172 -416,-172 -172,-416 172,-416 416,-172"/></g>
+          <g data-part="stones"><rect x="-32" y="-60" width="64" height="120" transform="translate(726 195) rotate(15)"/><rect x="-32" y="-60" width="64" height="120" transform="translate(532 532) rotate(45)"/><rect x="-32" y="-60" width="64" height="120" transform="translate(195 726) rotate(75)"/><rect x="-32" y="-60" width="64" height="120" transform="translate(-195 726) rotate(105)"/><rect x="-32" y="-60" width="64" height="120" transform="translate(-532 532) rotate(135)"/><rect x="-32" y="-60" width="64" height="120" transform="translate(-726 195) rotate(165)"/><rect x="-32" y="-60" width="64" height="120" transform="translate(-726 -195) rotate(195)"/><rect x="-32" y="-60" width="64" height="120" transform="translate(-532 -532) rotate(225)"/><rect x="-32" y="-60" width="64" height="120" transform="translate(-195 -726) rotate(255)"/><rect x="-32" y="-60" width="64" height="120" transform="translate(195 -726) rotate(285)"/><rect x="-32" y="-60" width="64" height="120" transform="translate(532 -532) rotate(315)"/><rect x="-32" y="-60" width="64" height="120" transform="translate(726 -195) rotate(345)"/></g>
+          <g data-part="blade"><rect x="-320" y="-28" width="640" height="56" transform="rotate(100)"/></g>
+          <g data-part="flag"><g class="is-blue"><polygon points="1936,425 1833,528 1687,528 1584,425 1584,279 1687,176 1833,176 1936,279"/><circle cx="1760" cy="352" r="62"/></g><g class="is-red"><polygon points="-1584,-279 -1687,-176 -1833,-176 -1936,-279 -1936,-425 -1833,-528 -1687,-528 -1584,-425"/><circle cx="-1760" cy="-352" r="62"/></g></g>
+        </g>
+      </svg>
+      <figcaption>Drawn from the plan that all three maps were built from.</figcaption>
+    </figure>
+    <ol class="gn-parts">
+      <li><button type="button" data-show="blade" aria-pressed="false"><b>The blade</b><span>A tilted slab of green marble, 640 units long. It stands between the two flags and blocks the view from one to the other.</span></button></li>
+      <li><button type="button" data-show="stones" aria-pressed="false"><b>Twelve hour stones</b><span>They stand in a ring like the hours on a dial. Low and tall ones take turns: some you can shoot over, some you can hide behind.</span></button></li>
+      <li><button type="button" data-show="gate" aria-pressed="false"><b>The gate</b><span>The wide way into the base, with a statue on each side.</span></button></li>
+      <li><button type="button" data-show="side" aria-pressed="false"><b>The side door</b><span>A smaller opening at the other end of the wall.</span></button></li>
+      <li><button type="button" data-show="gallery" aria-pressed="false"><b>The gallery</b><span>A walkway with a ramp at each end. It leads from the hall into the base, above everyone’s heads.</span></button></li>
+      <li><button type="button" data-show="flag" aria-pressed="false"><b>The flags</b><span>At opposite ends and off the middle line. Turn the plan by 180 degrees and it is the same again, so both teams get the same map.</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="compare" aria-labelledby="compare-title">
+  <header class="section-head reveal">
+    <h2 id="compare-title">Same spot, three engines</h2>
+    <p class="sub">Drag across the picture, or use the arrow keys.</p>
+  </header>
+  <div class="gn-compare" id="gnCompare" data-mode="wipe">
+    <div class="gn-views" role="group" aria-label="Choose a view">
+      <button type="button" class="plan-btn" data-view="hall" aria-pressed="true" data-note="Fire in UT99, bronze bowls in UT2004, lanterns in UT3. They stand on the same hour stones.">The hall</button>
+      <button type="button" class="plan-btn" data-view="blade" aria-pressed="false" data-note="Plain green marble in UT99, bright veins in UT2004, a darker and rougher stone in UT3. The shape does not change.">The blade</button>
+      <button type="button" class="plan-btn" data-view="gate" aria-pressed="false" data-note="Stone monks, Anubis and armoured warriors. Each game got guards from its own collection.">Blue gate</button>
+      <button type="button" class="plan-btn" data-view="redbase" aria-pressed="false" data-note="Coloured light was the hard part. UT99 lets the corners fall into darkness, UT3 fills them.">Red base</button>
+      <button type="button" class="plan-btn" data-view="gallery" aria-pressed="false" data-note="Look at the ceiling: panels in UT99, smooth plaster in UT2004, striped boards in UT3.">From the gallery</button>
+      <button type="button" class="plan-btn" data-view="top" aria-pressed="false" data-note="Close to the ceiling, looking down on the dial. Every hour stone is where the plan puts it.">From above</button>
+    </div>
+    <div class="gn-wipe" id="gnWipe">
+      <img id="gnLeft" src="img/hall-ut99.webp" alt="The hall in UT99" width="1280" height="720">
+      <img id="gnRight" src="img/hall-ut3.webp" alt="The hall in UT3" width="1280" height="720">
+      <i class="gn-handle" aria-hidden="true"></i>
+      <input type="range" id="gnRange" min="0" max="100" value="50" step="1" aria-label="Divider between the two games">
+    </div>
+    <div class="gn-sides">
+      <div class="gn-side" role="group" aria-label="Game on the left"><button type="button" data-side="left" data-g="ut99" data-era="ut99" aria-pressed="true">UT99</button><button type="button" data-side="left" data-g="ut2004" data-era="ut2004" aria-pressed="false">UT2004</button><button type="button" data-side="left" data-g="ut3" data-era="ut3" aria-pressed="false">UT3</button></div>
+      <button type="button" class="gn-mode" id="gnMode">Show all three</button>
+      <div class="gn-side" role="group" aria-label="Game on the right"><button type="button" data-side="right" data-g="ut99" data-era="ut99" aria-pressed="false">UT99</button><button type="button" data-side="right" data-g="ut2004" data-era="ut2004" aria-pressed="false">UT2004</button><button type="button" data-side="right" data-g="ut3" data-era="ut3" aria-pressed="true">UT3</button></div>
+    </div>
+    <div class="gn-all" id="gnAll" hidden>
+      <figure data-era="ut99"><img alt="" width="1280" height="720"><figcaption>UT99</figcaption></figure>
+      <figure data-era="ut2004"><img alt="" width="1280" height="720"><figcaption>UT2004</figcaption></figure>
+      <figure data-era="ut3"><img alt="" width="1280" height="720"><figcaption>UT3</figcaption></figure>
+    </div>
+    <p class="gn-note" id="gnNote" aria-live="polite">Fire in UT99, bronze bowls in UT2004, lanterns in UT3. They stand on the same hour stones.</p>
+  </div>
+  <details class="gn-how reveal"><summary>How the pictures were lined up</summary><p>They come from the maps you can download here, with the camera at the same point of the plan. Each game sees a different width, so all pictures are cropped to the part they share. The UT99 camera was tilted differently; its pictures are turned by 11.8 degrees to match.</p></details>
+
+  <table class="gn-table reveal">
+    <caption>What each engine changed</caption>
+    <thead><tr><td></td><th scope="col" data-era="ut99">UT99</th><th scope="col" data-era="ut2004">UT2004</th><th scope="col" data-era="ut3">UT3</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">World</th><td data-era="ut99" data-label="UT99"><span>Starts as solid rock. The hall is carved out of it.</span></td><td data-era="ut2004" data-label="UT2004"><span>Starts as solid rock, same as UT99.</span></td><td data-era="ut3" data-label="UT3"><span>Starts empty. A solid block had to be added first, then carved.</span></td></tr>
+      <tr><th scope="row">Shapes placed</th><td data-era="ut99" data-label="UT99"><span>186</span></td><td data-era="ut2004" data-label="UT2004"><span>186</span></td><td data-era="ut3" data-label="UT3"><span>191, with the block and four pedestals for the statues</span></td></tr>
+      <tr><th scope="row">Size</th><td data-era="ut99" data-label="UT99"><span>1 to 1</span></td><td data-era="ut2004" data-label="UT2004"><span>15 % larger</span></td><td data-era="ut3" data-label="UT3"><span>20 % larger. The sizes keep a run about equally long in all three.</span></td></tr>
+      <tr><th scope="row">Lights</th><td data-era="ut99" data-label="UT99"><span>45, six of them for the torches. A little base light everywhere.</span></td><td data-era="ut2004" data-label="UT2004"><span>45, hung lower. The first build burned the stone white.</span></td><td data-era="ut3" data-label="UT3"><span>51, and no base light at all. The first build drowned the bases in colour until the walls were gone.</span></td></tr>
+      <tr><th scope="row">Decoration</th><td data-era="ut99" data-label="UT99"><span>Torch fire and stone monks</span></td><td data-era="ut2004" data-label="UT2004"><span>Fire bowls and Anubis statues</span></td><td data-era="ut3" data-label="UT3"><span>Lanterns and warriors on pedestals</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section" id="bots" aria-labelledby="bots-title">
+  <header class="section-head reveal">
+    <h2 id="bots-title">Where the bots walk</h2>
+    <p class="sub">All three maps got the same 140 path points. Each game’s editor then decided by itself which of them to connect.</p>
+  </header>
+  <div class="gn-bots">
+    <div class="gn-bots-bar">
+      <div class="gn-views" role="group" aria-label="Choose a game">
+        <button type="button" class="plan-btn" data-nav="ut99" aria-pressed="true">UT99</button>
+        <button type="button" class="plan-btn" data-nav="ut2004" aria-pressed="false">UT2004</button>
+        <button type="button" class="plan-btn" data-nav="ut3" aria-pressed="false">UT3</button>
+      </div>
+      <div class="gn-views" role="group" aria-label="Shortest way between the flags">
+        <button type="button" class="plan-btn" data-route="0" aria-pressed="true">Red to blue</button>
+        <button type="button" class="plan-btn" data-route="1" aria-pressed="false">Blue to red</button>
+      </div>
+    </div>
+    <svg id="botPlan" viewBox="-2240 -1280 4480 2560" role="img" aria-label="Bot paths in UT99 on the floor plan">
+      <use href="#gn-base"/>
+      <g id="botLayer"></g>
+    </svg>
+    <p class="gn-legend"><span class="k-link">Connection</span><span class="k-node">Path point, item or start</span><span class="k-route">Shortest way from flag to flag</span></p>
+    <p class="gn-note" id="botNote" aria-live="polite">In UT99 the shortest way from the red to the blue flag is 3,951 units long.</p>
+    <table class="gn-table is-small">
+    <caption>Counted in the released maps</caption>
+    <thead><tr><td></td><th scope="col" data-era="ut99">UT99</th><th scope="col" data-era="ut2004">UT2004</th><th scope="col" data-era="ut3">UT3</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Points, with items and starts</th><td data-era="ut99" data-label="UT99"><span>206</span></td><td data-era="ut2004" data-label="UT2004"><span>200</span></td><td data-era="ut3" data-label="UT3"><span>200</span></td></tr>
+      <tr><th scope="row">Connections, each direction</th><td data-era="ut99" data-label="UT99"><span>961</span></td><td data-era="ut2004" data-label="UT2004"><span>1,138</span></td><td data-era="ut3" data-label="UT3"><span>1,106</span></td></tr>
+      <tr><th scope="row">Red flag to blue flag</th><td data-era="ut99" data-label="UT99"><span>3,951 units</span></td><td data-era="ut2004" data-label="UT2004"><span>3,926 units</span></td><td data-era="ut3" data-label="UT3"><span>3,955 units</span></td></tr>
+      <tr><th scope="row">Blue flag to red flag</th><td data-era="ut99" data-label="UT99"><span>3,916 units</span></td><td data-era="ut2004" data-label="UT2004"><span>3,959 units</span></td><td data-era="ut3" data-label="UT3"><span>3,975 units</span></td></tr>
+    </tbody>
+  </table>
+    <p class="gn-fine">Lengths are in units of the plan, with the different map sizes taken out. In a match, bots also leave the shortest way for weapons and enemies.</p>
+  </div>
+</section>
+
+<section class="section" id="prompt" aria-labelledby="prompt-title">
+  <header class="section-head reveal">
+    <h2 id="prompt-title">Ask for your own</h2>
+    <p class="sub">Open a toolkit in <span data-agent-name>Claude Code</span>, paste this and change what you like. You will get a different map from the same idea.</p>
+  </header>
+  <div class="agent-slot-row" data-agent-slot="full"></div>
+  <div class="gn-prompt" id="gnPrompt" data-era="ut99">
+    <div class="gn-views" role="group" aria-label="Choose a toolkit">
+        <button type="button" class="plan-btn" data-kit="ut99" aria-pressed="true">UT99</button>
+        <button type="button" class="plan-btn" data-kit="ut2004" aria-pressed="false">UT2004</button>
+        <button type="button" class="plan-btn" data-kit="ut3" aria-pressed="false">UT3</button>
+    </div>
+    <div class="ask-prompt"><code id="gnPromptText">/mapgen Build a Capture the Flag map called Gnomon: a hall shaped like a walk-in sundial. Put a tall tilted blade of green marble in the middle so the flags cannot see each other, and twelve glowing hour stones around it as cover. Two bases at opposite corners, each with a gate, a side door and a gallery with ramps. Check it with bots.</code><button type="button" data-copy="gnPromptText" aria-label="Copy the prompt">Copy</button></div>
+    <p class="gn-fine">This prompt was written afterwards. The original map grew over a longer conversation, and this sums up what was asked for.</p>
+    <p class="gn-next"><a class="btn btn-primary" id="gnKit" href="../toolkit/ut99/#start">Get the UT99 toolkit</a> <a class="btn btn-ghost" href="../toolkit/#gallery">More prompts</a></p>
+  </div>
+</section>
+
+<section class="section gn-last" id="download" aria-labelledby="download-title">
+  <header class="section-head reveal">
+    <h2 id="download-title">Play it</h2>
+    <p class="sub">Capture the Flag with 16 start points and bots. You need your own copy of the game.</p>
+  </header>
+  <div class="gn-gets">
+    <article class="gn-get" data-era="ut99">
+      <img src="img/top-ut99.webp" alt="CTF-Gnomon in UT99, seen from above" width="1280" height="720" loading="lazy">
+      <div>
+        <h3>UT99</h3>
+        <a class="dl-btn" data-era="ut99" href="../downloads/files/ut99-ctf-gnomon-v1.0.zip" download data-goatcounter-click="download-ut99-ctf-gnomon-v1.0"><span>Download for UT99</span><small>258 KB</small></a>
+        <p>Unzip into the UnrealTournament folder, where <code>System</code> and <code>Maps</code> are.</p>
+        <details class="dl-sum"><summary>Checksum (SHA-256)</summary><ul><li><code>741508ad10a021cd44259e7d8025a96140eb82a2081e8344e64944d7c45afc8b</code></li></ul></details>
+      </div>
+    </article>
+    <article class="gn-get" data-era="ut2004">
+      <img src="img/top-ut2004.webp" alt="CTF-Gnomon in UT2004, seen from above" width="1280" height="720" loading="lazy">
+      <div>
+        <h3>UT2004</h3>
+        <a class="dl-btn" data-era="ut2004" href="../downloads/files/ut2004-ctf-gnomon-v1.0.zip" download data-goatcounter-click="download-ut2004-ctf-gnomon-v1.0"><span>Download for UT2004</span><small>2.2 MB</small></a>
+        <p>Unzip into the UT2004 folder, where <code>System</code> and <code>Maps</code> are.</p>
+        <details class="dl-sum"><summary>Checksum (SHA-256)</summary><ul><li><code>c498a5d85447019ff37a8b8a63bab7ba431557f0ecf50eb49154f04d9d614dc3</code></li></ul></details>
+      </div>
+    </article>
+    <article class="gn-get" data-era="ut3">
+      <img src="img/top-ut3.webp" alt="CTF-Gnomon in UT3, seen from above" width="1280" height="720" loading="lazy">
+      <div>
+        <h3>UT3</h3>
+        <a class="dl-btn" data-era="ut3" href="../downloads/files/ut3-ctf-gnomon-v1.0.zip" download data-goatcounter-click="download-ut3-ctf-gnomon-v1.0"><span>Download for UT3</span><small>1.9 MB</small></a>
+        <p>Unzip into <code>Documents\My&nbsp;Games\Unreal&nbsp;Tournament&nbsp;3\<wbr>UTGame\Published\CookedPC\CustomMaps</code>.</p>
+        <details class="dl-sum"><summary>Checksum (SHA-256)</summary><ul><li><code>076e01b72efd05846b8f45b4c3a65e36477b1d176824850dba21f2d3b2867d37</code></li></ul></details>
+      </div>
+    </article>
+  </div>
+  <p class="dl-more"><a href="../downloads/#gnomon">All maps and mods →</a> <a href="../map-atlas/">Floor plans of the original maps →</a></p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <p class="foot-brand"><img src="../assets/img/logo-96.png" alt="" width="26" height="26" class="foot-logo">Unreal <b>Gnomon</b></p>
+      <div class="foot-links">
+        <a href="../">← bustacell Portal</a>
+        <a href="../downloads/">Downloads</a>
+        <a href="../toolkit/">AI Toolkits</a>
+        <a href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </div>
+    <p class="fine">Made by <a href="https://github.com/bustacell">bustacell</a> · Unreal and Unreal Tournament are trademarks of Epic Games, Inc. Claude Code is a product of Anthropic, Codex is a product of OpenAI. This is a fan project, not affiliated with or endorsed by any of them.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/toolkits.js?v=11" defer></script>
+<script src="gnomon.js?v=1" defer></script>
+<script src="../assets/js/portal-nav.js?v=19" defer></script>
+<script data-goatcounter="https://bustacell.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

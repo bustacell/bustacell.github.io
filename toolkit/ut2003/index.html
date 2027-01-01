@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UT2003 AI Toolkit · Unreal Tournament 2003 × Claude Code</title>
+<title>UT2003 AI Toolkit · Unreal Tournament 2003 × Claude Code &amp; Codex</title>
 <meta name="description" content="An open-source AI toolkit for Unreal Tournament 2003: extract architectural blueprints for all 53 Stock &amp; Bonus Pack maps, generate Python CSG arenas through UnrealEd, and film bot highlight reels with ForgeCam.">
 <meta name="theme-color" content="#b57dff">
 <link rel="canonical" href="https://bustacell.github.io/toolkit/ut2003/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="UT2003 AI Toolkit · Unreal Tournament 2003 × Claude Code">
+<meta property="og:title" content="UT2003 AI Toolkit · Unreal Tournament 2003 × Claude Code &amp; Codex">
 <meta property="og:description" content="Extract 53 architectural floor plans straight from UT2003 .ut2 binaries, generate Python CSG arenas headless through UnrealEd, and direct bot highlight reels with ForgeCam.">
 <meta property="og:image" content="https://bustacell.github.io/toolkit/ut2003/img/og.jpg?v=1">
 <meta property="og:image:width" content="1200">
@@ -24,8 +24,10 @@
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../../assets/css/site.css?v=14">
 <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=8">
-<link rel="stylesheet" href="../../assets/css/toolkits.css?v=11">
+<link rel="stylesheet" href="../../assets/css/toolkits.css?v=13">
 <link rel="preload" as="image" href="../../map-atlas/ut2003/svg/dm-asbestos/L1.svg">
+<link rel="stylesheet" href="../../assets/css/agent-picker.css?v=1">
+<script src="../../assets/js/agent-picker.js?v=1"></script>
 </head>
 <body class="theme-ut2003" data-toolkit="ut2003" data-portal-page="toolkit-ut2003" data-portal-root="../../">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,6 +67,7 @@
       <a class="era-tab is-ut3" href="../ut3/"><i aria-hidden="true"></i>UT3</a>
       <a class="era-tab is-ut4" href="../ut4/"><i aria-hidden="true"></i>UT4</a>
     </div>
+    <div data-agent-slot="bar"></div>
     <span class="era-bar-meta">UE2 · v120/v121 .UT2 / FORGECAM · <a href="../../map-atlas/ut2003/">53-MAP ATLAS ↗</a></span>
   </div>
 </div>
@@ -95,6 +98,7 @@
       <a class="btn btn-ghost" href="../../map-atlas/ut2003/">53-Map Atlas →</a>
     </div>
     <p class="hero-meta reveal" id="hero-meta" aria-live="polite">Free · MIT licensed · early public preview · bring your own copy of UT2003</p>
+    <div class="agent-slot-row" data-agent-slot="full"></div>
 
     <div class="hero-cmds reveal" aria-label="Jump to interactive session preview">
       <span class="hero-cmds-label">Try a workflow</span>
@@ -110,7 +114,7 @@
 
 <!-- TELEMETRY STRIP -->
 <section class="strip" aria-label="At a glance">
-  <div class="strip-item reveal"><b>4</b><span>Claude Code Skills</span></div>
+  <div class="strip-item reveal"><b>4</b><span>Skills for Claude Code &amp; Codex</span></div>
   <div class="strip-item reveal"><b>53</b><span>Official Maps Mapped</span></div>
   <div class="strip-item reveal"><b id="strip-ver">MIT</b><span>Latest Release</span></div>
   <div class="strip-item reveal"><b>MIT</b><span>No Original Game Assets Bundled</span></div>
@@ -200,7 +204,7 @@
       <div class="module-body">
         <p class="module-tag">04 · Guided Onboarding</p>
         <h3>From zero to your first floor plan in 15 minutes</h3>
-        <p>Unzip the toolkit, open it in Claude Code or Codex, and type <code>/start</code> (or <code>$start</code>). The agent installs Python if missing, finds your UT2003 folder, and draws <code>DM-Asbestos</code> with items, spawns, and bot paths.</p>
+        <p>Unzip the toolkit, open it in <span data-agent-name>Claude Code</span>, and type <code>/start</code>. The agent installs Python if missing, finds your UT2003 folder, and draws <code>DM-Asbestos</code> with items, spawns, and bot paths.</p>
         <ul class="ticks">
           <li><code>/map-atlas</code> is 100% read-only — works even with Windows Smart App Control enabled</li>
           <li>Generated maps write into your <code>Maps\</code> folder (use a separate copy to keep your install pristine)</li>
@@ -245,7 +249,7 @@
   <header class="section-head reveal">
     <p class="kicker">How it works</p>
     <h2 id="how-title">Read binary packages. Forge maps. Film bots.</h2>
-    <p class="sub">Open the toolkit folder in Claude Code and talk in plain English. The agent runs the UT2003 binary parser, drives UnrealEd headless, verifies bot paths, and directs ForgeCam takes.</p>
+    <p class="sub">Open the toolkit folder in <span data-agent-name>Claude Code</span> and talk in plain English. The agent runs the UT2003 binary parser, drives UnrealEd headless, verifies bot paths, and directs ForgeCam takes.</p>
   </header>
 
   <div class="term-wrap reveal">
@@ -257,10 +261,10 @@
     </div>
     <div class="term" id="term" role="tabpanel" aria-labelledby="tab-0" aria-live="polite">
       <div class="term-bar">
-        <div class="term-bar-left" aria-hidden="true"><i></i><i></i><i></i><span>claude · ut2003-ai-toolkit</span></div>
+        <div class="term-bar-left" aria-hidden="true"><i></i><i></i><i></i><span><span data-agent-text data-codex="codex">claude</span> · ut2003-ai-toolkit</span></div>
         <div class="term-bar-actions">
           <button type="button" class="term-action" id="btnTermReplay" title="Replay session">↻ Replay</button>
-          <button type="button" class="term-action" id="btnTermCopy" title="Copy slash command">Copy cmd</button>
+          <button type="button" class="term-action" id="btnTermCopy" title="Copy this command">Copy cmd</button>
         </div>
       </div>
       <pre class="term-body" id="term-body"></pre>
@@ -296,17 +300,31 @@
     <h2 id="start-title">Get started with UT2003</h2>
     <p class="start-sub">Allow about 15 minutes for your first run with Claude Code or Codex — from zero to your first extracted floor plan of <code>DM-Asbestos</code>.</p>
   </header>
+  <div class="agent-slot-row" data-agent-slot="full"></div>
   <div class="start-grid">
     <ol class="howto">
       <li><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UT2003Toolkit</code>.</p>
         <p><a class="btn btn-ghost btn-sm" data-dl-latest href="https://github.com/bustacell/ut2003-ai-toolkit/releases/latest">UT2003 AI Toolkit ZIP ↓</a></p>
       </div></li>
-      <li><span class="n">2</span><div><b>Install Claude Code (or Codex)</b><p>Use the “Code” tab of the Claude desktop app, or install the CLI in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>); Codex works out of the box via <code>AGENTS.md</code>:</p>
-        <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div>
+      <li><span class="n">2</span><div><b>Install <span data-agent-name>Claude Code</span></b>
+        <div data-agent-only="claude">
+          <p>Use the “Code” tab of the Claude desktop app, or install the command line version in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>). It needs a paid Claude plan or an API account.</p>
+          <div class="copy"><code id="cc-cmd-claude" data-agent-fixed>irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd-claude" aria-label="Copy the Claude Code install command">Copy</button></div>
+        </div>
+        <div data-agent-only="codex">
+          <p>Use the Codex app, or install the command line version in PowerShell (<a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener">details ↗</a>). Sign in with your OpenAI account when it asks.</p>
+          <div class="copy"><code id="cc-cmd-codex" data-agent-fixed>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</code><button type="button" data-copy="cc-cmd-codex" aria-label="Copy the Codex install command">Copy</button></div>
+        </div>
       </div></li>
-      <li><span class="n">3</span><div><b>Open the folder and type <code>/start</code></b><p>In Claude Code type <code>/start</code> (in Codex type <code>$start</code>):</p>
+      <li><span class="n">3</span><div><b>Open the folder and type <code>/start</code></b>
+        <p data-agent-only="claude">In the desktop app, pick the toolkit folder as the project. In PowerShell:</p>
+        <p data-agent-only="codex">In the Codex app, open the toolkit folder as a project. In PowerShell:</p>
+        <div class="copy" data-agent-only="claude"><code id="start-cmd-open-claude" data-agent-fixed>cd C:\UT2003Toolkit; claude</code><button type="button" data-copy="start-cmd-open-claude" aria-label="Copy the command that opens the folder in Claude Code">Copy</button></div>
+        <div class="copy" data-agent-only="codex"><code id="start-cmd-open-codex" data-agent-fixed>cd C:\UT2003Toolkit; codex</code><button type="button" data-copy="start-cmd-open-codex" aria-label="Copy the command that opens the folder in Codex">Copy</button></div>
+        <p>Then type:</p>
         <div class="copy"><code id="start-cmd">/start</code><button type="button" data-copy="start-cmd" aria-label="Copy the start command">Copy</button></div>
         <p>The agent checks your PC, installs Python and its packages if they are missing (asking first, no restart needed), finds your UT2003 folder, and draws a floor plan of <code>DM-Asbestos</code> with items, spawns, and bot paths.</p>
+        <p class="agent-path"><span data-agent-only="claude">Claude Code reads <code>CLAUDE.md</code> and the skills in <code>.claude\skills\</code>.</span><span data-agent-only="codex">Codex reads <code>AGENTS.md</code> and the skills in <code>.agents\skills\</code>.</span></p>
       </div></li>
     </ol>
     <aside class="needs" aria-label="Requirements and prompts">
@@ -341,7 +359,7 @@
     <details class="reveal"><summary>How does UT2003 differ from UT2004 under the hood?</summary><p>UT2003 uses UE2 package versions 120 (retail) and 121 (patch/bonus pack), whereas UT2004 uses 127/128. UT2003's BSP node record carries 16 extra bytes right after <code>ExclusiveSphereBound</code> — <code>ue2geo.py</code> handles this cleanly so every stock and bonus-pack <code>.ut2</code> decodes accurately. In matches, UT2003 also waits for a human player to click Ready, so <code>ForgeCam.u</code> starts the match and spawns bots itself.</p></details>
     <details class="reveal"><summary>Why does Windows 11 Smart App Control matter for UT2003?</summary><p>Windows 11 Smart App Control blocks the 2003 unsigned executables (<code>UT2003.exe</code>, <code>UnrealEd.exe</code>, and <code>ucc.exe</code> exit silently with no log). The <b>Map Atlas</b> only reads your files in Python and works either way; map building and bot filming require Smart App Control switched off (Windows Security → App &amp; browser control), which is your choice to make.</p></details>
     <details class="reveal"><summary>Why does map building briefly open UnrealEd?</summary><p>UT2003's <code>ucc</code> cannot build maps directly, so <code>Build-Map.ps1</code> launches UnrealEd, sends <code>EXEC &lt;command file&gt;</code> straight to its command bar via Windows messages (no mouse or keyboard hijacking), runs CSG, BSP, <code>PATHS DEFINE</code> and lighting, saves the map, and closes UnrealEd automatically.</p></details>
-    <details class="reveal"><summary>Can I use it without Claude Code?</summary><p>Yes. Every tool runs standalone from PowerShell or Python — run <code>python tools/start.py</code> to verify your install and print the exact CLI commands documented in the README.</p></details>
+    <details class="reveal"><summary>Can I use it without an AI agent?</summary><p>Yes. Every tool runs standalone from PowerShell or Python — run <code>python tools/start.py</code> to verify your install and print the exact CLI commands documented in the README.</p></details>
     <details class="reveal"><summary>What is still in progress?</summary><p>UT2003 AI Toolkit is an early public preview: <code>arena.py</code> (BSP + stock actors) is tested on UT2003, while the forge generator (<code>forge*.py</code>) and photo-to-map came over from UT2004 and still need UT2003-specific static mesh/texture themes, alongside level-split tuning for stacked rooms and terrain maps.</p></details>
   </div>
 
@@ -349,7 +367,7 @@
   <aside class="closing-cta reveal" aria-label="Download the UT2003 AI Toolkit">
     <div>
       <h2>Ready to explore UT2003 with an AI agent?</h2>
-      <p>Grab the latest ZIP, open the folder in Claude Code, and type <code>/start</code>. Then explore <code>/map-atlas</code>, <code>/map-gen</code>, or <code>/bot-film</code>.</p>
+      <p>Grab the latest ZIP, open the folder in <span data-agent-name>Claude Code</span>, and type <code>/start</code>. Then explore <code>/map-atlas</code>, <code>/map-gen</code>, or <code>/bot-film</code>.</p>
     </div>
     <div class="closing-actions">
       <a class="btn btn-primary" data-dl-latest href="https://github.com/bustacell/ut2003-ai-toolkit/releases/latest">
@@ -379,11 +397,11 @@
         <a href="../../map-atlas/ut2003/">UT2003 Map Atlas →</a>
       </div>
     </div>
-    <p class="fine">Made by <a href="https://github.com/bustacell">bustacell</a> · code under the MIT license · Unreal and Unreal Tournament 2003 are trademarks of Epic Games, Inc. Claude and Claude Code are products of Anthropic. Fan project, not affiliated with or endorsed by either.</p>
+    <p class="fine">Made by <a href="https://github.com/bustacell">bustacell</a> · code under the MIT license · Unreal and Unreal Tournament 2003 are trademarks of Epic Games, Inc. Claude and Claude Code are products of Anthropic, Codex is a product of OpenAI. Fan project, not affiliated with or endorsed by any of them.</p>
   </div>
 </footer>
 
-<script src="../../assets/js/site.js?v=11" defer></script>
+<script src="../../assets/js/site.js?v=12" defer></script>
 <script src="../../assets/js/portal-nav.js?v=19" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>

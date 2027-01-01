@@ -24,8 +24,10 @@
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../../assets/css/site.css?v=14">
 <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=8">
-<link rel="stylesheet" href="../../assets/css/toolkits.css?v=11">
+<link rel="stylesheet" href="../../assets/css/toolkits.css?v=13">
 <link rel="preload" as="image" href="../../map-atlas/ut4/svg/dm-outpost23/all.svg">
+<link rel="stylesheet" href="../../assets/css/agent-picker.css?v=1">
+<script src="../../assets/js/agent-picker.js?v=1"></script>
 </head>
 <body class="theme-ut4" data-toolkit="ut4" data-portal-page="toolkit-ut4" data-portal-root="../../">
 <a class="skip" href="#main">Skip to content</a>
@@ -66,6 +68,7 @@
       <a class="era-tab is-ut3" href="../ut3/"><i aria-hidden="true"></i>UT3</a>
       <a class="era-tab is-ut4" href="./" aria-current="page"><i aria-hidden="true"></i>UT4</a>
     </div>
+    <div data-agent-slot="bar"></div>
     <span class="era-bar-meta">UE4 · .T3D / OPENGL 3.3 / DETOUR V7 · <a href="../../map-atlas/ut4/">32-MAP ATLAS ↗</a></span>
   </div>
 </div>
@@ -96,6 +99,7 @@
       <a class="btn btn-ghost" href="../../map-atlas/ut4/">32-Map Atlas →</a>
     </div>
     <p class="hero-meta reveal" id="hero-meta" aria-live="polite">Free · MIT licensed · early public preview · 3D arena trial runs with zero game install</p>
+    <div class="agent-slot-row" data-agent-slot="full"></div>
 
     <div class="hero-cmds reveal" aria-label="Jump to interactive session preview">
       <span class="hero-cmds-label">Try a workflow</span>
@@ -227,7 +231,7 @@
   <header class="section-head reveal">
     <p class="kicker">How it works</p>
     <h2 id="how-title">One prompt. Verified routes. Walkable in 3D.</h2>
-    <p class="sub">Works with <em>Claude Code</em> (<code>/start</code>, <code>/map-gen</code>, <code>/map-atlas</code>) and <em>OpenAI Codex</em> (<code>$start</code>, <code>$map-gen</code>, <code>$map-atlas</code>). No separate AI API key inside the generator.</p>
+    <p class="sub">The same skills in <em>Claude Code</em> and <em>Codex</em>: <code>/start</code>, <code>/map-gen</code>, <code>/map-atlas</code>. No separate AI API key inside the generator.</p>
   </header>
 
   <div class="term-wrap reveal">
@@ -238,15 +242,15 @@
     </div>
     <div class="term" id="term" role="tabpanel" aria-labelledby="tab-0" aria-live="polite">
       <div class="term-bar">
-        <div class="term-bar-left" aria-hidden="true"><i></i><i></i><i></i><span>claude / codex · ut4-ai-toolkit</span></div>
+        <div class="term-bar-left" aria-hidden="true"><i></i><i></i><i></i><span><span data-agent-text data-codex="codex">claude</span> · ut4-ai-toolkit</span></div>
         <div class="term-bar-actions">
           <button type="button" class="term-action" id="btnTermReplay" title="Replay session">↻ Replay</button>
-          <button type="button" class="term-action" id="btnTermCopy" title="Copy slash command">Copy cmd</button>
+          <button type="button" class="term-action" id="btnTermCopy" title="Copy this command">Copy cmd</button>
         </div>
       </div>
       <pre class="term-body" id="term-body"></pre>
     </div>
-    <p class="term-note">Illustrative session; works identically with Codex using <code>$map-gen</code>, <code>$map-atlas</code>, and <code>$start</code>.</p>
+    <p class="term-note">Illustrative session; the steps are the same in Claude Code and Codex.</p>
   </div>
 
   <ol class="steps">
@@ -318,17 +322,31 @@
     <h2 id="start-title">Get started with UT4</h2>
     <p class="start-sub">Allow about 15 minutes for your first run with Claude Code or Codex — no UT4 installation required to generate and walk <code>DM-Parallax</code>.</p>
   </header>
+  <div class="agent-slot-row" data-agent-slot="full"></div>
   <div class="start-grid">
     <ol class="howto">
       <li><span class="n">1</span><div><b>Get the toolkit</b><p>Download the latest ZIP and unzip it to a short path without spaces, like <code>C:\UT4Toolkit</code>.</p>
         <p><a class="btn btn-ghost btn-sm" data-dl-latest href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">UT4 AI Toolkit ZIP ↓</a></p>
       </div></li>
-      <li><span class="n">2</span><div><b>Install Claude Code (or Codex)</b><p>Use the “Code” tab of the Claude desktop app, install Claude Code in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>), or open the folder in OpenAI Codex:</p>
-        <div class="copy"><code id="cc-cmd">irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd" aria-label="Copy the Claude Code install command">Copy</button></div>
+      <li><span class="n">2</span><div><b>Install <span data-agent-name>Claude Code</span></b>
+        <div data-agent-only="claude">
+          <p>Use the “Code” tab of the Claude desktop app, or install the command line version in PowerShell (<a href="https://claude.com/claude-code" target="_blank" rel="noopener">details ↗</a>). It needs a paid Claude plan or an API account.</p>
+          <div class="copy"><code id="cc-cmd-claude" data-agent-fixed>irm https://claude.ai/install.ps1 | iex</code><button type="button" data-copy="cc-cmd-claude" aria-label="Copy the Claude Code install command">Copy</button></div>
+        </div>
+        <div data-agent-only="codex">
+          <p>Use the Codex app, or install the command line version in PowerShell (<a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener">details ↗</a>). Sign in with your OpenAI account when it asks.</p>
+          <div class="copy"><code id="cc-cmd-codex" data-agent-fixed>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</code><button type="button" data-copy="cc-cmd-codex" aria-label="Copy the Codex install command">Copy</button></div>
+        </div>
       </div></li>
-      <li><span class="n">3</span><div><b>Open the folder and type <code>/start</code></b><p>In Claude Code type <code>/start</code> (or <code>$start</code> in Codex):</p>
+      <li><span class="n">3</span><div><b>Open the folder and type <code>/start</code></b>
+        <p data-agent-only="claude">In the desktop app, pick the toolkit folder as the project. In PowerShell:</p>
+        <p data-agent-only="codex">In the Codex app, open the toolkit folder as a project. In PowerShell:</p>
+        <div class="copy" data-agent-only="claude"><code id="start-cmd-open-claude" data-agent-fixed>cd C:\UT4Toolkit; claude</code><button type="button" data-copy="start-cmd-open-claude" aria-label="Copy the command that opens the folder in Claude Code">Copy</button></div>
+        <div class="copy" data-agent-only="codex"><code id="start-cmd-open-codex" data-agent-fixed>cd C:\UT4Toolkit; codex</code><button type="button" data-copy="start-cmd-open-codex" aria-label="Copy the command that opens the folder in Codex">Copy</button></div>
+        <p>Then type:</p>
         <div class="copy"><code id="start-cmd">/start</code><button type="button" data-copy="start-cmd" aria-label="Copy the start command">Copy</button></div>
         <p>The agent checks your PC, installs Python and its packages if they are missing (asking first, no restart needed), builds <code>DM-Parallax</code>, and opens the standalone 3D walk-through.</p>
+        <p class="agent-path"><span data-agent-only="claude">Claude Code reads <code>CLAUDE.md</code> and the skills in <code>.claude\skills\</code>.</span><span data-agent-only="codex">Codex reads <code>AGENTS.md</code> and the skills in <code>.agents\skills\</code>.</span></p>
       </div></li>
     </ol>
     <aside class="needs" aria-label="Requirements and prompts">
@@ -337,7 +355,7 @@
         <ul>
           <li><b>Windows 10/11 + OpenGL 3.3</b> — that's all you need to forge and walk arenas in 3D</li>
           <li><b>Optional:</b> your own <b>UT4 pre-alpha</b> install &amp; editor to build lit DM/CTF maps with baked light &amp; bot paths and extract the 32-map atlas</li>
-          <li>Works with <b>Claude Code</b> (<code>/start</code>) or <b>Codex</b> (<code>$start</code>)</li>
+          <li>An AI agent: <b>Claude Code</b> or <b>Codex</b></li>
         </ul>
         <h3>Then try</h3>
         <ul class="prompts">
@@ -361,7 +379,7 @@
   <div class="faq-list">
     <details class="reveal"><summary>Do I really not need UT4 installed to try map generation?</summary><p>Correct! Generating UE4 <code>.t3d</code> files, running clearance and route reachability checks, and walking your arena in the standalone OpenGL 3.3 trial (<code>Play-Parallax.cmd</code>) work without installing UT4 — and <code>/start</code> installs Python for you if missing. You only need a local UT4 pre-alpha install &amp; editor if you want to build lit maps in the UT4 Editor or run the Map Atlas extractor.</p></details>
     <details class="reveal"><summary>What is the current status of UT4 Editor import and cooking?</summary><p>In v1.3.0, <code>/map-gen</code> goes all the way to a lit, playable map inside the UT4 Editor: rooms from brushes, Capture the Flag bases, baked light, bot paths, and your own logo — verified with a bot CTF match inside the editor. Cooking a <code>.pak</code> for other players is not tested yet, and Windows Smart App Control blocks the older UT4 editor while enabled (details in <a href="https://github.com/bustacell/ut4-ai-toolkit/blob/main/docs/verification.md" target="_blank" rel="noopener">docs/verification.md ↗</a>).</p></details>
-    <details class="reveal"><summary>Does it work with Codex as well as Claude Code?</summary><p>Yes — the repository ships matching skills in both <code>.claude/skills/</code> (<code>/start</code>, <code>/map-gen</code>, <code>/map-atlas</code>) and <code>.agents/skills/</code> (<code>$start</code>, <code>$map-gen</code>, <code>$map-atlas</code>). Everything also runs directly via Python CLI commands without any AI agent.</p></details>
+    <details class="reveal"><summary>Does it work with Codex as well as Claude Code?</summary><p>Yes — the repository ships the same skills for Claude Code (<code>.claude/skills/</code>) and Codex (<code>.agents/skills/</code>). You only type them differently: <code data-agent-fixed>/map-gen</code> in Claude Code, <code data-agent-fixed>$map-gen</code> in Codex. Everything also runs directly via Python CLI commands without any AI agent.</p></details>
     <details class="reveal"><summary>What is the inlaid pier emblem (<code>--logo</code>)?</summary><p>Pass any square, high-contrast artwork you own to <code>forge.py --logo mark.jpg --preview</code> (or set <code>brandLogo</code> in your local <code>config.json</code>). The 3D trial renders it with mipmapped anisotropic filtering, while the T3D export encodes a portable geometric version onto the east pier.</p></details>
     <details class="reveal"><summary>How does the UT4 Map Atlas extract 32 arenas?</summary><p>It reads compiled UE4 <code>.pak</code> archives directly, decoding Detour v7 Recast NavMesh tiles into clustered elevation bands, extracting <code>UTLevelSummary</code> metadata, lifts, Flag Run rally/delivery objectives, and native <code>UTPathNode</code> jump-pad and wall-dodge links — then exports SVG/PNG blueprints and quantized WebGL 3D slabs.</p></details>
   </div>
@@ -370,7 +388,7 @@
   <aside class="closing-cta reveal" aria-label="Download the UT4 AI Toolkit">
     <div>
       <h2>Ready to forge &amp; walk your first UT4 duel arena?</h2>
-      <p>Grab the latest ZIP, open the folder in Claude Code or Codex, and type <code>/start</code>. No UT4 install needed to begin.</p>
+      <p>Grab the latest ZIP, open the folder in <span data-agent-name>Claude Code</span>, and type <code>/start</code>. No UT4 install needed to begin.</p>
     </div>
     <div class="closing-actions">
       <a class="btn btn-primary" data-dl-latest href="https://github.com/bustacell/ut4-ai-toolkit/releases/latest">
@@ -401,11 +419,11 @@
         <a href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">YouTube ↗</a>
       </div>
     </div>
-    <p class="fine">Made by <a href="https://github.com/bustacell">bustacell</a> · code under the MIT license · Unreal and Unreal Tournament are trademarks of Epic Games, Inc. Claude and Claude Code are products of Anthropic. Fan project, not affiliated with or endorsed by either.</p>
+    <p class="fine">Made by <a href="https://github.com/bustacell">bustacell</a> · code under the MIT license · Unreal and Unreal Tournament are trademarks of Epic Games, Inc. Claude and Claude Code are products of Anthropic, Codex is a product of OpenAI. Fan project, not affiliated with or endorsed by any of them.</p>
   </div>
 </footer>
 
-<script src="../../assets/js/site.js?v=11" defer></script>
+<script src="../../assets/js/site.js?v=12" defer></script>
 <script src="../../assets/js/portal-nav.js?v=19" defer></script>
 <script data-goatcounter="https://bustacell.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>

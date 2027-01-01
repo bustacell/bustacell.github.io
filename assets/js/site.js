@@ -35,7 +35,7 @@
           ],
         },
         {
-          cmd: '/unrealizer',
+          cmd: 'python tools\\unrealizer.py map Vortex2 --preview',
           lines: [
             ['u', '> python tools\\unrealizer.py map Vortex2 --preview'],
             ['s', '● Running external Unrealizer CLI on local Vortex2.unr install'],
@@ -331,6 +331,9 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  /* commands are written for Claude Code; agent-picker.js turns /start into $start for Codex */
+  const agentCmd = (text) => (window.UTAgent ? window.UTAgent.cmd(text) : text);
+
   /* ---- nav: solid on scroll, active section ---- */
   const nav = $('.nav');
   const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 24);
@@ -433,7 +436,7 @@
     if (!body || !SESSIONS[i]) return;
     activeSession = i;
     const id = ++run;
-    const lines = SESSIONS[i].lines;
+    const lines = SESSIONS[i].lines.map(([k, t]) => [k, agentCmd(t)]);
     if (reduce) { body.innerHTML = lines.map(([k, t]) => line(k, t)).join(''); return; }
     body.innerHTML = '';
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -485,12 +488,13 @@
   });
 
   if (btnReplay) btnReplay.addEventListener('click', () => play(activeSession));
+  document.addEventListener('utagentchange', () => { if (started) play(activeSession); });
   if (btnCopyCmd) {
     btnCopyCmd.addEventListener('click', async () => {
-      const cmd = SESSIONS[activeSession]?.cmd || '/start';
+      const cmd = agentCmd(SESSIONS[activeSession]?.cmd || '/start');
       try {
         await navigator.clipboard.writeText(cmd);
-        btnCopyCmd.textContent = 'Copied ' + cmd;
+        btnCopyCmd.textContent = cmd.length > 20 ? 'Copied' : 'Copied ' + cmd;
         btnCopyCmd.classList.add('done');
       } catch {
         btnCopyCmd.textContent = cmd;
@@ -534,6 +538,7 @@
 
   /* ---- releases (live from GitHub) ---- */
   const list = $('#release-list');
+  if (list) list.dataset.agentFixed = ''; // release notes are quoted as published
   const meta = $('#hero-meta');
   const dlBtns = $$('[data-dl-latest]');
   const verBadge = $('#hero-ver-badge');

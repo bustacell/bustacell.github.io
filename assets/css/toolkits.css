@@ -1188,3 +1188,10 @@
   .ft-group th { padding-left: 16px; }
   .ft td, .ft thead th[data-g] { width: 92px; }
 }
+
+/* ---------- agent hints and the prompt in a download card ---------- */
+.agent-path { margin-top: 12px; font-size: 13.5px; color: var(--dim); }
+.dl-prompt { margin-top: 20px; }
+.dl-prompt > p:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; font: 600 15px/1.3 var(--body); color: #eef3fc; }
+.dl-prompt legend { display: none; }
+.dl-prompt .dl-prompt-note { margin: 9px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--dim); }
