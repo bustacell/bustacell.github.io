@@ -1,0 +1,437 @@
+{
+  "_readme": "Hand-written updates for /whats-new/. Toolkit releases are NOT listed here: they come from data/releases.json. How to add one: whats-new/README.md",
+  "updates": [
+    {
+      "id": "film-earth-next-door",
+      "date": "2026-12-31T21:06:28Z",
+      "types": ["film", "discovery"],
+      "games": ["ut99"],
+      "title": "The Earth Next Door: What the Sky of Facing Worlds Was Hiding",
+      "summary": "A trip round the back of the most famous map in the game: a Moon that is a card, a sky that never turns, and two skies in one map.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=ESrYvVokYnc" }
+      ],
+      "image": "https://i.ytimg.com/vi/ESrYvVokYnc/mqdefault.jpg",
+      "source": "YouTube ESrYvVokYnc, public, publish date"
+    },
+    {
+      "id": "downloads-lumen",
+      "date": "2026-12-29T00:04:22Z",
+      "types": ["download"],
+      "games": ["ut99"],
+      "title": "Lumen (CTF-DDLumen) is ready to download",
+      "summary": "A Capture the Flag map for UT99 written entirely as code: a domed atrium, vaulted naves and two apse bases.",
+      "links": [
+        { "label": "Get Lumen", "url": "../downloads/#lumen" }
+      ],
+      "image": "../downloads/img/lumen-atrium-balcony.webp",
+      "source": "Site commit 616d604, GitHub Pages deployment time"
+    },
+    {
+      "id": "downloads-gnomon",
+      "date": "2026-12-29T00:04:22Z",
+      "types": ["download"],
+      "games": ["ut99", "ut2004", "ut3"],
+      "title": "CTF-Gnomon: one map for three games",
+      "summary": "A walk-in sundial with a marble blade between the flags. One plan, built for UT99, UT2004 and UT3, with bots.",
+      "links": [
+        { "label": "Get CTF-Gnomon", "url": "../downloads/#gnomon" },
+        { "label": "Explore CTF-Gnomon", "url": "../gnomon/" }
+      ],
+      "image": "../downloads/img/gnomon-ut2004.webp",
+      "source": "Site commit 616d604, GitHub Pages deployment time"
+    },
+    {
+      "id": "downloads-photocellar",
+      "date": "2026-12-29T00:04:22Z",
+      "types": ["download"],
+      "games": ["ut2003", "ut2004"],
+      "title": "DM-PhotoCellar: a real cellar as a Deathmatch map",
+      "summary": "Rebuilt from one photo, then given a boiler room and a gallery with a bridge so that it plays well. For UT2003 and UT2004.",
+      "links": [
+        { "label": "Get DM-PhotoCellar", "url": "../downloads/#photocellar" }
+      ],
+      "image": "../downloads/img/photocellar.webp",
+      "source": "Site commit 616d604, GitHub Pages deployment time"
+    },
+    {
+      "id": "downloads-utsoccer",
+      "date": "2026-12-29T00:04:22Z",
+      "types": ["download"],
+      "games": ["ut99"],
+      "title": "UTSoccer: bot football for UT99",
+      "summary": "Eleven against eleven, all bots, shock rifles included. Offside, penalties, a TV camera and goal replays. Needs patch 469.",
+      "links": [
+        { "label": "Get UTSoccer", "url": "../downloads/#utsoccer" }
+      ],
+      "image": "../downloads/img/pitch.webp",
+      "source": "Site commit 616d604, GitHub Pages deployment time"
+    },
+    {
+      "id": "downloads-aifoundry",
+      "date": "2026-12-29T00:04:22Z",
+      "types": ["download"],
+      "games": ["ut2003", "ut2004", "ut3"],
+      "title": "DM-AIFoundry: the map generator's example arena",
+      "summary": "A raised centre, four pillars and two balconies. A good map to change with your own first prompt. For UT2003, UT2004 and UT3.",
+      "links": [
+        { "label": "Get DM-AIFoundry", "url": "../downloads/#aifoundry" }
+      ],
+      "image": "../downloads/img/plan-aifoundry.webp",
+      "source": "Site commit 616d604, GitHub Pages deployment time"
+    },
+    {
+      "id": "downloads-aishrine",
+      "date": "2026-12-29T00:04:22Z",
+      "types": ["download"],
+      "games": ["unreal"],
+      "title": "AIShrine: a short single-player level for Unreal",
+      "summary": "One hall, two balconies, a few monsters, and an exit that takes you to NyLeve. Needs Unreal Gold with patch 227.",
+      "links": [
+        { "label": "Get AIShrine", "url": "../downloads/#aishrine" }
+      ],
+      "image": "../downloads/img/plan-aishrine.webp",
+      "source": "Site commit 616d604, GitHub Pages deployment time"
+    },
+    {
+      "id": "film-where-do-you-land",
+      "date": "2026-12-28T18:54:58Z",
+      "types": ["film", "discovery"],
+      "games": ["unreal", "ut99"],
+      "title": "You Asked: Where Do You Land When You Fall Off in Unreal (1998)?",
+      "summary": "Under the island of SkyCaves lie four teleporters, and all four lead to one hidden room with a big rock on its ceiling. That rock is the underside of the island.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=Ftg3aXiiBYc" }
+      ],
+      "image": "https://i.ytimg.com/vi/Ftg3aXiiBYc/mqdefault.jpg",
+      "source": "YouTube Ftg3aXiiBYc, public, publish date"
+    },
+    {
+      "id": "film-assault-maps",
+      "date": "2026-12-26T18:27:27Z",
+      "types": ["film", "discovery"],
+      "games": ["ut99"],
+      "title": "What UT99's Assault Maps Were Hiding",
+      "summary": "The train never moved. Behind all seven Assault stages: a canyon that slides past, a helicopter that is a door, and a briefing that was never given its cue.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=MybWXW3sUiw" }
+      ],
+      "image": "https://i.ytimg.com/vi/MybWXW3sUiw/mqdefault.jpg",
+      "source": "YouTube MybWXW3sUiw, public, publish date"
+    },
+    {
+      "id": "atlas-cleaner-plans",
+      "date": "2026-12-24T00:55:30Z",
+      "types": ["atlas"],
+      "games": ["unreal", "ut99", "ut2003", "ut2004"],
+      "title": "Map Atlas: deleted objects gone, hills are floor again",
+      "summary": "Plans no longer show objects the mappers had deleted (Unreal, UT99, UT2003, UT2004). Hills on stretched or mirrored terrain count as floor again (UT2003, UT2004).",
+      "links": [
+        { "label": "Open the Map Atlas", "url": "../map-atlas/" }
+      ],
+      "source": "Site commits a404bbc and f2b5af6, GitHub Pages deployment time"
+    },
+    {
+      "id": "film-cityintro-ctf-data",
+      "date": "2026-12-22T16:40:40Z",
+      "types": ["film", "discovery"],
+      "games": ["ut99"],
+      "title": "Why Does Unreal Tournament's 1999 Intro Have CTF Data?",
+      "summary": "The opening movie holds 52 invisible markers that tell bots where weapons, health and ammo are. An archived beta of Dreary Outpost has the same 52.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=yfBCu6PGMVk" },
+        { "label": "Check the data yourself", "url": "../ghost-coordinates/" }
+      ],
+      "image": "https://i.ytimg.com/vi/yfBCu6PGMVk/mqdefault.jpg",
+      "source": "YouTube yfBCu6PGMVk, public, publish date"
+    },
+    {
+      "id": "discovery-ghost-coordinates-correction",
+      "date": "2026-12-22T18:19:42Z",
+      "types": ["discovery"],
+      "games": ["ut99"],
+      "title": "Ghost Coordinates corrected: the skybox is not a Dreary clue",
+      "summary": "The intro's sky zone, 11 lights and one brush sit at exactly the same coordinates as in DM-Tempest. The page now names a better clue: the 52 markers are of a kind the editor hides by default.",
+      "links": [
+        { "label": "Read the corrected page", "url": "../ghost-coordinates/" }
+      ],
+      "source": "Site commit 558dc92, GitHub Pages deployment time"
+    },
+    {
+      "id": "discovery-ghost-coordinates",
+      "date": "2026-12-21T19:00:01Z",
+      "types": ["discovery"],
+      "games": ["ut99"],
+      "title": "Ghost Coordinates: 52 bot markers inside the UT99 intro",
+      "summary": "An interactive page for the evidence. Slide all 52 markers together, inspect each one, compare 529 navigation entries, and run the check on your own files.",
+      "links": [
+        { "label": "Open Ghost Coordinates", "url": "../ghost-coordinates/" }
+      ],
+      "image": "img/ghost-coordinates.webp",
+      "source": "Site commit 9698d96, GitHub Pages deployment time"
+    },
+    {
+      "id": "film-same-arena",
+      "date": "2026-12-21T15:51:14Z",
+      "types": ["film"],
+      "games": ["ut99", "ut2004", "ut3", "ut4"],
+      "title": "The Same Arena in Every Unreal Tournament",
+      "summary": "One Capture the Flag arena, designed once as plain numbers, then built for UT99, UT2004, UT3 and UT4. Including the things that went wrong on the way.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=r3xqtPfo3dA" },
+        { "label": "Explore CTF-Gnomon", "url": "../gnomon/" }
+      ],
+      "image": "https://i.ytimg.com/vi/r3xqtPfo3dA/mqdefault.jpg",
+      "source": "YouTube r3xqtPfo3dA, public, publish date"
+    },
+    {
+      "id": "atlas-transparent-png",
+      "date": "2026-12-19T22:13:25Z",
+      "types": ["atlas"],
+      "games": ["unreal", "ut99", "ut2003", "ut2004", "ut3", "ut4"],
+      "title": "Map Atlas: save floor plans as transparent PNG",
+      "summary": "All six atlases can now export a floor plan without its background, ready for your own guide, overlay or video.",
+      "links": [
+        { "label": "Open the Map Atlas", "url": "../map-atlas/" }
+      ],
+      "source": "Site commit 6829a25, GitHub Pages deployment time"
+    },
+    {
+      "id": "atlas-ut3",
+      "date": "2026-12-19T01:50:12Z",
+      "types": ["atlas"],
+      "games": ["ut3"],
+      "title": "UT3 joins the Map Atlas: 62 maps",
+      "summary": "Floor plans and 3D views of 62 Unreal Tournament 3 maps. The atlas now covers 433 maps in six games.",
+      "links": [
+        { "label": "Open the UT3 atlas", "url": "../map-atlas/ut3/" },
+        { "label": "Compare maps", "url": "../map-atlas/compare/" }
+      ],
+      "image": "img/atlas-ut3.webp",
+      "source": "Site commit 2dee1cb, GitHub Pages deployment time"
+    },
+    {
+      "id": "atlas-unreal",
+      "date": "2026-12-17T23:36:17Z",
+      "types": ["atlas"],
+      "games": ["unreal"],
+      "title": "Unreal (1998) joins the Map Atlas: 103 maps",
+      "summary": "Floor plans and 3D views for 103 maps of the 1998 game, plus campaign world maps that show the levels in the order you play them.",
+      "links": [
+        { "label": "Open the Unreal atlas", "url": "../map-atlas/unreal/" }
+      ],
+      "image": "img/atlas-unreal.webp",
+      "source": "Site commit fb1af14, GitHub Pages deployment time"
+    },
+    {
+      "id": "atlas-ut2003",
+      "date": "2026-12-17T21:41:06Z",
+      "types": ["atlas"],
+      "games": ["ut2003"],
+      "title": "UT2003 joins the Map Atlas: 53 maps",
+      "summary": "Floor plans and 3D views for 53 Unreal Tournament 2003 maps.",
+      "links": [
+        { "label": "Open the UT2003 atlas", "url": "../map-atlas/ut2003/" }
+      ],
+      "image": "img/atlas-ut2003.webp",
+      "source": "Site commit 75202ad, GitHub Pages deployment time"
+    },
+    {
+      "id": "film-45-bunnytrack-runs",
+      "date": "2026-12-17T18:17:07Z",
+      "types": ["film"],
+      "games": ["ut99"],
+      "title": "45 Real UT99 BunnyTrack Runs Synchronized Into One Race",
+      "summary": "Every verified leaderboard run on CTF-BT-MaverickCB starts at the same millisecond and races side by side through a 3D cutaway of the map.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=IE_92-58CdU" }
+      ],
+      "image": "https://i.ytimg.com/vi/IE_92-58CdU/mqdefault.jpg",
+      "source": "YouTube IE_92-58CdU, public, publish date"
+    },
+    {
+      "id": "film-hidden-in-the-code",
+      "date": "2026-12-16T18:09:00Z",
+      "types": ["film", "discovery"],
+      "games": ["ut99"],
+      "title": "What Unreal Tournament Hides in Its Own Code",
+      "summary": "Why a headshot is the top fifth of a cylinder, why better bots run away sooner, and how the final boss keeps up with you. Read from the game's own scripts.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=qZnleb4sAZQ" }
+      ],
+      "image": "https://i.ytimg.com/vi/qZnleb4sAZQ/mqdefault.jpg",
+      "source": "YouTube qZnleb4sAZQ, public, publish date"
+    },
+    {
+      "id": "atlas-ut4-jump-pads",
+      "date": "2026-12-15T08:49:19Z",
+      "types": ["atlas"],
+      "games": ["ut4"],
+      "title": "UT4 atlas: 17 jump pads now point the right way",
+      "summary": "Corrected the landing spots of 17 jump pads on eight UT4 maps and redrew their plans.",
+      "links": [
+        { "label": "Open the UT4 atlas", "url": "../map-atlas/ut4/" }
+      ],
+      "source": "Site commit ef2c768, GitHub Pages deployment time"
+    },
+    {
+      "id": "atlas-ut4",
+      "date": "2026-12-15T08:08:19Z",
+      "types": ["atlas"],
+      "games": ["ut4"],
+      "title": "UT4 joins the Map Atlas: 32 maps",
+      "summary": "Floor plans and 3D views for 32 maps of the Unreal Engine 4 Unreal Tournament.",
+      "links": [
+        { "label": "Open the UT4 atlas", "url": "../map-atlas/ut4/" }
+      ],
+      "image": "img/atlas-ut4.webp",
+      "source": "Site commit f3f5226, commit time"
+    },
+    {
+      "id": "film-bot-football",
+      "date": "2026-12-14T18:19:43Z",
+      "types": ["film"],
+      "games": ["ut99"],
+      "title": "Unreal Tournament bots play football (and the goalkeepers take revenge)",
+      "summary": "22 bots, one ball, nobody holding a controller. Every goalkeeper who concedes answers with a shock combo on the scorer.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=ahV_YAPU5uc" },
+        { "label": "Get UTSoccer", "url": "../downloads/#utsoccer" }
+      ],
+      "image": "https://i.ytimg.com/vi/ahV_YAPU5uc/mqdefault.jpg",
+      "source": "YouTube ahV_YAPU5uc, public, publish date"
+    },
+    {
+      "id": "atlas-3d-view",
+      "date": "2026-12-13T23:38:29Z",
+      "types": ["atlas"],
+      "games": ["ut99", "ut2004"],
+      "title": "Map Atlas: every plan gets a 3D view",
+      "summary": "Turn, tilt and zoom the UT99 and UT2004 maps in your browser, from above or from below.",
+      "links": [
+        { "label": "Open the Map Atlas", "url": "../map-atlas/" }
+      ],
+      "source": "Site commit f168c2a, GitHub Pages deployment time"
+    },
+    {
+      "id": "atlas-ut2004",
+      "date": "2026-12-12T23:10:25Z",
+      "types": ["atlas"],
+      "games": ["ut2004"],
+      "title": "UT2004 joins the Map Atlas: 119 maps",
+      "summary": "Floor plans for 119 Unreal Tournament 2004 maps in all game modes.",
+      "links": [
+        { "label": "Open the UT2004 atlas", "url": "../map-atlas/ut2004/" }
+      ],
+      "image": "img/atlas-ut2004.webp",
+      "source": "Site commit c62b03c, GitHub Pages deployment time"
+    },
+    {
+      "id": "atlas-ut99",
+      "date": "2026-12-11T08:48:42Z",
+      "types": ["atlas"],
+      "games": ["ut99"],
+      "title": "The Map Atlas opens with the UT99 stock maps",
+      "summary": "Interactive floor plans of 54 UT99 maps, level by level, with weapons, items, spawns and bot paths.",
+      "links": [
+        { "label": "Open the UT99 atlas", "url": "../map-atlas/ut99/" }
+      ],
+      "image": "img/atlas-ut99.webp",
+      "source": "Site commit cfa7c02, GitHub Pages deployment time"
+    },
+    {
+      "id": "film-what-the-toolkit-can-do",
+      "date": "2026-12-10T18:28:10Z",
+      "types": ["film"],
+      "games": ["ut99"],
+      "title": "UT99 AI Toolkit: What It Is and What It Can Do",
+      "summary": "You describe what you want; an AI coding agent reads the game's files, drives the game and builds with it. A tour of the free toolkit.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=RVXOkfPsVSM" },
+        { "label": "Get the toolkit", "url": "../toolkit/ut99/" }
+      ],
+      "image": "https://i.ytimg.com/vi/RVXOkfPsVSM/mqdefault.jpg",
+      "source": "YouTube RVXOkfPsVSM, public, publish date"
+    },
+    {
+      "id": "film-50-flag-runs",
+      "date": "2026-12-08T17:25:51Z",
+      "types": ["film"],
+      "games": ["ut99"],
+      "title": "What 50 UT Flag Runs Look Like Starting Together",
+      "summary": "50 real flag runs per map, lined up at the moment the flag is taken and raced across three arenas.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=TXgNVBIFwrQ" },
+        { "label": "Replay the runs", "url": "../50-caps-one-race/" }
+      ],
+      "image": "https://i.ytimg.com/vi/TXgNVBIFwrQ/mqdefault.jpg",
+      "source": "YouTube TXgNVBIFwrQ, public, publish date"
+    },
+    {
+      "id": "discovery-50-caps",
+      "date": "2026-12-05T10:30:41Z",
+      "types": ["discovery"],
+      "games": ["ut99"],
+      "title": "50 Caps, One Race: 150 real captures to replay in 3D",
+      "summary": "Paths from real match recordings on three maps, 50 captures each, all starting together. Pick a run and see which route it took.",
+      "links": [
+        { "label": "Open 50 Caps, One Race", "url": "../50-caps-one-race/" }
+      ],
+      "image": "img/50-caps.webp",
+      "source": "Site commit 1cf9af4, GitHub Pages deployment time"
+    },
+    {
+      "id": "film-what-bots-think",
+      "date": "2026-12-04T14:29:23Z",
+      "types": ["film", "discovery"],
+      "games": ["ut99"],
+      "title": "What Unreal Tournament Bots Actually Think",
+      "summary": "Loque against Xan, with every thought written above their heads at the moment the game itself decides it.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=q_0QLPgdxqE" }
+      ],
+      "image": "https://i.ytimg.com/vi/q_0QLPgdxqE/mqdefault.jpg",
+      "source": "YouTube q_0QLPgdxqE, public, publish date"
+    },
+    {
+      "id": "film-museum-miniatures",
+      "date": "2026-12-01T16:38:53Z",
+      "types": ["film"],
+      "games": ["ut99"],
+      "title": "I Turned UT99's Classic Maps Into Museum Miniatures",
+      "summary": "Nine arenas rebuilt from their map files as models on black plinths, and one camera that floats through the gallery without a cut.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=BqP4sO4hHD0" }
+      ],
+      "image": "https://i.ytimg.com/vi/BqP4sO4hHD0/mqdefault.jpg",
+      "source": "YouTube BqP4sO4hHD0, public, publish date"
+    },
+    {
+      "id": "film-claude-built-a-map",
+      "date": "2026-11-25T19:09:06Z",
+      "types": ["film"],
+      "games": ["ut99"],
+      "title": "I Asked Claude to Build a UT99 Map. It Actually Did.",
+      "summary": "How Lumen was made: about 920 brushes, none placed by hand, all described by a Python program and built with the game's own tools.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=xW-zzuxrJZA" },
+        { "label": "Get Lumen", "url": "../downloads/#lumen" }
+      ],
+      "image": "https://i.ytimg.com/vi/xW-zzuxrJZA/mqdefault.jpg",
+      "source": "YouTube xW-zzuxrJZA, public, publish date"
+    },
+    {
+      "id": "film-holograms",
+      "date": "2026-11-17T22:51:32Z",
+      "types": ["film"],
+      "games": ["ut99"],
+      "title": "My Old UT99 Demos, Turned Into Holograms",
+      "summary": "Ten maps draw themselves as holograms, and real moves from old match recordings play back inside them.",
+      "links": [
+        { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=VeCLbVU9kgs" }
+      ],
+      "image": "https://i.ytimg.com/vi/VeCLbVU9kgs/mqdefault.jpg",
+      "source": "YouTube VeCLbVU9kgs, public, publish date"
+    }
+  ]
+}

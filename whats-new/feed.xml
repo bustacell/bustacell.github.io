@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>What's new · bustacell</title>
+    <link>https://bustacell.github.io/whats-new/</link>
+    <description>Toolkit releases, maps to play, Map Atlas updates, films and discoveries for six Unreal games.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 13:26:22 GMT</lastBuildDate>
+    <atom:link href="https://bustacell.github.io/whats-new/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>UT2004 AI Toolkit v1.6.0</title>
+      <link>https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.6.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut2004-v1.6.0</guid>
+      <pubDate>Fri, 01 Jan 2027 13:26:22 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT2004</category>
+      <description>Find one-picture faults in films and see what subtitles cover · Film camera moves in 4K from the running game</description>
+    </item>
+    <item>
+      <title>UT4 AI Toolkit v1.4.0</title>
+      <link>https://github.com/bustacell/ut4-ai-toolkit/releases/tag/v1.4.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut4-v1.4.0</guid>
+      <pubDate>Fri, 01 Jan 2027 13:26:22 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT4</category>
+      <description>Make a smooth camera move from a few viewpoints</description>
+    </item>
+    <item>
+      <title>Unreal AI Toolkit v1.5.0</title>
+      <link>https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.5.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-unreal-v1.5.0</guid>
+      <pubDate>Fri, 01 Jan 2027 13:26:19 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>Unreal</category>
+      <description>Find one-picture faults in films and see what subtitles cover</description>
+    </item>
+    <item>
+      <title>UT3 AI Toolkit v1.4.0</title>
+      <link>https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.4.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut3-v1.4.0</guid>
+      <pubDate>Fri, 01 Jan 2027 13:26:17 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT3</category>
+      <description>Find one-picture faults in films and see what subtitles cover</description>
+    </item>
+    <item>
+      <title>UT2003 AI Toolkit v1.5.0</title>
+      <link>https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.5.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut2003-v1.5.0</guid>
+      <pubDate>Fri, 01 Jan 2027 13:26:14 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT2003</category>
+      <description>Find one-picture faults in films and see what subtitles cover</description>
+    </item>
+    <item>
+      <title>UT99 AI Toolkit v1.20.0</title>
+      <link>https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.20.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut99-v1.20.0</guid>
+      <pubDate>Fri, 01 Jan 2027 13:26:13 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT99</category>
+      <description>Find one-picture faults in films and see what subtitles cover</description>
+    </item>
+    <item>
+      <title>The Earth Next Door: What the Sky of Facing Worlds Was Hiding</title>
+      <link>https://www.youtube.com/watch?v=ESrYvVokYnc</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#film-earth-next-door</guid>
+      <pubDate>Thu, 31 Dec 2026 21:06:28 GMT</pubDate>
+      <category>Film</category>
+      <category>Discovery</category>
+      <category>UT99</category>
+      <description>A trip round the back of the most famous map in the game: a Moon that is a card, a sky that never turns, and two skies in one map.</description>
+    </item>
+    <item>
+      <title>Unreal AI Toolkit v1.4.0</title>
+      <link>https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.4.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-unreal-v1.4.0</guid>
+      <pubDate>Thu, 31 Dec 2026 16:56:49 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>Unreal</category>
+      <description>Film two versions of a map with exactly the same camera move: the new DDFrame camera for Unreal 227 takes one picture per step, with a staged runner, extra lights and sightline checks in the game (guide: docs\FRAME-TAKES.md). Search a folder of old maps: tools\xray\xray_screen.py draws a floor plan of every map, marks the player starts and sniper rifles, and spots identical files. Can you hit that spot from up there? tools\xray\xray_sightline.py checks two lines of sight against the walls of a map and can turn the result into a 3D film scene (guide: docs\SIGHTLINES.md). Finish a film in 4K without touching the sound: tools\remaster.py swaps in the new picture and keeps audio, chapters and subtitles. Good to know: lifts, doors and players are not part of the sightline check, so confirm important spots in the game.</description>
+    </item>
+    <item>
+      <title>UT99 AI Toolkit v1.19.0</title>
+      <link>https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.19.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut99-v1.19.0</guid>
+      <pubDate>Thu, 31 Dec 2026 16:56:42 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT99</category>
+      <description>Search a folder of old maps: tools\xray\xray_screen.py draws a floor plan of every map, marks the player starts and sniper rifles, and spots identical files. Can you hit that spot from up there? tools\xray\xray_sightline.py checks two lines of sight against the walls of a map and can turn the result into a 3D film scene (guide: docs\SIGHTLINES.md). Finish a film in 4K without touching the sound: tools\remaster.py swaps in the new picture and keeps audio, chapters and subtitles. Good to know: lifts, doors and players are not part of the sightline check, so confirm important spots in the game.</description>
+    </item>
+    <item>
+      <title>UT2004 AI Toolkit v1.5.2</title>
+      <link>https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.5.2</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut2004-v1.5.2</guid>
+      <pubDate>Thu, 31 Dec 2026 13:31:48 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT2004</category>
+      <description>Film guide: count the pictures of every piece before joining them</description>
+    </item>
+    <item>
+      <title>UT2003 AI Toolkit v1.4.2</title>
+      <link>https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.4.2</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut2003-v1.4.2</guid>
+      <pubDate>Thu, 31 Dec 2026 13:31:38 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT2003</category>
+      <description>Film guide: count the pictures of every piece before joining them</description>
+    </item>
+    <item>
+      <title>UT3 AI Toolkit v1.3.2</title>
+      <link>https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.3.2</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut3-v1.3.2</guid>
+      <pubDate>Thu, 31 Dec 2026 13:31:33 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT3</category>
+      <description>Film guide: count the pictures of every piece before joining them</description>
+    </item>
+    <item>
+      <title>UT99 AI Toolkit v1.18.0</title>
+      <link>https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.18.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut99-v1.18.0</guid>
+      <pubDate>Thu, 31 Dec 2026 13:31:25 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT99</category>
+      <description>Film the view of an old screenshot again, and write in the game&#39;s own menu letters</description>
+    </item>
+    <item>
+      <title>Unreal AI Toolkit v1.3.0</title>
+      <link>https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.3.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-unreal-v1.3.0</guid>
+      <pubDate>Thu, 31 Dec 2026 13:31:22 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>Unreal</category>
+      <description>X-ray: blueprint outlines and glowing paths · Find out where an old screenshot of a map was taken</description>
+    </item>
+    <item>
+      <title>UT99 AI Toolkit v1.17.0</title>
+      <link>https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.17.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut99-v1.17.0</guid>
+      <pubDate>Wed, 30 Dec 2026 17:16:17 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT99</category>
+      <description>Films from demos can use the original announcer: Render-Clip.ps1 -MuteSounds records a demo without the server&#39;s own announcer, so you can lay the original calls on the kills (guide: docs\GAME-SOUND.md). Recording a moment far into a crowded demo no longer runs past it, even when the game stutters. Camera flights in 3D: name the places to pass and tools\mapgen\cam_route3d.py plans a route up and down through the map and checks it against the walls. X-ray pictures can show blueprint outlines that draw themselves, glowing paths, crosses and rings (example: docs\XRAY.md). Selectable subtitles inside the finished film: youtube_delivery.py --caption eng=film.srt embeds them and checks text and timing. tools\blender\check_portable.py finds missing files and absolute paths before you hand a Blender project over. Fixed: flythrough.py stopped with an error on maps whose flight ends in a tight place. Good to know: the new 3D routes are checked by numbers but not flown in the game yet, and doors, lifts and decorations are not part of the wall check.</description>
+    </item>
+    <item>
+      <title>Unreal AI Toolkit v1.2.1</title>
+      <link>https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.2.1</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-unreal-v1.2.1</guid>
+      <pubDate>Tue, 29 Dec 2026 23:59:30 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>Unreal</category>
+      <description>Fixed: a bot film with sound could be rejected because the end of its sound was missing. Fixed: the sync check (tools\av_sync.py) could stop with an error on some films. Two new tips for longer films in docs\FINISH-A-FILM.md.</description>
+    </item>
+    <item>
+      <title>UT3 AI Toolkit v1.3.1</title>
+      <link>https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.3.1</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut3-v1.3.1</guid>
+      <pubDate>Tue, 29 Dec 2026 23:59:29 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT3</category>
+      <description>Fixed: a bot film with sound could be rejected because the end of its sound was missing. Fixed: the sync check (tools\av_sync.py) could stop with an error on some films. Two new tips for longer films in docs\FINISH-A-FILM.md.</description>
+    </item>
+    <item>
+      <title>UT2004 AI Toolkit v1.5.1</title>
+      <link>https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.5.1</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut2004-v1.5.1</guid>
+      <pubDate>Tue, 29 Dec 2026 23:59:26 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT2004</category>
+      <description>Fixed: a bot film with sound could be rejected because the end of its sound was missing. Fixed: the sync check (tools\av_sync.py) could stop with an error on some films. Two new tips for longer films in docs\FINISH-A-FILM.md.</description>
+    </item>
+    <item>
+      <title>UT2003 AI Toolkit v1.4.1</title>
+      <link>https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.4.1</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut2003-v1.4.1</guid>
+      <pubDate>Tue, 29 Dec 2026 23:59:23 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT2003</category>
+      <description>Fixed: a bot film with sound could be rejected because the end of its sound was missing. Fixed: the sync check (tools\av_sync.py) could stop with an error on some films. Two new tips for longer films in docs\FINISH-A-FILM.md.</description>
+    </item>
+    <item>
+      <title>UT99 AI Toolkit v1.16.0</title>
+      <link>https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.16.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut99-v1.16.0</guid>
+      <pubDate>Tue, 29 Dec 2026 23:59:22 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT99</category>
+      <description>Bot films and staged scenes record the game&#39;s own sound even when your speakers are muted, and no other program gets into the recording. Is your UT&#39;s announcer modded? Record with the original one: -Announcer uses your own copy of the old file for one take and leaves your UT alone. Find cut-off voices: tools\sound_match.py lists which game sounds play when in a recording and marks voices whose end is missing. tools\take_smooth.py finds stutters and short freezes in a recording. Fixed: a recording could lose the end of its sound, and the sync check could stop with an error. New guide: docs\GAME-SOUND.md. Recording this way needs the OldUnreal 469 patch; sound_match.py needs the Python package scipy.</description>
+    </item>
+    <item>
+      <title>AIShrine: a short single-player level for Unreal</title>
+      <link>https://bustacell.github.io/downloads/#aishrine</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#downloads-aishrine</guid>
+      <pubDate>Tue, 29 Dec 2026 00:04:22 GMT</pubDate>
+      <category>Download</category>
+      <category>Unreal</category>
+      <description>One hall, two balconies, a few monsters, and an exit that takes you to NyLeve. Needs Unreal Gold with patch 227.</description>
+    </item>
+    <item>
+      <title>CTF-Gnomon: one map for three games</title>
+      <link>https://bustacell.github.io/downloads/#gnomon</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#downloads-gnomon</guid>
+      <pubDate>Tue, 29 Dec 2026 00:04:22 GMT</pubDate>
+      <category>Download</category>
+      <category>UT99</category>
+      <category>UT2004</category>
+      <category>UT3</category>
+      <description>A walk-in sundial with a marble blade between the flags. One plan, built for UT99, UT2004 and UT3, with bots.</description>
+    </item>
+    <item>
+      <title>Lumen (CTF-DDLumen) is ready to download</title>
+      <link>https://bustacell.github.io/downloads/#lumen</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#downloads-lumen</guid>
+      <pubDate>Tue, 29 Dec 2026 00:04:22 GMT</pubDate>
+      <category>Download</category>
+      <category>UT99</category>
+      <description>A Capture the Flag map for UT99 written entirely as code: a domed atrium, vaulted naves and two apse bases.</description>
+    </item>
+    <item>
+      <title>UTSoccer: bot football for UT99</title>
+      <link>https://bustacell.github.io/downloads/#utsoccer</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#downloads-utsoccer</guid>
+      <pubDate>Tue, 29 Dec 2026 00:04:22 GMT</pubDate>
+      <category>Download</category>
+      <category>UT99</category>
+      <description>Eleven against eleven, all bots, shock rifles included. Offside, penalties, a TV camera and goal replays. Needs patch 469.</description>
+    </item>
+    <item>
+      <title>DM-AIFoundry: the map generator&#39;s example arena</title>
+      <link>https://bustacell.github.io/downloads/#aifoundry</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#downloads-aifoundry</guid>
+      <pubDate>Tue, 29 Dec 2026 00:04:22 GMT</pubDate>
+      <category>Download</category>
+      <category>UT2003</category>
+      <category>UT2004</category>
+      <category>UT3</category>
+      <description>A raised centre, four pillars and two balconies. A good map to change with your own first prompt. For UT2003, UT2004 and UT3.</description>
+    </item>
+    <item>
+      <title>DM-PhotoCellar: a real cellar as a Deathmatch map</title>
+      <link>https://bustacell.github.io/downloads/#photocellar</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#downloads-photocellar</guid>
+      <pubDate>Tue, 29 Dec 2026 00:04:22 GMT</pubDate>
+      <category>Download</category>
+      <category>UT2003</category>
+      <category>UT2004</category>
+      <description>Rebuilt from one photo, then given a boiler room and a gallery with a bridge so that it plays well. For UT2003 and UT2004.</description>
+    </item>
+    <item>
+      <title>Unreal AI Toolkit v1.2.0</title>
+      <link>https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.2.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-unreal-v1.2.0</guid>
+      <pubDate>Mon, 28 Dec 2026 22:12:23 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>Unreal</category>
+      <description>X-ray: see a whole map from outside, with its own textures and light, as a still, a slow turn or along a camera move. It runs in Blender, without the game (guide: docs\XRAY.md). Find mistakes in a finished film: tools\film_gaps.py lists silence, black and frozen pictures nobody planned. Subtitles timed by the spoken voice, and a check that the voice says what the script says: tools\subtitles.py. Also new: checks for flashes that are too fast for people with photosensitive epilepsy (tools\flash_check.py) and for sound that is out of sync (tools\av_sync.py), and copies that fit a size limit (tools\fit_size.py). Guide: docs\FINISH-A-FILM.md. X-ray limits: no decoration, weapons or players, and animated textures such as fire are one flat colour. The subtitle tool needs the Python package faster-whisper.</description>
+    </item>
+    <item>
+      <title>UT99 AI Toolkit v1.15.0</title>
+      <link>https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.15.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut99-v1.15.0</guid>
+      <pubDate>Mon, 28 Dec 2026 22:12:14 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT99</category>
+      <description>X-ray: see a whole map from outside, with its own textures and light, as a still, a slow turn or along a camera move. It runs in Blender, without the game (guide: docs\XRAY.md). Find mistakes in a finished film: tools\film_gaps.py lists silence, black and frozen pictures nobody planned. Subtitles timed by the spoken voice, and a check that the voice says what the script says: tools\subtitles.py. UT Studio: weapons have open barrels, and 4K renders no longer come out black. X-ray limits: no decoration, weapons or players, and animated textures such as fire are one flat colour. The subtitle tool needs the Python package faster-whisper.</description>
+    </item>
+    <item>
+      <title>UT2004 AI Toolkit v1.5.0</title>
+      <link>https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.5.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut2004-v1.5.0</guid>
+      <pubDate>Mon, 28 Dec 2026 22:12:07 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT2004</category>
+      <description>Find mistakes in a finished film: tools\film_gaps.py lists silence, black and frozen pictures nobody planned. Subtitles timed by the spoken voice, and a check that the voice says what the script says: tools\subtitles.py. Also new: checks for flashes that are too fast for people with photosensitive epilepsy (tools\flash_check.py) and for sound that is out of sync (tools\av_sync.py), and copies that fit a size limit (tools\fit_size.py). Guide: docs\FINISH-A-FILM.md. The subtitle tool needs the Python package faster-whisper.</description>
+    </item>
+    <item>
+      <title>UT3 AI Toolkit v1.3.0</title>
+      <link>https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.3.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut3-v1.3.0</guid>
+      <pubDate>Mon, 28 Dec 2026 22:12:07 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT3</category>
+      <description>Find mistakes in a finished film: tools\film_gaps.py lists silence, black and frozen pictures nobody planned. Subtitles timed by the spoken voice, and a check that the voice says what the script says: tools\subtitles.py. Also new: checks for flashes that are too fast for people with photosensitive epilepsy (tools\flash_check.py) and for sound that is out of sync (tools\av_sync.py), and copies that fit a size limit (tools\fit_size.py). Guide: docs\FINISH-A-FILM.md. The subtitle tool needs the Python package faster-whisper.</description>
+    </item>
+    <item>
+      <title>UT2003 AI Toolkit v1.4.0</title>
+      <link>https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.4.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut2003-v1.4.0</guid>
+      <pubDate>Mon, 28 Dec 2026 22:12:05 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT2003</category>
+      <description>Find mistakes in a finished film: tools\film_gaps.py lists silence, black and frozen pictures nobody planned. Subtitles timed by the spoken voice, and a check that the voice says what the script says: tools\subtitles.py. Also new: checks for flashes that are too fast for people with photosensitive epilepsy (tools\flash_check.py) and for sound that is out of sync (tools\av_sync.py), and copies that fit a size limit (tools\fit_size.py). Guide: docs\FINISH-A-FILM.md. The subtitle tool needs the Python package faster-whisper.</description>
+    </item>
+    <item>
+      <title>You Asked: Where Do You Land When You Fall Off in Unreal (1998)?</title>
+      <link>https://www.youtube.com/watch?v=Ftg3aXiiBYc</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#film-where-do-you-land</guid>
+      <pubDate>Mon, 28 Dec 2026 18:54:58 GMT</pubDate>
+      <category>Film</category>
+      <category>Discovery</category>
+      <category>Unreal</category>
+      <category>UT99</category>
+      <description>Under the island of SkyCaves lie four teleporters, and all four lead to one hidden room with a big rock on its ceiling. That rock is the underside of the island.</description>
+    </item>
+    <item>
+      <title>UT99 AI Toolkit v1.14.0</title>
+      <link>https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.14.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut99-v1.14.0</guid>
+      <pubDate>Sun, 27 Dec 2026 19:13:44 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT99</category>
+      <description>Staged scenes: place figures with weapons, plan the camera and stop the sky, all recorded in the real game with tools\mapgen\stage.py. Your own shock combos face you again, and your own shock beams point where you aimed. Filming bot matches now warns you when a take has no sound or stutters. Guide and example scene: docs\STAGE.md and docs\examples\stage-face.json. Not yet tried: opening a real door on cue. Clips you rendered before this version keep the old shock combos until you render them again.</description>
+    </item>
+    <item>
+      <title>What UT99&#39;s Assault Maps Were Hiding</title>
+      <link>https://www.youtube.com/watch?v=MybWXW3sUiw</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#film-assault-maps</guid>
+      <pubDate>Sat, 26 Dec 2026 18:27:27 GMT</pubDate>
+      <category>Film</category>
+      <category>Discovery</category>
+      <category>UT99</category>
+      <description>The train never moved. Behind all seven Assault stages: a canyon that slides past, a helicopter that is a door, and a briefing that was never given its cue.</description>
+    </item>
+    <item>
+      <title>UT99 AI Toolkit v1.13.0</title>
+      <link>https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.13.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut99-v1.13.0</guid>
+      <pubDate>Thu, 24 Dec 2026 19:09:14 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT99</category>
+      <description>UT Studio: make films with the game&#39;s own models, maps and music without Blender, with lamp shadows, smoke, fire, beams, titles and sound. Film checks: tools\flash_check.py warns about dangerous flashes, tools\av_sync.py measures whether hits sound when you see them. Map atlas: items, path points and floors that the mapper had deleted are no longer drawn. UT Studio reads real maps: walls, textures, lamps, lava, water and glass. Lifts, trees, items and the painted sky are not shown, and liquids lie still. tools\fit_size.py makes the best-looking copy of a film that fits a size limit. tools\weapon_music.py plays a tune with the game&#39;s own weapon sounds. tools\blender\ut_export.py reads textures, sounds and songs from the game&#39;s packages without ucc. tools\blender\sharpen_skins.py makes old skins sharper for 4K close-ups (optional download, not yet tried on Windows with the real network). Guides and two example films: docs\CLOUD-FILMS.md, docs\FINISH-A-FILM.md and docs\examples\ut-studio.</description>
+    </item>
+    <item>
+      <title>Unreal AI Toolkit v1.1.1</title>
+      <link>https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.1.1</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-unreal-v1.1.1</guid>
+      <pubDate>Thu, 24 Dec 2026 01:01:37 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>Unreal</category>
+      <description>Map atlas: items, path points and floors that the mapper had deleted are no longer drawn.</description>
+    </item>
+    <item>
+      <title>UT3 AI Toolkit v1.2.1</title>
+      <link>https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.2.1</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut3-v1.2.1</guid>
+      <pubDate>Thu, 24 Dec 2026 01:01:34 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT3</category>
+      <description>Map atlas: a rare geometry error no longer stops a map from being drawn.</description>
+    </item>
+    <item>
+      <title>UT2003 AI Toolkit v1.3.3</title>
+      <link>https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.3.3</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut2003-v1.3.3</guid>
+      <pubDate>Thu, 24 Dec 2026 01:01:32 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT2003</category>
+      <description>Map atlas: hills on stretched or mirrored terrain count as floor again, so outdoor maps no longer have holes. Map atlas: items, path points and floors that the mapper had deleted are no longer drawn, and author and music come from the real level info. Map atlas: a rare geometry error no longer stops a map from being drawn.</description>
+    </item>
+    <item>
+      <title>UT2004 AI Toolkit v1.4.3</title>
+      <link>https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.4.3</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut2004-v1.4.3</guid>
+      <pubDate>Thu, 24 Dec 2026 01:01:32 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT2004</category>
+      <description>Map atlas: hills on stretched or mirrored terrain count as floor again, so outdoor maps no longer have holes. Map atlas: items, path points and floors that the mapper had deleted are no longer drawn, and author and music come from the real level info. Map atlas: a rare geometry error no longer stops a map from being drawn.</description>
+    </item>
+    <item>
+      <title>Map Atlas: deleted objects gone, hills are floor again</title>
+      <link>https://bustacell.github.io/map-atlas/</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#atlas-cleaner-plans</guid>
+      <pubDate>Thu, 24 Dec 2026 00:55:30 GMT</pubDate>
+      <category>Map Atlas</category>
+      <category>Unreal</category>
+      <category>UT99</category>
+      <category>UT2003</category>
+      <category>UT2004</category>
+      <description>Plans no longer show objects the mappers had deleted (Unreal, UT99, UT2003, UT2004). Hills on stretched or mirrored terrain count as floor again (UT2003, UT2004).</description>
+    </item>
+    <item>
+      <title>UT99 AI Toolkit v1.12.0</title>
+      <link>https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.12.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut99-v1.12.0</guid>
+      <pubDate>Wed, 23 Dec 2026 16:33:55 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT99</category>
+      <description>Smooth first-person slow motion: tools\steady_slowmo.py evens out the small steps a demo&#39;s view makes when it is slowed down, and keeps the crosshair in place. Only one flag per team: demos no longer show a second flag of the same team at the base, on the ground or on a player who has already lost it. Empty maps and the memory sphere: ddempty films a map without its players, and tools\mind\memory_sphere.py lets a blast bring the match back into the empty hall. No more blood flashes: with ddnogore 1, gibs and blood no longer show up for one or two pictures. Shoot-MindSequence.ps1 -Exec sends extra console commands together with the camera setup.</description>
+    </item>
+    <item>
+      <title>UT3 AI Toolkit v1.2.0</title>
+      <link>https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.2.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut3-v1.2.0</guid>
+      <pubDate>Wed, 23 Dec 2026 00:18:43 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT3</category>
+      <description>Bring your UT2003 maps to UT3 (/port-map), with working lifts and doors and with bots that know their way · The light comes along: the strength of every lamp is worked out from the original map · Tested with all 57 stock maps of UT2003, six of them built and compared picture by picture</description>
+    </item>
+    <item>
+      <title>Ghost Coordinates corrected: the skybox is not a Dreary clue</title>
+      <link>https://bustacell.github.io/ghost-coordinates/</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#discovery-ghost-coordinates-correction</guid>
+      <pubDate>Tue, 22 Dec 2026 18:19:42 GMT</pubDate>
+      <category>Discovery</category>
+      <category>UT99</category>
+      <description>The intro&#39;s sky zone, 11 lights and one brush sit at exactly the same coordinates as in DM-Tempest. The page now names a better clue: the 52 markers are of a kind the editor hides by default.</description>
+    </item>
+    <item>
+      <title>UT2003 AI Toolkit v1.3.2</title>
+      <link>https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.3.2</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut2003-v1.3.2</guid>
+      <pubDate>Tue, 22 Dec 2026 18:03:44 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT2003</category>
+      <description>Map surveys report fog and light colours correctly</description>
+    </item>
+    <item>
+      <title>UT2004 AI Toolkit v1.4.2</title>
+      <link>https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.4.2</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut2004-v1.4.2</guid>
+      <pubDate>Tue, 22 Dec 2026 18:03:41 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT2004</category>
+      <description>Map surveys report fog and light colours correctly</description>
+    </item>
+    <item>
+      <title>Why Does Unreal Tournament&#39;s 1999 Intro Have CTF Data?</title>
+      <link>https://www.youtube.com/watch?v=yfBCu6PGMVk</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#film-cityintro-ctf-data</guid>
+      <pubDate>Tue, 22 Dec 2026 16:40:40 GMT</pubDate>
+      <category>Film</category>
+      <category>Discovery</category>
+      <category>UT99</category>
+      <description>The opening movie holds 52 invisible markers that tell bots where weapons, health and ammo are. An archived beta of Dreary Outpost has the same 52.</description>
+    </item>
+    <item>
+      <title>Ghost Coordinates: 52 bot markers inside the UT99 intro</title>
+      <link>https://bustacell.github.io/ghost-coordinates/</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#discovery-ghost-coordinates</guid>
+      <pubDate>Mon, 21 Dec 2026 19:00:01 GMT</pubDate>
+      <category>Discovery</category>
+      <category>UT99</category>
+      <description>An interactive page for the evidence. Slide all 52 markers together, inspect each one, compare 529 navigation entries, and run the check on your own files.</description>
+    </item>
+    <item>
+      <title>The Same Arena in Every Unreal Tournament</title>
+      <link>https://www.youtube.com/watch?v=r3xqtPfo3dA</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#film-same-arena</guid>
+      <pubDate>Mon, 21 Dec 2026 15:51:14 GMT</pubDate>
+      <category>Film</category>
+      <category>UT99</category>
+      <category>UT2004</category>
+      <category>UT3</category>
+      <category>UT4</category>
+      <description>One Capture the Flag arena, designed once as plain numbers, then built for UT99, UT2004, UT3 and UT4. Including the things that went wrong on the way.</description>
+    </item>
+    <item>
+      <title>Unreal AI Toolkit v1.1.0</title>
+      <link>https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.1.0</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-unreal-v1.1.0</guid>
+      <pubDate>Mon, 21 Dec 2026 01:39:02 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>Unreal</category>
+      <description>Bot film: bots fight each other on deathmatch maps and the monsters on campaign levels, filmed by an automatic director and cut into a highlight reel (/bot-film) · First tests for the map atlas and the level generator · Website shows new releases right away</description>
+    </item>
+    <item>
+      <title>UT4 AI Toolkit v1.3.1</title>
+      <link>https://github.com/bustacell/ut4-ai-toolkit/releases/tag/v1.3.1</link>
+      <guid isPermaLink="true">https://bustacell.github.io/whats-new/#release-ut4-v1.3.1</guid>
+      <pubDate>Sun, 20 Dec 2026 23:36:17 GMT</pubDate>
+      <category>Toolkit release</category>
+      <category>UT4</category>
+      <description>Website shows new releases right away</description>
+    </item>
+  </channel>
+</rss>

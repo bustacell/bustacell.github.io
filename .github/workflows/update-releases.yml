@@ -32,15 +32,27 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/update-releases.mjs
 
-      - name: Commit updated data/releases.json
+      # A mistake in whats-new/updates.json must not stop the release cache; the last step reports it.
+      - name: Rebuild the What's new page and RSS feed
+        id: news
+        continue-on-error: true
+        run: node scripts/build-news.mjs
+
+      - name: Commit updated releases and What's new
         run: |
-          if git diff --quiet -- data/releases.json; then
-            echo "No changes to data/releases.json"
+          if git diff --quiet -- data/releases.json whats-new/index.html whats-new/feed.xml; then
+            echo "No changes to releases or What's new"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/releases.json
+          git add data/releases.json whats-new/index.html whats-new/feed.xml
           git commit -m "Releases: cache snapshot ($(date -u +%Y-%m-%d))"
           git pull --rebase origin master
           git push
+
+      - name: Report a failed What's new build
+        if: steps.news.outcome == 'failure'
+        run: |
+          echo "::error::build-news.mjs failed, see the step 'Rebuild the What's new page and RSS feed'"
+          exit 1
