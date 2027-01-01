@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T07:39:43.408Z",
+  "generatedAt": "2027-01-01T13:26:52.831Z",
   "repos": {
     "unreal": {
       "slug": "bustacell/unreal-ai-toolkit",
@@ -7,14 +7,14 @@
         "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-31T16:56:48Z"
+        "pushed_at": "2027-01-01T13:26:19Z"
       },
-      "latestTag": "v1.4.0",
-      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.4.0/unreal-ai-toolkit-v1.4.0.zip",
-      "zipSize": 269724,
-      "publishedAt": "2026-12-31T16:56:49Z",
+      "latestTag": "v1.5.0",
+      "zipUrl": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.5.0/unreal-ai-toolkit-v1.5.0.zip",
+      "zipSize": 283380,
+      "publishedAt": "2027-01-01T13:26:19Z",
       "totalDownloads": 18,
-      "releaseCount": 8,
+      "releaseCount": 9,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -49,6 +49,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.5.0",
+          "name": "Unreal AI Toolkit v1.5.0",
+          "published_at": "2027-01-01T13:26:19Z",
+          "html_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/tag/v1.5.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Find one-picture faults in films and see what subtitles cover\n\n### Download\n\n`unreal-ai-toolkit-v1.5.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UnrealAI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal or Unreal Gold (OldUnreal patch 227 recommended).\n\n<details><summary>Files changed since v1.4.0</summary>\n\n```\n .claude/skills/bot-film/SKILL.md |   2 +\n docs/FINISH-A-FILM.md            |  18 ++++-\n docs/SHOT-FORMAT.md              |   4 ++\n tests/test_frame_check.py        | 116 +++++++++++++++++++++++++++++++\n tests/test_subtitle_preview.py   |  80 ++++++++++++++++++++++\n tools/frame_check.py             | 218 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n tools/shotfile.py                |  66 +++++++++++++++++-\n tools/subtitle_preview.py        | 155 ++++++++++++++++++++++++++++++++++++++++++\n 8 files changed, 657 insertions(+), 2 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "unreal-ai-toolkit-v1.5.0.zip",
+              "browser_download_url": "https://github.com/bustacell/unreal-ai-toolkit/releases/download/v1.5.0/unreal-ai-toolkit-v1.5.0.zip",
+              "size": 283380,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.4.0",
           "name": "Unreal AI Toolkit v1.4.0",
@@ -185,14 +201,14 @@
         "stargazers_count": 5,
         "forks_count": 1,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-31T16:56:42Z"
+        "pushed_at": "2027-01-01T13:26:12Z"
       },
-      "latestTag": "v1.19.0",
-      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.19.0/ut99-ai-toolkit-v1.19.0.zip",
-      "zipSize": 3806272,
-      "publishedAt": "2026-12-31T16:56:42Z",
+      "latestTag": "v1.20.0",
+      "zipUrl": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.20.0/ut99-ai-toolkit-v1.20.0.zip",
+      "zipSize": 3820013,
+      "publishedAt": "2027-01-01T13:26:13Z",
       "totalDownloads": 70,
-      "releaseCount": 22,
+      "releaseCount": 23,
       "taskSkillCount": 6,
       "hasStartSkill": true,
       "skillsSummary": "6 task skills + /start",
@@ -248,6 +264,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.20.0",
+          "name": "UT99 AI Toolkit v1.20.0",
+          "published_at": "2027-01-01T13:26:13Z",
+          "html_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/tag/v1.20.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Find one-picture faults in films and see what subtitles cover\n\n### Download\n\n`ut99-ai-toolkit-v1.20.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UTDD`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament (1999) with the OldUnreal 469 patch.\n\n<details><summary>Files changed since v1.19.0</summary>\n\n```\n .claude/skills/bot-film/SKILL.md |   2 +\n CLAUDE.md                        |   2 +-\n README.md                        |   4 +-\n docs/FINISH-A-FILM.md            |  18 ++++-\n docs/SHOT-FORMAT.md              |   4 ++\n tests/test_frame_check.py        | 116 +++++++++++++++++++++++++++++++\n tests/test_subtitle_preview.py   |  80 ++++++++++++++++++++++\n tools/frame_check.py             | 218 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n tools/shotfile.py                |  66 +++++++++++++++++-\n tools/subtitle_preview.py        | 155 ++++++++++++++++++++++++++++++++++++++++++\n 10 files changed, 661 insertions(+), 4 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut99-ai-toolkit-v1.20.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut99-ai-toolkit/releases/download/v1.20.0/ut99-ai-toolkit-v1.20.0.zip",
+              "size": 3820013,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.19.0",
           "name": "UT99 AI Toolkit v1.19.0",
@@ -608,14 +640,14 @@
         "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-31T13:31:37Z"
+        "pushed_at": "2027-01-01T13:26:13Z"
       },
-      "latestTag": "v1.4.2",
-      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.4.2/ut2003-ai-toolkit-v1.4.2.zip",
-      "zipSize": 225068,
-      "publishedAt": "2026-12-31T13:31:38Z",
+      "latestTag": "v1.5.0",
+      "zipUrl": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.5.0/ut2003-ai-toolkit-v1.5.0.zip",
+      "zipSize": 238717,
+      "publishedAt": "2027-01-01T13:26:14Z",
       "totalDownloads": 18,
-      "releaseCount": 10,
+      "releaseCount": 11,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -650,6 +682,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.5.0",
+          "name": "UT2003 AI Toolkit v1.5.0",
+          "published_at": "2027-01-01T13:26:14Z",
+          "html_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/tag/v1.5.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Find one-picture faults in films and see what subtitles cover\n\n### Download\n\n`ut2003-ai-toolkit-v1.5.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2003AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2003 (patch 2225 recommended).\n\n<details><summary>Files changed since v1.4.2</summary>\n\n```\n .claude/skills/bot-film/SKILL.md |   2 +\n docs/FINISH-A-FILM.md            |  18 ++++-\n docs/SHOT-FORMAT.md              |   4 ++\n tests/test_frame_check.py        | 116 +++++++++++++++++++++++++++++++\n tests/test_subtitle_preview.py   |  80 ++++++++++++++++++++++\n tools/frame_check.py             | 218 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n tools/shotfile.py                |  66 +++++++++++++++++-\n tools/subtitle_preview.py        | 155 ++++++++++++++++++++++++++++++++++++++++++\n 8 files changed, 657 insertions(+), 2 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut2003-ai-toolkit-v1.5.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2003-ai-toolkit/releases/download/v1.5.0/ut2003-ai-toolkit-v1.5.0.zip",
+              "size": 238717,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.4.2",
           "name": "UT2003 AI Toolkit v1.4.2",
@@ -818,14 +866,14 @@
         "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-31T13:31:47Z"
+        "pushed_at": "2027-01-01T13:26:21Z"
       },
-      "latestTag": "v1.5.2",
-      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.5.2/ut2004-ai-toolkit-v1.5.2.zip",
-      "zipSize": 229443,
-      "publishedAt": "2026-12-31T13:31:48Z",
+      "latestTag": "v1.6.0",
+      "zipUrl": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.6.0/ut2004-ai-toolkit-v1.6.0.zip",
+      "zipSize": 260810,
+      "publishedAt": "2027-01-01T13:26:22Z",
       "totalDownloads": 22,
-      "releaseCount": 11,
+      "releaseCount": 12,
       "taskSkillCount": 3,
       "hasStartSkill": true,
       "skillsSummary": "3 task skills + /start",
@@ -860,6 +908,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.6.0",
+          "name": "UT2004 AI Toolkit v1.6.0",
+          "published_at": "2027-01-01T13:26:22Z",
+          "html_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/tag/v1.6.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Find one-picture faults in films and see what subtitles cover\n- Film camera moves in 4K from the running game\n\n### Download\n\n`ut2004-ai-toolkit-v1.6.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT2004AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 2004 (the OldUnreal patch is recommended).\n\n<details><summary>Files changed since v1.5.2</summary>\n\n```\n .agents/skills/bot-film/SKILL.md            |  35 ++++-\n .claude/skills/bot-film/SKILL.md            |  31 ++++-\n CLAUDE.md                                   |   2 +-\n README.md                                   |  10 ++\n docs/FINISH-A-FILM.md                       |  18 ++-\n docs/SHOT-FORMAT.md                         |   4 +\n tests/test_frame_check.py                   | 116 +++++++++++++++++\n tests/test_subtitle_preview.py              |  80 ++++++++++++\n tests/test_tile_shot.py                     | 172 +++++++++++++++++++++++++\n tools/frame_check.py                        | 218 +++++++++++++++++++++++++++++++\n tools/mapgen/Film-4K.ps1                    | 113 ++++++++++++++++\n tools/mapgen/ForgeCam/Classes/ForgeTick.uc  |  33 +++++\n tools/mapgen/ForgeCam/Classes/ForgeTiles.uc | 134 +++++++++++++++++++\n tools/mapgen/tile_shot.py                   | 332 ++++++++++++++",
+          "assets": [
+            {
+              "name": "ut2004-ai-toolkit-v1.6.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut2004-ai-toolkit/releases/download/v1.6.0/ut2004-ai-toolkit-v1.6.0.zip",
+              "size": 260810,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.5.2",
           "name": "UT2004 AI Toolkit v1.5.2",
@@ -1044,14 +1108,14 @@
         "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-31T13:31:32Z"
+        "pushed_at": "2027-01-01T13:26:17Z"
       },
-      "latestTag": "v1.3.2",
-      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.3.2/ut3-ai-toolkit-v1.3.2.zip",
-      "zipSize": 278543,
-      "publishedAt": "2026-12-31T13:31:33Z",
+      "latestTag": "v1.4.0",
+      "zipUrl": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.4.0/ut3-ai-toolkit-v1.4.0.zip",
+      "zipSize": 292174,
+      "publishedAt": "2027-01-01T13:26:17Z",
       "totalDownloads": 14,
-      "releaseCount": 8,
+      "releaseCount": 9,
       "taskSkillCount": 4,
       "hasStartSkill": true,
       "skillsSummary": "4 task skills + /start",
@@ -1093,6 +1157,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.4.0",
+          "name": "UT3 AI Toolkit v1.4.0",
+          "published_at": "2027-01-01T13:26:17Z",
+          "html_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/tag/v1.4.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Find one-picture faults in films and see what subtitles cover\n\n### Download\n\n`ut3-ai-toolkit-v1.4.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT3AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament 3 (patch 2.1 recommended).\n\n<details><summary>Files changed since v1.3.2</summary>\n\n```\n .claude/skills/bot-film/SKILL.md |   2 +\n docs/FINISH-A-FILM.md            |  18 ++++-\n docs/SHOT-FORMAT.md              |   4 ++\n tests/test_frame_check.py        | 116 +++++++++++++++++++++++++++++++\n tests/test_subtitle_preview.py   |  80 ++++++++++++++++++++++\n tools/frame_check.py             | 218 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n tools/shotfile.py                |  66 +++++++++++++++++-\n tools/subtitle_preview.py        | 155 ++++++++++++++++++++++++++++++++++++++++++\n 8 files changed, 657 insertions(+), 2 deletions(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut3-ai-toolkit-v1.4.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut3-ai-toolkit/releases/download/v1.4.0/ut3-ai-toolkit-v1.4.0.zip",
+              "size": 292174,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.3.2",
           "name": "UT3 AI Toolkit v1.3.2",
@@ -1229,14 +1309,14 @@
         "stargazers_count": 1,
         "forks_count": 0,
         "open_issues_count": 0,
-        "pushed_at": "2026-12-20T23:36:16Z"
+        "pushed_at": "2027-01-01T13:26:21Z"
       },
-      "latestTag": "v1.3.1",
-      "zipUrl": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.3.1/ut4-ai-toolkit-v1.3.1.zip",
-      "zipSize": 137290,
-      "publishedAt": "2026-12-20T23:36:17Z",
+      "latestTag": "v1.4.0",
+      "zipUrl": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.4.0/ut4-ai-toolkit-v1.4.0.zip",
+      "zipSize": 138548,
+      "publishedAt": "2027-01-01T13:26:22Z",
       "totalDownloads": 15,
-      "releaseCount": 5,
+      "releaseCount": 6,
       "taskSkillCount": 2,
       "hasStartSkill": true,
       "skillsSummary": "2 task skills + /start",
@@ -1264,6 +1344,22 @@
         }
       ],
       "releases": [
+        {
+          "tag_name": "v1.4.0",
+          "name": "UT4 AI Toolkit v1.4.0",
+          "published_at": "2027-01-01T13:26:22Z",
+          "html_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/tag/v1.4.0",
+          "prerelease": false,
+          "body": "### What's new\n\n- Make a smooth camera move from a few viewpoints\n\n### Download\n\n`ut4-ai-toolkit-v1.4.0.zip` below: unzip it anywhere (keep the path short, e.g. `C:\\UT4AI`) and follow the README.\nTo get updates later, download the newest release or clone the repository.\nNo game content is included: you need your own copy of Unreal Tournament pre-alpha and its matching editor.\n\n<details><summary>Files changed since v1.3.1</summary>\n\n```\n docs/SHOT-FORMAT.md |  4 ++++\n tools/shotfile.py   | 66 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-\n 2 files changed, 69 insertions(+), 1 deletion(-)\n```\n</details>\n",
+          "assets": [
+            {
+              "name": "ut4-ai-toolkit-v1.4.0.zip",
+              "browser_download_url": "https://github.com/bustacell/ut4-ai-toolkit/releases/download/v1.4.0/ut4-ai-toolkit-v1.4.0.zip",
+              "size": 138548,
+              "download_count": 0
+            }
+          ]
+        },
         {
           "tag_name": "v1.3.1",
           "name": "UT4 AI Toolkit v1.3.1",
