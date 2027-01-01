@@ -10,6 +10,7 @@ Public web presence of the **Unreal AI Toolkits** family (6 open-source MIT repo
 - `/map-atlas/compare/` — **Compare maps** accepts two era and map IDs, for example `?a=ut99:ctf-face&b=ut4:ctf-face`.
 - `/gnomon/` — **CTF-Gnomon** follows one arena design across engines and links to the playable builds.
 - `/ghost-coordinates/` — **Ghost Coordinates** investigates the connection between CityIntro and CTF-Dreary.
+- `/assault/` — **What UT99's Assault Maps Were Hiding** takes visitors behind the seven Assault maps and links to the film.
 - `/toolkit/` (alias `/toolkits/`) — AI toolkit hub with dedicated pages for all 6 live Unreal eras: `unreal/`, `ut99/`, `ut2003/`, `ut2004/`, `ut3/`, and `ut4/`. Legacy section links and the `/ut99-ai-toolkit/` alias still resolve to UT99.
 - `/map-atlas/` — **Unreal Map Atlas**: interactive 2D blueprints, 3D WebGL architectural views, campaign world maps, Warfare & Onslaught links, bot navigation meshes, and batch SVG/PNG exports for all 433 maps across all 6 live eras (103 Unreal 1998 + 64 UT99 + 53 UT2003 + 119 UT2004 + 62 UT3 + 32 UT4).
 - `/50-caps-one-race/` — **50 Caps, One Race**: interactive 3D telemetry replay and 150-capture archive across `CTF-w00tabulousFixed`, `CTF-Bolt_HE`, and `CTF-DukuCB3(nw)`.
