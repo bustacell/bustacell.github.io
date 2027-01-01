@@ -369,8 +369,8 @@
   height: 34px;
 }
 .snav:not(.is-expanded) .snav-group + .snav-group {
-  margin-top: 8px;
-  padding-top: 8px;
+  margin-top: 6px;
+  padding-top: 6px;
 }
 
 .snav-link:hover {

@@ -267,7 +267,7 @@ async function main() {
             }
           }
           const local = [...document.querySelectorAll('a[href],link[rel=stylesheet],script[src],img[src]')]
-            .map(el => new URL(el.href || el.src, location.href))
+            .map(el => new URL(el.getAttribute('href') ?? el.getAttribute('src'), location.href))
             .filter(url => url.origin === location.origin)
             .map(url => decodeURIComponent(url.pathname));
           return { vw, sw, bsw, hdrOver, local: [...new Set(local)] };
@@ -321,7 +321,7 @@ async function main() {
     // Verify that a tall two-column gateway and the collapsed rail both scroll on short desktops.
     await send('Emulation.setDeviceMetricsOverride', { width: 960, height: 680, deviceScaleFactor: 1, mobile: false });
     const compact = await evalJs(`(async () => {
-      const last = document.querySelector('.gw-footer a:last-child');
+      const last = [...document.querySelectorAll('.gw-footer a')].at(-1);
       const rail = document.querySelector('.snav-body');
       const links = [...rail.querySelectorAll('.snav-link')];
       last.scrollIntoView({ block: 'end', behavior: 'instant' });
