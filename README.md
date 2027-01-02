@@ -4,6 +4,8 @@ Public web presence of the **Unreal AI Toolkits** family (6 open-source MIT repo
 
 ## Sites
 
+- `/showcase/` — **Unreal Channels** pairs ten Unreal Tournament creators with three YouTube picks each. Chapter links follow the showcase, and scene links open the original uploads at the featured moments.
+
 - `/` — **bustacell Portal** offers six game hubs and direct paths to explore maps, create, play and discover. The WebGL backdrop previews each era. Legacy deep anchors (`/#modules`, `/#releases`, `/#start`, …) forward to `/toolkit/`.
 - `/discover/` — **Unreal Discoveries** collects investigations, film projects and site statistics. `/discover/?random=1` opens a surprise destination.
 - `/whats-new/` — **What's new** combines curated stories with cached releases. The RSS feed lives at `/whats-new/feed.xml`.

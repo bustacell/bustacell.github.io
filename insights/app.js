@@ -26,6 +26,7 @@
     { key: 'atlas:compare', name: 'Comparison Lab', path: '/map-atlas/compare/' },
     { key: 'gnomon', name: 'CTF-Gnomon', path: '/gnomon/' },
     { key: 'assault', name: 'Assault backstage', path: '/assault/' },
+    { key: 'showcase', name: 'Unreal Channels', path: '/showcase/' },
   ];
   const featureForPath = (p) => FEATURES.find(f => p === f.path.slice(0, -1) || p.startsWith(f.path));
   const SCOPE_LABELS = {

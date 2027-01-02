@@ -52,7 +52,7 @@ const publicRoutes = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) =
   return pathname.slice(1);
 });
 const ROUTES = [...publicRoutes, 'insights/', 'youtube/'];
-const destinations = ['discover/', 'whats-new/', 'map-atlas/compare/', 'gnomon/', 'assault/'];
+const destinations = ['discover/', 'whats-new/', 'map-atlas/compare/', 'gnomon/', 'assault/', 'showcase/'];
 
 const REDIRECT_STUBS = [
   ['bots/index.html', 'https://unreal-observatory.github.io/bots/'],
@@ -707,6 +707,38 @@ async function main() {
       }
     }
     console.log('[Atlas Transparent PNG] Verified all 5 transparent PNG controls across all 6 eras');
+
+    // Check the channel guide without relying on third-party YouTube requests.
+    pageErrors.length = 0;
+    await navigate(`${baseUrl}/showcase/?game=UT99`);
+    const guide = await evalJs(`(() => {
+      const all = sel => [...document.querySelectorAll(sel)];
+      const visible = () => all('#channels article:not([hidden])').length;
+      const classic = visible();
+      const search = document.querySelector('.filters input');
+      search.value = '@UTBTnet';
+      search.dispatchEvent(new Event('input'));
+      const matches = visible();
+      document.querySelector('#reset').click();
+      const feature = document.querySelector('#feature');
+      const first = feature.href;
+      document.querySelector('.controls button:last-child').click();
+      const changed = feature.href !== first;
+      document.querySelector('.controls button:first-child').click();
+      const chapters = all('#chapters a').map(a => document.querySelector(a.hash));
+      const linked = chapters.every(card => {
+        const scene = new URL(card.querySelector('.scene').href);
+        const picks = card.querySelectorAll('.picks a');
+        return picks.length === 3 && scene.searchParams.has('t') &&
+          scene.searchParams.get('v') === new URL(picks[0].href).searchParams.get('v');
+      });
+      return { classic, matches, total: visible(), chapters: new Set(chapters).size,
+        linked, controls: changed && feature.href === first };
+    })()`);
+    if (guide.classic !== 7 || guide.matches !== 1 || guide.total !== 10 ||
+        guide.chapters !== 10 || !guide.linked || !guide.controls || pageErrors.length) {
+      failures.push(`[Channel guide] ${JSON.stringify(guide)} ${pageErrors.join('; ')}`);
+    }
 
     // 4a-5. /insights/ lists its pages by hand: every route here must be in its audit list
     const insSource = fs.readFileSync(path.join(ROOT, 'insights/app.js'), 'utf8');

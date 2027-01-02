@@ -42,6 +42,7 @@
   })();
 
   const ICONS = {
+    showcase: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="3"/><path d="m8 7 5 3-5 3z" fill="currentColor" stroke="none"/></svg>`,
     assault: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="12" height="13" rx="3"/><path d="M4 9h12M6 15l-2 3m10-3 2 3M7 12h1m4 0h1M8 5h4"/></svg>`,
     gnomon: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="13" rx="8" ry="4.5"/><path d="M6 13 12 2v11H6Zm6 0 4 2"/></svg>`,
     discover: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m14 6-2.5 5.5L6 14l2.5-5.5z"/></svg>`,
@@ -166,6 +167,7 @@
 
       <div class="snav-group">
         <span class="snav-section-label">Community</span>
+        ${sectionLink("showcase", "showcase/", "Unreal Channels", "showcase", "#ff5a48")}
         <a class="snav-link${CURRENT === "discords" ? " is-active" : ""}" href="${M("discords/")}" data-tooltip="Unreal &amp; UT Discords (37)" style="--item-accent:#6c7aff"${CURRENT === "discords" ? ' aria-current="page"' : ""}>
           <span class="snav-ico">${ICONS.discords}</span>
           <span class="snav-label">Unreal Discords</span>
