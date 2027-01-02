@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const shots = arg('shots'), only = arg('only')?.split(',') || ['desktop', 'mobile', 'calm', 'flat'];
+if (shots) fs.mkdirSync(shots, { recursive: true });
 const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let passed = 0; const failures = [];
@@ -20,7 +21,7 @@ const check = (n, ok, d = '') => { if (ok) passed++; else { failures.push(n); co
 
 const server = http.createServer((q, r) => {
   let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
-  if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; }
+  if (!f.startsWith(ROOT + path.sep) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; }
   r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); fs.createReadStream(f).pipe(r);
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -29,6 +30,7 @@ const chromePath = [process.env.CHROME_PATH, 'C:\\Program Files\\Google\\Chrome\
 if (!chromePath) throw new Error('Chrome not found. Set CHROME_PATH.');
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'assault-test-'));
 const chrome = spawn(chromePath, ['--headless=new', '--remote-debugging-port=0', '--mute-audio', '--no-first-run', '--enable-unsafe-swiftshader', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+const exited = new Promise(resolve => chrome.once('exit', resolve));
 const pf = path.join(profile, 'DevToolsActivePort'); for (let i = 0; i < 300 && !fs.existsSync(pf); i++) await sleep(100); await sleep(150);
 const [port, bp] = fs.readFileSync(pf, 'utf8').trim().split('\n');
 const ws = new WebSocket(`ws://127.0.0.1:${port}${bp}`); await new Promise((r) => ws.addEventListener('open', r));
@@ -108,5 +110,16 @@ const PARTS = {
   },
 };
 try { for (const p of only) { console.log(p); await PARTS[p](); } check('no page errors', !errors.length, errors); }
-finally { try { await send('Browser.close'); } catch {} chrome.kill(); server.close(); await sleep(500); fs.rmSync(profile, { recursive: true, force: true, maxRetries: 8, retryDelay: 200 }); }
+finally {
+  // Give Chrome a chance to release its Windows profile locks before forcing exit.
+  if (ws.readyState === WebSocket.OPEN) send('Browser.close').catch(() => {});
+  await Promise.race([exited, sleep(5000)]);
+  if (chrome.exitCode === null && chrome.signalCode === null) chrome.kill();
+  server.close();
+  try {
+    await fs.promises.rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 250 });
+  } catch (error) {
+    console.warn('Chrome left a test profile at', profile, error.code);
+  }
+}
 console.log(`${passed} passed, ${failures.length} failed`); process.exit(failures.length ? 1 : 0);

@@ -779,6 +779,26 @@ async function main() {
       failures.push('[Insights coverage] ' + JSON.stringify(insCheck));
     }
     console.log('[Insights Workspace]', JSON.stringify({ views: insViews.length, ...insCheck }));
+    // A feed error must not hide a simultaneous page failure.
+    const newsWarning = await evalJs(`(async () => {
+      const original = window.fetch;
+      window.fetch = (input, ...args) => {
+        const path = new URL(input, location.href).pathname;
+        if (path === '/whats-new/') return Promise.resolve(new Response('', {status: 503}));
+        if (path === '/whats-new/feed.xml') return Promise.resolve(new Response('<broken>'));
+        return original(input, ...args);
+      };
+      document.getElementById('btnReaudit').click();
+      const deadline = performance.now() + 12000;
+      while (performance.now() < deadline) {
+        const row = document.querySelector('#auditList a[href="../whats-new/"]')?.closest('.audit-row');
+        const warning = row?.querySelector('.audit-status.warn');
+        if (warning) return warning.textContent;
+        await new Promise(resolve => setTimeout(resolve, 50));
+      }
+      return 'timeout';
+    })()`);
+    if (newsWarning !== 'CHECK HTTP 503 + RSS') failures.push('[Insights news audit] ' + newsWarning);
     if (pageErrors.length) failures.push(`/insights/ JS errors: ${pageErrors.join('; ')}`);
     if (ghApiHits.length) failures.push(`/insights/ hit api.github.com on initial load: ${ghApiHits.join(', ')}`);
 
