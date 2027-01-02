@@ -42,6 +42,8 @@
   })();
 
   const ICONS = {
+    assault: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="12" height="13" rx="3"/><path d="M4 9h12M6 15l-2 3m10-3 2 3M7 12h1m4 0h1M8 5h4"/></svg>`,
+    gnomon: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="13" rx="8" ry="4.5"/><path d="M6 13 12 2v11H6Zm6 0 4 2"/></svg>`,
     discover: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m14 6-2.5 5.5L6 14l2.5-5.5z"/></svg>`,
     news: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v4h4M3 9a7.3 7.3 0 1 1 1 5M10 6v4l3 2"/></svg>`,
     compare: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 1v18M7 4H2v12h5m6-12h5v12h-5"/></svg>`,
@@ -173,6 +175,8 @@
 
       <div class="snav-group">
         <span class="snav-section-label">Interactive Features</span>
+        ${sectionLink("assault", "assault/", "Assault backstage", "assault", "#f4b740")}
+        ${sectionLink("gnomon", "gnomon/", "CTF-Gnomon", "gnomon", "#7fe3c8")}
         <a class="snav-link${CURRENT === "50-caps" ? " is-active" : ""}" href="${M("50-caps-one-race/")}" data-tooltip="50 Caps, One Race" style="--item-accent:#ff5a48"${CURRENT === "50-caps" ? ' aria-current="page"' : ""}>
           <span class="snav-ico">${ICONS.race}</span>
           <span class="snav-label">50 Caps, One Race</span>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Train Never Moved · What UT99's Assault Maps Were Hiding</title>
+<meta name="description" content="Go backstage in all seven Assault maps of Unreal Tournament (1999). Stop the canyon around the HiSpeed train, find Overlord's second gun, tip the water into OceanFloor and give a lost briefing its cue.">
+<meta name="theme-color" content="#f4b740">
+<link rel="canonical" href="https://bustacell.github.io/assault/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Train Never Moved · Backstage in UT99 Assault">
+<meta property="og:description" content="An interactive tour behind the scenery of all seven UT99 Assault maps: the canyon that slides, the gun with a stunt double, the sheet of water and the briefing nobody heard.">
+<meta property="og:image" content="https://bustacell.github.io/assault/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The HiSpeed train standing on a short piece of canyon in a black void">
+<meta property="og:url" content="https://bustacell.github.io/assault/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bustacell.github.io/assault/img/og.jpg">
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=5">
+<link rel="stylesheet" href="../assets/css/site.css?v=14">
+<link rel="stylesheet" href="assault.css?v=1">
+<link rel="stylesheet" href="../assets/css/portal-nav.css?v=9">
+</head>
+<body data-portal-page="assault" data-portal-root="../">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-left">
+    <a class="brand" href="../">
+      <img class="brand-mark" src="../assets/img/logo-96.png" alt="" width="32" height="32">
+      <span>Unreal <b>Assault</b></span>
+    </a>
+    <button type="button" class="snav-mobile-btn" data-pnav-open aria-label="Open navigation menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg></button>
+  </div>
+  <nav aria-label="On this page">
+    <a href="#tour">Backstage tour</a>
+    <a href="#evidence">Evidence</a>
+  </nav>
+  <div class="nav-right">
+    <a class="btn btn-primary btn-sm" href="https://www.youtube.com/watch?v=MybWXW3sUiw" target="_blank" rel="noopener">Watch the film ↗</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="as-hero" aria-labelledby="as-title">
+  <img class="as-hero-img" src="img/hero.webp" alt="The HiSpeed train standing on a short piece of canyon, with nothing but black around it" width="1920" height="1080" fetchpriority="high">
+  <div class="as-hero-inner">
+    <h1 id="as-title"><img src="img/title.webp" alt="The Train Never Moved" width="1200" height="297"></h1>
+    <p>In 1999 you fought on the roof of a speeding train. It was standing still the whole time. Walk behind the scenery of all seven UT99 Assault maps and work the stage machinery yourself.</p>
+    <div class="as-hero-cta">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=MybWXW3sUiw" target="_blank" rel="noopener" data-goatcounter-click="assault-film-hero">Watch the film (6:41) ↗</a>
+      <a class="btn btn-ghost" href="#tour">Go backstage</a>
+    </div>
+  </div>
+</section>
+
+<section class="as-tour" id="tour" aria-labelledby="tour-title" data-state="loading">
+  <header class="as-tour-head">
+    <h2 id="tour-title">Backstage</h2>
+    <p>Pick a map, then a trick. Drag the picture to look around.</p>
+  </header>
+  <div class="as-tabs" id="mapTabs" role="group" aria-label="Assault maps"></div>
+  <div class="as-desk">
+    <div class="as-view">
+      <canvas id="stageCanvas" tabindex="0" role="application" aria-label="Backstage view"></canvas>
+      <div class="as-labels" id="stageLabels" aria-hidden="true"></div>
+      <p class="as-still">This browser cannot draw the 3D stage, so here is a still from the film.</p>
+      <p class="as-wait" aria-hidden="true">Opening the map …</p>
+      <p class="as-fail">The map did not load. Check the connection and pick it again. The text and the film links still work.</p>
+      <div class="as-viewbtns">
+        <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+        <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+        <button type="button" id="viewReset">Reset view</button>
+      </div>
+    </div>
+    <div class="as-controls" id="cueControls"></div>
+    <div class="as-panel">
+      <h3 id="mapName">AS-HiSpeed</h3>
+      <p class="as-by" id="mapBy">by Juan Pancho “XceptOne” Eekels</p>
+      <div class="as-cues" id="cueList" role="group" aria-label="Tricks in this map"></div>
+      <p class="as-text" id="cueText" aria-live="polite">You fight on the roof of a train at full speed. Behind the scenes it stands still, and only the canyon slides past.</p>
+      <div class="as-legend" id="cueLegend"></div>
+      <h4>From the map file</h4>
+      <ul class="as-facts" id="cueFacts"></ul>
+      <p class="as-drawn"><b>Drawn for this page:</b> <span id="cueDrawn"></span></p>
+    </div>
+  </div>
+  <div class="as-links">
+    <a class="as-film" id="filmLink" href="https://www.youtube.com/watch?v=MybWXW3sUiw&amp;t=15s" target="_blank" rel="noopener" data-goatcounter-click="assault-film-cue">
+      <img id="filmStill" src="img/film-hispeed.webp" alt="The HiSpeed helicopter hanging in the dark ahead of the train, its path drawn behind it" width="960" height="540" loading="lazy">
+      <span><b id="filmText">See it in the film, 0:15</b><small>Opens YouTube ↗</small></span>
+    </a>
+    <div>
+      <a class="btn btn-ghost" id="atlasLink" href="../map-atlas/ut99/#map=as-hispeed">AS-HiSpeed in the Map Atlas →</a>
+      <button type="button" class="btn btn-ghost" id="copyView">Copy link to this view</button>
+    </div>
+  </div>
+  <p class="vh" id="stageLive" role="status"></p>
+  <noscript><p class="as-noscript">The tour needs JavaScript. The <a href="https://www.youtube.com/watch?v=MybWXW3sUiw">film</a> shows the same tricks.</p></noscript>
+</section>
+
+<section class="section" id="evidence" aria-labelledby="evidence-title">
+  <header class="section-head">
+    <h2 id="evidence-title">How we know</h2>
+    <p class="sub">The shapes in the tour are the maps’ own geometry, as published in our Map Atlas. From outside you look through the nearest walls. Positions, distances, times and names were read from the map files. Some tricks we also watched in the running game.</p>
+  </header>
+  <div class="as-table" role="region" aria-labelledby="evidence-title" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Find</th><th scope="col">How it was checked</th><th scope="col">Look at it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The train stands still, walls and ground scroll</th><td>Map file and running game</td><td><a data-jump href="#map=as-hispeed&amp;cue=void">HiSpeed</a></td></tr>
+        <tr><th scope="row">Track wind is 20 times the roof wind</th><td>Map file and running game</td><td><a data-jump href="#map=as-hispeed&amp;cue=wind">HiSpeed</a></td></tr>
+        <tr><th scope="row">A second gun blows up, in a sealed cave</th><td>Map file, fill test, running game</td><td><a data-jump href="#map=as-overlord&amp;cue=double">Overlord</a></td></tr>
+        <tr><th scope="row">A second base is destroyed and flooded</th><td>Map file, fill test, running game</td><td><a data-jump href="#map=as-oceanfloor&amp;cue=flood">OceanFloor</a></td></tr>
+        <tr><th scope="row">The tank’s gun drops through the floor</th><td>Map file and running game</td><td><a data-jump href="#map=as-guardia&amp;cue=tank">Guardia</a></td></tr>
+        <tr><th scope="row">Six guard posts wait for the wrong name</th><td>Map file</td><td><a data-jump href="#map=as-mazon&amp;cue=guards">Mazon</a></td></tr>
+        <tr><th scope="row">Shot chains jump into solid rock</th><td>Map file, test of the spot</td><td><a data-jump href="#map=as-rook&amp;cue=chains">Rook</a></td></tr>
+        <tr><th scope="row">A guard post without an objective</th><td>Map file</td><td><a data-jump href="#map=as-frigate&amp;cue=guard">Frigate</a></td></tr>
+        <tr><th scope="row">A recorded briefing that is never called</th><td>Map file. It plays in the game once the signal is sent by hand</td><td><a data-jump href="#map=as-overlord&amp;cue=briefing">Overlord</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="as-notes">
+    <p><b>Units.</b> Distances are in Unreal units. A player is 78 units tall.</p>
+    <p><b>Version.</b> We read the maps of a current UT99 installation with the OldUnreal 469 patch, not the first disc from 1999.</p>
+    <p><b>Intentions.</b> The files show what is there and what is connected. Why something was left behind, they do not say.</p>
+  </div>
+</section>
+
+<section class="section as-end" aria-labelledby="end-title">
+  <h2 id="end-title">Now hear the briefing</h2>
+  <p>In the film, an old stagehand shows you around, and the officer in the landing craft finally gets his cue.</p>
+  <div class="as-hero-cta">
+    <a class="btn btn-primary" href="https://www.youtube.com/watch?v=MybWXW3sUiw" target="_blank" rel="noopener" data-goatcounter-click="assault-film-end">Watch What UT99's Assault Maps Were Hiding ↗</a>
+    <a class="btn btn-ghost" href="../discover/">More discoveries</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <p class="foot-brand"><img src="../assets/img/logo-96.png" alt="" width="26" height="26" class="foot-logo">Unreal <b>Assault</b></p>
+      <div class="foot-links">
+        <a href="../">← bustacell Portal</a>
+        <a href="../map-atlas/ut99/">UT99 Map Atlas</a>
+        <a href="../toolkit/">AI Toolkits</a>
+        <a href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </div>
+    <p class="fine">Made by <a href="https://github.com/bustacell">bustacell</a> · Unreal and Unreal Tournament are trademarks of Epic Games, Inc. This is a fan project, not affiliated with or endorsed by Epic Games.</p>
+  </div>
+</footer>
+
+<script>document.documentElement.classList.remove('no-js');</script>
+<script src="stage.js?v=1" defer></script>
+<script src="tour.js?v=1" defer></script>
+<script src="../assets/js/portal-nav.js?v=20" defer></script>
+<script data-goatcounter="https://bustacell.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
